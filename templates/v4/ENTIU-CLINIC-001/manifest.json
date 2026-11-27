@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-CLINIC-001",
+  "version": "1.0.0",
+  "industry": "Dental & Implant Clinic",
+  "creative_direction": "Modern Medical Crisp White & Arctic",
+  "pages": [
+    "index.html",
+    "clinic.html",
+    "treatments.html",
+    "doctors.html",
+    "patients.html",
+    "appointment.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Veridian Dental (Sample)"
+}

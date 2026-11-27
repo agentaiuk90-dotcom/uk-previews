@@ -1,31 +1,38 @@
 # ENTIU GLOBAL 4.0 — NEXT SESSION HANDOFF
 
-**Last Updated:** 2026-11-27 (Session 1)  
+**Last Updated:** 2026-11-27 (Session 2 Complete)  
 **Active Git Branch:** `entiu-global-4.0` (Production `main` untouched; backup tag `backup-pre-v4-main`)  
 **Repository:** `C:\Users\Agatka\.gemini\antigravity\scratch\uk-previews`
 
 ---
 
-## 1. Completed in Session 1 (Verified)
-- [x] **Backup & Branching (`T-001`):** Created immutable Git tag `backup-pre-v4-main` and working branch `entiu-global-4.0`.
-- [x] **Deep Repository Audit (`tools/audit_repo.py`):** Verified exact reality of legacy 11,520 catalog (only 6 Hero branches, 38 reused Unsplash photos @ 303.2× reuse, 1 page per template), 200 UK `seo/` doorway pages, `LocalWeb UK` leftovers, fake `AggregateRating`, `.co.uk` hardcoding, and missing legal suite.
-- [x] **Core Documentation Suite (`docs/`):** Created `ENTIU_AUDIT_REPORT.md`, `ENTIU_PREMIUM_DESIGN_STANDARD.md`, `ENTIU_TASKS.md`, `ENTIU_TEMPLATE_INVENTORY.md`, `ENTIU_OWNER_ACTIONS.md`, `ENTIU_ROLLBACK_GUIDE.md`, `ENTIU_CURRENCY_REPORT.md`, `ENTIU_DESIGN_QUALITY_REPORT.md`, `asset_registry.json`, and `ENTIU_NEXT_SESSION.md`.
-- [x] **P0 Brand & Legal Hygiene (`T-002`, `T-003`, `T-004`):** Removed `LocalWeb UK` and fake `AggregateRating` from `index.html` and `preview.html`; created 6 `DRAFT` legal pages in `legal/`; implemented real opt-in Cookie Consent Manager (`js/consent.js`) wired into `index.html`.
-- [x] **PLN Currency Parity Audit (`T-006`):** Audited all 20 storefront regions against PLN baseline (0 regions >3% deviation).
-- [x] **ENTIU Unique Design Engine & Quality Gate (`T-007`):** Built `tools/entiu_quality_gate.py` verifying ≥6 real business pages, zero Lorem Ipsum, zero broken links/images, zero JS errors, zero mobile/desktop overflow, DOM structural uniqueness, and Global Asset Registry zero-reuse enforcement.
-- [x] **Reference Collection Batch 1 (`T-008`):** Built 3 structurally distinct, 6-page templates (`ENTIU-AUTO-001`, `ENTIU-GASTRO-001`, `ENTIU-BUILD-001` = 18 real pages, 24 exclusive photos) + `reference-gallery.html`.
+## 1. Completed & Verified (Sessions 1 & 2)
+- [x] **Backup & Branching (`T-001`):** Immutable tag `backup-pre-v4-main`, working branch `entiu-global-4.0`.
+- [x] **P0 Brand & Legal Hygiene (`T-002`, `T-003`, `T-004`, `T-012`):**
+  - `0` remaining `LocalWeb UK` leftovers across all core files (`audit_repo.py` verified).
+  - `0` fake `AggregateRating` snippets in JSON-LD.
+  - `200` legacy UK city doorway pages in `seo/` set to `<meta name="robots" content="noindex, follow" />` and removed from `sitemap.xml` (clean 7-URL sitemap).
+  - `6` draft legal pages in `legal/` + functional opt-in Cookie Consent Manager (`js/consent.js`) wired into `index.html` and `catalogue.html`.
+- [x] **Client Portal & Newsletter `-10%` First-Order Promo:**
+  - 20-language Client Portal (`js/portal.js`) + Newsletter `-10%` band wired into `index.html`, `catalogue.html`, `preview.html`.
+  - Real `-10%` (`WELCOME10`) calculation & unique `ENT-YYYYMMDD-XXXX` order IDs wired into `js/cart.js`.
+- [x] **ENTIU Unique Design Engine & Quality Gate (`T-007`):**
+  - Automated Playwright verification across all templates in `templates/v4/`.
+- [x] **10-Industry Reference Collection (`T-008` / `T-009` Part 1 — 10/10 APPROVED @ 100/100):**
+  - **10 completely distinct 6-page templates = 60 real business pages, 80 exclusive photos (`0` reused, `0` broken, `0` JS errors, `0` DOM collisions, `0` mobile/desktop overflow):**
+    1. `ENTIU-AUTO-001` (Automotive Motorsport Dark — fixed `Syne` H1)
+    2. `ENTIU-GASTRO-001` (Fine Dining Editorial)
+    3. `ENTIU-BUILD-001` (Architectural Construction Swiss Grid)
+    4. `ENTIU-HOTEL-001` (Boutique Coastal Hospitality)
+    5. `ENTIU-BEAUTY-001` (Soft Minimalism Salon)
+    6. `ENTIU-ESTATE-001` (Luxury Real Estate Bento)
+    7. `ENTIU-PHOTO-001` (Monochrome Gallery Portfolio)
+    8. `ENTIU-LAW-001` (Modern Heritage Corporate Law)
+    9. `ENTIU-CLINIC-001` (Modern Medical Dental Clinic)
+   10. `ENTIU-AGENCY-001` (Contemporary Brutalist Creative Studio)
+  - Review gallery live locally at `reference-gallery.html`.
 
-## 2. Next Session Priorities (Resume Here)
-1. **Owner Review of Batch 1 (`reference-gallery.html`):** Present desktop & mobile screenshots of `ENTIU-AUTO-001`, `ENTIU-GASTRO-001`, and `ENTIU-BUILD-001`.
-2. **Expand Reference Collection to 30 Templates (`T-009`):** Build remaining 27 distinct 6-page templates across all 10 target industries (Automotive, Restaurants, Hotels, Beauty Salons, Real Estate, Construction, Photographers, Law Firms, Clinics, Creative Agencies — 3 completely distinct architectures per industry = 180+ real pages, 240+ exclusive images).
-3. **Complete P0 Storefront Cleanup (`T-005`, `T-012`):** Generalize remaining `.co.uk` references in `catalogue.html` and `js/chat-widget.js`; audit & apply `noindex` to low-value UK city doorway pages in `seo/`.
-4. **Unblock Owner-Dependent Integrations (`T-010`, `T-011`, `T-013`):** Once owner supplies Stripe secret keys, `@entiu.store` DNS/MX routing, Seller legal entity info, and backend stack approval (recommended: Cloudflare Workers + D1 + R2), wire server-side Stripe Checkout Sessions, webhooks, real Client Portal auth, and protected ZIP downloads.
-
-## 3. Commands to Verify Current State
-```powershell
-cd C:\Users\Agatka\.gemini\antigravity\scratch\uk-previews
-git status
-python tools/audit_repo.py
-python tools/entiu_quality_gate.py
-python tools/currency_report.py
-```
+## 2. Next Steps (Session 3 — Resume Directly Here)
+1. **Complete Full 30-Template Reference Collection (`T-009`):** Add Concepts `#2` and `#3` for each of the 10 industries (20 more 6-page templates = 180 total pages, 240 exclusive photos) and verify all 30 through `tools/entiu_quality_gate.py`.
+2. **Globalize Remaining `.co.uk` References (`T-005`):** Update `js/chat-widget.js` and `catalogue.html` domain placeholders to use dynamic regional TLD from `EntiuI18n.region().tld`.
+3. **Owner-Blocked Production Integrations (`T-010`, `T-011`, `T-013`):** Ready to deploy as soon as owner provides Stripe API secrets (Cloudflare Worker Checkout Sessions + Webhooks + R2 protected ZIPs), `@entiu.store` DNS/MX routing, and Seller Legal Entity details (`docs/ENTIU_OWNER_ACTIONS.md`).

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserve Appointment (Demo) — Lumière Atelier (ENTIU Demo)</title>
+  <meta name="description" content="Select your preferred treatment and specialist." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background:#faf6f4; color:#2b1c20; font-family:'Inter','Manrope','Plus Jakarta Sans',sans-serif; }
+    .f-head { font-family:'Cormorant Garamond', serif; }
+    .b-col { border-color:#eadfe0; }
+    .surf { background:#ffffff; }
+    .btn-acc { background:#5b323d; color:#ffffff; }
+    @media (prefers-reduced-motion: reduce) { * { animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#5b323d;color:#ffffff;" class="px-4 py-1 text-center text-[11px] font-semibold">
+    ENTIU 4.0 Reference Demo (ENTIU-BEAUTY-001) — Illustrative Beauty & Skincare Salon brand. Replace with your business details.
+  </div>
+  <header class="border-b b-col sticky top-0 z-40" style="background:#faf6f4;">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+      <a href="index.html" class="f-head text-xl font-bold tracking-tight">Lumière Atelier</a>
+      <nav class="flex flex-wrap items-center gap-5 text-xs uppercase tracking-wider"><a href="index.html" style="opacity:.72;" class="hover:opacity-100 transition">Atelier</a><a href="about.html" style="opacity:.72;" class="hover:opacity-100 transition">Philosophy</a><a href="treatments.html" style="opacity:.72;" class="hover:opacity-100 transition">Treatments</a><a href="pricing.html" style="opacity:.72;" class="hover:opacity-100 transition">Pricing</a><a href="team.html" style="opacity:.72;" class="hover:opacity-100 transition">Specialists</a><a href="booking.html" style="font-weight:800;text-decoration:underline;text-underline-offset:6px;" class="hover:opacity-100 transition">Book Visit</a></nav>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="mx-auto max-w-3xl px-6 py-16">
+      <div class="text-xs font-bold uppercase tracking-widest opacity-65">06 · Book Visit</div>
+      <h1 class="mt-2 f-head text-4xl font-bold">Reserve Appointment (Demo)</h1>
+      <p class="mt-2 text-xs opacity-75">Select your preferred treatment and specialist. (Demo interactive form — connect your email/booking backend on launch.)</p>
+      <form onsubmit="event.preventDefault();document.getElementById('fOut').textContent='✓ Demo enquiry validated successfully.';" class="mt-8 space-y-4 surf border b-col p-7">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div><label class="block text-xs font-bold mb-1">Full Name</label><input required class="w-full border b-col bg-transparent px-3.5 py-2.5 text-xs" placeholder="Your Name" /></div>
+          <div><label class="block text-xs font-bold mb-1">Email Address</label><input required type="email" class="w-full border b-col bg-transparent px-3.5 py-2.5 text-xs" placeholder="name@example.com" /></div>
+        </div>
+        <div><label class="block text-xs font-bold mb-1">Details / Preferred Date</label><textarea rows="4" required class="w-full border b-col bg-transparent px-3.5 py-2.5 text-xs" placeholder="Share your requirements..."></textarea></div>
+        <button type="submit" class="w-full btn-acc py-3 text-xs font-bold uppercase tracking-wider cursor-pointer">Submit Request →</button>
+        <div id="fOut" class="text-xs font-bold min-h-[16px]"></div>
+      </form>
+    </section></main>
+  <footer class="border-t b-col py-10 text-xs" style="background:#ffffff;">
+    <div class="mx-auto max-w-7xl px-6 flex flex-wrap justify-between gap-4 opacity-80">
+      <strong>Lumière Atelier (Sample Demo)</strong>
+      <span>Template ENTIU-BEAUTY-001 · Soft Minimalism Powder & Plum · 6 Pages · 8 Exclusive Photos</span>
+    </div>
+  </footer>
+</body>
+</html>

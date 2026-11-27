@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-AGENCY-001",
+  "version": "1.0.0",
+  "industry": "Creative & Digital Agency",
+  "creative_direction": "Contemporary Brutalist Obsidian & Lime",
+  "pages": [
+    "index.html",
+    "studio.html",
+    "capabilities.html",
+    "work.html",
+    "case-study.html",
+    "contact.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "KINETIK STUDIO (Sample)"
+}

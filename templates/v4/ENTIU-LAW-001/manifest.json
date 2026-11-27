@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-LAW-001",
+  "version": "1.0.0",
+  "industry": "Corporate & Commercial Law",
+  "creative_direction": "Modern Heritage Deep Forest & Ivory",
+  "pages": [
+    "index.html",
+    "firm.html",
+    "practices.html",
+    "attorneys.html",
+    "insights.html",
+    "consultation.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Alder & Vance (Sample)"
+}

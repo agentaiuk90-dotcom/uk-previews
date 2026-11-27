@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-ESTATE-001",
+  "version": "1.0.0",
+  "industry": "Luxury Real Estate",
+  "creative_direction": "Deep Navy & Architectural Gold",
+  "pages": [
+    "index.html",
+    "properties.html",
+    "property-detail.html",
+    "agents.html",
+    "sell.html",
+    "contact.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Vanguard Prime Estates (Sample)"
+}

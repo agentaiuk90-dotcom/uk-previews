@@ -1,4 +1,4 @@
-/* LocalWeb UK — Awwwards / Land-book Caliber Parametric Layout Engine (11,520 Zero-Repeat Designs)
+/* ENTIU — Awwwards / Land-book Caliber Parametric Layout Engine (11,520 Zero-Repeat Designs)
    20 UK Industries x 12 Distinct Architectures x 12 Curated Palettes x 4 Editorial Font Systems = 11,520 */
 (function (global) {
   "use strict";

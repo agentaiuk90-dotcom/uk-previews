@@ -39,6 +39,7 @@
 
     <div class="flex items-center gap-2">
       <div id="langSwitcherSlot"></div>
+      <div id="clientPortalSlot"></div>
       <button onclick="toggleCustomizer()" data-i18n="prev_personalise" class="rounded-full border border-zinc-300 bg-white px-3.5 py-1.5 font-bold text-zinc-900 hover:bg-zinc-100 transition cursor-pointer">✎ Personalise Live</button>
       <button onclick="EntiuCart.addItem(currentIdx, 'zip', false)" data-i18n="card_zip_btn" class="rounded-full border border-zinc-950 bg-white px-3.5 py-1.5 font-extrabold text-zinc-950 hover:bg-zinc-100 transition cursor-pointer">+ ZIP £15</button>
       <button onclick="EntiuCart.addItem(currentIdx, 'turnkey', false)" data-i18n="card_tk_btn" class="rounded-full bg-zinc-950 px-4 py-1.5 font-bold text-white hover:bg-zinc-800 transition cursor-pointer">+ Full £60</button>
@@ -64,10 +65,11 @@
   </main>
 
   <script src="js/engine.js?v=8"></script>
-  <script src="js/cart.js?v=5"></script>
+  <script src="js/cart.js?v=6"></script>
   <script src="js/chat-widget.js?v=3"></script>
   <script src="js/i18n.js?v=5"></script>
   <script src="js/i18n-full.js?v=3"></script>
+  <script src="js/portal.js?v=1"></script>
   <script>
     if (window.EntiuI18n) {
       window.EntiuI18n.onChange(() => { try { render(); } catch (_) {} });

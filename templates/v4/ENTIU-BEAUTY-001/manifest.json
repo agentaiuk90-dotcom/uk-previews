@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-BEAUTY-001",
+  "version": "1.0.0",
+  "industry": "Beauty & Skincare Salon",
+  "creative_direction": "Soft Minimalism Powder & Plum",
+  "pages": [
+    "index.html",
+    "about.html",
+    "treatments.html",
+    "pricing.html",
+    "team.html",
+    "booking.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Lumi\u00e8re Atelier (Sample)"
+}

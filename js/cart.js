@@ -96,7 +96,19 @@
   }
 
   function totalAmount() {
+    const raw = cart.reduce((s, i) => s + (i.plan === "zip" ? 15 : 60) * (i.qty || 1), 0);
+    const disc = (global.EntiuPortal && global.EntiuPortal.getDiscountPercent) ? global.EntiuPortal.getDiscountPercent() : 0;
+    return disc > 0 ? Math.round(raw * (100 - disc)) / 100 : raw;
+  }
+
+  function subtotalAmount() {
     return cart.reduce((s, i) => s + (i.plan === "zip" ? 15 : 60) * (i.qty || 1), 0);
+  }
+
+  function generateOrderId() {
+    const d = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+    const rnd = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return `ENT-${d}-${rnd}`;
   }
 
   function open() {
@@ -163,11 +175,15 @@
     const domBlock = document.getElementById("drawerDomainBlock");
     if (domBlock) domBlock.style.display = hasTurnkey ? "block" : "none";
 
+    const subtotal = subtotalAmount();
     const total = totalAmount();
-    const fmtTotal = global.EntiuI18n ? global.EntiuI18n.formatGbp(total) : `£${total}.00`;
+    const promoPct = (global.EntiuPortal && global.EntiuPortal.getDiscountPercent) ? global.EntiuPortal.getDiscountPercent() : 0;
+    const promoCode = (global.EntiuPortal && global.EntiuPortal.getPromoCode) ? global.EntiuPortal.getPromoCode() : "";
+    const fmtTotal = global.EntiuI18n ? global.EntiuI18n.formatGbp(total) : `£${total.toFixed(2)}`;
+    const fmtSub = global.EntiuI18n ? global.EntiuI18n.formatGbp(subtotal) : `£${subtotal.toFixed(2)}`;
     const isNonGbp = global.EntiuI18n && global.EntiuI18n.get() !== "en";
     const codes = cart.map(i => {
-      const c = E ? E.formatId(i.idx) : "UK-00001";
+      const c = E ? E.formatId(i.idx) : "ENT-ITEM";
       return `${c}(${i.plan === "zip" ? "ZIP" : "60"}x${i.qty || 1})`;
     }).join(", ");
     const domInput = document.getElementById("drawerDomain");
@@ -179,10 +195,13 @@
     const refEl = document.getElementById("orderRef");
     const payBtn = document.getElementById("revolutPayBtn");
 
-    if (sumLabel) sumLabel.textContent = `${totalCount()} item(s) in cart`;
-    if (priceLabel) priceLabel.textContent = isNonGbp ? `${fmtTotal} (£${total})` : `£${total}.00`;
-    if (drawerTotalEl) drawerTotalEl.textContent = isNonGbp ? `${fmtTotal} (£${total})` : `£${total}`;
-    if (refEl) refEl.textContent = dom ? `${codes || "ORDER"} | ${dom}` : (codes || "Add an item");
+    if (sumLabel) sumLabel.textContent = promoPct > 0 ? `${totalCount()} item(s) · ${promoCode} (-${promoPct}%)` : `${totalCount()} item(s) in cart`;
+    const priceStr = promoPct > 0
+      ? (isNonGbp ? `${fmtTotal} (-${promoPct}% · £${total})` : `£${total.toFixed(2)} (was ${fmtSub})`)
+      : (isNonGbp ? `${fmtTotal} (£${total})` : `£${total}.00`);
+    if (priceLabel) priceLabel.textContent = priceStr;
+    if (drawerTotalEl) drawerTotalEl.textContent = priceStr;
+    if (refEl) refEl.textContent = dom ? `${codes || generateOrderId()} | ${dom}` : (codes || generateOrderId());
 
     if (payBtn) {
       const secondary = document.getElementById("stripeSecondaryPayBtn");

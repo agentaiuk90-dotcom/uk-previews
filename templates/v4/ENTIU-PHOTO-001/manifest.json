@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-PHOTO-001",
+  "version": "1.0.0",
+  "industry": "Editorial Photography",
+  "creative_direction": "Monochrome Gallery Portfolio",
+  "pages": [
+    "index.html",
+    "about.html",
+    "weddings.html",
+    "portraits.html",
+    "packages.html",
+    "contact.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Soren Lindqvist (Sample)"
+}

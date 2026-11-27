@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-HOTEL-001",
+  "version": "1.0.0",
+  "industry": "Boutique Hotel",
+  "creative_direction": "Warm Coastal Sand & Terracotta",
+  "pages": [
+    "index.html",
+    "rooms.html",
+    "suite-detail.html",
+    "spa.html",
+    "dining.html",
+    "booking.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Aurelia Coastal Hotel (Sample)"
+}

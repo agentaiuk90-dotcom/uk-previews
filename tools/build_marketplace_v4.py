@@ -554,14 +554,15 @@ if __name__ == "__main__":
     build_product_pages(items)
     build_marketplace(items)
     build_about_and_help()
-    # Rebuild clean 40-URL sitemap.xml
+    # Rebuild clean 51-URL sitemap.xml (Storefront + 11 hreflang hubs + 30 V4 Product pages + Guides)
+    hubs = ["en-us","en-gb","pl","de","fr","es","es-mx","it","pt-br","ja","ar"]
     urls = [
         ("https://entiu.store/", "1.0", "weekly"),
         ("https://entiu.store/marketplace.html", "0.95", "weekly"),
         ("https://entiu.store/catalogue.html", "0.8", "weekly"),
         ("https://entiu.store/about.html", "0.7", "monthly"),
         ("https://entiu.store/help.html", "0.7", "monthly"),
-    ] + [(f"https://entiu.store/products/{it['id']}.html", "0.85", "monthly") for it in items]
+    ] + [(f"https://entiu.store/{h}/", "0.9", "weekly") for h in hubs] + [(f"https://entiu.store/products/{it['id']}.html", "0.85", "monthly") for it in items]
     gdir = os.path.join(ROOT, "guides")
     if os.path.isdir(gdir):
         urls += [(f"https://entiu.store/guides/{d}/", "0.7", "monthly") for d in sorted(os.listdir(gdir)) if os.path.isdir(os.path.join(gdir, d))]

@@ -1,0 +1,21 @@
+name = "entiu-global-api"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://entiu.store"
+
+# Bind Cloudflare D1 Database (create with: wrangler d1 create entiu-db)
+[[d1_databases]]
+binding = "DB"
+database_name = "entiu-db"
+database_id = "PENDING_WRANGLER_D1_CREATE"
+
+# Bind Private R2 Bucket for Paid ZIPs (create with: wrangler r2 bucket create entiu-private-zips)
+[[r2_buckets]]
+binding = "ZIPS_BUCKET"
+bucket_name = "entiu-private-zips"
+
+# Required secrets (set via `wrangler secret put` — NEVER commit secrets!):
+# wrangler secret put STRIPE_SECRET_KEY
+# wrangler secret put STRIPE_WEBHOOK_SECRET

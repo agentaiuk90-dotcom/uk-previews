@@ -5,6 +5,17 @@
   <url><loc>https://entiu.store/catalogue.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://entiu.store/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://entiu.store/help.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://entiu.store/en-us/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://entiu.store/en-gb/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://entiu.store/pl/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://entiu.store/de/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://entiu.store/fr/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://entiu.store/es/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://entiu.store/es-mx/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://entiu.store/it/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://entiu.store/pt-br/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://entiu.store/ja/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://entiu.store/ar/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://entiu.store/products/ENTIU-AGENCY-001.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://entiu.store/products/ENTIU-AGENCY-002.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://entiu.store/products/ENTIU-AGENCY-003.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>

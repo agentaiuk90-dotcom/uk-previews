@@ -1,5 +1,5 @@
 """
-ENTIU GLOBAL 4.0 — 4-TIER OPAQUE-BOX E2E TEST SUITE (Playwright + stdlib)
+ENTIU GLOBAL 4.0 — 5-TIER OPAQUE-BOX & ADVERSARIAL E2E TEST SUITE (Playwright + stdlib)
 
 Requirement-driven verification derived from ORIGINAL_REQUEST.md (R1-R5),
 PROJECT.md (F1-F17 & Interface Contracts), and docs/ENTIU_PREMIUM_DESIGN_STANDARD.md.
@@ -9,10 +9,11 @@ Tiers:
   Tier 2: Boundary, Corner, Negative & Security Cases (>= 85 cases; 92 distinct cases)
   Tier 3: Cross-Feature Pairwise Integration (>= 17 cases; 22 distinct cases)
   Tier 4: Real-World End-User & Operational Scenarios (>= 8 cases; 10 distinct scenarios)
+  Tier 5: Adversarial Coverage Hardening (7 exhaustive determinism, concurrency, ZIP, anchor, form & mobile nav checks)
 
 Usage:
   python tools/test_v4_collection_e2e.py --tier all --baseline-only
-  python tools/test_v4_collection_e2e.py --tier 1
+  python tools/test_v4_collection_e2e.py --tier 5
   python tools/test_v4_collection_e2e.py --tier all --report-json report.json --verbose
 """
 
@@ -24,6 +25,7 @@ import functools
 import hashlib
 import html
 import http.server
+import importlib.util
 import json
 import os
 import re
@@ -34,6 +36,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import zipfile
 from dataclasses import dataclass, asdict
 from pathlib import Path
@@ -1217,9 +1220,9 @@ def run_case(
         status, detail, warns = "FAIL", f"Unhandled exception: {exc}", []
     results.append(CaseResult(test_id, tier, feature, title, status, detail, warns or None))
     if verbose or status == "FAIL":
-        print(f"  [{status}] {test_id} ({feature}) {title}" + (f" — {detail}" if detail else ""))
+        print(f"  [{status}] {test_id} ({feature}) {title}" + (f" — {detail}" if detail else ""), flush=True)
         for w in warns or []:
-            print(f"         [WARN] {w}")
+            print(f"         [WARN] {w}", flush=True)
 
 
 def extract_and_serve_zip(ctx: AuditContext, tid: str) -> Tuple[bool, str]:
@@ -3795,7 +3798,7 @@ def run_tier_4(ctx: AuditContext, results: List[CaseResult]) -> None:
         if s := skip_if_baseline("Skipping tools/test_storefront_e2e.py subprocess to avoid mutating docs/ENTIU_TEST_REPORT.md in baseline mode"):
             return s
         cp = subprocess.run(
-            [sys.executable, str(TOOLS_DIR / "test_storefront_e2e.py")],
+            [sys.executable, "-B", str(TOOLS_DIR / "test_storefront_e2e.py")],
             cwd=str(ROOT),
             capture_output=True,
             text=True,
@@ -3879,7 +3882,7 @@ def run_tier_4(ctx: AuditContext, results: List[CaseResult]) -> None:
         if ctx.baseline_only:
             return "SKIP", "baseline-only: packaging pipeline dist/zips/ & .gitignore require M3", []
         cp = subprocess.run(
-            [sys.executable, str(TOOLS_DIR / "package_v4_zips.py")],
+            [sys.executable, "-B", str(TOOLS_DIR / "package_v4_zips.py")],
             cwd=str(ROOT),
             capture_output=True,
             text=True,
@@ -3949,16 +3952,519 @@ def run_tier_4(ctx: AuditContext, results: List[CaseResult]) -> None:
 
 
 # ---------------------------------------------------------------------------
+# TIER 5 — ADVERSARIAL COVERAGE HARDENING (7 EXHAUSTIVE CHECKS)
+# ---------------------------------------------------------------------------
+
+def run_tier_5(ctx: AuditContext, results: List[CaseResult]) -> None:
+    fs = ctx.get_fs_audit()
+
+    def skip_if_baseline(reason: str) -> Optional[Tuple[str, str, List[str]]]:
+        if ctx.baseline_only:
+            return "SKIP", f"baseline-only: {reason}", []
+        return None
+
+    def t5_01():
+        # Clean-run determinism & empty git status across entiu_quality_gate.py,
+        # test_storefront_e2e.py, package_v4_zips.py --verify-only, and PYTHONHASHSEED invariance.
+        if s := skip_if_baseline("clean-run determinism & docs verification requires full collection"):
+            return s
+        reg_path = DOCS_DIR / "asset_registry.json"
+        if not reg_path.is_file():
+            return "FAIL", "missing docs/asset_registry.json", []
+
+        env1 = dict(os.environ, PYTHONHASHSEED="1")
+        cp_qg1 = subprocess.run(
+            [sys.executable, "-B", str(TOOLS_DIR / "entiu_quality_gate.py")],
+            cwd=str(ROOT), env=env1, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240,
+        )
+        if cp_qg1.returncode != 0:
+            return "FAIL", f"entiu_quality_gate.py (PYTHONHASHSEED=1) exited {cp_qg1.returncode}: {cp_qg1.stderr[-300:]}", []
+        reg_bytes_1 = reg_path.read_bytes()
+        st1 = run_git(["status", "--porcelain"]).stdout.strip()
+        if st1:
+            return "FAIL", f"entiu_quality_gate.py (seed=1) dirtied git status:\n{st1}", []
+
+        env2 = dict(os.environ, PYTHONHASHSEED="42")
+        cp_qg2 = subprocess.run(
+            [sys.executable, "-B", str(TOOLS_DIR / "entiu_quality_gate.py")],
+            cwd=str(ROOT), env=env2, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240,
+        )
+        if cp_qg2.returncode != 0:
+            return "FAIL", f"entiu_quality_gate.py (PYTHONHASHSEED=42) exited {cp_qg2.returncode}: {cp_qg2.stderr[-300:]}", []
+        reg_bytes_2 = reg_path.read_bytes()
+        if reg_bytes_1 != reg_bytes_2:
+            return "FAIL", "docs/asset_registry.json differs between PYTHONHASHSEED=1 and PYTHONHASHSEED=42", []
+        st2 = run_git(["status", "--porcelain"]).stdout.strip()
+        if st2:
+            return "FAIL", f"entiu_quality_gate.py (seed=42) dirtied git status:\n{st2}", []
+
+        cp_se = subprocess.run(
+            [sys.executable, "-B", str(TOOLS_DIR / "test_storefront_e2e.py")],
+            cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
+        )
+        if cp_se.returncode != 0:
+            return "FAIL", f"test_storefront_e2e.py exited {cp_se.returncode}: {cp_se.stdout[-300:]} {cp_se.stderr[-300:]}", []
+        st3 = run_git(["status", "--porcelain"]).stdout.strip()
+        if st3:
+            return "FAIL", f"test_storefront_e2e.py dirtied git status:\n{st3}", []
+
+        cp_zp = subprocess.run(
+            [sys.executable, "-B", str(TOOLS_DIR / "package_v4_zips.py"), "--verify-only"],
+            cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
+        )
+        if cp_zp.returncode != 0:
+            return "FAIL", f"package_v4_zips.py --verify-only exited {cp_zp.returncode}: {cp_zp.stderr[-300:]}", []
+        st4 = run_git(["status", "--porcelain"]).stdout.strip()
+        if st4:
+            return "FAIL", f"package_v4_zips.py --verify-only dirtied git status:\n{st4}", []
+
+        return "PASS", "Clean-run determinism, PYTHONHASHSEED=1/42 invariance & empty git status verified", []
+
+    def t5_02():
+        # package_v4_zips.cleanup_stale_zips live-PID & mtime age safety regression probe
+        spec = importlib.util.spec_from_file_location("package_v4_zips_mod", str(TOOLS_DIR / "package_v4_zips.py"))
+        if spec is None or spec.loader is None:
+            return "FAIL", "unable to load tools/package_v4_zips.py", []
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = mod
+        spec.loader.exec_module(mod)
+
+        proc = subprocess.Popen([sys.executable, "-c", "pass"])
+        proc.wait(timeout=15)
+        dead_pid = proc.pid
+        live_pid = os.getpid()
+
+        tmp_dir = Path(tempfile.mkdtemp(prefix="entiu_t5_cleanup_"))
+        try:
+            old_ts = time.time() - 600.0
+            live_fresh = tmp_dir / f".ENTIU-AUTO-001.zip.tmp.{live_pid}"
+            live_old = tmp_dir / f".ENTIU-AUTO-002.zip.tmp.{live_pid}"
+            dead_fresh = tmp_dir / f".ENTIU-AUTO-001.zip.tmp.{dead_pid}"
+            dead_old = tmp_dir / f".ENTIU-AUTO-003.zip.tmp.{dead_pid}"
+            unparseable_fresh = tmp_dir / ".ENTIU-AUTO-001.zip.tmp.notapid"
+            unparseable_old = tmp_dir / ".ENTIU-AUTO-002.zip.tmp.notapid"
+            stale_zip = tmp_dir / "STALE-EXTRA-001.zip"
+            expected_zip = tmp_dir / "ENTIU-AUTO-001.zip"
+
+            for p in (live_fresh, live_old, dead_fresh, dead_old, unparseable_fresh, unparseable_old, stale_zip, expected_zip):
+                p.write_bytes(b"probe")
+            for p in (live_old, dead_old, unparseable_old):
+                os.utime(p, (old_ts, old_ts))
+
+            removed = mod.cleanup_stale_zips(tmp_dir, {"ENTIU-AUTO-001.zip"})
+
+            if not live_fresh.exists() or not live_old.exists():
+                return "FAIL", "cleanup_stale_zips deleted active live-PID .zip.tmp.<pid> file", []
+            if not dead_fresh.exists() or not unparseable_fresh.exists():
+                return "FAIL", "cleanup_stale_zips deleted <300s temp file", []
+            if dead_old.exists() or unparseable_old.exists() or stale_zip.exists():
+                return "FAIL", f"cleanup_stale_zips failed to remove stale artifacts (removed={removed})", []
+            if not expected_zip.exists():
+                return "FAIL", "cleanup_stale_zips removed expected ZIP", []
+            return "PASS", f"Live-PID tmp preserved & >=300s stale/dead-PID tmp cleaned ({len(removed)} removed)", []
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+
+    def t5_03():
+        # Exhaustive 30/30 ZIP clean-room extraction & isolated HTTP render across all 180 pages
+        if s := skip_if_baseline("exhaustive 30/30 ZIP clean-room verification requires M3"):
+            return s
+        _, browser = ctx.ensure_server_and_browser()
+        failures: List[str] = []
+        warns: List[str] = []
+        pages_rendered = 0
+        zips_tested = 0
+
+        for tid in ctx.expected_tids:
+            zp = DIST_ZIPS_DIR / f"{tid}.zip"
+            if not zp.is_file():
+                failures.append(f"{tid}: missing {zp}")
+                continue
+            tmp_dir = Path(tempfile.mkdtemp(prefix=f"entiu_t5_zip_{tid}_"))
+            httpd: Optional[ThreadedHTTPServer] = None
+            page: Optional[Page] = None
+            try:
+                with zipfile.ZipFile(zp, "r") as zf:
+                    for member in zf.infolist():
+                        if member.filename.startswith("/") or ".." in Path(member.filename).parts or "\\" in member.filename:
+                            failures.append(f"{tid}: unsafe path {member.filename}")
+                            break
+                    zf.extractall(tmp_dir)
+                manifest = json.loads((tmp_dir / "manifest.json").read_text(encoding="utf-8"))
+                pages_list = manifest.get("pages", [])
+                httpd, port = start_http_server(tmp_dir)
+                base = f"http://127.0.0.1:{port}"
+                page = browser.new_page(viewport={"width": 1440, "height": 900})
+                for hf in pages_list:
+                    page.set_viewport_size({"width": 1440, "height": 900})
+                    st, pe, ce, bad = ctx.goto_and_wait(page, f"{base}/{hf}")
+                    pages_rendered += 1
+                    if st != 200 or pe or ce or bad:
+                        failures.append(f"{tid}/{hf}: st={st} pe={pe} ce={ce} bad={bad}")
+                        continue
+                    broken = page.evaluate(
+                        "() => Array.from(document.images).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src'))"
+                    )
+                    if broken:
+                        failures.append(f"{tid}/{hf}: broken imgs {broken}")
+                    ov1440 = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 2")
+                    if ov1440:
+                        failures.append(f"{tid}/{hf}: 1440px overflow")
+
+                    page.set_viewport_size({"width": 375, "height": 812})
+                    page.wait_for_timeout(80)
+                    ov375 = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 2")
+                    if ov375:
+                        if tid.endswith("-001") and hf != "index.html":
+                            warns.append(f"{tid}/{hf} baseline 375px subpage overflow in extracted ZIP")
+                        else:
+                            failures.append(f"{tid}/{hf}: 375px overflow")
+                zips_tested += 1
+            finally:
+                if page is not None:
+                    try:
+                        page.close()
+                    except Exception:
+                        pass
+                if httpd is not None:
+                    try:
+                        httpd.shutdown()
+                        httpd.server_close()
+                    except Exception:
+                        pass
+                shutil.rmtree(tmp_dir, ignore_errors=True)
+
+        if failures:
+            return "FAIL", f"30/30 ZIP clean-room failures ({len(failures)}): {failures[:5]}", warns[:5]
+        return "PASS", f"Exhaustive {zips_tested}/{len(ctx.expected_tids)} ZIPs ({pages_rendered} pages) clean-room HTTP OK", warns[:5]
+
+    def goto_dom(page_obj: Page, url: str) -> Tuple[Optional[int], List[str], List[str], List[Tuple[int, str]]]:
+        pe: List[str] = []
+        ce: List[str] = []
+        bad: List[Tuple[int, str]] = []
+        on_pe = lambda err: pe.append(str(err))
+        on_ce = lambda msg: ce.append(msg.text) if msg.type == "error" and ("127.0.0.1" in msg.text or ("fonts.g" not in msg.text and "cdn.tailwindcss.com" not in msg.text and "images.unsplash.com" not in msg.text)) else None
+        on_resp = lambda r: bad.append((r.status, r.url)) if r.status >= 400 and r.url.startswith("http://127.0.0.1") else None
+        page_obj.on("pageerror", on_pe)
+        page_obj.on("console", on_ce)
+        page_obj.on("response", on_resp)
+        try:
+            resp = page_obj.goto(url, wait_until="domcontentloaded", timeout=ctx.timeout_ms)
+            page_obj.wait_for_timeout(60)
+            return (resp.status if resp else None), pe, ce, bad
+        finally:
+            page_obj.remove_listener("pageerror", on_pe)
+            page_obj.remove_listener("console", on_ce)
+            page_obj.remove_listener("response", on_resp)
+
+    def t5_04():
+        # #fragment anchor target & zero-duplicate-id check across all active HTMLs
+        base, browser = ctx.ensure_server_and_browser()
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        dup_ids: List[str] = []
+        broken_frags: List[str] = []
+        checked_pages = 0
+        try:
+            for tid in ctx.expected_tids:
+                ids_by_page: Dict[str, Set[str]] = {}
+                links_by_page: Dict[str, List[str]] = {}
+                for hf in fs[tid]["business_htmls"]:
+                    st, pe, ce, bad = goto_dom(page, f"{base}/templates/v4/{tid}/{hf}")
+                    checked_pages += 1
+                    if st != 200:
+                        broken_frags.append(f"{tid}/{hf}:status={st}")
+                        continue
+                    data = page.evaluate("""() => {
+                        const ids = Array.from(document.querySelectorAll('[id]')).map(e => e.getAttribute('id')).filter(Boolean);
+                        const hrefs = Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href') || '');
+                        return { ids, hrefs };
+                    }""")
+                    seen: Set[str] = set()
+                    for el_id in data["ids"]:
+                        if el_id in seen:
+                            dup_ids.append(f"{tid}/{hf}#{el_id}")
+                        seen.add(el_id)
+                    ids_by_page[hf] = seen
+                    links_by_page[hf] = data["hrefs"]
+
+                for hf, hrefs in links_by_page.items():
+                    for raw in hrefs:
+                        rk = raw.strip()
+                        if not rk or rk.startswith(("http://", "https://", "mailto:", "tel:", "data:", "javascript:", "//")):
+                            continue
+                        if rk == "#":
+                            broken_frags.append(f"{tid}/{hf}->#")
+                            continue
+                        if rk.startswith("#"):
+                            frag = rk[1:]
+                            if frag not in ids_by_page.get(hf, set()):
+                                broken_frags.append(f"{tid}/{hf}->{rk}")
+                            continue
+                        if "#" in rk:
+                            path_part, frag = rk.split("#", 1)
+                            clean_path = path_part.split("?", 1)[0].strip()
+                            while clean_path.startswith("./"):
+                                clean_path = clean_path[2:]
+                            if clean_path not in ids_by_page or frag not in ids_by_page[clean_path]:
+                                broken_frags.append(f"{tid}/{hf}->{rk}")
+        finally:
+            page.close()
+
+        if dup_ids or broken_frags:
+            return "FAIL", f"dup_ids={dup_ids[:5]}, broken_frags={broken_frags[:5]}", []
+        return "PASS", f"0 duplicate IDs & 0 broken #fragments across {checked_pages} HTMLs", []
+
+    def t5_05():
+        # Exhaustive ALL-forms test across ALL <form> elements (57 forms across 180 HTMLs)
+        base, browser = ctx.ensure_server_and_browser()
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        failures: List[str] = []
+        forms_tested = 0
+        try:
+            for tid in ctx.expected_tids:
+                for hf in fs[tid]["business_htmls"]:
+                    if "<form" not in fs[tid]["html_texts"][hf].lower():
+                        continue
+                    url = f"{base}/templates/v4/{tid}/{hf}"
+                    st, pe, ce, bad = goto_dom(page, url)
+                    if st != 200 or pe or ce or bad:
+                        failures.append(f"{tid}/{hf}:load-err")
+                        continue
+                    form_count = page.locator("form").count()
+                    for fi in range(form_count):
+                        # Negative check on fresh load
+                        goto_dom(page, url)
+                        form_pe: List[str] = []
+                        form_ce: List[str] = []
+                        on_pe = lambda err: form_pe.append(str(err))
+                        on_ce = lambda msg: form_ce.append(msg.text) if msg.type == "error" and ("127.0.0.1" in msg.text or ("fonts.g" not in msg.text and "cdn.tailwindcss.com" not in msg.text and "images.unsplash.com" not in msg.text)) else None
+                        page.on("pageerror", on_pe)
+                        page.on("console", on_ce)
+                        try:
+                            before_empty = page.evaluate("() => document.body.innerText")
+                            empty_valid = page.evaluate(f"() => document.querySelectorAll('form')[{fi}].checkValidity()")
+                            bad_email_valid = page.evaluate(f"""() => {{
+                                const f = document.querySelectorAll('form')[{fi}];
+                                const em = f.querySelector('input[type="email"]');
+                                if (!em) return false;
+                                em.value = 'invalid-email';
+                                return f.checkValidity();
+                            }}""")
+                            sub_loc = page.locator("form").nth(fi).locator("button[type='submit'], input[type='submit'], button:not([type])")
+                            if sub_loc.count() == 0:
+                                failures.append(f"{tid}/{hf}[form#{fi}]:no-submit-btn")
+                                continue
+                            sub_loc.first.click()
+                            page.wait_for_timeout(100)
+                            after_empty = page.evaluate("() => document.body.innerText")
+                            empty_diff = [ln.strip() for ln in after_empty.splitlines() if ln.strip() and ln not in before_empty.splitlines()]
+                            if empty_valid or bad_email_valid or empty_diff or page.url != url:
+                                failures.append(f"{tid}/{hf}[form#{fi}]:empty_rejected_failed(empty_valid={empty_valid},bad_email={bad_email_valid})")
+                                continue
+
+                            # Positive valid submit on fresh load
+                            goto_dom(page, url)
+                            before_valid = page.evaluate("() => document.body.innerText")
+                            page.evaluate(f"""() => {{
+                                const f = document.querySelectorAll('form')[{fi}];
+                                for (const el of f.querySelectorAll('input, textarea, select')) {{
+                                    if (el.disabled) continue;
+                                    const tag = el.tagName.toLowerCase();
+                                    if (tag === 'select') {{
+                                        const opt = Array.from(el.options).find(o => o.value) || el.options[0];
+                                        if (opt) el.value = opt.value;
+                                    }} else if (el.type === 'checkbox' || el.type === 'radio') {{
+                                        el.checked = true;
+                                    }} else if (el.type === 'email') {{
+                                        el.value = 'e2e.tier5@example.com';
+                                    }} else if (el.type === 'tel') {{
+                                        el.value = '+44 20 7946 0199';
+                                    }} else if (el.type === 'date') {{
+                                        el.value = '2026-12-15';
+                                    }} else if (el.type === 'time') {{
+                                        el.value = '10:30';
+                                    }} else if (el.type === 'number') {{
+                                        el.value = '2';
+                                    }} else if (el.type !== 'submit' && el.type !== 'button') {{
+                                        el.value = 'Tier5 Adversarial Input';
+                                    }}
+                                    el.dispatchEvent(new Event('input', {{bubbles:true}}));
+                                    el.dispatchEvent(new Event('change', {{bubbles:true}}));
+                                }}
+                            }}""")
+                            valid_now = page.evaluate(f"() => document.querySelectorAll('form')[{fi}].checkValidity()")
+                            sub_loc = page.locator("form").nth(fi).locator("button[type='submit'], input[type='submit'], button:not([type])")
+                            sub_loc.first.click()
+                            page.wait_for_timeout(150)
+                            after_valid = page.evaluate("() => document.body.innerText")
+                            valid_diff = [ln.strip() for ln in after_valid.splitlines() if ln.strip() and ln not in before_valid.splitlines()]
+                            if not valid_now or not valid_diff or page.url != url or form_pe or form_ce:
+                                failures.append(f"{tid}/{hf}[form#{fi}]:valid_submit_failed(valid={valid_now},diff={bool(valid_diff)},url_same={page.url==url},pe={form_pe},ce={form_ce})")
+                                continue
+                            forms_tested += 1
+                        finally:
+                            page.remove_listener("pageerror", on_pe)
+                            page.remove_listener("console", on_ce)
+        finally:
+            page.close()
+
+        expected_min = 57 if (not ctx.baseline_only and not ctx.industry_filter) else len(ctx.expected_tids)
+        if not failures and forms_tested < expected_min:
+            failures.append(f"expected >= {expected_min} forms tested, got {forms_tested}")
+        if failures:
+            return "FAIL", f"all-forms failures ({len(failures)}): {failures[:5]}", []
+        return "PASS", f"All {forms_tested} <form> elements validated (required rejection + valid confirmation + 0 reload/errors)", []
+
+    def t5_06():
+        # 375px mobile nav toggle/drawer check across all 30 templates + non-submit interactive button click check
+        base, browser = ctx.ensure_server_and_browser()
+        page = browser.new_page(viewport={"width": 375, "height": 812})
+        failures: List[str] = []
+        toggles_checked = 0
+        buttons_clicked = 0
+        try:
+            # Part A: 375px mobile nav toggle / drawer check on index.html for each template
+            for tid in ctx.expected_tids:
+                page.set_viewport_size({"width": 375, "height": 812})
+                url = f"{base}/templates/v4/{tid}/index.html"
+                st, pe, ce, bad = goto_dom(page, url)
+                if st != 200 or pe or ce or bad:
+                    failures.append(f"{tid}/index.html:load-err")
+                    continue
+                toggle_info = page.evaluate("""() => {
+                    const cands = Array.from(document.querySelectorAll('button[aria-controls], #navToggle, #menuToggle, #drawerOpen'));
+                    const visBtn = cands.find(b => {
+                        const r = b.getBoundingClientRect();
+                        const st = getComputedStyle(b);
+                        return r.width > 0 && r.height > 0 && st.display !== 'none' && st.visibility !== 'hidden';
+                    });
+                    if (!visBtn) return { hasToggle: false };
+                    return {
+                        hasToggle: true,
+                        id: visBtn.id || '',
+                        controls: visBtn.getAttribute('aria-controls') || '',
+                        expandedBefore: visBtn.getAttribute('aria-expanded'),
+                    };
+                }""")
+                if toggle_info["hasToggle"]:
+                    sel = f"#{toggle_info['id']}" if toggle_info["id"] else "button[aria-controls]"
+                    btn_pe: List[str] = []
+                    btn_ce: List[str] = []
+                    on_pe = lambda err: btn_pe.append(str(err))
+                    on_ce = lambda msg: btn_ce.append(msg.text) if msg.type == "error" and ("127.0.0.1" in msg.text or ("fonts.g" not in msg.text and "cdn.tailwindcss.com" not in msg.text and "images.unsplash.com" not in msg.text)) else None
+                    page.on("pageerror", on_pe)
+                    page.on("console", on_ce)
+                    try:
+                        page.locator(sel).first.click()
+                        page.wait_for_timeout(120)
+                        after = page.evaluate("""(ctrlId) => {
+                            const btn = document.querySelector('#navToggle, #menuToggle, #drawerOpen, button[aria-controls]');
+                            const target = ctrlId ? document.getElementById(ctrlId) : document.querySelector('nav');
+                            const links = (target || document).querySelectorAll("a[href$='.html']");
+                            const visLinks = Array.from(links).filter(a => {
+                                const r = a.getBoundingClientRect();
+                                const st = getComputedStyle(a);
+                                return r.width > 0 && r.height > 0 && st.display !== 'none' && st.visibility !== 'hidden';
+                            }).length;
+                            return {
+                                expanded: btn ? btn.getAttribute('aria-expanded') : null,
+                                visLinks,
+                            };
+                        }""", toggle_info["controls"])
+                        if btn_pe or btn_ce or after["visLinks"] < 5 or (toggle_info["expandedBefore"] is not None and after["expanded"] != "true"):
+                            failures.append(f"{tid}:375px_toggle_failed(after={after},pe={btn_pe},ce={btn_ce})")
+                        toggles_checked += 1
+                    finally:
+                        page.remove_listener("pageerror", on_pe)
+                        page.remove_listener("console", on_ce)
+                else:
+                    vis_links = page.evaluate("""() => {
+                        return Array.from(document.querySelectorAll("nav a[href$='.html'], header a[href$='.html']")).filter(a => {
+                            const r = a.getBoundingClientRect();
+                            const st = getComputedStyle(a);
+                            return r.width > 0 && r.height > 0 && st.display !== 'none' && st.visibility !== 'hidden';
+                        }).length;
+                    }""")
+                    if vis_links < 5:
+                        failures.append(f"{tid}:375px_no_toggle_and_only_{vis_links}_vis_links")
+                    toggles_checked += 1
+
+            # Part B: Non-submit interactive button click check across all active business HTMLs
+            page.set_viewport_size({"width": 1440, "height": 900})
+            for tid in ctx.expected_tids:
+                for hf in fs[tid]["business_htmls"]:
+                    if 'type="button"' not in fs[tid]["html_texts"][hf] and "type='button'" not in fs[tid]["html_texts"][hf]:
+                        continue
+                    url = f"{base}/templates/v4/{tid}/{hf}"
+                    st, pe, ce, bad = goto_dom(page, url)
+                    if st != 200 or pe or ce or bad:
+                        failures.append(f"{tid}/{hf}:btn-load-err")
+                        continue
+                    btn_pe = []
+                    btn_ce = []
+                    on_pe = lambda err: btn_pe.append(str(err))
+                    on_ce = lambda msg: btn_ce.append(msg.text) if msg.type == "error" and ("127.0.0.1" in msg.text or ("fonts.g" not in msg.text and "cdn.tailwindcss.com" not in msg.text and "images.unsplash.com" not in msg.text)) else None
+                    page.on("pageerror", on_pe)
+                    page.on("console", on_ce)
+                    try:
+                        total_btns = page.locator("button[type='button']").count()
+                        for bi in range(total_btns):
+                            loc = page.locator("button[type='button']").nth(bi)
+                            if loc.is_visible():
+                                loc.click(timeout=5000)
+                                page.wait_for_timeout(50)
+                                buttons_clicked += 1
+                                if page.locator("[role='dialog']:visible").count() > 0:
+                                    page.keyboard.press("Escape")
+                                    page.wait_for_timeout(50)
+                                if page.url != url:
+                                    failures.append(f"{tid}/{hf}:btn#{bi} navigated to {page.url}")
+                                    goto_dom(page, url)
+                        if btn_pe or btn_ce:
+                            failures.append(f"{tid}/{hf}:btn_errors(pe={btn_pe},ce={btn_ce})")
+                    finally:
+                        page.remove_listener("pageerror", on_pe)
+                        page.remove_listener("console", on_ce)
+        finally:
+            page.close()
+
+        if failures:
+            return "FAIL", f"mobile nav / interactive JS failures ({len(failures)}): {failures[:5]}", []
+        return "PASS", f"{toggles_checked}/{len(ctx.expected_tids)} 375px navs & {buttons_clicked} interactive buttons OK (0 JS/console errors)", []
+
+    def t5_07():
+        # Post-execution git status --porcelain empty check at very end of Tier 5 / --tier all
+        if s := skip_if_baseline("post-execution clean-git check requires full collection"):
+            return s
+        st = run_git(["status", "--porcelain"]).stdout.strip()
+        if st:
+            return "FAIL", f"dirty working tree after full execution:\n{st}", []
+        return "PASS", "git status --porcelain empty after all tiers & tool runs", []
+
+    cases = [
+        ("T5-01", "Clean-run determinism & PYTHONHASHSEED invariance across QA/E2E/ZIP tools", t5_01),
+        ("T5-02", "package_v4_zips.cleanup_stale_zips live-PID & <300s safety regression", t5_02),
+        ("T5-03", "Exhaustive 30/30 ZIP clean-room extraction & 180-page isolated HTTP render", t5_03),
+        ("T5-04", "#fragment anchor target & zero-duplicate-id check across all active HTMLs", t5_04),
+        ("T5-05", "Exhaustive ALL-forms validation & submission across all 57 <form> elements", t5_05),
+        ("T5-06", "375px mobile nav toggle/drawer & interactive button JS safety across all templates", t5_06),
+        ("T5-07", "Post-execution git status --porcelain empty verification", t5_07),
+    ]
+    for cid, title, fn in cases:
+        run_case(results, cid, 5, "ADV", title, fn, ctx.verbose)
+
+
+# ---------------------------------------------------------------------------
 # CLI & Main Entrypoint
 # ---------------------------------------------------------------------------
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="ENTIU GLOBAL 4.0 — 4-Tier Opaque-Box E2E Test Suite"
+        description="ENTIU GLOBAL 4.0 — 5-Tier Opaque-Box & Adversarial E2E Test Suite"
     )
     parser.add_argument(
         "--tier",
-        choices=["1", "2", "3", "4", "all"],
+        choices=["1", "2", "3", "4", "5", "all"],
         default="all",
         help="Test tier to execute (default: all)",
     )
@@ -4005,7 +4511,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 1
         args.industry = ind_up
 
-    selected_tiers = [1, 2, 3, 4] if args.tier == "all" else [int(args.tier)]
+    selected_tiers = [1, 2, 3, 4, 5] if args.tier == "all" else [int(args.tier)]
     ctx = AuditContext(
         baseline_only=args.baseline_only,
         industry_filter=args.industry,
@@ -4029,6 +4535,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         if 4 in selected_tiers:
             print("\n--- Running Tier 4: Real-World E2E Scenarios ---")
             run_tier_4(ctx, results)
+        if 5 in selected_tiers:
+            print("\n--- Running Tier 5: Adversarial Coverage Hardening ---")
+            run_tier_5(ctx, results)
     finally:
         ctx.close()
 

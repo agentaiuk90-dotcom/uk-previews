@@ -14,12 +14,14 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ctypes
 import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
+import time
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
@@ -665,16 +667,74 @@ def verify_zip_archive(
     return res
 
 
+def _is_pid_alive(pid: int) -> bool:
+    if pid <= 0:
+        return False
+    if os.name == "nt":
+        import ctypes.wintypes
+
+        PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+        STILL_ACTIVE = 259
+        ERROR_ACCESS_DENIED = 5
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.OpenProcess.argtypes = [ctypes.wintypes.DWORD, ctypes.wintypes.BOOL, ctypes.wintypes.DWORD]
+        kernel32.OpenProcess.restype = ctypes.wintypes.HANDLE
+        kernel32.GetExitCodeProcess.argtypes = [ctypes.wintypes.HANDLE, ctypes.POINTER(ctypes.wintypes.DWORD)]
+        kernel32.GetExitCodeProcess.restype = ctypes.wintypes.BOOL
+        kernel32.CloseHandle.argtypes = [ctypes.wintypes.HANDLE]
+        kernel32.CloseHandle.restype = ctypes.wintypes.BOOL
+
+        handle = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+        if not handle:
+            err = ctypes.get_last_error()
+            return err == ERROR_ACCESS_DENIED
+        try:
+            exit_code = ctypes.wintypes.DWORD()
+            if kernel32.GetExitCodeProcess(handle, ctypes.byref(exit_code)):
+                return exit_code.value == STILL_ACTIVE
+            return True
+        finally:
+            kernel32.CloseHandle(handle)
+    else:
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        except PermissionError:
+            return True
+        except OSError:
+            return False
+        return True
+
+
 def cleanup_stale_zips(dist_zips_dir: Path, expected_filenames: Set[str]) -> List[str]:
     removed: List[str] = []
     if not dist_zips_dir.is_dir():
         return removed
+    now = time.time()
     with os.scandir(dist_zips_dir) as it:
         for entry in it:
             if not entry.is_file(follow_symlinks=False):
                 continue
             name = entry.name
-            if name not in expected_filenames and (name.lower().endswith(".zip") or ".zip.tmp." in name.lower()):
+            if name in expected_filenames:
+                continue
+            low = name.lower()
+            if low.endswith(".zip"):
+                Path(entry.path).unlink()
+                removed.append(name)
+            elif ".zip.tmp." in low:
+                idx = low.rfind(".zip.tmp.")
+                suffix = name[idx + len(".zip.tmp.") :]
+                pid = int(suffix) if suffix.isdigit() else None
+                if pid is not None and _is_pid_alive(pid):
+                    continue
+                try:
+                    age_seconds = now - entry.stat(follow_symlinks=False).st_mtime
+                except OSError:
+                    continue
+                if age_seconds < 300.0:
+                    continue
                 Path(entry.path).unlink()
                 removed.append(name)
     return sorted(removed)

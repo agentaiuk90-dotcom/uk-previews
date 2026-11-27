@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-BUILD-001",
+  "version": "1.0.0",
+  "industry": "Architecture & Construction",
+  "creative_direction": "Stark Swiss Grid Monochrome",
+  "pages": [
+    "index.html",
+    "about.html",
+    "services.html",
+    "projects.html",
+    "project-detail.html",
+    "quote.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Nordhaus Build (Sample)"
+}

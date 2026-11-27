@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-AUTO-001",
+  "version": "1.0.0",
+  "industry": "Automotive Workshop",
+  "creative_direction": "Motorsport Performance Dark",
+  "pages": [
+    "index.html",
+    "about.html",
+    "services.html",
+    "diagnostics.html",
+    "pricing.html",
+    "booking.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Korsak Performance (Sample)"
+}

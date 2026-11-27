@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-GASTRO-001",
+  "version": "1.0.0",
+  "industry": "Fine Dining Restaurant",
+  "creative_direction": "Warm Ivory Editorial Magazine",
+  "pages": [
+    "index.html",
+    "about.html",
+    "menu.html",
+    "drinks.html",
+    "events.html",
+    "reservations.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Maison Verre (Sample)"
+}

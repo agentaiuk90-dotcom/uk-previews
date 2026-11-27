@@ -41,7 +41,7 @@ TEMPLATE = """<!DOCTYPE html>
       <p>Legal Entity Name: <code>[PENDING OWNER INPUT]</code><br/>
       Registered Address: <code>[PENDING OWNER INPUT]</code><br/>
       Registration / VAT ID: <code>[PENDING OWNER INPUT]</code><br/>
-      Contact: <code>legal@entiu.store</code> (pending MX setup; interim contact on storefront)</p>
+      Contact: <a href="mailto:legal@entiu.store" class="underline font-semibold">legal@entiu.store</a> · General: <a href="mailto:hello@entiu.store" class="underline font-semibold">hello@entiu.store</a></p>
       <h2 class="text-base font-bold text-zinc-950">2. Scope &amp; Transparency</h2>
       <p>ENTIU clearly distinguishes between static downloadable ZIP website templates and optional managed hosting/domain subscriptions. No hidden automatic renewals or unverified claims are permitted.</p>
       <h2 class="text-base font-bold text-zinc-950">3. Consumer Rights &amp; Complaints</h2>

@@ -320,7 +320,7 @@
     } catch {
       const subj = encodeURIComponent(payload._subject);
       const body = encodeURIComponent(Object.entries(payload).filter(([k]) => !k.startsWith("_")).map(([k, v]) => `${k}: ${v}`).join("\n"));
-      window.location.href = `mailto:agentaiuk90@gmail.com?subject=${subj}&body=${body}`;
+      window.location.href = `mailto:hello@entiu.store?subject=${subj}&body=${body}`;
       if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-semibold">Opened your email app with the pre-filled brief.</span>`;
     } finally {
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "✓ Submit Website Brief"; }

@@ -10,15 +10,15 @@ To finalize the `DRAFT` legal documents (`legal/terms.html`, `legal/privacy.html
 - [ ] Tax ID / VAT / NIP Number (if applicable)
 - [ ] Legal review sign-off for target markets (EU/PL/DE/UK/US)
 
-## 2. Professional Domain Email (`@entiu.store`) — `BLOCKED (DNS/MX)`
-Currently `agentaiuk90@gmail.com` is used publicly. Recommended £0/month solution:
-- [ ] Enable **Cloudflare Email Routing** (free) on `entiu.store` DNS to create aliases forwarding to your inbox:
-  - `hello@entiu.store`
-  - `support@entiu.store`
-  - `billing@entiu.store`
-  - `legal@entiu.store`
-  - `security@entiu.store`
-- [ ] Add SPF, DKIM, and DMARC records (and SMTP sender such as Resend/Postmark free tier for automated transactional emails).
+## 2. Professional Domain Email (`@entiu.store`) — `COMPLETED`
+Configured FREE Email Forwarding in Spaceship (`entiu.store`, MX + SPF + DMARC verified Online):
+- [x] `hello@entiu.store` → `agentaiuk90@gmail.com`
+- [x] `support@entiu.store` → `agentaiuk90@gmail.com`
+- [x] `sales@entiu.store` → `agentaiuk90@gmail.com`
+- [x] `billing@entiu.store` → `agentaiuk90@gmail.com`
+- [x] `legal@entiu.store` → `agentaiuk90@gmail.com`
+- [x] `security@entiu.store` → `agentaiuk90@gmail.com`
+- [x] SPF (`v=spf1 include:spf.efwd.spaceship.net ~all`) & DMARC (`v=DMARC1; p=none;`) active.
 
 ## 3. Stripe Server-Side Checkout & Webhooks — `BLOCKED (API Secret)`
 - [ ] Provide/set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Cloudflare Workers (or chosen backend) so payments use **Stripe Checkout Sessions** (with server-generated Order IDs, real multi-currency support, promo codes, and webhook-verified fulfillment) instead of static GBP payment links.

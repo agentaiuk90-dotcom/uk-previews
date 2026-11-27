@@ -141,7 +141,7 @@
         </div>`;
     } else {
       listEl.innerHTML = cart.map((item, pos) => {
-        const l = E ? E.getLayoutByIndex(item.idx) : { code: "UK-00001", bizName: "Layout", industry: { name: "UK Business" }, arch: { name: "Modern" }, palette: { accent: "#111", bg: "#fff" } };
+        const l = E ? E.getLayoutByIndex(item.idx) : { code: "ENT-LAYOUT", bizName: "Layout", industry: { name: "UK Business" }, arch: { name: "Modern" }, palette: { accent: "#111", bg: "#fff" } };
         const isZip = item.plan === "zip";
         const lineTotal = (isZip ? 15 : 60) * (item.qty || 1);
         const fmt = g => (global.EntiuI18n ? global.EntiuI18n.formatGbp(g) : `£${g}`);
@@ -226,7 +226,7 @@
     const business = (document.getElementById("drawerBiz")?.value || "").trim();
 
     const itemsPayload = cart.map(i => ({
-      code: E ? E.formatId(i.idx) : "UK-00001",
+      code: E ? E.formatId(i.idx) : "ENT-LAYOUT",
       plan: i.plan,
       qty: i.qty || 1
     }));
@@ -281,7 +281,7 @@
     const E = global.UKLayoutEngine;
     const total = totalAmount();
     const itemsList = cart.map(i => {
-      const l = E ? E.getLayoutByIndex(i.idx) : { code: "UK-00001", bizName: "Layout", arch: { name: "" }, palette: { name: "" } };
+      const l = E ? E.getLayoutByIndex(i.idx) : { code: "ENT-LAYOUT", bizName: "Layout", arch: { name: "" }, palette: { name: "" } };
       return `${l.code} (${l.bizName} / ${l.arch.name} / ${l.palette.name}) — ${i.plan === "zip" ? "£15 ZIP" : "£60/yr Turnkey"} x${i.qty || 1}`;
     }).join(" | ");
 
@@ -337,6 +337,8 @@
     open,
     close,
     render,
+    totalAmount,
+    subtotalAmount,
     submitBriefAjax
   };
 

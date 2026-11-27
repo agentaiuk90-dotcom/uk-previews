@@ -98,14 +98,14 @@
       <div id="entiuChatBox" role="dialog" aria-label="Entiu Store Smart Concierge">
         <div style="background:#111113;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;">
           <div>
-            <div style="font-size:13px;font-weight:800;">Entiu Store AI Concierge</div>
-            <div style="font-size:11px;color:#a1a1aa;display:flex;align-items:center;gap:6px;"><span style="width:6px;height:6px;border-radius:99px;background:#10b981;"></span> Instant answers · Live .co.uk checker</div>
+            <div style="font-size:13px;font-weight:800;">ENTIU Assistant</div>
+            <div style="font-size:11px;color:#a1a1aa;display:flex;align-items:center;gap:6px;"><span style="width:6px;height:6px;border-radius:99px;background:#10b981;"></span> Instant answers · Global domain &amp; design guide</div>
           </div>
           <button id="entiuChatClose" style="background:none;border:none;color:#a1a1aa;font-size:15px;cursor:pointer;">✕</button>
         </div>
 
         <div id="entiuChatMessages" style="height:295px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#fafafa;">
-          <div class="ec-msg ec-bot">Hi! 👋 I'm your <strong>Entiu Store</strong> assistant. Tell me what trade or business you run (e.g. <em>"I'm a plumber in Leeds"</em>) or type any <strong>.co.uk domain</strong> to check it live!</div>
+          <div class="ec-msg ec-bot">Hi! 👋 I'm your <strong>Entiu Store</strong> assistant. Tell me what trade or business you run (e.g. <em>"I'm a plumber in Leeds"</em>) or ask about any <strong>business industry or domain</strong> (.com, .pl, .de, .co.uk)!</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
             <button class="ec-chip" data-text="How much does it cost? £15 vs £60">£15 vs £60?</button>
             <button class="ec-chip" data-text="I'm a plumber — show me designs">Plumber designs</button>
@@ -117,7 +117,7 @@
         <form id="entiuChatForm" style="border-top:1px solid #e4e4e7;padding:10px;background:#fff;display:flex;flex-direction:column;gap:6px;">
           <input id="entiuChatEmail" type="email" placeholder="Optional email (if you'd like a personal follow-up)..." style="width:100%;border:1px solid #e4e4e7;border-radius:10px;padding:7px 10px;font-size:11px;outline:none;" />
           <div style="display:flex;gap:6px;">
-            <input id="entiuChatInput" type="text" placeholder="Ask anything or type your trade / .co.uk..." required style="flex:1;border:1px solid #e4e4e7;border-radius:10px;padding:8px 10px;font-size:12px;outline:none;" />
+            <input id="entiuChatInput" type="text" placeholder="Ask anything or type your industry / domain..." required style="flex:1;border:1px solid #e4e4e7;border-radius:10px;padding:8px 10px;font-size:12px;outline:none;" />
             <button type="submit" style="background:#111113;color:#fff;border:none;border-radius:10px;padding:0 14px;font-size:12px;font-weight:700;cursor:pointer;">Send</button>
           </div>
         </form>
@@ -219,8 +219,8 @@
       if (/price|cost|how much|£15|£60|15|60|pay|stripe|apple pay|card|revolut|koszt|cena|płatnoś/.test(lower)) {
         addBubble(
           (pl
-            ? `Mamy 2 proste opcje bez abonamentu miesięcznego:<br/>• <strong>£15 jednorazowo</strong> — sam plik ZIP z kodem strony.<br/>• <strong>£60/rok na gotowo</strong> — domena <code>.co.uk</code> + hosting + SSL + logo + Mapa Google (start w 24h).<br/>Płatność przez <strong>Stripe</strong> (Karta, Apple Pay, Klarna, Revolut Pay):`
-            : `Two transparent options — <strong>£0/month retainers</strong>:<br/>• <strong>£15 one-time</strong> — Instant Layout Source ZIP (host free anywhere).<br/>• <strong>£60/year all-in</strong> — Turnkey launch with your <code>.co.uk</code> domain, 1-yr hosting, HTTPS SSL, logo &amp; Google Map in 24h.<br/>Pay securely via <strong>Stripe</strong> (Card, Apple Pay, Link, Klarna):`) +
+            ? `Mamy 2 proste opcje bez abonamentu miesięcznego:<br/>• <strong>£15 jednorazowo</strong> — sam plik ZIP z kodem strony.<br/>• <strong>£60/rok na gotowo</strong> — domena (<code>.pl</code> / <code>.com</code> / <code>.de</code>) + hosting + SSL + logo + Mapa Google (start w 24h).<br/>Płatność przez <strong>Stripe</strong> (Karta, Apple Pay, Klarna, Revolut Pay):`
+            : `Two transparent options — <strong>£0/month retainers</strong>:<br/>• <strong>£15 one-time</strong> — Instant Layout Source ZIP (host free anywhere).<br/>• <strong>£60/year all-in</strong> — Turnkey launch with your custom domain, 1-yr hosting, HTTPS SSL, logo &amp; Google Map in 24h.<br/>Pay securely via <strong>Stripe</strong> (Card, Apple Pay, Link, Klarna):`) +
           `<br/><a class="ec-act ec-act-light" href="${STRIPE_ZIP}" target="_blank">Pay £15 ZIP →</a>` +
           `<a class="ec-act ec-act-dark" href="${STRIPE_TURNKEY}" target="_blank">Pay £60 Turnkey →</a>`,
           "bot"
@@ -241,7 +241,7 @@
       // 5. Speed / Turnaround / Hosting / SSL / Ownership
       if (/fast|long|time|when|24|hour|host|ssl|https|own|netlify|github|kiedy|czas/.test(lower)) {
         addBubble(
-          `• <strong>£15 ZIP:</strong> Delivered immediately after payment — you own 100% of the HTML5 code with a 60-second free hosting guide.<br/>• <strong>£60/yr Turnkey:</strong> Live on your <code>.co.uk</code> domain with free HTTPS SSL within <strong>24 hours</strong>!`,
+          `• <strong>£15 ZIP:</strong> Delivered immediately after payment — you own 100% of the HTML5 code with a 60-second free hosting guide.<br/>• <strong>£60/yr Turnkey:</strong> Live on your custom domain with free HTTPS SSL within <strong>24 hours</strong>!`,
           "bot"
         );
         return;
@@ -251,8 +251,8 @@
       if (/^(hi|hello|hey|good morning|good afternoon|yo|cześć|czesc|hej|witam|dzień dobry)\b/.test(lower)) {
         addBubble(
           pl
-            ? `Cześć! 👋 Napisz, w jakiej branży działasz (np. <em>hydraulik, elektryk, mechanik</em>) albo wpisz domenę <code>.co.uk</code> do sprawdzenia — od razu dobiorę Ci gotowe projekty!`
-            : `Hello! 👋 What type of UK business do you run (e.g. <em>plumber, electrician, builder, mechanic</em>)? Tell me your trade or a <code>.co.uk</code> domain you'd like and I'll check it live!`,
+            ? `Cześć! 👋 Napisz, w jakiej branży działasz (np. <em>hydraulik, elektryk, mechanik</em>) albo wpisz domenę (<code>.pl</code> / <code>.com</code>) do sprawdzenia — od razu dobiorę Ci gotowe projekty!`
+            : `Hello! 👋 What type of business do you run (e.g. <em>plumber, electrician, builder, mechanic</em>)? Tell me your trade or a domain (<code>.com</code>, <code>.pl</code>, <code>.de</code>, <code>.co.uk</code>) you'd like and I'll check it live!`,
           "bot"
         );
         return;
@@ -261,7 +261,7 @@
       // 7. General / Custom enquiry -> intelligent helpful guidance + forward to owner!
       forwardToOwner(text, email);
       addBubble(
-        `Got it! I've forwarded your note to our UK studio team${email ? ` (we'll reply to <strong>${email}</strong> shortly)` : " — add your email above if you'd like a direct reply"}.<br/><br/>In the meantime, you can add any layouts to your Cart &amp; fill out your exact Website Brief, or test a design live with your logo:` +
+        `Got it! I've forwarded your note to the ENTIU support team${email ? ` (we'll reply to <strong>${email}</strong> shortly)` : " — add your email above if you'd like a direct reply"}.<br/><br/>In the meantime, you can add any layouts to your Cart &amp; fill out your exact Website Brief, or test a design live with your logo:` +
         `<br/><button class="ec-act ec-act-dark" onclick="if(window.EntiuCart){EntiuCart.open()}">Open Cart &amp; Brief →</button>` +
         `<a class="ec-act ec-act-light" href="/preview.html?id=UK-00018">Open Live Studio ↗</a>`,
         "bot"

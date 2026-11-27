@@ -1,7 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://entiu.store/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://entiu.store/catalogue.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://entiu.store/marketplace.html</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://entiu.store/catalogue.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://entiu.store/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://entiu.store/help.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-AGENCY-001.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-AGENCY-002.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-AGENCY-003.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-AUTO-001.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-AUTO-002.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-AUTO-003.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-BEAUTY-001.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-BEAUTY-002.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-BEAUTY-003.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-BUILD-001.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-BUILD-002.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-BUILD-003.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-CLINIC-001.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-CLINIC-002.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-CLINIC-003.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-ESTATE-001.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-ESTATE-002.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-ESTATE-003.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-GASTRO-001.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-GASTRO-002.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-GASTRO-003.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-HOTEL-001.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-HOTEL-002.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-HOTEL-003.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-LAW-001.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-LAW-002.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-LAW-003.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-PHOTO-001.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-PHOTO-002.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://entiu.store/products/ENTIU-PHOTO-003.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://entiu.store/guides/best-website-options-for-uk-plumbers-electricians-builders/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://entiu.store/guides/co-uk-domain-and-hosting-guide-uk-small-business/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://entiu.store/guides/how-much-does-a-tradesman-website-cost-uk/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>

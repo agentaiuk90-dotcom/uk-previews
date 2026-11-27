@@ -554,4 +554,19 @@ if __name__ == "__main__":
     build_product_pages(items)
     build_marketplace(items)
     build_about_and_help()
-    print(f"Built {len(items)} individual product pages (products/*.html), marketplace.html, about.html, help.html, and js/v4-catalog-data.js.")
+    # Rebuild clean 40-URL sitemap.xml
+    urls = [
+        ("https://entiu.store/", "1.0", "weekly"),
+        ("https://entiu.store/marketplace.html", "0.95", "weekly"),
+        ("https://entiu.store/catalogue.html", "0.8", "weekly"),
+        ("https://entiu.store/about.html", "0.7", "monthly"),
+        ("https://entiu.store/help.html", "0.7", "monthly"),
+    ] + [(f"https://entiu.store/products/{it['id']}.html", "0.85", "monthly") for it in items]
+    gdir = os.path.join(ROOT, "guides")
+    if os.path.isdir(gdir):
+        urls += [(f"https://entiu.store/guides/{d}/", "0.7", "monthly") for d in sorted(os.listdir(gdir)) if os.path.isdir(os.path.join(gdir, d))]
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    xml += "\n".join(f"  <url><loc>{u}</loc><changefreq>{cf}</changefreq><priority>{pr}</priority></url>" for u, pr, cf in urls)
+    xml += "\n</urlset>\n"
+    write(os.path.join(ROOT, "sitemap.xml"), xml)
+    print(f"Built {len(items)} individual product pages (products/*.html), marketplace.html, about.html, help.html, js/v4-catalog-data.js, and sitemap.xml ({len(urls)} URLs).")

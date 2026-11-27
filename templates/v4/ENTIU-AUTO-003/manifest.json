@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-AUTO-003",
+  "version": "1.0.0",
+  "industry": "EV Diagnostics & Precision Detailing",
+  "creative_direction": "Cool Slate & Electric Cyan Telemetry Lab",
+  "pages": [
+    "index.html",
+    "lab.html",
+    "ceramic.html",
+    "charging.html",
+    "packages.html",
+    "book-slot.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Voltcraft EV & Detailing (Sample)"
+}

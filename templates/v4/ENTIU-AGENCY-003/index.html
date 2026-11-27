@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Parallax Interactive Lab (Sample) — Digital Art &amp; WebGL Studio</title>
+  <meta name="description" content="Parallax Interactive Lab (Sample): real-time WebGL shaders, spatial LED installations, interactive canvas simulations, and creative technology R&D." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --lab-bg: #0B0914;
+      --lab-surface: #151226;
+      --lab-ink: #F8FAFC;
+      --lab-muted: #CBD5E1;
+      --lab-violet: #A855F7;
+      --lab-lavender: #C084FC;
+      --lab-mint: #34D399;
+      --lab-border: rgba(168, 85, 247, 0.30);
+    }
+    body {
+      background-color: var(--lab-bg);
+      color: var(--lab-ink);
+      font-family: 'Manrope', sans-serif;
+    }
+    .f-head, h1, h2, h3 { font-family: 'Unbounded', sans-serif; }
+    .f-mono { font-family: 'JetBrains Mono', monospace; }
+    .lab-card {
+      background-color: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: 1.25rem;
+    }
+    .bench-btn[aria-pressed="true"] {
+      background-color: #34D399;
+      color: #0B0914;
+      border-color: #34D399;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div class="w-full text-xs sm:text-sm py-2 px-4 text-center font-semibold" style="background:#34D399;color:#0B0914;">
+    ENTIU 4.0 Reference Demo (ENTIU-AGENCY-003) — Illustrative Digital Art &amp; Interactive Lab (Parallax Interactive Lab (Sample)). Replace with your business details.
+  </div>
+
+  <header class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+    <div class="rounded-2xl bg-[#151226] border border-[#A855F7]/30 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="f-head text-sm sm:text-base font-bold tracking-tight text-[#F8FAFC]">
+        PARALLAX LAB <span class="text-[#34D399] f-mono text-xs font-normal">(Sample)</span>
+      </a>
+      <nav aria-label="Primary" class="flex flex-wrap items-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-medium">
+        <a href="index.html" aria-current="page" class="px-3 py-1.5 rounded-full bg-[#A855F7] text-[#0B0914] font-bold">Lab</a>
+        <a href="experiments.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Experiments</a>
+        <a href="spatial-web.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Spatial Web</a>
+        <a href="installation.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Installation</a>
+        <a href="lab-collective.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Collective</a>
+        <a href="rfp.html" class="px-3 py-1.5 rounded-full bg-[#34D399] text-[#0B0914] font-bold">RFP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Section 1: Dark-Canvas Showcase Hero -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-6 min-w-0">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#A855F7] text-[#0B0914] f-mono text-xs font-bold uppercase">
+            WebGL &middot; Spatial Computing &middot; Sample
+          </span>
+          <h1 class="f-head font-bold text-[#F8FAFC] leading-[1.12] break-words" style="font-size: clamp(1.55rem, 4.4vw, 3.25rem);">
+            Real-time worlds crafted in code and light.
+          </h1>
+          <p class="text-base text-[#CBD5E1] leading-relaxed">
+            Parallax Interactive Lab (Sample) engineers custom GLSL shaders, interactive browser instruments, and architectural LED media commissions.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="rfp.html" class="px-6 py-3 rounded-full bg-[#34D399] text-[#0B0914] font-bold text-sm hover:bg-[#2BC08B]">Scope a Commission</a>
+            <a href="experiments.html" class="px-6 py-3 rounded-full border border-[#A855F7] text-[#F8FAFC] font-semibold text-sm hover:bg-[#151226]">Explore R&amp;D</a>
+          </div>
+          <div class="lab-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="f-mono text-xs text-[#34D399]">LIVE WAVE FIELD (RESPECTS REDUCED MOTION)</span>
+              <button id="toggleCanvasBtn" type="button" class="px-3 py-1 rounded-full bg-[#A855F7] text-[#0B0914] f-mono text-xs font-bold">Pause Field</button>
+            </div>
+            <canvas id="waveCanvas" class="w-full max-w-full h-36 rounded-xl bg-[#0B0914] border border-[#A855F7]/30 block"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 min-w-0">
+          <div class="lab-card p-3 sm:p-4 space-y-3">
+            <img src="assets/img_01.jpg" alt="Illuminated mint-green optical fiber spherical light sculpture at night" class="w-full aspect-video object-cover rounded-xl" />
+            <div class="flex items-center justify-between text-xs f-mono text-[#CBD5E1] px-1">
+              <span>STUDY 01 &middot; OPTIC LATTICE</span>
+              <span class="text-[#34D399]">60 FPS TARGET</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 3 Experiment Cards + Lab Workstation Aside -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="f-mono text-xs uppercase text-[#34D399]">01 / Interactive Archive (Sample)</p>
+          <h2 class="f-head text-2xl sm:text-3xl text-[#F8FAFC] mt-1">Featured Lab Experiments</h2>
+        </div>
+        <a href="experiments.html" class="f-mono text-xs text-[#34D399] underline">All 5 Prototypes &rarr;</a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-5 min-w-0">
+          <article class="lab-card p-4 flex flex-col justify-between gap-4">
+            <img src="assets/img_04.jpg" alt="Long-exposure neon magenta and cyan kinetic light trails across a night avenue" class="w-full aspect-[3/2] object-cover rounded-lg" />
+            <div class="space-y-1.5">
+              <span class="f-mono text-[11px] text-[#C084FC]">SHADER &middot; GLSL</span>
+              <h3 class="f-head text-base text-[#F8FAFC]">Kinetic Vector Trails</h3>
+              <p class="text-xs text-[#CBD5E1]">Instanced curl-noise particle ribbons running in WebGPU compute shaders.</p>
+            </div>
+            <a href="experiments.html" class="f-mono text-xs text-[#34D399] underline">Inspect Prototype</a>
+          </article>
+
+          <article class="lab-card p-4 flex flex-col justify-between gap-4">
+            <img src="assets/img_05.jpg" alt="Reflective dark gallery corner sculpture with mirrored spheres and glowing orbs" class="w-full aspect-[3/2] object-cover rounded-lg" />
+            <div class="space-y-1.5">
+              <span class="f-mono text-[11px] text-[#C084FC]">SPATIAL &middot; DMX</span>
+              <h3 class="f-head text-base text-[#F8FAFC]">Orbital Mirror Array</h3>
+              <p class="text-xs text-[#CBD5E1]">Synchronized gallery lighting nodes driven by depth-camera visitor proximity.</p>
+            </div>
+            <a href="spatial-web.html" class="f-mono text-xs text-[#34D399] underline">Spatial Specs</a>
+          </article>
+
+          <article class="lab-card p-4 flex flex-col justify-between gap-4">
+            <img src="assets/img_07.jpg" alt="Dual-wall large-scale digital simulation projection inside a dark industrial gallery" class="w-full aspect-[3/2] object-cover rounded-lg" />
+            <div class="space-y-1.5">
+              <span class="f-mono text-[11px] text-[#C084FC]">AUDIO-REACTIVE</span>
+              <h3 class="f-head text-base text-[#F8FAFC]">Dual-Wall Biosphere</h3>
+              <p class="text-xs text-[#CBD5E1]">Real-time cellular automata projection calibrated for dual 4K laser walls.</p>
+            </div>
+            <a href="installation.html" class="f-mono text-xs text-[#34D399] underline">Case Dossier</a>
+          </article>
+        </div>
+
+        <aside class="lg:col-span-4 lab-card p-5 space-y-4 min-w-0">
+          <img src="assets/img_08.jpg" alt="Ultrawide curved interactive lab workstation illuminated by neon violet ambient lighting" class="w-full aspect-video object-cover rounded-xl" />
+          <span class="inline-block px-2.5 py-1 rounded-full bg-[#34D399] text-[#0B0914] f-mono text-xs font-bold">CANAL FOUNDRY LAB</span>
+          <h3 class="f-head text-lg text-[#F8FAFC]">Real-Time Render Pipeline</h3>
+          <p class="text-sm text-[#CBD5E1]">Every shader and spatial prototype is benchmarked on consumer laptops and gallery media servers prior to commissioning.</p>
+          <p class="f-mono text-xs text-[#C084FC]">Lab Line: <a href="tel:+442079460188" class="underline text-[#34D399]">+44 20 7946 0188</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 3: Stack Benchmark Table with Toggle -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="f-mono text-xs uppercase text-[#34D399]">02 / Telemetry</p>
+          <h2 class="f-head text-2xl text-[#F8FAFC] mt-1">Stack Benchmark Matrix (Sample)</h2>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" class="bench-btn px-4 py-2 rounded-full border border-[#A855F7]/40 bg-[#151226] text-[#F8FAFC] f-mono text-xs font-bold" data-mode="webgl" aria-pressed="true">WebGL / WebGPU</button>
+          <button type="button" class="bench-btn px-4 py-2 rounded-full border border-[#A855F7]/40 bg-[#151226] text-[#F8FAFC] f-mono text-xs font-bold" data-mode="dmx" aria-pressed="false">Spatial LED / DMX</button>
+        </div>
+      </div>
+
+      <div class="lab-card overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[500px]">
+          <thead>
+            <tr class="border-b border-[#A855F7]/30 f-mono text-xs uppercase text-[#C084FC]">
+              <th class="py-3.5 px-5">Runtime Layer</th>
+              <th class="py-3.5 px-5">Target Budget</th>
+              <th class="py-3.5 px-5">Fallback Strategy</th>
+            </tr>
+          </thead>
+          <tbody id="benchBody" class="divide-y divide-[#A855F7]/20 text-sm text-[#CBD5E1]">
+            <tr><td class="py-3.5 px-5 font-semibold text-[#F8FAFC]">Compute Particle Pass</td><td class="py-3.5 px-5 f-mono text-[#34D399]">2.4 ms / frame</td><td class="py-3.5 px-5">Static poster frame on reduced-motion</td></tr>
+            <tr><td class="py-3.5 px-5 font-semibold text-[#F8FAFC]">Post-Process Bloom</td><td class="py-3.5 px-5 f-mono text-[#34D399]">1.1 ms / frame</td><td class="py-3.5 px-5">Single-pass Gaussian downsample</td></tr>
+            <tr><td class="py-3.5 px-5 font-semibold text-[#F8FAFC]">Asset Bundle Weight</td><td class="py-3.5 px-5 f-mono text-[#34D399]">&lt; 450 KB gzip</td><td class="py-3.5 px-5">Progressive KTX2 texture streaming</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Lab Inquiry Form -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="lab-card p-6 sm:p-10 space-y-6">
+        <div>
+          <p class="f-mono text-xs uppercase text-[#34D399]">03 / Direct Dispatch (Demo)</p>
+          <h2 class="f-head text-2xl sm:text-3xl text-[#F8FAFC] mt-1">Start a Technical Discovery Thread</h2>
+        </div>
+
+        <form id="labQuickForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="lqName" class="block f-mono text-xs uppercase text-[#CBD5E1] mb-1.5">Name *</label>
+            <input id="lqName" name="name" type="text" required pattern=".*\S.*" placeholder="Maya Sato" class="w-full px-4 py-3 rounded-xl bg-[#0B0914] border border-[#A855F7]/40 text-sm text-[#F8FAFC]" />
+          </div>
+          <div>
+            <label for="lqEmail" class="block f-mono text-xs uppercase text-[#CBD5E1] mb-1.5">Email *</label>
+            <input id="lqEmail" name="email" type="email" required placeholder="maya@example.com" class="w-full px-4 py-3 rounded-xl bg-[#0B0914] border border-[#A855F7]/40 text-sm text-[#F8FAFC]" />
+          </div>
+          <div>
+            <label for="lqFormat" class="block f-mono text-xs uppercase text-[#CBD5E1] mb-1.5">Commission Format *</label>
+            <select id="lqFormat" name="format" required class="w-full px-4 py-3 rounded-xl bg-[#0B0914] border border-[#A855F7]/40 text-sm text-[#F8FAFC]">
+              <option value="">Select format...</option>
+              <option value="WebGL Microsite">WebGL Interactive Microsite</option>
+              <option value="Museum Installation">Museum / Gallery Installation</option>
+              <option value="Audio-Reactive Stage">Audio-Reactive Stage Visuals</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#34D399] text-[#0B0914] font-bold text-sm hover:bg-[#2BC08B]">
+              Send Lab Inquiry
+            </button>
+          </div>
+        </form>
+        <div id="labOut" class="hidden rounded-xl border border-[#34D399] bg-[#0B0914] p-4 text-sm font-semibold text-[#34D399]"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#151226] border-t border-[#A855F7]/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div class="space-y-2">
+        <p class="f-head font-bold text-base text-[#F8FAFC]">Parallax Interactive Lab (Sample Demo)</p>
+        <p class="text-[#CBD5E1]">Unit 09, Canal Foundry Sample Quarter &middot; <a href="tel:+442079460188" class="text-[#34D399] underline">+44 20 7946 0188</a></p>
+        <p class="f-mono text-xs text-[#94A3B8]">lab@parallax-interactive.example</p>
+      </div>
+      <div>
+        <p class="f-mono text-xs uppercase text-[#C084FC] mb-2">Navigation</p>
+        <ul class="grid grid-cols-2 gap-1.5 text-[#CBD5E1]">
+          <li><a href="index.html" class="underline hover:text-[#34D399]">Lab</a></li>
+          <li><a href="experiments.html" class="underline hover:text-[#34D399]">Experiments</a></li>
+          <li><a href="spatial-web.html" class="underline hover:text-[#34D399]">Spatial Web</a></li>
+          <li><a href="installation.html" class="underline hover:text-[#34D399]">Installation</a></li>
+          <li><a href="lab-collective.html" class="underline hover:text-[#34D399]">Collective</a></li>
+          <li><a href="rfp.html" class="underline hover:text-[#34D399]">RFP</a></li>
+        </ul>
+      </div>
+      <div class="space-y-1.5 text-[#CBD5E1]">
+        <p class="f-mono text-xs uppercase text-[#C084FC]">Runtime Specs</p>
+        <p class="text-xs">ENTIU-AGENCY-003 &middot; Digital Art &amp; Interactive Lab</p>
+        <p class="text-xs text-[#94A3B8]">6 Business Pages &middot; 8 Local Assets &middot; CC0 / CC BY 4.0</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('waveCanvas');
+    const toggleBtn = document.getElementById('toggleCanvasBtn');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let running = !reducedMotion;
+    let phase = 0;
+    let rafId = null;
+
+    function drawWave() {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth || 320;
+      const h = canvas.clientHeight || 144;
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.fillStyle = '#0B0914';
+      ctx.fillRect(0, 0, w, h);
+
+      const colors = ['#A855F7', '#34D399', '#C084FC'];
+      colors.forEach((col, idx) => {
+        ctx.beginPath();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2;
+        for (let x = 0; x <= w; x += 6) {
+          const y = h / 2 + Math.sin(x * 0.02 + phase + idx * 1.1) * (18 + idx * 8);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function cancelPendingFrame() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function tick() {
+      cancelPendingFrame();
+      drawWave();
+      if (running) {
+        phase += 0.04;
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    if (reducedMotion && toggleBtn) {
+      toggleBtn.textContent = 'Reduced Motion';
+      toggleBtn.disabled = true;
+    } else if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        running = !running;
+        toggleBtn.textContent = running ? 'Pause Field' : 'Resume Field';
+        cancelPendingFrame();
+        if (running) {
+          rafId = requestAnimationFrame(tick);
+        }
+      });
+    }
+    tick();
+
+    const benchData = {
+      webgl: [
+        ['Compute Particle Pass', '2.4 ms / frame', 'Static poster frame on reduced-motion'],
+        ['Post-Process Bloom', '1.1 ms / frame', 'Single-pass Gaussian downsample'],
+        ['Asset Bundle Weight', '< 450 KB gzip', 'Progressive KTX2 texture streaming']
+      ],
+      dmx: [
+        ['Art-Net / sACN Sync', '44 Hz lock', 'Hardware frame-buffer hold on drop'],
+        ['4K Laser Projection', '60 fps Genlock', 'Dual redundant playback nodes'],
+        ['Depth Sensor Polling', '30 Hz LiDAR', 'Adaptive background baseline mask']
+      ]
+    };
+    const bBtns = document.querySelectorAll('.bench-btn');
+    const bBody = document.getElementById('benchBody');
+    bBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mode || 'webgl';
+        bBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        if (bBody && benchData[mode]) {
+          bBody.innerHTML = benchData[mode].map(r =>
+            '<tr><td class="py-3.5 px-5 font-semibold text-[#F8FAFC]">' + r[0] + '</td><td class="py-3.5 px-5 f-mono text-[#34D399]">' + r[1] + '</td><td class="py-3.5 px-5">' + r[2] + '</td></tr>'
+          ).join('');
+        }
+      });
+    });
+
+    const lForm = document.getElementById('labQuickForm');
+    const lOut = document.getElementById('labOut');
+    if (lForm && lOut) {
+      const trimFields = lForm.querySelectorAll('input[type="text"][required], textarea[required]');
+      const syncTrimValidity = (el) => {
+        if (el.hasAttribute('required') && el.value.length > 0 && el.value.trim() === '') {
+          el.setCustomValidity('Please enter non-whitespace text.');
+          lOut.classList.add('hidden');
+        } else {
+          el.setCustomValidity('');
+        }
+      };
+      trimFields.forEach((el) => {
+        el.addEventListener('input', () => syncTrimValidity(el));
+        el.addEventListener('change', () => syncTrimValidity(el));
+        el.addEventListener('invalid', () => syncTrimValidity(el));
+      });
+      lForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        trimFields.forEach(syncTrimValidity);
+        if (!lForm.checkValidity()) {
+          lOut.classList.add('hidden');
+          lOut.textContent = '';
+          lForm.reportValidity();
+          return;
+        }
+        const name = document.getElementById('lqName').value.trim();
+        const fmt = document.getElementById('lqFormat').value;
+        lOut.textContent = 'Lab dispatch validated (Demo): ' + name + ' — Format: ' + fmt + '. No external network request sent.';
+        lOut.classList.remove('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

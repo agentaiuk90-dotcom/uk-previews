@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Space Brief — Meridian Commercial Realty (Sample)</title>
+  <meta name="description" content="Submit an institutional commercial space requirement or capital mandate to Meridian Commercial Realty (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #1E242B; color: #F1F5F9; font-family: 'Public Sans', sans-serif; }
+    .f-head { font-family: 'Sora', sans-serif; }
+    .h1-clamp { font-size: clamp(1.85rem, 4.5vw, 3.05rem); line-height: 1.1; }
+    .steel-border { border-color: #64748B; }
+    .surface-deep { background: #13171C; }
+    .sla-strip { background: #262E37; border-top: 2px solid #B08D57; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#B08D57;color:#13171C;" class="px-4 py-2 text-center text-xs font-bold tracking-wide">
+    ENTIU 4.0 Reference Demo (ENTIU-ESTATE-003) — Illustrative Prime Commercial Real Estate brand. Replace with your business details.
+  </div>
+  <header class="border-b steel-border sticky top-0 z-40 surface-deep">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
+      <a href="index.html" class="f-head text-lg sm:text-xl font-bold tracking-tight" style="color:#FFFFFF;">MERIDIAN <span style="color:#D4B47C;">CRE</span></a>
+      <button type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" class="md:hidden rounded border steel-border px-3 py-2 text-xs font-bold uppercase tracking-wider" style="color:#F1F5F9;background:#1E242B;">Menu</button>
+      <nav aria-label="Primary" class="hidden md:flex flex-wrap items-center gap-6 text-sm font-semibold">
+        <a href="index.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Overview</a>
+        <a href="towers.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Towers</a>
+        <a href="floorplates.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Floorplates</a>
+        <a href="advisory.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Advisory</a>
+        <a href="market-report.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Market Data</a>
+        <a href="broker-inquiry.html" aria-current="page" class="rounded px-4 py-2 text-xs font-bold uppercase tracking-wider underline" style="background:#B08D57;color:#13171C;">Broker Desk</a>
+      </nav>
+    </div>
+    <nav id="mobileDrawer" aria-label="Mobile Navigation" class="hidden md:hidden border-t steel-border px-5 py-4 space-y-2 text-sm font-semibold" style="background:#262E37;">
+      <a href="index.html" class="block py-1.5" style="color:#F1F5F9;">Overview</a>
+      <a href="towers.html" class="block py-1.5" style="color:#F1F5F9;">Towers</a>
+      <a href="floorplates.html" class="block py-1.5" style="color:#F1F5F9;">Floorplates</a>
+      <a href="advisory.html" class="block py-1.5" style="color:#F1F5F9;">Advisory</a>
+      <a href="market-report.html" class="block py-1.5" style="color:#F1F5F9;">Market Data</a>
+      <a href="broker-inquiry.html" aria-current="page" class="block py-2 text-center rounded text-xs font-bold uppercase tracking-wider underline" style="background:#B08D57;color:#13171C;">Broker Desk</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-7xl px-5 py-12 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 rounded-xl border steel-border surface-deep p-6 sm:p-10 space-y-6">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest" style="color:#D4B47C;">Mandate Intake (Demo)</p>
+          <h1 class="f-head h1-clamp font-bold mt-1" style="color:#FFFFFF;">Direct Mandate &amp; Space Requirement Desk.</h1>
+          <p class="text-sm mt-2" style="color:#94A3B8;">Provide corporate tenant or investor parameters below. Native HTML5 validation checks all required fields.</p>
+        </div>
+
+        <form id="brokerForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="bkName" class="block text-xs font-bold uppercase mb-1" style="color:#94A3B8;">Principal / Broker Name</label>
+              <input id="bkName" type="text" required placeholder="Marcus Halstead" class="w-full rounded border steel-border px-3.5 py-2.5 text-sm" style="background:#262E37;color:#FFFFFF;" />
+            </div>
+            <div>
+              <label for="bkEmail" class="block text-xs font-bold uppercase mb-1" style="color:#94A3B8;">Corporate Email</label>
+              <input id="bkEmail" type="email" required placeholder="broker@example.com" class="w-full rounded border steel-border px-3.5 py-2.5 text-sm" style="background:#262E37;color:#FFFFFF;" />
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="bkArea" class="block text-xs font-bold uppercase mb-1" style="color:#94A3B8;">Requirement Band</label>
+              <select id="bkArea" required class="w-full rounded border steel-border px-3.5 py-2.5 text-sm" style="background:#262E37;color:#FFFFFF;">
+                <option value="">Select requirement band...</option>
+                <option value="2,500 – 25,000 sq ft">2,500 – 25,000 sq ft</option>
+                <option value="25,000 – 75,000 sq ft">25,000 – 75,000 sq ft</option>
+                <option value="75,000 – 150,000 sq ft">75,000 – 150,000 sq ft</option>
+                <option value="Whole Tower / Capital Markets">Whole Tower / Capital Markets</option>
+              </select>
+            </div>
+            <div>
+              <label for="bkTerm" class="block text-xs font-bold uppercase mb-1" style="color:#94A3B8;">Lease Term</label>
+              <select id="bkTerm" required class="w-full rounded border steel-border px-3.5 py-2.5 text-sm" style="background:#262E37;color:#FFFFFF;">
+                <option value="">Select lease term...</option>
+                <option value="5 Years">5-Year Institutional Lease</option>
+                <option value="10 Years">10-Year Core Lease</option>
+                <option value="15+ Years / Pre-Let">15+ Year HQ Pre-Let</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="bkBrief" class="block text-xs font-bold uppercase mb-1" style="color:#94A3B8;">Submarket &amp; Technical Requirements</label>
+            <textarea id="bkBrief" rows="3" required placeholder="Specify LEED/BREEAM target, generator backup, or contiguous floorplate minimum..." class="w-full rounded border steel-border px-3.5 py-2.5 text-sm" style="background:#262E37;color:#FFFFFF;"></textarea>
+          </div>
+
+          <button type="submit" class="rounded px-7 py-3 text-sm font-bold uppercase tracking-wider" style="background:#B08D57;color:#13171C;">
+            Submit Mandate Brief
+          </button>
+
+          <div id="brokerConfirm" class="text-sm font-semibold" style="color:#D4B47C;" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="lg:col-span-5 space-y-6">
+        <div class="rounded-xl border steel-border surface-deep overflow-hidden">
+          <img src="assets/img_07.jpg" alt="28-story contemporary glass high-rise tower with ground-floor commercial retail podium" class="w-full aspect-[4/3] object-cover" />
+          <div class="p-6 space-y-3">
+            <span class="inline-block rounded px-3 py-1 text-xs font-bold uppercase" style="background:#64748B;color:#FFFFFF;">Regional Desks (Sample)</span>
+            <h2 class="f-head text-2xl font-bold" style="color:#FFFFFF;">Institutional Brokerage Offices</h2>
+            <ul class="space-y-2 text-sm" style="color:#94A3B8;">
+              <li><strong style="color:#FFFFFF;">London Desk:</strong> +44 20 7946 0880</li>
+              <li><strong style="color:#FFFFFF;">New York Desk:</strong> +1 555-0148</li>
+              <li><strong style="color:#FFFFFF;">Mandate Intake:</strong> desk@meridian-cre.example</li>
+            </ul>
+          </div>
+        </div>
+        <div class="rounded-xl p-5 sla-strip">
+          <p class="text-xs font-bold uppercase tracking-wider" style="color:#D4B47C;">Illustrative Response SLA</p>
+          <p class="text-sm mt-1" style="color:#F1F5F9;">Shortlist schedule and floorplate CAD packs issued within 1 business day on live deployments.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="border-t steel-border py-10 text-xs surface-deep" style="color:#94A3B8;">
+    <div class="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong class="text-sm" style="color:#FFFFFF;">Meridian Commercial Realty (Sample Demo)</strong>
+        <p class="mt-1">Template ENTIU-ESTATE-003 · Graphite, Steel &amp; Bronze Glass Towers · 6 Pages · 8 Local Photos</p>
+      </div>
+      <div class="flex flex-wrap gap-5 font-semibold">
+        <a href="index.html" class="hover:underline" style="color:#F1F5F9;">Overview</a>
+        <a href="towers.html" class="hover:underline" style="color:#F1F5F9;">Towers</a>
+        <a href="floorplates.html" class="hover:underline" style="color:#F1F5F9;">Floorplates</a>
+        <a href="advisory.html" class="hover:underline" style="color:#F1F5F9;">Advisory</a>
+        <a href="market-report.html" class="hover:underline" style="color:#F1F5F9;">Market Data</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var open = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+      var bf = document.getElementById('brokerForm');
+      var bc = document.getElementById('brokerConfirm');
+      if (bf && bc) {
+        bf.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!bf.checkValidity()) { bf.reportValidity(); return; }
+          var nm = document.getElementById('bkName').value.trim();
+          var ar = document.getElementById('bkArea').value;
+          var tm = document.getElementById('bkTerm').value;
+          bc.textContent = 'Demo mandate brief logged for ' + nm + ' (' + ar + ', ' + tm + '). Connect your CRE CRM endpoint on launch.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

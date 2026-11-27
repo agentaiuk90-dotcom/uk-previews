@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Kurohana Ramen Bar (Sample) — Tokyo Ramen &amp; Izakaya</title>
+  <meta name="description" content="Eighteen-hour simmered ramen broths, high-hydration kansui noodles, and late-night izakaya plates at Kurohana Ramen Bar (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" />
+  <style>
+    :root {
+      --bg: #161412;
+      --surface: #201C18;
+      --surface-ticket: #FAF5EB;
+      --ink: #FAF5EB;
+      --muted: #D1C7B8;
+      --ink-dark: #161412;
+      --vermilion: #D9381E;
+      --vermilion-text: #F25C43;
+      --vermilion-btn: #B82912;
+      --red-on-rice: #9E210E;
+      --border: rgba(250, 245, 235, 0.2);
+      --font-display: 'Syne', system-ui, sans-serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--vermilion-text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--vermilion-text); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--vermilion-btn); color: #FAF5EB; padding: 0.75rem 1.25rem; z-index: 100; font-weight: 700;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-strip {
+      background-color: var(--vermilion-btn);
+      color: #FAF5EB;
+      text-align: center;
+      font-size: 0.8125rem;
+      padding: 0.45rem 1rem;
+      font-weight: 500;
+    }
+    .site-header {
+      background-color: var(--bg);
+      border-bottom: 2px solid var(--vermilion);
+    }
+    .header-bar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-poster {
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.05rem, 3.2vw, 1.4rem);
+      letter-spacing: -0.02em;
+    }
+    .nav-toggle {
+      background-color: var(--vermilion-btn);
+      color: #FAF5EB;
+      border: 0;
+      padding: 0.5rem 0.9rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary-nav {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem 0.9rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.45rem 0.7rem;
+      border-left: 3px solid transparent;
+    }
+    .primary-nav a[aria-current="page"] {
+      background-color: var(--surface);
+      border-left-color: var(--vermilion);
+      color: var(--vermilion-text);
+      font-weight: 700;
+    }
+    @media (min-width: 860px) {
+      .site-header { display: flex; align-items: center; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+      .header-bar { margin: 0; padding: 1rem 0; }
+      .nav-toggle { display: none; }
+      .primary-nav { display: flex; flex-direction: row; margin: 0; padding: 0; gap: 0.5rem 1.25rem; }
+      .primary-nav a { border-left: 0; border-bottom: 2px solid transparent; padding: 0.35rem 0.25rem; }
+      .primary-nav a[aria-current="page"] { background: transparent; border-bottom-color: var(--vermilion); }
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.75rem 0; }
+    h1, h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 0 0 1rem;
+      overflow-wrap: break-word;
+      max-width: 100%;
+    }
+    h1 { font-size: clamp(1.65rem, 5.8vw, 3.85rem); }
+    h2 { font-size: clamp(1.35rem, 4.2vw, 2.45rem); }
+    h3 { font-family: var(--font-body); font-weight: 700; margin: 0 0 0.5rem; font-size: 1.15rem; }
+    .poster-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: center;
+      border-bottom: 2px solid var(--border);
+    }
+    @media (min-width: 900px) { .poster-hero { grid-template-columns: 1.1fr 1fr; gap: 2.5rem; } }
+    .kicker-red {
+      display: inline-block;
+      color: var(--vermilion-text);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.8125rem;
+      margin-bottom: 0.75rem;
+    }
+    .hero-sub { color: var(--muted); max-width: 52ch; margin: 0 0 1.5rem; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn-vermilion {
+      display: inline-block;
+      background-color: var(--vermilion-btn);
+      color: #FAF5EB;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.85rem 1.45rem;
+      border: 0;
+      cursor: pointer;
+      font-family: var(--font-body);
+    }
+    .btn-rice {
+      display: inline-block;
+      background-color: var(--surface-ticket);
+      color: var(--ink-dark);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.85rem 1.45rem;
+    }
+    .poster-frame { border: 3px solid var(--vermilion); padding: 0.5rem; background: var(--surface); }
+    .poster-frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .ticket-booth {
+      background-color: var(--surface-ticket);
+      color: var(--ink-dark);
+      border: 3px solid var(--vermilion);
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 820px) { .ticket-booth { grid-template-columns: 1.25fr 1fr; } }
+    .ticket-booth h2, .ticket-booth h3 { color: var(--ink-dark); }
+    .booth-group { margin-bottom: 1rem; }
+    .booth-label { display: block; font-weight: 700; font-size: 0.875rem; color: var(--red-on-rice); margin-bottom: 0.45rem; text-transform: uppercase; }
+    .booth-btns { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .booth-btn {
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      border: 2px solid var(--ink-dark);
+      padding: 0.45rem 0.8rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .booth-btn[aria-pressed="true"] {
+      background: var(--vermilion-btn);
+      color: #FAF5EB;
+      border-color: var(--vermilion-btn);
+    }
+    .ticket-slip {
+      background: #FFFFFF;
+      border: 2px dashed var(--ink-dark);
+      padding: 1.25rem;
+      color: var(--ink-dark);
+    }
+    .dish-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+    @media (min-width: 680px) { .dish-strip { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1120px) { .dish-strip { grid-template-columns: repeat(5, 1fr); } }
+    .dish-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .dish-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .dish-tile-body { padding: 1rem; }
+    .dish-tile-body p { color: var(--muted); font-size: 0.875rem; margin: 0; }
+    .wave-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .wave-tab {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem; font-weight: 700; cursor: pointer; font-family: var(--font-body);
+    }
+    .wave-tab[aria-pressed="true"] { background: var(--vermilion-btn); color: #FAF5EB; border-color: var(--vermilion-btn); }
+    .table-wrap { overflow-x: auto; max-width: 100%; background: var(--surface); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--vermilion-btn); color: #FAF5EB; }
+    tr.is-hidden { display: none; }
+    .club-form {
+      background: var(--surface);
+      border: 2px solid var(--vermilion);
+      padding: 1.5rem;
+    }
+    .club-row { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: end; }
+    @media (min-width: 720px) { .club-row { grid-template-columns: 1fr 1fr auto; } }
+    .field label { display: block; font-size: 0.875rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .field input {
+      width: 100%; padding: 0.65rem 0.75rem;
+      background: var(--bg); color: var(--ink); border: 1px solid var(--border); font-family: var(--font-body);
+    }
+    .form-status { margin: 0.85rem 0 0; font-weight: 700; color: var(--vermilion-text); min-height: 1.25rem; }
+    .site-footer {
+      background: var(--surface);
+      border-top: 2px solid var(--vermilion);
+      padding: 2.5rem 1.25rem 2rem;
+    }
+    .footer-cols {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    @media (min-width: 768px) { .footer-cols { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .site-footer h3 { color: var(--vermilion-text); }
+    .site-footer p, .site-footer li { font-size: 0.9rem; color: var(--muted); margin: 0 0 0.35rem; }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer a { color: var(--ink); text-decoration: none; }
+    .site-footer a:hover { color: var(--vermilion-text); }
+    .footer-bottom { max-width: 1240px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.8125rem; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-strip">
+    ENTIU 4.0 Reference Demo (ENTIU-GASTRO-003) — Kurohana Ramen Bar (Sample). Illustrative menu &amp; sample USD pricing.
+  </div>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand-poster" href="index.html">KUROHANA RAMEN BAR (Sample)</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">MENU</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Counter</a>
+      <a href="broths.html">Broths</a>
+      <a href="izakaya.html">Izakaya</a>
+      <a href="craft.html">Noodle Craft</a>
+      <a href="seating.html">Seating</a>
+      <a href="tickets.html">Ticket Booth</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <div class="poster-hero">
+        <div>
+          <span class="kicker-red">Tokyo Counter · Midnight Service</span>
+          <h1>Eighteen-Hour Broth. Midnight Counter.</h1>
+          <p class="hero-sub">Small-batch roasted bone and kelp broths, alkaline spring-water noodles cut each morning, and charcoal-seared izakaya skewers served across fourteen counter seats.</p>
+          <div class="hero-cta-row">
+            <a class="btn-vermilion" href="tickets.html">Order Bowl Ticket</a>
+            <a class="btn-rice" href="broths.html">Explore 18-Hour Broths</a>
+          </div>
+        </div>
+        <div class="poster-frame">
+          <img src="assets/img_04.jpg" width="1280" height="961" alt="Rich amber miso ramen in a matte black bowl topped with thick-sliced chashu pork belly, sweet corn, bean sprouts, menma, and soft-boiled egg" />
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="ticket-booth">
+        <div>
+          <h2>Shokkenki Ticket-Booth Builder (Sample)</h2>
+          <div class="booth-group">
+            <span class="booth-label">1. Select Broth Base</span>
+            <div class="booth-btns" role="group" aria-label="Broth base">
+              <button type="button" class="booth-btn broth-opt" data-name="Sapporo Amber Miso" data-price="18" aria-pressed="true">Amber Miso ($18)</button>
+              <button type="button" class="booth-btn broth-opt" data-name="Tokyo Shoyu Tare" data-price="17" aria-pressed="false">Tokyo Shoyu ($17)</button>
+              <button type="button" class="booth-btn broth-opt" data-name="Chili Tonkotsu" data-price="19" aria-pressed="false">Chili Tonkotsu ($19)</button>
+            </div>
+          </div>
+          <div class="booth-group">
+            <span class="booth-label">2. Noodle Firmness</span>
+            <div class="booth-btns" role="group" aria-label="Noodle firmness">
+              <button type="button" class="booth-btn firm-opt" data-firm="Katame (Firm)" aria-pressed="true">Katame (Firm)</button>
+              <button type="button" class="booth-btn firm-opt" data-firm="Futsu (Standard)" aria-pressed="false">Futsu (Standard)</button>
+              <button type="button" class="booth-btn firm-opt" data-firm="Yawame (Soft)" aria-pressed="false">Yawame (Soft)</button>
+            </div>
+          </div>
+          <div class="booth-group">
+            <span class="booth-label">3. Extra Counter Toppings</span>
+            <div class="booth-btns" role="group" aria-label="Extra toppings">
+              <button type="button" class="booth-btn top-opt" data-top="Ajitama Egg (+$2)" data-add="2" aria-pressed="false">+ Ajitama ($2)</button>
+              <button type="button" class="booth-btn top-opt" data-top="Charred Chashu (+$4)" data-add="4" aria-pressed="false">+ Chashu ($4)</button>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-slip">
+          <h3>Live Counter Ticket (Sample)</h3>
+          <p id="ticketSummary">Sapporo Amber Miso · Katame (Firm) · No extra toppings</p>
+          <p><strong id="ticketTotal">Sample Ticket Total: $18.00</strong></p>
+          <a class="btn-vermilion" href="tickets.html">Reserve This Ticket</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Five Signature Counter Bowls &amp; Plates (Sample)</h2>
+      <div class="dish-strip">
+        <article class="dish-tile">
+          <img src="assets/img_01.jpg" width="1280" height="960" alt="Red-and-black lacquered bowl of glazed chashu pork rice donburi topped with crisp scallions, sesame seeds, kewpie drizzle, and shredded nori" />
+          <div class="dish-tile-body"><h3>Charred Chashu Don</h3><p>Torched pork belly over steamed koshihikari rice and nori.</p></div>
+        </article>
+        <article class="dish-tile">
+          <img src="assets/img_02.jpg" width="1280" height="960" alt="Ceramic bowl of clear soy-tare shoyu ramen with marinated ajitama egg, bamboo menma, and scallions beside crispy tempura and maki rolls" />
+          <div class="dish-tile-body"><h3>Shoyu &amp; Tempura Set</h3><p>Double-brewed soy tare ramen paired with crisp seasonal tempura.</p></div>
+        </article>
+        <article class="dish-tile">
+          <img src="assets/img_03.jpg" width="1280" height="1280" alt="Overhead view of chili-oil tonkotsu ramen with vermilion chopsticks, baby bok choy, wood-ear mushrooms, and poached egg beside sashimi" />
+          <div class="dish-tile-body"><h3>Rayu Chili Tonkotsu</h3><p>Silky pork broth laced with toasted sesame chili oil and wood-ear mushroom.</p></div>
+        </article>
+        <article class="dish-tile">
+          <img src="assets/img_05.jpg" width="1280" height="960" alt="Dark stoneware bowl of Tokyo ramen on a timber counter topped with crisp nori sheets, jammy egg halves, wakame seaweed, and negi scallions" />
+          <div class="dish-tile-body"><h3>Double Ajitama Tokyo</h3><p>Classic clear chicken-niboshi broth with crisp Ariake nori sheets.</p></div>
+        </article>
+        <article class="dish-tile">
+          <img src="assets/img_08.jpg" width="1280" height="960" alt="Close-up of steaming clear dashi ramen topped with marinated egg, dark shiitake mushrooms, silken tofu, and sliced leeks" />
+          <div class="dish-tile-body"><h3>Kombu &amp; Shiitake Dashi</h3><p>Light kelp and sun-dried mushroom broth with silken tofu.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Counter Seating Waves (Sample)</h2>
+      <div class="wave-tabs" role="group" aria-label="Filter seating waves">
+        <button type="button" class="wave-tab" data-wave="all" aria-pressed="true">All Waves</button>
+        <button type="button" class="wave-tab" data-wave="lunch" aria-pressed="false">Lunch</button>
+        <button type="button" class="wave-tab" data-wave="dinner" aria-pressed="false">Dinner</button>
+        <button type="button" class="wave-tab" data-wave="late" aria-pressed="false">Late Night</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Counter Window</th><th>Seats</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr data-wave="lunch"><td>Lunch Wave</td><td>11:30–14:30</td><td>14 Counter</td><td>Walk-in ticket machine</td></tr>
+            <tr data-wave="dinner"><td>Dinner Wave</td><td>17:30–21:30</td><td>14 Counter + 8 Patio</td><td>Pre-order tickets accepted</td></tr>
+            <tr data-wave="late"><td>Midnight Izakaya</td><td>21:30–00:30</td><td>14 Counter</td><td>Limited 40 bowls per night</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="container">
+      <form class="club-form" id="ramenClubForm">
+        <h2>Join the Late-Night Broth Club (Sample)</h2>
+        <div class="club-row">
+          <div class="field"><label for="clubName">Name</label><input id="clubName" name="name" type="text" required pattern=".*\S.*" title="Please enter at least one non-space character." placeholder="e.g. Kenji Sato" /></div>
+          <div class="field"><label for="clubEmail">Email Address</label><input id="clubEmail" name="email" type="email" required placeholder="member@example.com" /></div>
+          <button type="submit" class="btn-vermilion">Join Dispatch</button>
+        </div>
+        <p class="form-status" id="clubStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div>
+        <h3>Kurohana Ramen Bar (Sample)</h3>
+        <p>ENTIU-GASTRO-003 Reference Demo. Illustrative ramen &amp; izakaya concept.</p>
+        <p>Sample Counter Line: +1 555-0188</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Counter Overview</a></li>
+          <li><a href="broths.html">18-Hour Broths</a></li>
+          <li><a href="izakaya.html">Izakaya Plates</a></li>
+          <li><a href="craft.html">Noodle Craft</a></li>
+          <li><a href="seating.html">Seating &amp; Hours</a></li>
+          <li><a href="tickets.html">Ticket Booth</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Counter Address (Sample)</h3>
+        <p>14 Alleyway Arcade (Illustrative)<br />Tue–Sun 11:30–00:30</p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; Kurohana Ramen Bar (Sample) · ENTIU GLOBAL 4.0 Reference Template (`ENTIU-GASTRO-003`).</div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('primary-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var exp = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!exp));
+          nav.classList.toggle('is-open', !exp);
+        });
+      }
+
+      var brothName = 'Sapporo Amber Miso', brothPrice = 18, firm = 'Katame (Firm)';
+      var sumEl = document.getElementById('ticketSummary'), totEl = document.getElementById('ticketTotal');
+      function renderTicket() {
+        var tops = [], add = 0;
+        document.querySelectorAll('.top-opt[aria-pressed="true"]').forEach(function (b) {
+          tops.push(b.getAttribute('data-top'));
+          add += Number(b.getAttribute('data-add')) || 0;
+        });
+        if (sumEl) sumEl.textContent = brothName + ' · ' + firm + ' · ' + (tops.length ? tops.join(', ') : 'No extra toppings');
+        if (totEl) totEl.textContent = 'Sample Ticket Total: $' + (brothPrice + add).toFixed(2);
+      }
+      document.querySelectorAll('.broth-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.broth-opt').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          brothName = btn.getAttribute('data-name');
+          brothPrice = Number(btn.getAttribute('data-price')) || 18;
+          renderTicket();
+        });
+      });
+      document.querySelectorAll('.firm-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.firm-opt').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          firm = btn.getAttribute('data-firm');
+          renderTicket();
+        });
+      });
+      document.querySelectorAll('.top-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('aria-pressed') !== 'true'));
+          renderTicket();
+        });
+      });
+
+      var wTabs = document.querySelectorAll('.wave-tab');
+      var wRows = document.querySelectorAll('tbody tr[data-wave]');
+      wTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var w = tab.getAttribute('data-wave');
+          wTabs.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          tab.setAttribute('aria-pressed', 'true');
+          wRows.forEach(function (r) { r.classList.toggle('is-hidden', w !== 'all' && r.getAttribute('data-wave') !== w); });
+        });
+      });
+
+      var cf = document.getElementById('ramenClubForm'), cs = document.getElementById('clubStatus');
+      if (cf && cs) {
+        var reqFields = cf.querySelectorAll('input[type="text"][required], textarea[required]');
+        function checkWhitespace() {
+          reqFields.forEach(function (el) {
+            if (el.value.length > 0 && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-blank value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        }
+        reqFields.forEach(function (el) { el.addEventListener('input', checkWhitespace); });
+        cf.addEventListener('submit', function (e) {
+          checkWhitespace();
+          if (!cf.checkValidity()) { e.preventDefault(); cs.textContent = ''; cf.reportValidity(); return; }
+          e.preventDefault();
+          cs.textContent = '✓ Broth club signup confirmed (Sample demo — connect mailing backend on deployment).';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

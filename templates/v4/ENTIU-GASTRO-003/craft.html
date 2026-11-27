@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Noodle Craft &amp; Counter — Kurohana Ramen Bar (Sample)</title>
+  <meta name="description" content="Learn about 36% hydration kansui wheat noodles, flour blending, and Tokyo counter etiquette at Kurohana Ramen Bar (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" />
+  <style>
+    :root {
+      --bg: #161412; --surface: #201C18; --surface-ticket: #FAF5EB;
+      --ink: #FAF5EB; --muted: #D1C7B8; --vermilion: #D9381E; --vermilion-text: #F25C43; --vermilion-btn: #B82912;
+      --border: rgba(250, 245, 235, 0.2); --font-display: 'Syne', system-ui, sans-serif; --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--vermilion-text); }
+    :focus-visible { outline: 3px solid var(--vermilion-text); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; background: var(--vermilion-btn); color: #FAF5EB; padding: 0.75rem 1.25rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-strip { background: var(--vermilion-btn); color: #FAF5EB; text-align: center; font-size: 0.8125rem; padding: 0.45rem 1rem; }
+    .site-header { background: var(--bg); border-bottom: 2px solid var(--vermilion); }
+    .header-bar { max-width: 1240px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-poster { text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: clamp(1.05rem, 3.2vw, 1.4rem); }
+    .nav-toggle { background: var(--vermilion-btn); color: #FAF5EB; border: 0; padding: 0.5rem 0.9rem; font-weight: 700; cursor: pointer; }
+    .primary-nav { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem 0.9rem; display: none; flex-direction: column; gap: 0.35rem; }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.45rem 0.7rem; border-left: 3px solid transparent; }
+    .primary-nav a[aria-current="page"] { background: var(--surface); border-left-color: var(--vermilion); color: var(--vermilion-text); font-weight: 700; }
+    @media (min-width: 860px) {
+      .site-header { display: flex; align-items: center; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+      .header-bar { margin: 0; padding: 1rem 0; }
+      .nav-toggle { display: none; }
+      .primary-nav { display: flex; flex-direction: row; margin: 0; padding: 0; gap: 0.5rem 1.25rem; }
+      .primary-nav a { border-left: 0; border-bottom: 2px solid transparent; padding: 0.35rem 0.25rem; }
+      .primary-nav a[aria-current="page"] { background: transparent; border-bottom-color: var(--vermilion); }
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.75rem 0; }
+    h1, h2 { font-family: var(--font-display); font-weight: 800; line-height: 1.08; margin: 0 0 1rem; overflow-wrap: break-word; max-width: 100%; }
+    h1 { font-size: clamp(1.65rem, 5.2vw, 3.25rem); }
+    h2 { font-size: clamp(1.35rem, 3.8vw, 2.25rem); }
+    .craft-banner { width: 100%; aspect-ratio: 16 / 8; max-height: 430px; object-fit: cover; border: 2px solid var(--vermilion); margin-top: 1.25rem; }
+    .craft-split { display: grid; grid-template-columns: 1fr; gap: 1.75rem; align-items: start; }
+    @media (min-width: 860px) { .craft-split { grid-template-columns: 1.5fr 1fr; } }
+    .steps-stack { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .step-card { background: var(--surface); border: 1px solid var(--border); padding: 1.25rem; }
+    .step-card p { color: var(--muted); margin: 0; }
+    .spec-aside { background: var(--surface-ticket); color: #161412; border: 3px solid var(--vermilion); padding: 1.5rem; }
+    .spec-aside h3 { color: #9E210E; margin-top: 0; }
+    .site-footer { background: var(--surface); border-top: 2px solid var(--vermilion); padding: 2.5rem 1.25rem 2rem; }
+    .footer-cols { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .footer-cols { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .site-footer h3 { color: var(--vermilion-text); }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer li { margin-bottom: 0.35rem; font-size: 0.9rem; }
+    .site-footer a { color: var(--ink); text-decoration: none; }
+    .footer-bottom { max-width: 1240px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.8125rem; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-strip">ENTIU 4.0 Reference Demo (ENTIU-GASTRO-003) — Noodle Craft &amp; Counter (Sample).</div>
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand-poster" href="index.html">KUROHANA RAMEN BAR (Sample)</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">MENU</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Counter</a>
+      <a href="broths.html">Broths</a>
+      <a href="izakaya.html">Izakaya</a>
+      <a href="craft.html" aria-current="page">Noodle Craft</a>
+      <a href="seating.html">Seating</a>
+      <a href="tickets.html">Ticket Booth</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <h1>Daily Cut Kansui Noodles</h1>
+      <p style="color:var(--muted);max-width:64ch;">Milled from high-protein Hokkaido spring wheat, rested for 24 hours at 4 &deg;C, and cut in three gauges so every broth carries its ideal noodle bite.</p>
+      <img class="craft-banner" src="assets/img_05.jpg" width="1280" height="960" alt="Dark stoneware bowl of Tokyo ramen on a timber counter topped with crisp nori sheets, jammy egg halves, wakame seaweed, and negi scallions" />
+    </section>
+
+    <section class="container">
+      <h2>Counter Etiquette &amp; Craft Steps</h2>
+      <div class="craft-split">
+        <div class="steps-stack">
+          <article class="step-card">
+            <h3>01 · 36% Hydration Miso Cut</h3>
+            <p>Thick crinkled waves engineered to lift rich red-miso emulsion from the bottom of the bowl.</p>
+          </article>
+          <article class="step-card">
+            <h3>02 · 32% Straight Shoyu Cut</h3>
+            <p>Slender square-cut strands delivering clean wheat aroma in clear soy and shio broths.</p>
+          </article>
+          <article class="step-card">
+            <h3>03 · Ninety-Second Boil &amp; Shake</h3>
+            <p>Each portion is dropped to order and vigorously shaken dry so excess starch never dilutes the tare.</p>
+          </article>
+        </div>
+        <aside class="spec-aside">
+          <h3>Flour &amp; Water Profile</h3>
+          <ul>
+            <li>Protein content: 12.8% hard spring wheat</li>
+            <li>Kansui alkalinity: Sodium/potassium carbonate blend</li>
+            <li>Cold rest: 24 hrs prior to service</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h3>Kurohana Ramen Bar (Sample)</h3><p>Sample Counter Line: +1 555-0188</p></div>
+      <div><h3>Navigation</h3><ul><li><a href="index.html">Counter</a></li><li><a href="broths.html">Broths</a></li><li><a href="izakaya.html">Izakaya</a></li><li><a href="craft.html">Noodle Craft</a></li><li><a href="seating.html">Seating</a></li><li><a href="tickets.html">Ticket Booth</a></li></ul></div>
+      <div><h3>Noodle Room</h3><p>Pressed daily at 08:00 (Sample).</p></div>
+    </div>
+    <div class="footer-bottom">&copy; Kurohana Ramen Bar (Sample) · ENTIU-GASTRO-003.</div>
+  </footer>
+  <script>
+    (function () {
+      var t = document.getElementById('navToggle'), n = document.getElementById('primary-nav');
+      if (t && n) t.addEventListener('click', function () {
+        var e = t.getAttribute('aria-expanded') === 'true';
+        t.setAttribute('aria-expanded', String(!e));
+        n.classList.toggle('is-open', !e);
+      });
+    })();
+  </script>
+</body>
+</html>

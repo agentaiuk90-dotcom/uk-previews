@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Izakaya Plates &amp; Sake — Kurohana Ramen Bar (Sample)</title>
+  <meta name="description" content="Late-night donburi, charred chashu small plates, crisp tempura, and chilled junmai sake pairings at Kurohana Ramen Bar (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" />
+  <style>
+    :root {
+      --bg: #161412; --surface: #201C18; --surface-ticket: #FAF5EB;
+      --ink: #FAF5EB; --muted: #D1C7B8; --vermilion: #D9381E; --vermilion-text: #F25C43; --vermilion-btn: #B82912;
+      --border: rgba(250, 245, 235, 0.2); --font-display: 'Syne', system-ui, sans-serif; --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--vermilion-text); }
+    :focus-visible { outline: 3px solid var(--vermilion-text); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; background: var(--vermilion-btn); color: #FAF5EB; padding: 0.75rem 1.25rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-strip { background: var(--vermilion-btn); color: #FAF5EB; text-align: center; font-size: 0.8125rem; padding: 0.45rem 1rem; }
+    .site-header { background: var(--bg); border-bottom: 2px solid var(--vermilion); }
+    .header-bar { max-width: 1240px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-poster { text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: clamp(1.05rem, 3.2vw, 1.4rem); }
+    .nav-toggle { background: var(--vermilion-btn); color: #FAF5EB; border: 0; padding: 0.5rem 0.9rem; font-weight: 700; cursor: pointer; }
+    .primary-nav { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem 0.9rem; display: none; flex-direction: column; gap: 0.35rem; }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.45rem 0.7rem; border-left: 3px solid transparent; }
+    .primary-nav a[aria-current="page"] { background: var(--surface); border-left-color: var(--vermilion); color: var(--vermilion-text); font-weight: 700; }
+    @media (min-width: 860px) {
+      .site-header { display: flex; align-items: center; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+      .header-bar { margin: 0; padding: 1rem 0; }
+      .nav-toggle { display: none; }
+      .primary-nav { display: flex; flex-direction: row; margin: 0; padding: 0; gap: 0.5rem 1.25rem; }
+      .primary-nav a { border-left: 0; border-bottom: 2px solid transparent; padding: 0.35rem 0.25rem; }
+      .primary-nav a[aria-current="page"] { background: transparent; border-bottom-color: var(--vermilion); }
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.75rem 0; }
+    h1, h2 { font-family: var(--font-display); font-weight: 800; line-height: 1.08; margin: 0 0 1rem; overflow-wrap: break-word; max-width: 100%; }
+    h1 { font-size: clamp(1.65rem, 5.2vw, 3.25rem); }
+    h2 { font-size: clamp(1.35rem, 3.8vw, 2.25rem); }
+    .izakaya-hero { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+    @media (min-width: 820px) { .izakaya-hero { grid-template-columns: 0.85fr 1.15fr; } }
+    .portrait-card { border: 2px solid var(--vermilion); padding: 0.5rem; background: var(--surface); max-width: 400px; width: 100%; }
+    .portrait-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    .plates-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .plates-grid { grid-template-columns: repeat(3, 1fr); } }
+    .plate-card { background: var(--surface); border: 1px solid var(--border); padding: 1.25rem; }
+    .plate-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1rem; }
+    .plate-card p { color: var(--muted); margin: 0; }
+    .table-wrap { overflow-x: auto; max-width: 100%; background: var(--surface); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 500px; }
+    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--vermilion-btn); color: #FAF5EB; }
+    .site-footer { background: var(--surface); border-top: 2px solid var(--vermilion); padding: 2.5rem 1.25rem 2rem; }
+    .footer-cols { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .footer-cols { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .site-footer h3 { color: var(--vermilion-text); }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer li { margin-bottom: 0.35rem; font-size: 0.9rem; }
+    .site-footer a { color: var(--ink); text-decoration: none; }
+    .footer-bottom { max-width: 1240px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.8125rem; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-strip">ENTIU 4.0 Reference Demo (ENTIU-GASTRO-003) — Izakaya Plates &amp; Drinks (Sample).</div>
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand-poster" href="index.html">KUROHANA RAMEN BAR (Sample)</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">MENU</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Counter</a>
+      <a href="broths.html">Broths</a>
+      <a href="izakaya.html" aria-current="page">Izakaya</a>
+      <a href="craft.html">Noodle Craft</a>
+      <a href="seating.html">Seating</a>
+      <a href="tickets.html">Ticket Booth</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <div class="izakaya-hero">
+        <div class="portrait-card">
+          <img src="assets/img_07.jpg" width="1170" height="1534" alt="Speckled celadon bowl of rich bone broth ramen garnished with two soft-yolk ajitama halves, braised pork, greens, and roasted nori" />
+        </div>
+        <div>
+          <h1>Midnight Izakaya &amp; Rice Bowls</h1>
+          <p style="color:var(--muted);">After 21:30 the binchotan grill opens for crispy tempura, charred chashu donburi, and chilled dry sake flights served alongside late-night ramen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Small Plates &amp; Pairings (Sample)</h2>
+      <div class="plates-grid">
+        <article class="plate-card">
+          <img src="assets/img_01.jpg" width="1280" height="960" alt="Red-and-black lacquered bowl of glazed chashu pork rice donburi topped with crisp scallions, sesame seeds, kewpie drizzle, and shredded nori" />
+          <h3>Glazed Chashu Donburi ($11 Sample)</h3>
+          <p>Soy-braised belly torched to order over short-grain rice with toasted sesame and shredded nori.</p>
+        </article>
+        <article class="plate-card">
+          <img src="assets/img_03.jpg" width="1280" height="1280" alt="Overhead view of chili-oil tonkotsu ramen with vermilion chopsticks, baby bok choy, wood-ear mushrooms, and poached egg beside sashimi" />
+          <h3>Sashimi &amp; Chili Oil Pairing ($14 Sample)</h3>
+          <p>Line-caught sea bream crudo with citrus yuzu ponzu before a spicy tonkotsu bowl.</p>
+        </article>
+        <article class="plate-card">
+          <img src="assets/img_05.jpg" width="1280" height="960" alt="Dark stoneware bowl of Tokyo ramen on a timber counter topped with crisp nori sheets, jammy egg halves, wakame seaweed, and negi scallions" />
+          <h3>Marinated Ajitama &amp; Wakame ($6 Sample)</h3>
+          <p>Two-day mirin-cured soft-yolk eggs plated with sesame-dressed sea greens.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Sake &amp; Highball Pour List (Sample)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pour</th><th>Style</th><th>Serving</th><th>Sample Price</th></tr></thead>
+          <tbody>
+            <tr><td>Kurohana Junmai Ginjo</td><td>Crisp, dry orchard pear</td><td>180 ml carafe</td><td>$14 (Sample)</td></tr>
+            <tr><td>Yuzu &amp; Shiso Highball</td><td>Japanese whisky, yuzu soda</td><td>Tall ice glass</td><td>$13 (Sample)</td></tr>
+            <tr><td>Roasted Sobacha Tea (Zero-Proof)</td><td>Toasted buckwheat infusion</td><td>Pot</td><td>$5 (Sample)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h3>Kurohana Ramen Bar (Sample)</h3><p>Sample Counter Line: +1 555-0188</p></div>
+      <div><h3>Navigation</h3><ul><li><a href="index.html">Counter</a></li><li><a href="broths.html">Broths</a></li><li><a href="izakaya.html">Izakaya</a></li><li><a href="craft.html">Noodle Craft</a></li><li><a href="seating.html">Seating</a></li><li><a href="tickets.html">Ticket Booth</a></li></ul></div>
+      <div><h3>Izakaya Hours (Sample)</h3><p>Nightly 21:30–00:30</p></div>
+    </div>
+    <div class="footer-bottom">&copy; Kurohana Ramen Bar (Sample) · ENTIU-GASTRO-003.</div>
+  </footer>
+  <script>
+    (function () {
+      var t = document.getElementById('navToggle'), n = document.getElementById('primary-nav');
+      if (t && n) t.addEventListener('click', function () {
+        var e = t.getAttribute('aria-expanded') === 'true';
+        t.setAttribute('aria-expanded', String(!e));
+        n.classList.toggle('is-open', !e);
+      });
+    })();
+  </script>
+</body>
+</html>

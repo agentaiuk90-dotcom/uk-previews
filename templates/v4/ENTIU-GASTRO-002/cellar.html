@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Natural Wine Cellar — Krog Solvik (Sample)</title>
+  <meta name="description" content="Explore low-intervention cellar bottles, region filters, and private allocation inquiries at Krog Solvik (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #ECEAE4; --surface: #E3DFD6; --surface-card: #F6F4EF;
+      --ink: #1A241E; --moss: #2F4236; --moss-deep: #223128;
+      --sienna-accent: #B4532A; --sienna-text: #9A421E; --border: rgba(47, 66, 54, 0.2);
+      --font-display: 'Fraunces', Georgia, serif; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--sienna-text); }
+    :focus-visible { outline: 3px solid var(--sienna-text); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; background: var(--moss); color: #F6F4EF; padding: 0.75rem 1.25rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-ribbon { background: var(--moss-deep); color: #F6F4EF; text-align: center; font-size: 0.8125rem; padding: 0.45rem 1rem; border-bottom: 2px solid var(--sienna-accent); }
+    .page-shell { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .rail-header { background: var(--moss); color: #ECEAE4; padding: 1rem 1.25rem; }
+    .rail-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .rail-brand { text-decoration: none; color: #F6F4EF; display: flex; flex-direction: column; }
+    .rail-title { font-family: var(--font-display); font-size: 1.55rem; font-weight: 600; line-height: 1.1; }
+    .rail-sub { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #ECEAE4; margin-top: 0.2rem; }
+    .nav-toggle { background: var(--sienna-text); color: #FFFFFF; border: 0; padding: 0.5rem 0.9rem; font-weight: 600; cursor: pointer; }
+    .rail-nav { display: none; flex-direction: column; gap: 0.35rem; margin-top: 1rem; }
+    .rail-nav.is-open { display: flex; }
+    .rail-nav a { color: #ECEAE4; text-decoration: none; padding: 0.55rem 0.75rem; font-weight: 500; border-left: 3px solid transparent; }
+    .rail-nav a[aria-current="page"] { background: var(--moss-deep); border-left-color: var(--sienna-accent); color: #FFFFFF; font-weight: 700; }
+    @media (min-width: 1024px) {
+      .page-shell { grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+      .rail-header { position: sticky; top: 0; height: 100vh; max-height: 100vh; overflow-y: auto; padding: 2rem 1.5rem; display: flex; flex-direction: column; gap: 2rem; }
+      .nav-toggle { display: none; }
+      .rail-nav { display: flex; margin-top: 0; }
+    }
+    .content-col { min-width: 0; display: flex; flex-direction: column; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; width: 100%; }
+    section { padding: 2.5rem 0; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; margin: 0 0 0.85rem; }
+    h1 { font-size: clamp(1.9rem, 4.4vw, 3.2rem); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .vault-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--border); margin-top: 1rem; }
+    .bottle-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 720px) { .bottle-grid { grid-template-columns: 1fr 1fr; } }
+    .bottle-card { background: var(--surface-card); border: 1px solid var(--border); padding: 1.25rem; }
+    .bottle-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 1rem; }
+    .region-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .region-btn { background: var(--surface); color: var(--ink); border: 1px solid var(--border); padding: 0.45rem 0.9rem; font-weight: 600; cursor: pointer; font-family: var(--font-body); }
+    .region-btn[aria-pressed="true"] { background: var(--moss); color: #F6F4EF; }
+    .table-wrap { overflow-x: auto; max-width: 100%; background: var(--surface-card); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--moss); color: #F6F4EF; }
+    tr.is-hidden { display: none; }
+    .alloc-form { background: var(--surface-card); border: 1px solid var(--border); padding: 1.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 680px) { .form-row { grid-template-columns: 1fr 1fr; } }
+    .field label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .field input { width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--moss); background: #FFFFFF; color: var(--ink); font-family: var(--font-body); }
+    .btn-sienna { background: var(--sienna-text); color: #FFFFFF; border: 0; padding: 0.85rem 1.45rem; font-weight: 600; cursor: pointer; font-family: var(--font-body); margin-top: 1rem; }
+    .form-status { margin: 0.85rem 0 0; font-weight: 600; color: var(--moss); min-height: 1.25rem; }
+    .site-footer { background: var(--moss-deep); color: #ECEAE4; padding: 2.5rem 1.25rem 2rem; margin-top: auto; }
+    .footer-cols { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 720px) { .footer-cols { grid-template-columns: 1.3fr 1fr 1fr; } }
+    .site-footer h3 { color: #F6F4EF; font-size: 1.15rem; }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer li { margin-bottom: 0.35rem; font-size: 0.9rem; }
+    .site-footer a { color: #ECEAE4; text-decoration: none; }
+    .footer-note { max-width: 1040px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid rgba(236, 234, 228, 0.2); font-size: 0.8125rem; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-ribbon"><strong>ENTIU 4.0 Reference Demo (ENTIU-GASTRO-002)</strong> — Natural Wine Cellar &amp; Sample Bottle List.</div>
+  <div class="page-shell">
+    <header class="rail-header">
+      <div class="rail-brand-row">
+        <a class="rail-brand" href="index.html"><span class="rail-title">Krog Solvik (Sample)</span><span class="rail-sub">Nordic Bistro · Natural Wine</span></a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="rail-nav" id="navToggle">Menu</button>
+      </div>
+      <nav class="rail-nav" id="rail-nav" aria-label="Main navigation">
+        <a href="index.html">Seasonal Overview</a>
+        <a href="foraging.html">Larder &amp; Growers</a>
+        <a href="tasting.html">Tasting Menu</a>
+        <a href="cellar.html" aria-current="page">Natural Cellar</a>
+        <a href="chefs-table.html">Chef's Table</a>
+        <a href="reserve.html">Reserve</a>
+      </nav>
+    </header>
+    <div class="content-col">
+      <main id="main-content">
+        <section class="wrap">
+          <h1>Subterranean Vault &amp; Low-Intervention Cellar</h1>
+          <p>Twelve hundred bottles resting at 11 &deg;C beneath the dining room — focused on organic family estates across the Loire, Jura, Mosel, and emerging Nordic coastal vineyards.</p>
+          <img class="vault-img" src="assets/img_05.jpg" width="1280" height="960" alt="Subterranean stone wine cellar vault lined with aged vintage bottles behind forged wrought-iron vine grilles and chalk rack labels" />
+        </section>
+
+        <section class="wrap">
+          <h2>Cellar Pour Spotlights</h2>
+          <div class="bottle-grid">
+            <article class="bottle-card">
+              <img src="assets/img_07.jpg" width="1280" height="853" alt="Olive-velvet lounge seating behind a brushed steel tray holding an unfiltered wine bottle and two wide-bowl Burgundy glasses" />
+              <h3>Unfiltered Amphora &amp; Lounge Pours</h3>
+              <p>Selected skin-contact and oxidative cuvées poured by the carafe in the olive-velvet lounge before dinner.</p>
+            </article>
+            <article class="bottle-card">
+              <h3>Zero-Dosage Sparkling Archive</h3>
+              <p>Extended-lees grower Champagnes and traditional-method ciders kept specifically for smoked seafood courses.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="wrap">
+          <h2>Sample Bottle Ledger</h2>
+          <div class="region-tabs" role="group" aria-label="Filter cellar by region">
+            <button type="button" class="region-btn" data-reg="all" aria-pressed="true">All Regions</button>
+            <button type="button" class="region-btn" data-reg="france" aria-pressed="false">Loire &amp; Jura</button>
+            <button type="button" class="region-btn" data-reg="alpine" aria-pressed="false">Mosel &amp; Alpine</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Cuvée (Sample)</th><th>Region</th><th>Vintage</th><th>Bottle Rate</th></tr></thead>
+              <tbody>
+                <tr data-reg="france"><td>Clos de l'Herbe Chenin Blanc</td><td>Loire</td><td>2021</td><td>£74 (Sample)</td></tr>
+                <tr data-reg="france"><td>Domaine Brume Trousseau</td><td>Jura</td><td>2020</td><td>£92 (Sample)</td></tr>
+                <tr data-reg="alpine"><td>Schieferhang Alte Reben Riesling</td><td>Mosel</td><td>2019</td><td>£86 (Sample)</td></tr>
+                <tr data-reg="alpine"><td>Kalkstein Pinot Noir Reserve</td><td>Baden</td><td>2021</td><td>£105 (Sample)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="wrap">
+          <h2>Private Cellar Allocation Inquiry</h2>
+          <form class="alloc-form" id="cellarForm">
+            <div class="form-row">
+              <div class="field"><label for="celName">Collector Name</label><input id="celName" name="name" type="text" required pattern=".*\S.*" title="Please enter at least one non-space character." placeholder="e.g. Henrik Lind" /></div>
+              <div class="field"><label for="celEmail">Email Address</label><input id="celEmail" name="email" type="email" required placeholder="collector@example.com" /></div>
+            </div>
+            <button type="submit" class="btn-sienna">Request Cellar List</button>
+            <p class="form-status" id="cellarStatus" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <div class="footer-cols">
+          <div><h3>Krog Solvik (Sample)</h3><p>Sample Phone: +44 20 7946 0288</p></div>
+          <div><h3>Navigation</h3><ul><li><a href="index.html">Seasonal Overview</a></li><li><a href="foraging.html">Larder &amp; Growers</a></li><li><a href="tasting.html">Tasting Menu</a></li><li><a href="cellar.html">Natural Cellar</a></li><li><a href="chefs-table.html">Chef's Table</a></li><li><a href="reserve.html">Reserve</a></li></ul></div>
+          <div><h3>Sommelier</h3><p>Cellar tastings by reservation.</p></div>
+        </div>
+        <div class="footer-note">&copy; Krog Solvik (Sample) · ENTIU-GASTRO-002.</div>
+      </footer>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var t = document.getElementById('navToggle'), n = document.getElementById('rail-nav');
+      if (t && n) t.addEventListener('click', function () {
+        var e = t.getAttribute('aria-expanded') === 'true';
+        t.setAttribute('aria-expanded', String(!e));
+        n.classList.toggle('is-open', !e);
+      });
+      var btns = document.querySelectorAll('.region-btn');
+      var rows = document.querySelectorAll('tbody tr[data-reg]');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var r = b.getAttribute('data-reg');
+          btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true');
+          rows.forEach(function (row) {
+            row.classList.toggle('is-hidden', r !== 'all' && row.getAttribute('data-reg') !== r);
+          });
+        });
+      });
+      var cf = document.getElementById('cellarForm'), cs = document.getElementById('cellarStatus');
+      if (cf && cs) {
+        var reqFields = cf.querySelectorAll('input[type="text"][required], textarea[required]');
+        function checkWhitespace() {
+          reqFields.forEach(function (el) {
+            if (el.value.length > 0 && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-blank value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        }
+        reqFields.forEach(function (el) { el.addEventListener('input', checkWhitespace); });
+        cf.addEventListener('submit', function (e) {
+          checkWhitespace();
+          if (!cf.checkValidity()) { e.preventDefault(); cs.textContent = ''; cf.reportValidity(); return; }
+          e.preventDefault();
+          cs.textContent = '✓ Cellar allocation inquiry recorded (Sample demo).';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

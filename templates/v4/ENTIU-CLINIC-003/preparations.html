@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Pre-Care &amp; Apothecary Guide — Aureole MedSpa &amp; Derm (Sample)</title>
+  <meta name="description" content="Interactive pre-care and post-care tabbed instructions, barrier apothecary formulations, and active ingredient pause schedule at Aureole MedSpa &amp; Derm (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --maison-alabaster: #FBF8F6;
+      --maison-blush: #F4ECE6;
+      --maison-espresso: #2C221E;
+      --maison-muted: #5C4B44;
+      --maison-gold: #C5A059;
+      --maison-gold-ink: #7A5B1C;
+      --maison-border: #E5D8CE;
+    }
+    body { background-color: var(--maison-alabaster); color: var(--maison-espresso); font-family: 'Jost', sans-serif; }
+    h1, h2, h3, .f-serif { font-family: 'Marcellus', serif; }
+    .prep-tab[aria-selected="true"] { background-color: #2C221E; color: #FBF8F6; border-color: #2C221E; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div class="w-full bg-[#2C221E] text-[#FBF8F6] border-b border-[#C5A059] text-xs sm:text-sm py-2 px-4 text-center">
+    ENTIU 4.0 Reference Demo (ENTIU-CLINIC-003) — Illustrative Aesthetic Dermatology &amp; Longevity brand (Sample). Replace with your business details.
+  </div>
+
+  <header class="bg-[#FBF8F6] border-b border-[#E5D8CE]">
+    <div class="border-b border-[#E5D8CE] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C4B44]">
+      <span>Tue–Sat &middot; 09:00–19:00 (By Appointment)</span>
+      <div class="flex items-center gap-4">
+        <a href="tel:+442079460000" class="font-medium text-[#2C221E] underline">+44 20 7946 0000</a>
+        <a href="concierge.html" class="font-semibold text-[#7A5B1C] underline">Private Booking</a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col items-center gap-4">
+      <div class="w-full flex items-center justify-between md:justify-center">
+        <a href="index.html" class="text-center">
+          <span class="f-serif text-2xl sm:text-3xl tracking-[0.22em] text-[#2C221E] uppercase block">AUREOLE</span>
+          <span class="text-[11px] tracking-[0.18em] uppercase text-[#7A5B1C] block">MedSpa &amp; Dermatology (Sample)</span>
+        </a>
+        <button id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" class="md:hidden px-3 py-1.5 border border-[#C5A059] text-xs uppercase tracking-widest text-[#2C221E] bg-white">
+          Menu
+        </button>
+      </div>
+      <nav id="primaryNav" aria-label="Primary" class="hidden md:flex flex-col md:flex-row items-center gap-2 md:gap-6 w-full md:w-auto text-sm tracking-wide">
+        <a href="index.html" class="px-2 py-1.5 text-[#2C221E] hover:text-[#7A5B1C]">Maison</a>
+        <a href="protocols.html" class="px-2 py-1.5 text-[#2C221E] hover:text-[#7A5B1C]">Protocols</a>
+        <a href="sanctuary.html" class="px-2 py-1.5 text-[#2C221E] hover:text-[#7A5B1C]">Sanctuary</a>
+        <a href="physicians.html" class="px-2 py-1.5 text-[#2C221E] hover:text-[#7A5B1C]">Physicians</a>
+        <a href="preparations.html" aria-current="page" class="px-3 py-1.5 bg-[#2C221E] text-[#FBF8F6] font-medium">Preparations</a>
+        <a href="concierge.html" class="px-2 py-1.5 text-[#2C221E] hover:text-[#7A5B1C]">Concierge</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Section 1: Interactive Tabbed Guide -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <div class="space-y-3">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold text-[#7A5B1C]">Patient Care Guide &middot; Sample</p>
+        <h1 class="f-serif text-[#2C221E] leading-tight break-words" style="font-size: clamp(1.9rem, 3.6vw, 3rem);">
+          Pre-care &amp; apothecary recovery schedule
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Care Timeline">
+        <button type="button" role="tab" aria-selected="true" aria-controls="panel-before" id="tab-before" class="prep-tab px-5 py-2.5 border border-[#E5D8CE] bg-white text-xs uppercase tracking-widest font-medium">7 Days Before</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="panel-day" id="tab-day" class="prep-tab px-5 py-2.5 border border-[#E5D8CE] bg-white text-xs uppercase tracking-widest font-medium">Treatment Day</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="panel-after" id="tab-after" class="prep-tab px-5 py-2.5 border border-[#E5D8CE] bg-white text-xs uppercase tracking-widest font-medium">72 Hours After</button>
+      </div>
+
+      <div class="bg-white border border-[#E5D8CE] p-6 sm:p-8">
+        <div id="panel-before" role="tabpanel" aria-labelledby="tab-before" class="prep-panel space-y-2">
+          <h2 class="f-serif text-xl text-[#2C221E]">Seven Days Prior to Appointment</h2>
+          <p class="text-sm text-[#5C4B44] leading-relaxed">Discontinue prescription retinoids, glycolic/salicylic exfoliants, and self-tanning lotions. Focus on gentle ceramide cleansing and daily broad-spectrum mineral SPF 50.</p>
+        </div>
+        <div id="panel-day" role="tabpanel" aria-labelledby="tab-day" class="prep-panel hidden space-y-2">
+          <h2 class="f-serif text-xl text-[#2C221E]">Morning of Your Suite Session</h2>
+          <p class="text-sm text-[#5C4B44] leading-relaxed">Arrive with bare, freshly cleansed skin and avoid heavy fragrances. If scheduled for fractional optics, topical anesthetic cream is applied in-suite 30 minutes beforehand.</p>
+        </div>
+        <div id="panel-after" role="tabpanel" aria-labelledby="tab-after" class="prep-panel hidden space-y-2">
+          <h2 class="f-serif text-xl text-[#2C221E]">72-Hour Barrier Recovery Window</h2>
+          <p class="text-sm text-[#5C4B44] leading-relaxed">Avoid saunas, steam rooms, and intense cardio for 48 hours. Apply only the post-care soothing balm and mineral sun protection provided in your apothecary kit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Apothecary Spotlight (2 Articles + Portrait Aside) -->
+    <section class="bg-[#F4ECE6] border-y border-[#E5D8CE] py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6 min-w-0">
+          <article class="bg-white border border-[#E5D8CE] p-6 space-y-3">
+            <span class="text-xs uppercase tracking-widest font-semibold text-[#7A5B1C]">Apothecary 01</span>
+            <h2 class="f-serif text-xl text-[#2C221E]">Volcanic Mineral Mask</h2>
+            <p class="text-sm text-[#5C4B44]">Kaolin and trace mineral clay formulated without synthetic essential oils to calm post-exfoliation congestion.</p>
+          </article>
+          <article class="bg-white border border-[#E5D8CE] p-6 space-y-3">
+            <span class="text-xs uppercase tracking-widest font-semibold text-[#7A5B1C]">Apothecary 02</span>
+            <h2 class="f-serif text-xl text-[#2C221E]">Ceramide Lipid Complex</h2>
+            <p class="text-sm text-[#5C4B44]">3:1:1 skin-identical ceramide, cholesterol, and fatty-acid emulsion supporting post-laser barrier recovery.</p>
+          </article>
+        </div>
+
+        <aside class="lg:col-span-5 bg-white border border-[#E5D8CE] p-4 space-y-3 min-w-0">
+          <img src="assets/img_08.jpg" alt="Hand holding a matte jar of volcanic ash mineral facial formulation in natural daylight" class="w-full aspect-[3/4] object-cover object-center rounded-sm" />
+          <p class="text-xs text-[#5C4B44]">Small-batch mineral formulation previewed during barrier consultations (Sample).</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 3: Active Ingredient Pause Schedule Table -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-5">
+      <h2 class="f-serif text-2xl text-[#2C221E]">Active Ingredient Pause Schedule (Illustrative)</h2>
+      <div class="bg-white border border-[#E5D8CE] overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[480px]">
+          <thead>
+            <tr class="border-b border-[#E5D8CE] bg-[#FBF8F6]">
+              <th class="py-3.5 px-5 f-serif text-sm text-[#2C221E]">Ingredient Category</th>
+              <th class="py-3.5 px-5 f-serif text-sm text-[#2C221E]">Recommended Pause</th>
+              <th class="py-3.5 px-5 f-serif text-sm text-[#2C221E]">Resume Timing</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E5D8CE] text-sm text-[#5C4B44]">
+            <tr>
+              <td class="py-3.5 px-5 font-medium text-[#2C221E]">Retinoids / Tretinoin</td>
+              <td class="py-3.5 px-5">5–7 days prior</td>
+              <td class="py-3.5 px-5">Day 7 post-laser</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5 font-medium text-[#2C221E]">AHA / BHA Exfoliating Acids</td>
+              <td class="py-3.5 px-5">5 days prior</td>
+              <td class="py-3.5 px-5">Day 5 post-protocol</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5 font-medium text-[#2C221E]">Direct UV / Tanning Beds</td>
+              <td class="py-3.5 px-5">14 days prior</td>
+              <td class="py-3.5 px-5">Strict SPF 50 daily</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#2C221E] text-[#FBF8F6] border-t-2 border-[#C5A059]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-2">
+        <p class="f-serif text-xl tracking-wider uppercase">Aureole MedSpa &amp; Derm (Sample Demo)</p>
+        <p class="text-sm text-[#E5D8CE]">18 Curzon Mews, Sample Quarter &middot; Direct Desk: <a href="tel:+442079460000" class="text-[#C5A059] underline">+44 20 7946 0000</a></p>
+        <p class="text-xs text-[#D6C7BC]">concierge@aureole-derm.example &middot; Illustrative maison profile.</p>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-[#C5A059] font-semibold mb-3">Maison Directory</p>
+        <ul class="grid grid-cols-2 gap-2 text-sm text-[#F4ECE6]">
+          <li><a href="index.html" class="underline hover:text-[#C5A059]">Maison</a></li>
+          <li><a href="protocols.html" class="underline hover:text-[#C5A059]">Protocols</a></li>
+          <li><a href="sanctuary.html" class="underline hover:text-[#C5A059]">Sanctuary</a></li>
+          <li><a href="physicians.html" class="underline hover:text-[#C5A059]">Physicians</a></li>
+          <li><a href="preparations.html" class="underline hover:text-[#C5A059]">Preparations</a></li>
+          <li><a href="concierge.html" class="underline hover:text-[#C5A059]">Concierge</a></li>
+        </ul>
+      </div>
+      <div class="space-y-2 text-sm text-[#E5D8CE]">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#C5A059] font-semibold">Hours &amp; Metadata</p>
+        <p>Tue–Sat &middot; 09:00–19:00</p>
+        <p class="text-xs text-[#D6C7BC]">ENTIU-CLINIC-003 &middot; Aesthetic Dermatology &amp; Longevity &middot; 6 Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuToggle');
+    const primaryNav = document.getElementById('primaryNav');
+    if (menuBtn && primaryNav) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        primaryNav.classList.toggle('hidden');
+        primaryNav.classList.toggle('flex');
+      });
+    }
+
+    const tabs = document.querySelectorAll('.prep-tab');
+    const panels = document.querySelectorAll('.prep-panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('aria-controls');
+        tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+        panels.forEach(p => p.classList.toggle('hidden', p.id !== targetId));
+      });
+    });
+  </script>
+</body>
+</html>

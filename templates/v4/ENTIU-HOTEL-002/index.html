@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haus Bergblick Lodge (Sample) — Alpine Chalet &amp; Thermal Lodge</title>
+  <meta name="description" content="Ski-in timber chalets, mineral thermal spa, and alpine dining at Haus Bergblick Lodge (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-pine: #14221D;
+      --card-pine: #1C3029;
+      --border-pine: #2D453B;
+      --bg-snow: #F9FAF8;
+      --border-snow: #DCE2DC;
+      --accent-champagne: #E8D8B9;
+      --muted-pine: #43574F;
+      --muted-snow: #B9C8C1;
+    }
+    body {
+      background-color: var(--bg-snow);
+      color: var(--bg-pine);
+      font-family: 'Lato', sans-serif;
+    }
+    h1, h2, .f-serif {
+      font-family: 'Playfair Display', serif;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#14221D] text-[#F9FAF8] border-b border-[#2D453B]">
+    <div class="bg-[#E8D8B9] text-[#14221D] text-[11px] font-bold py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-HOTEL-002) — Haus Bergblick Lodge (Sample). Illustrative alpine chalet &amp; thermal spa.
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between md:justify-center gap-4">
+        <a href="index.html" class="f-serif text-xl sm:text-2xl tracking-wide text-[#E8D8B9] text-center">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#E8D8B9] text-xs mr-2 font-sans font-bold">HB</span>
+          Haus Bergblick Lodge <span class="text-xs font-sans font-normal text-[#B9C8C1]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden px-3 py-1.5 rounded border border-[#E8D8B9] text-xs font-bold text-[#E8D8B9]">
+          Menu
+        </button>
+      </div>
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest">
+        <a href="index.html" aria-current="page" class="px-3.5 py-1.5 rounded bg-[#E8D8B9] text-[#14221D]">Sanctuary</a>
+        <a href="suites.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Suites</a>
+        <a href="suite-detail.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Ridge Loft</a>
+        <a href="thermal-spa.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Thermal Spa</a>
+        <a href="packages.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Packages</a>
+        <a href="reservations.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Reservations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section id="hero" class="bg-[#14221D] text-[#F9FAF8] border-b border-[#2D453B]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 space-y-10">
+        <div class="grid gap-8 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 space-y-5 min-w-0">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#1C3029] border border-[#2D453B] text-[11px] font-bold uppercase tracking-widest text-[#E8D8B9]">
+              1,740m Alpine Elevation · 18 Timber Suites
+            </span>
+            <h1 class="text-[clamp(2rem,4.6vw,3.75rem)] leading-[1.06] text-[#F9FAF8]">
+              Quiet larch chalets above the winter treeline.
+            </h1>
+            <p class="text-base text-[#B9C8C1] leading-relaxed">
+              Haus Bergblick Lodge (Sample) pairs weathered alpine timber architecture with mineral thermal springs, cedar saunas, and ski-in access on quiet mountain slopes.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="suites.html" class="px-5 py-3 rounded bg-[#E8D8B9] hover:bg-[#F9FAF8] text-[#14221D] text-sm font-bold">Explore Suites</a>
+              <a href="thermal-spa.html" class="px-5 py-3 rounded border border-[#E8D8B9] text-[#E8D8B9] hover:bg-[#1C3029] text-sm font-bold">Thermal Rituals</a>
+            </div>
+          </div>
+          <div class="lg:col-span-6 min-w-0">
+            <img src="assets/img_01.jpg" alt="Weathered timber facade and stone terrace of Haus Bergblick Lodge in the alpine valley" class="w-full aspect-[4/3] object-cover rounded-xl border border-[#2D453B]" />
+          </div>
+        </div>
+
+        <form id="availForm" class="bg-[#1C3029] border border-[#2D453B] rounded-xl p-5 sm:p-6 space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 items-end">
+            <div>
+              <label for="avIn" class="block text-xs font-bold uppercase tracking-wider text-[#E8D8B9] mb-1">Check-In *</label>
+              <input id="avIn" type="date" required class="w-full rounded bg-[#14221D] border border-[#2D453B] px-3 py-2 text-sm text-[#F9FAF8]" />
+            </div>
+            <div>
+              <label for="avOut" class="block text-xs font-bold uppercase tracking-wider text-[#E8D8B9] mb-1">Check-Out *</label>
+              <input id="avOut" type="date" required class="w-full rounded bg-[#14221D] border border-[#2D453B] px-3 py-2 text-sm text-[#F9FAF8]" />
+            </div>
+            <div>
+              <label for="avSuite" class="block text-xs font-bold uppercase tracking-wider text-[#E8D8B9] mb-1">Suite Tier *</label>
+              <select id="avSuite" required class="w-full rounded bg-[#14221D] border border-[#2D453B] px-3 py-2 text-sm text-[#F9FAF8]">
+                <option value="">Select suite...</option>
+                <option value="420">Alpine Chalet Suite (€420/nt)</option>
+                <option value="580">Forest Residence (€580/nt)</option>
+                <option value="890">Bergblick Ridge Loft (€890/nt)</option>
+              </select>
+            </div>
+            <div>
+              <label for="avEmail" class="block text-xs font-bold uppercase tracking-wider text-[#E8D8B9] mb-1">Guest Email *</label>
+              <input id="avEmail" type="email" required placeholder="guest@example.com" class="w-full rounded bg-[#14221D] border border-[#2D453B] px-3 py-2 text-sm text-[#F9FAF8]" />
+            </div>
+            <div>
+              <button type="submit" class="w-full px-4 py-2.5 rounded bg-[#E8D8B9] hover:bg-[#F9FAF8] text-[#14221D] text-sm font-bold">
+                Check Availability
+              </button>
+            </div>
+          </div>
+          <div id="availOut" aria-live="polite" class="text-sm text-[#E8D8B9]"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="suites" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#DCE2DC]">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#43574F]">Timber Accommodation</span>
+          <h2 class="mt-1 text-3xl sm:text-4xl text-[#14221D]">Three signature alpine suites</h2>
+        </div>
+        <a href="suites.html" class="text-sm font-bold text-[#14221D] underline underline-offset-4">View All Chalets →</a>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl overflow-hidden flex flex-col">
+          <img src="assets/img_03.jpg" alt="Ski-in ski-out timber chalets beside the mountain gondola lift on fresh winter snow" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#43574F]">58 m² · From €420 / night</span>
+            <h3 class="text-xl font-bold text-[#14221D]">Ski-In Chalet Suite</h3>
+            <p class="text-sm text-[#43574F]">Direct morning piste access, heated boot room, and private larch loggia.</p>
+          </div>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl overflow-hidden flex flex-col">
+          <img src="assets/img_04.jpg" alt="Two-story carved timber alpine residence nestled in sun-warmed evergreen woods" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#43574F]">86 m² · From €580 / night</span>
+            <h3 class="text-xl font-bold text-[#14221D]">Forest Residence</h3>
+            <p class="text-sm text-[#43574F]">Two-story carved wood suite with stone hearth and sheltered woodland balcony.</p>
+          </div>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl overflow-hidden flex flex-col">
+          <img src="assets/img_05.jpg" alt="Secluded stone-and-timber ridge chalet surrounded by deep winter snowdrifts and pine trees" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#43574F]">124 m² · From €890 / night</span>
+            <h3 class="text-xl font-bold text-[#14221D]">Bergblick Ridge Loft</h3>
+            <p class="text-sm text-[#43574F]">Standalone ridge sanctuary with private cedar sauna, soaking tub, and panorama study.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="spa-and-packages" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-8 lg:grid-cols-12 items-start">
+      <aside class="lg:col-span-5 bg-[#14221D] text-[#F9FAF8] rounded-xl p-6 space-y-4 border border-[#2D453B]">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#E8D8B9]">Thermal Sanctuary</span>
+        <h3 class="text-2xl f-serif text-[#F9FAF8]">39°C Mineral Outdoor Basins</h3>
+        <img src="assets/img_02.jpg" alt="Snow-dusted alpine larch forest and mountain peaks illuminated by golden sunset clouds" class="w-full aspect-[3/2] object-cover rounded-lg" />
+        <p class="text-sm text-[#B9C8C1] leading-relaxed">Steaming alpine spring pools, 85°C Swiss stone-pine sauna, and glacial cold plunge overlooking twilight larch ridges.</p>
+        <a href="thermal-spa.html" class="inline-block px-4 py-2.5 rounded bg-[#E8D8B9] text-[#14221D] text-xs font-bold uppercase">Inspect Spa Circuit →</a>
+      </aside>
+      <div class="lg:col-span-7 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#43574F]">Curated Stays</span>
+          <h2 class="mt-1 text-3xl text-[#14221D]">Seasonal Alpine Packages</h2>
+        </div>
+        <div class="space-y-4">
+          <div class="bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-bold text-[#14221D]">Four-Night Winter Ski &amp; Thermal</h3>
+              <p class="text-sm text-[#43574F]">Half-board alpine dining, lift passes, and evening sauna ritual.</p>
+            </div>
+            <a href="packages.html" class="px-4 py-2 rounded bg-[#14221D] text-[#F9FAF8] text-xs font-bold">From €1,940</a>
+          </div>
+          <div class="bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-bold text-[#14221D]">High-Altitude Forest Reset</h3>
+              <p class="text-sm text-[#43574F]">Guided snowshoe traverse, herbal poultice massage, and herbal tea bar.</p>
+            </div>
+            <a href="packages.html" class="px-4 py-2 rounded bg-[#14221D] text-[#F9FAF8] text-xs font-bold">From €1,280</a>
+          </div>
+          <div class="bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-bold text-[#14221D]">Summer Ridge &amp; Meadow Week</h3>
+              <p class="text-sm text-[#43574F]">7 nights with mountain e-bikes, picnic hampers, and thermal pass.</p>
+            </div>
+            <a href="packages.html" class="px-4 py-2 rounded bg-[#14221D] text-[#F9FAF8] text-xs font-bold">From €2,650</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#14221D] text-[#F9FAF8] py-10 border-t border-[#2D453B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-xs pb-6 border-b border-[#2D453B]">
+      <div>
+        <p class="f-serif text-lg text-[#E8D8B9]">Haus Bergblick Lodge (Sample)</p>
+        <p class="mt-2 text-[#B9C8C1] leading-relaxed">Illustrative alpine chalet &amp; thermal spa retreat. All seasonal rates and availability estimates are sample values.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <a href="index.html" class="hover:text-[#E8D8B9]">Sanctuary</a>
+        <a href="suites.html" class="hover:text-[#E8D8B9]">Suites</a>
+        <a href="suite-detail.html" class="hover:text-[#E8D8B9]">Ridge Loft</a>
+        <a href="thermal-spa.html" class="hover:text-[#E8D8B9]">Thermal Spa</a>
+        <a href="packages.html" class="hover:text-[#E8D8B9]">Packages</a>
+        <a href="reservations.html" class="hover:text-[#E8D8B9]">Reservations</a>
+      </div>
+      <div class="space-y-1 text-[#B9C8C1]">
+        <p class="font-bold text-[#E8D8B9] uppercase">Concierge Desk (Illustrative)</p>
+        <p>Oberdorfstrasse 18 (Illustrative Demo)</p>
+        <p>Tel: +44 20 7946 0000</p>
+        <p>Email: reservations@hausbergblick.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-2 text-xs text-[#B9C8C1]">
+      <span>Haus Bergblick Lodge (Sample) · Template ENTIU-HOTEL-002</span>
+      <span>Deep Pine, Champagne &amp; Snow · 6 Business Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('navToggle'), nav = document.getElementById('mainNav');
+      if (btn && nav) btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+
+      const form = document.getElementById('availForm');
+      const out = document.getElementById('availOut');
+      const avIn = document.getElementById('avIn');
+      const avOut = document.getElementById('avOut');
+      function validateAvailDates() {
+        if (avIn && avOut && avIn.value && avOut.value && new Date(avOut.value) < new Date(avIn.value)) {
+          avOut.setCustomValidity('Check-out date must be on or after check-in date.');
+          if (out) {
+            out.className = 'text-sm text-[#E8D8B9]';
+            out.textContent = '';
+          }
+        } else if (avOut) {
+          avOut.setCustomValidity('');
+        }
+      }
+      if (avIn && avOut) {
+        avIn.addEventListener('input', validateAvailDates);
+        avIn.addEventListener('change', validateAvailDates);
+        avOut.addEventListener('input', validateAvailDates);
+        avOut.addEventListener('change', validateAvailDates);
+      }
+      if (form && out) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          validateAvailDates();
+          if (!form.checkValidity()) {
+            out.textContent = '';
+            form.reportValidity();
+            return;
+          }
+          const dIn = new Date(avIn.value);
+          const dOut = new Date(avOut.value);
+          const rate = parseInt(document.getElementById('avSuite').value, 10) || 420;
+          const nights = Math.max(1, Math.round((dOut - dIn) / 86400000));
+          const total = nights * rate;
+          out.className = 'p-3.5 rounded bg-[#14221D] border border-[#E8D8B9] text-sm font-bold text-[#E8D8B9]';
+          out.textContent = 'Demo availability confirmed: ' + nights + ' night(s) at €' + rate + '/night = €' + total.toLocaleString() + ' total — Ref HBL-DEMO-1042 (includes thermal spa access).';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

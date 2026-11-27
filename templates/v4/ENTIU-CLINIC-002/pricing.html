@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Transparent Fees &amp; 0% EMI Calculator — Alignia Smile Studio (Sample)</title>
+  <meta name="description" content="Calculate illustrative 0% EMI orthodontic payments, compare clear aligner fees, and review HSA/FSA insurance guidance at Alignia Smile Studio (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --clinic-pearl: #F7FAFC;
+      --clinic-surface: #FFFFFF;
+      --clinic-mint: #F0FDFA;
+      --clinic-ink: #0F172A;
+      --clinic-muted: #475569;
+      --clinic-teal: #0F766E;
+      --clinic-accent: #0D9488;
+      --clinic-coral: #F97316;
+      --clinic-border: #CBD5E1;
+    }
+    body { background-color: var(--clinic-pearl); color: var(--clinic-ink); font-family: 'Nunito', sans-serif; }
+    h1, h2, h3, .f-head { font-family: 'Lexend', sans-serif; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div class="w-full bg-[#0F766E] text-white text-xs sm:text-sm py-2 px-4 text-center font-semibold">
+    ENTIU 4.0 Reference Demo (ENTIU-CLINIC-002) — Illustrative Orthodontics &amp; Smile Studio brand (Sample). Replace with your business details.
+  </div>
+
+  <header class="bg-white border-b border-[#CBD5E1] sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 min-w-0">
+        <span class="w-10 h-10 rounded-xl bg-[#0F766E] text-white font-bold f-head flex items-center justify-center shrink-0">AS</span>
+        <span class="min-w-0">
+          <span class="block f-head font-bold text-base sm:text-lg text-[#0F172A] truncate">Alignia Smile Studio</span>
+          <span class="block text-xs text-[#475569] font-semibold">Orthodontics &amp; Aligners (Sample)</span>
+        </span>
+      </a>
+      <button id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-[#CBD5E1] bg-[#F7FAFC] text-[#0F172A] text-sm font-bold">
+        <span>Menu</span>
+      </button>
+      <nav id="primaryNav" aria-label="Primary" class="hidden md:flex flex-col md:flex-row md:items-center gap-2 md:gap-1.5 w-full md:w-auto pt-2 md:pt-0">
+        <a href="index.html" class="px-3.5 py-2 rounded-lg text-sm font-bold text-[#0F172A] hover:bg-[#F0FDFA]">Home</a>
+        <a href="aligners.html" class="px-3.5 py-2 rounded-lg text-sm font-bold text-[#0F172A] hover:bg-[#F0FDFA]">Aligners</a>
+        <a href="diagnostics.html" class="px-3.5 py-2 rounded-lg text-sm font-bold text-[#0F172A] hover:bg-[#F0FDFA]">Diagnostics</a>
+        <a href="specialists.html" class="px-3.5 py-2 rounded-lg text-sm font-bold text-[#0F172A] hover:bg-[#F0FDFA]">Specialists</a>
+        <a href="pricing.html" aria-current="page" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#0F766E] text-white">Pricing</a>
+        <a href="assessment.html" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#F97316] text-[#0F172A] hover:bg-[#EA580C]">Assessment</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Section 1: Header + Interactive 0% EMI Calculator (Standalone Region) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+      <div class="max-w-3xl space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#F97316] text-[#0F172A] text-xs font-extrabold uppercase">Fees &amp; 0% EMI &middot; Sample</span>
+        <h1 class="f-head font-extrabold text-[#0F172A] leading-tight break-words" style="font-size: clamp(1.85rem, 3.6vw, 3rem);">
+          All-inclusive orthodontic pricing with 0% monthly plans.
+        </h1>
+        <p class="text-base text-[#475569]">Every illustrative package covers 3D scans, aligner sets, scheduled reviews, and final nighttime retainers.</p>
+      </div>
+
+      <div role="region" aria-label="0% EMI Payment Calculator" class="rounded-3xl bg-white border border-[#CBD5E1] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5 min-w-0">
+          <div>
+            <label for="tierSelect" class="block text-sm font-bold text-[#0F172A] mb-1.5">Treatment Tier</label>
+            <select id="tierSelect" class="w-full px-4 py-3 rounded-xl border border-[#CBD5E1] bg-[#F7FAFC] text-[#0F172A] text-sm font-semibold">
+              <option value="1850">Express Relapse Alignment — £1,850</option>
+              <option value="3200" selected>Moderate Arch &amp; Crowding — £3,200</option>
+              <option value="4400">Comprehensive Bite &amp; Hybrid — £4,400</option>
+            </select>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm font-bold text-[#0F172A] mb-1.5">
+              <label for="depositRange">Initial Deposit</label>
+              <span id="depositVal" class="text-[#0F766E]">£500</span>
+            </div>
+            <input id="depositRange" type="range" min="200" max="1500" step="100" value="500" class="w-full accent-[#0F766E]" />
+          </div>
+          <div>
+            <label for="monthsSelect" class="block text-sm font-bold text-[#0F172A] mb-1.5">Repayment Term (0% APR)</label>
+            <select id="monthsSelect" class="w-full px-4 py-3 rounded-xl border border-[#CBD5E1] bg-[#F7FAFC] text-[#0F172A] text-sm font-semibold">
+              <option value="6">6 Months (0% APR)</option>
+              <option value="12" selected>12 Months (0% APR)</option>
+              <option value="18">18 Months (0% APR)</option>
+              <option value="24">24 Months (0% APR)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl bg-[#0F172A] text-white p-6 sm:p-7 space-y-4 min-w-0">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#5EEAD4]">Illustrative Monthly Breakdown</p>
+          <p class="f-head font-extrabold text-3xl sm:text-4xl text-white"><span id="emiMonthly">£225</span> <span class="text-base font-normal text-[#CBD5E1]">/ month</span></p>
+          <div class="border-t border-[#1E293B] pt-4 space-y-2 text-sm text-[#CBD5E1]">
+            <div class="flex justify-between"><span>Package Total (Sample)</span><strong id="emiTotal" class="text-white">£3,200</strong></div>
+            <div class="flex justify-between"><span>Balance at 0% APR</span><strong id="emiFinanced" class="text-white">£2,700</strong></div>
+          </div>
+          <a href="assessment.html" class="block text-center w-full py-3 rounded-xl bg-[#F97316] text-[#0F172A] font-bold text-sm hover:bg-[#EA580C]">Lock Fee at Assessment</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Full Fee Schedule Table + Insurance Aside -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8 rounded-2xl bg-white border border-[#CBD5E1] overflow-x-auto min-w-0">
+        <table class="w-full text-left border-collapse min-w-[520px]">
+          <thead>
+            <tr class="bg-[#F0FDFA] border-b border-[#CBD5E1]">
+              <th class="py-4 px-5 f-head font-bold text-sm text-[#0F172A]">Service Item</th>
+              <th class="py-4 px-5 f-head font-bold text-sm text-[#0F172A]">Illustrative Fee</th>
+              <th class="py-4 px-5 f-head font-bold text-sm text-[#0F172A]">Included Benefit</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#CBD5E1] text-sm">
+            <tr>
+              <td class="py-4 px-5 font-bold text-[#0F172A]">3D Smile Assessment &amp; Scan</td>
+              <td class="py-4 px-5 font-bold text-[#0F766E]">£65 (Credited)</td>
+              <td class="py-4 px-5 text-[#475569]">Deducted in full when starting any aligner plan</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-bold text-[#0F172A]">Express Relapse Alignment</td>
+              <td class="py-4 px-5 font-bold text-[#0F766E]">£1,850 (Sample)</td>
+              <td class="py-4 px-5 text-[#475569]">Up to 10 dual-arch trays + 1 set retainers</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-bold text-[#0F172A]">Moderate Clear Aligner Series</td>
+              <td class="py-4 px-5 font-bold text-[#0F766E]">£3,200 (Sample)</td>
+              <td class="py-4 px-5 text-[#475569]">Up to 22 trays + 1 refinement cycle + retainers</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-bold text-[#0F172A]">Comprehensive Bite / Ceramic Hybrid</td>
+              <td class="py-4 px-5 font-bold text-[#0F766E]">£4,400 (Sample)</td>
+              <td class="py-4 px-5 text-[#475569]">Unlimited refinements within 24 months + fixed wire option</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="lg:col-span-4 rounded-2xl bg-[#F0FDFA] border border-[#0D9488]/40 p-6 space-y-3 min-w-0">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#0F766E] text-white text-xs font-extrabold uppercase">Insurance &amp; HSA/FSA</span>
+        <h2 class="f-head font-bold text-xl text-[#0F172A]">Itemised Claim Receipts</h2>
+        <p class="text-sm text-[#475569] leading-relaxed">
+          We issue coded clinical invoices suitable for corporate dental policies, health spending accounts, and employer orthodontia allowances.
+        </p>
+        <p class="text-xs font-bold text-[#0F766E]">Questions? Call <a href="tel:+442079460000" class="underline">+44 20 7946 0000</a></p>
+      </aside>
+    </section>
+
+    <!-- Section 3: Studio Facility Banner -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <div class="rounded-3xl bg-white border border-[#CBD5E1] p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-7 min-w-0">
+          <img src="assets/img_07.jpg" alt="Multi-story dental studio building exterior with arched windows and landscaped walkway" class="w-full aspect-[4/3] object-cover rounded-2xl" />
+        </div>
+        <div class="md:col-span-5 space-y-3 min-w-0">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">Studio Access</p>
+          <h2 class="f-head font-bold text-2xl text-[#0F172A]">No hidden lab or refinement surcharges</h2>
+          <p class="text-sm text-[#475569] leading-relaxed">Your written fee agreement specifies every clinical visit, tray shipment, and retainer fitting up front.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Transparent Fee Guarantee CTA Strip -->
+    <section class="bg-[#0F766E] text-white py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="f-head font-bold text-xl sm:text-2xl">Ready for a personalised 3D quote?</h2>
+          <p class="text-sm text-white">Reserve your assessment online in under 60 seconds.</p>
+        </div>
+        <a href="assessment.html" class="px-6 py-3 rounded-xl bg-[#F97316] text-[#0F172A] font-bold text-sm hover:bg-[#EA580C]">Book Smile Assessment</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#0F172A] text-[#F8FAFC] border-t border-[#1E293B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-2">
+        <p class="f-head font-bold text-lg text-white">Alignia Smile Studio (Sample Demo)</p>
+        <p class="text-sm text-[#CBD5E1]">42 Harbor Walk, Sample District &middot; Reserved Demo Line: <a href="tel:+442079460000" class="text-[#5EEAD4] underline">+44 20 7946 0000</a></p>
+        <p class="text-xs text-[#94A3B8]">hello@alignia-smile.example &middot; Illustrative clinic copy only.</p>
+      </div>
+      <div>
+        <p class="f-head font-bold text-sm uppercase tracking-wider text-[#5EEAD4] mb-3">Studio Pages</p>
+        <ul class="grid grid-cols-2 gap-2 text-sm text-[#CBD5E1]">
+          <li><a href="index.html" class="hover:text-white underline">Home</a></li>
+          <li><a href="aligners.html" class="hover:text-white underline">Aligners</a></li>
+          <li><a href="diagnostics.html" class="hover:text-white underline">Diagnostics</a></li>
+          <li><a href="specialists.html" class="hover:text-white underline">Specialists</a></li>
+          <li><a href="pricing.html" class="hover:text-white underline">Pricing</a></li>
+          <li><a href="assessment.html" class="hover:text-white underline">Assessment</a></li>
+        </ul>
+      </div>
+      <div class="space-y-2 text-sm text-[#CBD5E1]">
+        <p class="f-head font-bold text-sm uppercase tracking-wider text-[#5EEAD4]">Template Metadata</p>
+        <p>ENTIU-CLINIC-002 &middot; Orthodontics &amp; Smile Studio</p>
+        <p class="text-xs text-[#94A3B8]">6 Business Pages &middot; 8 Local Assets &middot; ENTIU 4.0 Reference</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuToggle');
+    const primaryNav = document.getElementById('primaryNav');
+    if (menuBtn && primaryNav) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        primaryNav.classList.toggle('hidden');
+        primaryNav.classList.toggle('flex');
+      });
+    }
+
+    const tierEl = document.getElementById('tierSelect');
+    const depEl = document.getElementById('depositRange');
+    const monEl = document.getElementById('monthsSelect');
+    function updateEmi() {
+      const total = Number(tierEl.value);
+      const dep = Math.min(Number(depEl.value), total - 200);
+      const months = Number(monEl.value);
+      const financed = Math.max(0, total - dep);
+      const monthly = Math.round(financed / months);
+      document.getElementById('depositVal').textContent = '\u00a3' + dep.toLocaleString('en-GB');
+      document.getElementById('emiTotal').textContent = '\u00a3' + total.toLocaleString('en-GB');
+      document.getElementById('emiFinanced').textContent = '\u00a3' + financed.toLocaleString('en-GB');
+      document.getElementById('emiMonthly').textContent = '\u00a3' + monthly.toLocaleString('en-GB');
+    }
+    [tierEl, depEl, monEl].forEach(el => el && el.addEventListener('input', updateEmi));
+    updateEmi();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-CLINIC-003",
+  "version": "1.0.0",
+  "industry": "Aesthetic Dermatology & Longevity",
+  "creative_direction": "Luxury Clinical Alabaster, Champagne Gold & Espresso",
+  "pages": [
+    "index.html",
+    "protocols.html",
+    "sanctuary.html",
+    "physicians.html",
+    "preparations.html",
+    "concierge.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Aureole MedSpa & Derm (Sample)"
+}

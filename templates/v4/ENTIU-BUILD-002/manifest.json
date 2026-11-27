@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-BUILD-002",
+  "version": "1.0.0",
+  "industry": "Timber Architecture & Eco Homes",
+  "creative_direction": "Warm Birch, Cedar & Forest Charcoal",
+  "pages": [
+    "index.html",
+    "passive-systems.html",
+    "residences.html",
+    "materials.html",
+    "process.html",
+    "commission.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Larch & Beam Architecture (Sample)"
+}

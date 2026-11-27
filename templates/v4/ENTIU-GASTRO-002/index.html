@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Krog Solvik (Sample) — Nordic Bistro &amp; Natural Wine</title>
+  <meta name="description" content="Seasonal Nordic hearth cooking, wild coastal foraging, and unfiltered cellar pairings at Krog Solvik (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #ECEAE4;
+      --surface: #E3DFD6;
+      --surface-card: #F6F4EF;
+      --ink: #1A241E;
+      --moss: #2F4236;
+      --moss-deep: #223128;
+      --sienna-accent: #B4532A;
+      --sienna-text: #9A421E;
+      --border: rgba(47, 66, 54, 0.2);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--sienna-text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--sienna-text); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--moss); color: #F6F4EF; padding: 0.75rem 1.25rem; z-index: 100; font-weight: 600;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-ribbon {
+      background-color: var(--moss-deep);
+      color: #F6F4EF;
+      text-align: center;
+      font-size: 0.8125rem;
+      padding: 0.45rem 1rem;
+      border-bottom: 2px solid var(--sienna-accent);
+    }
+    .page-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rail-header {
+      background-color: var(--moss);
+      color: #ECEAE4;
+      padding: 1rem 1.25rem;
+    }
+    .rail-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .rail-brand {
+      text-decoration: none;
+      color: #F6F4EF;
+      display: flex;
+      flex-direction: column;
+    }
+    .rail-title { font-family: var(--font-display); font-size: 1.55rem; font-weight: 600; line-height: 1.1; }
+    .rail-sub { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #ECEAE4; margin-top: 0.2rem; }
+    .nav-toggle {
+      background-color: var(--sienna-text);
+      color: #FFFFFF;
+      border: 0;
+      padding: 0.5rem 0.9rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rail-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 1rem;
+    }
+    .rail-nav.is-open { display: flex; }
+    .rail-nav a {
+      color: #ECEAE4;
+      text-decoration: none;
+      padding: 0.55rem 0.75rem;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+    }
+    .rail-nav a[aria-current="page"] {
+      background-color: var(--moss-deep);
+      border-left-color: var(--sienna-accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    @media (min-width: 1024px) {
+      .page-shell { grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+      .rail-header {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        max-height: 100vh;
+        overflow-y: auto;
+        padding: 2rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 2rem;
+      }
+      .nav-toggle { display: none; }
+      .rail-nav { display: flex; margin-top: 0; }
+    }
+    .content-col { min-width: 0; display: flex; flex-direction: column; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; width: 100%; }
+    section { padding: 2.75rem 0; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; margin: 0 0 0.9rem; color: var(--ink); }
+    h1 { font-size: clamp(2rem, 4.6vw, 3.45rem); }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sienna-text);
+      margin-bottom: 0.75rem;
+    }
+    .tasting-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 820px) { .tasting-hero { grid-template-columns: 1fr 1.15fr; gap: 2.5rem; } }
+    .hero-img-box { background: var(--surface-card); padding: 0.65rem; border: 1px solid var(--border); }
+    .hero-img-box img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .btn-sienna {
+      display: inline-block;
+      background-color: var(--sienna-text);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.85rem 1.45rem;
+      border: 0;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+    .btn-sienna:hover { background-color: var(--moss); color: #FFFFFF; }
+    .course-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .course-tab {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .course-tab[aria-pressed="true"] {
+      background: var(--moss);
+      color: #F6F4EF;
+      border-color: var(--moss);
+    }
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 720px) { .menu-grid { grid-template-columns: 1fr 1fr; } }
+    .dish-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .dish-card.is-hidden { display: none; }
+    .dish-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .dish-body { padding: 1.25rem; }
+    .dish-meta { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sienna-text); margin-bottom: 0.4rem; }
+    .dish-body p { margin: 0; color: var(--moss); }
+    .cellar-aside {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (min-width: 768px) { .cellar-aside { grid-template-columns: 1fr 1.25fr; } }
+    .cellar-aside img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .pairing-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.85rem 0; }
+    .pairing-btn {
+      background: var(--surface-card); color: var(--ink); border: 1px solid var(--moss);
+      padding: 0.45rem 0.9rem; font-weight: 600; cursor: pointer; font-family: var(--font-body);
+    }
+    .pairing-btn[aria-pressed="true"] { background: var(--moss); color: #F6F4EF; }
+    .reserve-strip {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 680px) { .form-row { grid-template-columns: repeat(2, 1fr); } }
+    .field label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--moss);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-body);
+    }
+    .form-status { margin: 0.85rem 0 0; font-weight: 600; color: var(--moss); min-height: 1.25rem; }
+    .site-footer {
+      background-color: var(--moss-deep);
+      color: #ECEAE4;
+      padding: 2.5rem 1.25rem 2rem;
+      margin-top: auto;
+    }
+    .footer-cols {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 720px) { .footer-cols { grid-template-columns: 1.3fr 1fr 1fr; } }
+    .site-footer h3 { color: #F6F4EF; font-size: 1.15rem; }
+    .site-footer p, .site-footer li { font-size: 0.9rem; color: #ECEAE4; margin: 0 0 0.35rem; }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer a { color: #ECEAE4; text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+    .footer-note { max-width: 1040px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid rgba(236, 234, 228, 0.2); font-size: 0.8125rem; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-ribbon">
+    <strong>ENTIU 4.0 Reference Demo (ENTIU-GASTRO-002)</strong> — Krog Solvik (Sample). Illustrative Nordic dining menu &amp; sample tariffs.
+  </div>
+
+  <div class="page-shell">
+    <header class="rail-header">
+      <div class="rail-brand-row">
+        <a class="rail-brand" href="index.html">
+          <span class="rail-title">Krog Solvik (Sample)</span>
+          <span class="rail-sub">Nordic Bistro · Natural Wine</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="rail-nav" id="navToggle">Menu</button>
+      </div>
+      <nav class="rail-nav" id="rail-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Seasonal Overview</a>
+        <a href="foraging.html">Larder &amp; Growers</a>
+        <a href="tasting.html">Tasting Menu</a>
+        <a href="cellar.html">Natural Cellar</a>
+        <a href="chefs-table.html">Chef's Table</a>
+        <a href="reserve.html">Reserve</a>
+      </nav>
+    </header>
+
+    <div class="content-col">
+      <main id="main-content">
+        <section class="wrap">
+          <div class="tasting-hero">
+            <div>
+              <span class="eyebrow">Autumn Tasting · Hearth &amp; Cellar</span>
+              <h1>Wild Coastal Cooking &amp; Skin-Contact Cellars</h1>
+              <p>Rooted in small-boat North Sea landings, birch-ember roasting, and cellar-aged fermentations. Every evening unfolds as an unhurried six-course rhythm.</p>
+              <a class="btn-sienna" href="reserve.html">Book Evening Seating</a>
+            </div>
+            <div class="hero-img-box">
+              <img src="assets/img_03.jpg" width="1280" height="853" alt="Candlelit bistro table where a server presents seared white fish with herb microgreens and dark reduction jus beside chilled white wine" />
+            </div>
+          </div>
+        </section>
+
+        <section class="wrap">
+          <h2>Seasonal Tasting Highlights (Sample)</h2>
+          <div class="course-tabs" role="group" aria-label="Filter tasting highlights">
+            <button type="button" class="course-tab" data-course="all" aria-pressed="true">All Courses (4)</button>
+            <button type="button" class="course-tab" data-course="savory" aria-pressed="false">Hearth &amp; Sea</button>
+            <button type="button" class="course-tab" data-course="sweet" aria-pressed="false">Salon &amp; Finale</button>
+          </div>
+          <div class="menu-grid">
+            <article class="dish-card" data-course="savory">
+              <img src="assets/img_02.jpg" width="1280" height="853" alt="Weathered Nordic oak table by sheer sunlit curtains set with two bowls of slow-simmered seasonal stew, crusty sourdough, and red wine" />
+              <div class="dish-body">
+                <div class="dish-meta">Course 02 · Hearth Bowl</div>
+                <h3>Smoked Celeriac &amp; Rye Sourdough</h3>
+                <p>Slow-braised root broth finished with fermented spruce oil and warm heritage-grain loaf.</p>
+              </div>
+            </article>
+            <article class="dish-card" data-course="sweet">
+              <img src="assets/img_08.jpg" width="1280" height="964" alt="Caramelized custard dessert served in a hand-painted porcelain cup garnished with fresh berries and edible blossoms" />
+              <div class="dish-body">
+                <div class="dish-meta">Course 06 · Meadow Finale</div>
+                <h3>Meadowsweet Custard &amp; Tart Berries</h3>
+                <p>Caramelized raw-cream custard topped with wild bramble berries and edible calendula petals.</p>
+              </div>
+            </article>
+            <article class="dish-card" data-course="savory">
+              <img src="assets/img_01.jpg" width="1280" height="960" alt="Sunlit terrace dining table laid with crisp white linen, dark stoneware plates, wine glasses, and garden roses beneath leafy trees" />
+              <div class="dish-body">
+                <div class="dish-meta">Weekend Lunch · Terrace</div>
+                <h3>Garden Luncheon Service</h3>
+                <p>Saturday afternoon smørrebrød and chilled pet-nat service beneath the courtyard birches.</p>
+              </div>
+            </article>
+            <article class="dish-card" data-course="sweet">
+              <img src="assets/img_06.jpg" width="1280" height="809" alt="Atmospheric Nordic dining room with limewashed plaster walls, dark timber tables set for evening wine service, and warm sconce light" />
+              <div class="dish-body">
+                <div class="dish-meta">Evening Room · Atmosphere</div>
+                <h3>Candlelit Timber Dining Room</h3>
+                <p>Twenty-eight covers across limewashed stone walls and oiled Danish oak tables.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="wrap">
+          <aside class="cellar-aside">
+            <img src="assets/img_05.jpg" width="1280" height="960" alt="Subterranean stone wine cellar vault lined with aged vintage bottles behind forged wrought-iron vine grilles and chalk rack labels" />
+            <div>
+              <h2>Cellar Pairing Spotlight</h2>
+              <div class="pairing-btns" role="group" aria-label="Select wine pairing flight">
+                <button type="button" class="pairing-btn" data-pair="mineral" aria-pressed="true">Nordic &amp; Loire Flight</button>
+                <button type="button" class="pairing-btn" data-pair="botanical" aria-pressed="false">Zero-Proof Shrubs</button>
+              </div>
+              <p id="pairingReadout"><strong>Nordic &amp; Loire Flight (£68 Sample):</strong> Five biodynamic pours including skin-contact Chenin Blanc, chalk-aged Riesling, and Jura Trousseau.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="wrap">
+          <form class="reserve-strip" id="chefsQuickForm">
+            <h2>Chef's Table Quick Reservation (Sample)</h2>
+            <div class="form-row">
+              <div class="field">
+                <label for="quickGuest">Guest Name</label>
+                <input id="quickGuest" name="guest" type="text" required pattern=".*\S.*" title="Please enter at least one non-space character." placeholder="e.g. Astrid Lindholm" />
+              </div>
+              <div class="field">
+                <label for="quickEmail">Email Address</label>
+                <input id="quickEmail" name="email" type="email" required placeholder="guest@example.com" />
+              </div>
+              <div class="field">
+                <label for="quickDate">Preferred Date</label>
+                <input id="quickDate" name="date" type="date" required />
+              </div>
+              <div class="field">
+                <label for="quickCovers">Party Size</label>
+                <select id="quickCovers" name="covers" required>
+                  <option value="2">2 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6 Guests (Chef's Counter)</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:1rem;">
+              <button type="submit" class="btn-sienna">Request Chef's Table</button>
+            </div>
+            <p class="form-status" id="quickStatus" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-cols">
+          <div>
+            <h3>Krog Solvik (Sample)</h3>
+            <p>ENTIU-GASTRO-002 Reference Demo. Sample Phone: +44 20 7946 0288.</p>
+          </div>
+          <div>
+            <h3>Navigation</h3>
+            <ul>
+              <li><a href="index.html">Seasonal Overview</a></li>
+              <li><a href="foraging.html">Larder &amp; Growers</a></li>
+              <li><a href="tasting.html">Tasting Menu</a></li>
+              <li><a href="cellar.html">Natural Cellar</a></li>
+              <li><a href="chefs-table.html">Chef's Table</a></li>
+              <li><a href="reserve.html">Reserve</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Service Hours (Sample)</h3>
+            <p>Wed–Sat 17:30–23:00 · Sat Lunch 12:30–15:00.</p>
+          </div>
+        </div>
+        <div class="footer-note">&copy; Krog Solvik (Sample) · ENTIU GLOBAL 4.0 Reference Template (`ENTIU-GASTRO-002`).</div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('rail-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var exp = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!exp));
+          nav.classList.toggle('is-open', !exp);
+        });
+      }
+      var cTabs = document.querySelectorAll('.course-tab');
+      var cards = document.querySelectorAll('.dish-card');
+      cTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var f = tab.getAttribute('data-course');
+          cTabs.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          tab.setAttribute('aria-pressed', 'true');
+          cards.forEach(function (c) {
+            c.classList.toggle('is-hidden', f !== 'all' && c.getAttribute('data-course') !== f);
+          });
+        });
+      });
+      var pBtns = document.querySelectorAll('.pairing-btn');
+      var pOut = document.getElementById('pairingReadout');
+      var pText = {
+        mineral: '<strong>Nordic &amp; Loire Flight (£68 Sample):</strong> Five biodynamic pours including skin-contact Chenin Blanc, chalk-aged Riesling, and Jura Trousseau.',
+        botanical: '<strong>Zero-Proof Shrubs (£42 Sample):</strong> House-fermented sea buckthorn kombucha, smoked birch tea, and roasted barley infusion.'
+      };
+      pBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          if (pOut) pOut.innerHTML = pText[btn.getAttribute('data-pair')] || pText.mineral;
+        });
+      });
+      var form = document.getElementById('chefsQuickForm');
+      var st = document.getElementById('quickStatus');
+      if (form && st) {
+        var reqFields = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        function checkWhitespace() {
+          reqFields.forEach(function (el) {
+            if (el.value.length > 0 && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-blank value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        }
+        reqFields.forEach(function (el) { el.addEventListener('input', checkWhitespace); });
+        form.addEventListener('submit', function (e) {
+          checkWhitespace();
+          if (!form.checkValidity()) { e.preventDefault(); st.textContent = ''; form.reportValidity(); return; }
+          e.preventDefault();
+          st.textContent = '✓ Chef\'s Table request validated (Sample demo — connect reservation backend on deployment).';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

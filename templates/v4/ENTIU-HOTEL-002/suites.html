@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chalets &amp; Suites Catalog — Haus Bergblick Lodge (Sample)</title>
+  <meta name="description" content="Compare ski-in suites, private sauna chalets, and family timber residences at Haus Bergblick Lodge (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background:#F9FAF8; color:#14221D; font-family:'Lato',sans-serif; }
+    h1, h2, .f-serif { font-family:'Playfair Display',serif; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#14221D] text-[#F9FAF8] border-b border-[#2D453B]">
+    <div class="bg-[#E8D8B9] text-[#14221D] text-[11px] font-bold py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-HOTEL-002) — Haus Bergblick Lodge (Sample). Illustrative alpine chalet &amp; thermal spa.
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between md:justify-center gap-4">
+        <a href="index.html" class="f-serif text-xl sm:text-2xl tracking-wide text-[#E8D8B9]">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#E8D8B9] text-xs mr-2 font-sans font-bold">HB</span>
+          Haus Bergblick Lodge <span class="text-xs font-sans font-normal text-[#B9C8C1]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden px-3 py-1.5 rounded border border-[#E8D8B9] text-xs font-bold text-[#E8D8B9]">Menu</button>
+      </div>
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest">
+        <a href="index.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Sanctuary</a>
+        <a href="suites.html" aria-current="page" class="px-3.5 py-1.5 rounded bg-[#E8D8B9] text-[#14221D]">Suites</a>
+        <a href="suite-detail.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Ridge Loft</a>
+        <a href="thermal-spa.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Thermal Spa</a>
+        <a href="packages.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Packages</a>
+        <a href="reservations.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Reservations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="bg-[#14221D] text-[#F9FAF8] py-12 border-b border-[#2D453B]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#E8D8B9]">Chalets &amp; Suites</span>
+        <h1 class="text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] text-[#F9FAF8]">Timber sanctuaries built for mountain stillness</h1>
+        <p class="text-base text-[#B9C8C1] max-w-2xl">Filter our alpine accommodation by direct piste access, private cedar sauna, or multi-bedroom family layouts.</p>
+        <div class="flex flex-wrap gap-2 pt-2" role="group" aria-label="Suite feature filter">
+          <button type="button" data-tag="all" aria-pressed="true" class="st-btn px-4 py-2 rounded text-xs font-bold bg-[#E8D8B9] text-[#14221D]">All Suites (4)</button>
+          <button type="button" data-tag="ski" aria-pressed="false" class="st-btn px-4 py-2 rounded text-xs font-bold bg-[#1C3029] text-[#F9FAF8] border border-[#2D453B]">Ski-In</button>
+          <button type="button" data-tag="sauna" aria-pressed="false" class="st-btn px-4 py-2 rounded text-xs font-bold bg-[#1C3029] text-[#F9FAF8] border border-[#2D453B]">Private Sauna</button>
+          <button type="button" data-tag="family" aria-pressed="false" class="st-btn px-4 py-2 rounded text-xs font-bold bg-[#1C3029] text-[#F9FAF8] border border-[#2D453B]">Family Chalet</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#DCE2DC]">
+      <h2 class="text-3xl text-[#14221D] mb-6">Lodge accommodation collection</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article data-tag="family" class="st-card bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl overflow-hidden flex flex-col">
+          <img src="assets/img_01.jpg" alt="Weathered timber facade and stone terrace of Haus Bergblick Lodge in the alpine valley" class="w-full aspect-[4/3] object-cover" />
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold uppercase text-[#43574F]">Family Chalet · 140 m² · 4 Guests</span>
+            <h3 class="text-xl font-bold text-[#14221D]">Main Lodge Terrace Chalet</h3>
+            <p class="text-sm text-[#43574F]">Two-bedroom stone-terrace residence featuring a wood-burning stove and private alpine pantry.</p>
+          </div>
+        </article>
+        <article data-tag="ski" class="st-card bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl overflow-hidden flex flex-col">
+          <img src="assets/img_03.jpg" alt="Ski-in ski-out timber chalets beside the mountain gondola lift on fresh winter snow" class="w-full aspect-[4/3] object-cover" />
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold uppercase text-[#43574F]">Ski-In · 58 m² · 2 Guests</span>
+            <h3 class="text-xl font-bold text-[#14221D]">Gondola Ski-In Suite</h3>
+            <p class="text-sm text-[#43574F]">Steps from the morning chairlift with heated ski lockers and sunlit timber balcony.</p>
+          </div>
+        </article>
+        <article data-tag="family" class="st-card bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl overflow-hidden flex flex-col">
+          <img src="assets/img_04.jpg" alt="Two-story carved timber alpine residence nestled in sun-warmed evergreen woods" class="w-full aspect-[4/3] object-cover" />
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold uppercase text-[#43574F]">Family Chalet · 86 m² · 4 Guests</span>
+            <h3 class="text-xl font-bold text-[#14221D]">Carved Timber Forest Residence</h3>
+            <p class="text-sm text-[#43574F]">Two-story carved larch home nestled in quiet pines with deep soaking tub.</p>
+          </div>
+        </article>
+        <article data-tag="sauna" class="st-card bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl overflow-hidden flex flex-col">
+          <img src="assets/img_05.jpg" alt="Secluded stone-and-timber ridge chalet surrounded by deep winter snowdrifts and pine trees" class="w-full aspect-[4/3] object-cover" />
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold uppercase text-[#43574F]">Private Sauna · 124 m² · 2–4 Guests</span>
+            <h3 class="text-xl font-bold text-[#14221D]">Bergblick Ridge Loft</h3>
+            <p class="text-sm text-[#43574F]">Private cedar sauna cabin, panoramic fireplace, and direct snowshoe ridge trail access.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <h2 class="text-3xl text-[#14221D] mb-6">Suite rate &amp; amenity comparison</h2>
+      <div class="overflow-x-auto bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[540px]">
+          <thead class="bg-[#14221D] text-[#E8D8B9]">
+            <tr>
+              <th class="py-3.5 px-4">Suite Category</th>
+              <th class="py-3.5 px-4">Area</th>
+              <th class="py-3.5 px-4">Signature Feature</th>
+              <th class="py-3.5 px-4">Nightly Guide</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#DCE2DC] text-[#43574F]">
+            <tr><td class="py-3 px-4 font-bold text-[#14221D]">Gondola Ski-In Suite</td><td class="py-3 px-4">58 m²</td><td class="py-3 px-4">Direct piste locker room</td><td class="py-3 px-4">€420</td></tr>
+            <tr><td class="py-3 px-4 font-bold text-[#14221D]">Forest Residence</td><td class="py-3 px-4">86 m²</td><td class="py-3 px-4">Carved balcony &amp; hearth</td><td class="py-3 px-4">€580</td></tr>
+            <tr><td class="py-3 px-4 font-bold text-[#14221D]">Main Lodge Terrace Chalet</td><td class="py-3 px-4">140 m²</td><td class="py-3 px-4">2 bedrooms + stone terrace</td><td class="py-3 px-4">€740</td></tr>
+            <tr><td class="py-3 px-4 font-bold text-[#14221D]">Bergblick Ridge Loft</td><td class="py-3 px-4">124 m²</td><td class="py-3 px-4">Private cedar sauna</td><td class="py-3 px-4">€890</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#14221D] text-[#F9FAF8] py-8 border-t border-[#2D453B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between gap-4 text-xs text-[#B9C8C1]">
+      <span>Haus Bergblick Lodge (Sample) · Template ENTIU-HOTEL-002</span>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html" class="hover:text-[#E8D8B9]">Sanctuary</a>
+        <a href="suite-detail.html" class="hover:text-[#E8D8B9]">Ridge Loft</a>
+        <a href="thermal-spa.html" class="hover:text-[#E8D8B9]">Thermal Spa</a>
+        <a href="packages.html" class="hover:text-[#E8D8B9]">Packages</a>
+        <a href="reservations.html" class="hover:text-[#E8D8B9]">Reservations</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const btn = document.getElementById('navToggle'), nav = document.getElementById('mainNav');
+      if (btn && nav) btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      const btns = document.querySelectorAll('.st-btn');
+      const cards = document.querySelectorAll('.st-card');
+      btns.forEach(b => b.addEventListener('click', () => {
+        const t = b.getAttribute('data-tag');
+        btns.forEach(x => {
+          const on = x === b;
+          x.setAttribute('aria-pressed', String(on));
+          x.className = on
+            ? 'st-btn px-4 py-2 rounded text-xs font-bold bg-[#E8D8B9] text-[#14221D]'
+            : 'st-btn px-4 py-2 rounded text-xs font-bold bg-[#1C3029] text-[#F9FAF8] border border-[#2D453B]';
+        });
+        cards.forEach(c => {
+          c.style.display = (t === 'all' || c.getAttribute('data-tag') === t) ? 'flex' : 'none';
+        });
+      }));
+    })();
+  </script>
+</body>
+</html>

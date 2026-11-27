@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Material Specification Index — Larch &amp; Beam Architecture (Sample)</title>
+  <meta name="description" content="Timber species, density, durability classes, and natural joinery details specified by Larch & Beam Architecture (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --bg-birch:#F8F5F0; --ink-forest:#1F2924; --accent-cedar:#8C5A3C; --muted-sage:#4A554E; --border-warm:#D9D0C3; }
+    body { background-color: var(--bg-birch); color: var(--ink-forest); font-family: 'Inter', sans-serif; }
+    h1, h2, .f-disp { font-family: 'DM Serif Display', serif; }
+    .sticky-shell { background-color: rgba(248, 245, 240, 0.96); backdrop-filter: blur(10px); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#D9D0C3]">
+    <div class="bg-[#1F2924] text-[#F8F5F0] text-[11px] font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-BUILD-002) — Larch &amp; Beam Architecture (Sample). Illustrative passive-timber practice.
+    </div>
+    <div class="sticky-shell">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#1F2924]">
+          Larch &amp; Beam <span class="text-[#8C5A3C] text-sm font-sans font-semibold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#1F2924] text-xs font-semibold text-[#1F2924] bg-[#FFFFFF]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#1F2924] hover:bg-[#EFECE6]">Studio</a>
+          <a href="passive-systems.html" class="px-3 py-1.5 rounded text-[#1F2924] hover:bg-[#EFECE6]">Systems</a>
+          <a href="residences.html" class="px-3 py-1.5 rounded text-[#1F2924] hover:bg-[#EFECE6]">Residences</a>
+          <a href="materials.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#8C5A3C] text-white">Materials</a>
+          <a href="process.html" class="px-3 py-1.5 rounded text-[#1F2924] hover:bg-[#EFECE6]">Process</a>
+          <a href="commission.html" class="px-3 py-1.5 rounded text-[#1F2924] hover:bg-[#EFECE6]">Commission</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#D9D0C3] grid gap-8 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7 space-y-4 min-w-0">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#8C5A3C]">Material Library</span>
+        <h1 class="text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] text-[#1F2924]">Tactile timber species chosen for structural permanence</h1>
+        <p class="text-base text-[#4A554E] leading-relaxed">
+          From resin-rich heartwood larch facades to pale cantilevered ash treads, every surface in our studio index is selected for zero-VOC indoor air quality and graceful weathering.
+        </p>
+      </div>
+      <div class="lg:col-span-5 min-w-0">
+        <img src="assets/img_07.jpg" alt="Cross-section timber species specimens of ash, oak, and spruce mounted for architectural material comparison" class="w-full max-w-[260px] mx-auto aspect-square object-cover rounded-xl border border-[#D9D0C3]" />
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#D9D0C3] grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 space-y-5 min-w-0">
+        <h2 class="text-3xl text-[#1F2924]">Interactive timber species inspector</h2>
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Timber species selector">
+          <button type="button" data-species="larch" aria-pressed="true" class="sp-btn px-4 py-2 rounded text-xs font-semibold bg-[#8C5A3C] text-white">European Larch</button>
+          <button type="button" data-species="oak" aria-pressed="false" class="sp-btn px-4 py-2 rounded text-xs font-semibold bg-[#FFFFFF] border border-[#D9D0C3] text-[#1F2924]">White Oak</button>
+          <button type="button" data-species="spruce" aria-pressed="false" class="sp-btn px-4 py-2 rounded text-xs font-semibold bg-[#FFFFFF] border border-[#D9D0C3] text-[#1F2924]">Alpine Spruce CLT</button>
+          <button type="button" data-species="fibre" aria-pressed="false" class="sp-btn px-4 py-2 rounded text-xs font-semibold bg-[#FFFFFF] border border-[#D9D0C3] text-[#1F2924]">Wood-Fibre Core</button>
+        </div>
+        <div id="speciesPanel" aria-live="polite" class="bg-[#FFFFFF] border border-[#D9D0C3] rounded-xl p-6 space-y-3">
+          <h3 class="text-xl font-semibold text-[#1F2924]">European Larch (Larix decidua)</h3>
+          <p class="text-sm text-[#4A554E] leading-relaxed">Dense heartwood rich in natural oleoresins. Specified untreated for ventilated rain-screen battens, window frames, and exposed veranda decking.</p>
+          <p class="text-xs font-semibold text-[#8C5A3C]">Density: 590–640 kg/m³ · Durability: EN 350 Class 3 · Origin: PEFC Upland Forestry</p>
+        </div>
+      </div>
+      <aside class="lg:col-span-5 bg-[#FFFFFF] border border-[#D9D0C3] rounded-xl p-5 space-y-4 min-w-0">
+        <img src="assets/img_04.jpg" alt="Cantilevered pale timber staircase with brushed stainless-steel suspension rods" class="w-full max-w-xs mx-auto aspect-[3/4] object-cover rounded-lg" />
+        <span class="block text-xs font-bold uppercase tracking-wider text-[#8C5A3C]">Joinery Spotlight</span>
+        <p class="text-sm text-[#4A554E]">Cantilevered pale ash and oak treads suspended on brushed stainless rods let daylight travel vertically through double-height stairwells.</p>
+      </aside>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <h2 class="text-3xl text-[#1F2924] mb-6">Studio material grade &amp; carbon ledger</h2>
+      <div class="overflow-x-auto bg-[#FFFFFF] border border-[#D9D0C3] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[540px]">
+          <thead class="bg-[#EFECE6] text-[#1F2924]">
+            <tr>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D9D0C3]">Material</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D9D0C3]">Primary Application</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D9D0C3]">VOC Rating</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D9D0C3]">Stored Carbon</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#EFECE6] text-[#4A554E]">
+            <tr><td class="py-3 px-4 font-semibold text-[#1F2924]">European Larch</td><td class="py-3 px-4">Rain-screen cladding &amp; glazing</td><td class="py-3 px-4">Zero (Untreated)</td><td class="py-3 px-4">-780 kg CO₂e / m³</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#1F2924]">Spruce CLT C24</td><td class="py-3 px-4">Structural walls &amp; floor slabs</td><td class="py-3 px-4">Formaldehyde-free PUR</td><td class="py-3 px-4">-725 kg CO₂e / m³</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#1F2924]">White Oak</td><td class="py-3 px-4">Stair treads, sills &amp; cabinetry</td><td class="py-3 px-4">Hardwax plant oil</td><td class="py-3 px-4">-890 kg CO₂e / m³</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#1F2924]">Wood-Fibre Board</td><td class="py-3 px-4">External continuous thermal wrap</td><td class="py-3 px-4">Natureplus certified</td><td class="py-3 px-4">-260 kg CO₂e / m³</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#1F2924] text-[#F8F5F0] py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between gap-4 text-xs text-[#D9D0C3]">
+      <span>Larch &amp; Beam Architecture (Sample) · Template ENTIU-BUILD-002</span>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html" class="hover:underline">Studio</a>
+        <a href="passive-systems.html" class="hover:underline">Systems</a>
+        <a href="residences.html" class="hover:underline">Residences</a>
+        <a href="process.html" class="hover:underline">Process</a>
+        <a href="commission.html" class="hover:underline">Commission</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const btn = document.getElementById('navToggle'), nav = document.getElementById('mainNav');
+      if (btn && nav) btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      const data = {
+        larch: { t: 'European Larch (Larix decidua)', d: 'Dense heartwood rich in natural oleoresins. Specified untreated for ventilated rain-screen battens, window frames, and exposed veranda decking.', m: 'Density: 590–640 kg/m³ · Durability: EN 350 Class 3 · Origin: PEFC Upland Forestry' },
+        oak: { t: 'European White Oak (Quercus robur)', d: 'Quarter-sawn hardwood for stair treads, deep window reveals, and bespoke interior joinery finished in zero-VOC plant wax.', m: 'Density: 690–740 kg/m³ · Durability: EN 350 Class 2 · Finish: Cold-Pressed Linseed Oil' },
+        spruce: { t: 'Alpine Spruce CLT (5-Ply C24)', d: 'Kiln-dried cross-laminated structural panels bonded with formaldehyde-free polyurethane adhesive and left exposed indoors.', m: 'Density: 470 kg/m³ · Moisture: 12% ± 2% · Tolerance: ±1.0 mm CNC' },
+        fibre: { t: 'Rigid Wood-Fibre Insulation', d: 'Tongue-and-groove timber offcut board offering vapour permeability, summer heat buffering, and continuous thermal bridging control.', m: 'Density: 160 kg/m³ · Conductivity: 0.036 W/m·K · Fire: Euroclass E' }
+      };
+      const spBtns = document.querySelectorAll('.sp-btn');
+      const panel = document.getElementById('speciesPanel');
+      spBtns.forEach(b => b.addEventListener('click', () => {
+        const key = b.getAttribute('data-species');
+        const item = data[key] || data.larch;
+        spBtns.forEach(x => {
+          const active = x === b;
+          x.setAttribute('aria-pressed', String(active));
+          x.className = active
+            ? 'sp-btn px-4 py-2 rounded text-xs font-semibold bg-[#8C5A3C] text-white'
+            : 'sp-btn px-4 py-2 rounded text-xs font-semibold bg-[#FFFFFF] border border-[#D9D0C3] text-[#1F2924]';
+        });
+        panel.innerHTML = '<h3 class="text-xl font-semibold text-[#1F2924]">' + item.t + '</h3><p class="text-sm text-[#4A554E] leading-relaxed">' + item.d + '</p><p class="text-xs font-semibold text-[#8C5A3C]">' + item.m + '</p>';
+      }));
+    })();
+  </script>
+</body>
+</html>

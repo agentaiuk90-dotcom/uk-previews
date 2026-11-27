@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserve a Calm Visit — Verdant Botanical Spa (Sample)</title>
+  <meta name="description" content="Select a quiet sanctuary time slot and submit a validated booking inquiry at Verdant Botanical Spa (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #EDF2ED; color: #1C2B23; font-family: 'Nunito Sans', sans-serif; }
+    .f-head { font-family: 'Lora', serif; }
+    .slot-btn[aria-pressed="true"] { background: #3B5E4C; color: #FFFFFF; border-color: #3B5E4C; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#3B5E4C;color:#FFFFFF;" class="px-4 py-2 text-center text-xs font-semibold tracking-wide">
+    ENTIU 4.0 Reference Demo (ENTIU-BEAUTY-002) — Illustrative Botanical Holistic Spa brand. Replace with your business details.
+  </div>
+  <header class="border-b sticky top-0 z-40" style="background:#EDF2ED;border-color:#C7D6CA;">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
+      <a href="index.html" class="f-head text-xl sm:text-2xl font-semibold tracking-tight" style="color:#1C2B23;">
+        Verdant <span class="italic font-normal" style="color:#7A4326;">Botanical Spa</span>
+      </a>
+      <button type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" class="md:hidden rounded-lg border px-3 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#3B5E4C;color:#1C2B23;background:#FFFFFF;">
+        Menu
+      </button>
+      <nav aria-label="Primary" class="hidden md:flex flex-wrap items-center gap-6 text-sm font-semibold">
+        <a href="index.html" class="hover:underline underline-offset-8" style="color:#2E4739;">Sanctuary Home</a>
+        <a href="sanctuary.html" class="hover:underline underline-offset-8" style="color:#2E4739;">Glasshouse</a>
+        <a href="rituals.html" class="hover:underline underline-offset-8" style="color:#2E4739;">Rituals</a>
+        <a href="apothecary.html" class="hover:underline underline-offset-8" style="color:#2E4739;">Apothecary</a>
+        <a href="durations.html" class="hover:underline underline-offset-8" style="color:#2E4739;">Durations</a>
+        <a href="reserve.html" aria-current="page" class="rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider underline" style="background:#3B5E4C;color:#FFFFFF;">Reserve</a>
+      </nav>
+    </div>
+    <div id="mobileDrawer" class="hidden md:hidden border-t px-5 py-4 space-y-2 text-sm font-semibold" style="background:#F7FAF7;border-color:#C7D6CA;">
+      <a href="index.html" class="block py-1.5" style="color:#2E4739;">Sanctuary Home</a>
+      <a href="sanctuary.html" class="block py-1.5" style="color:#2E4739;">Glasshouse</a>
+      <a href="rituals.html" class="block py-1.5" style="color:#2E4739;">Rituals</a>
+      <a href="apothecary.html" class="block py-1.5" style="color:#2E4739;">Apothecary</a>
+      <a href="durations.html" class="block py-1.5" style="color:#2E4739;">Durations</a>
+      <a href="reserve.html" aria-current="page" class="block py-2 text-center rounded-full text-xs font-bold uppercase tracking-wider underline" style="background:#3B5E4C;color:#FFFFFF;">Reserve Visit</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-7xl px-5 py-12 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 rounded-3xl border p-6 sm:p-10 space-y-6" style="background:#FFFFFF;border-color:#C7D6CA;">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest" style="color:#7A4326;">Appointment Request (Demo)</p>
+          <h1 class="f-head text-3xl sm:text-4xl font-semibold mt-1" style="color:#1C2B23;">Reserve a Calm Sanctuary Visit</h1>
+          <p class="text-sm mt-2" style="color:#2E4739;">Choose a preferred arrival window and complete the inquiry form below. No payment is processed on this demo template.</p>
+        </div>
+
+        <form id="reserveForm" class="space-y-5">
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider mb-2" style="color:#1C2B23;">Preferred Quiet Arrival Window</span>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-slot="09:30" aria-pressed="true" class="slot-btn rounded-full border px-4 py-2 text-xs font-bold" style="border-color:#3B5E4C;background:#3B5E4C;color:#FFFFFF;">09:30 Morning</button>
+              <button type="button" data-slot="11:15" aria-pressed="false" class="slot-btn rounded-full border px-4 py-2 text-xs font-bold" style="border-color:#3B5E4C;background:#F7FAF7;color:#1C2B23;">11:15 Midday</button>
+              <button type="button" data-slot="14:00" aria-pressed="false" class="slot-btn rounded-full border px-4 py-2 text-xs font-bold" style="border-color:#3B5E4C;background:#F7FAF7;color:#1C2B23;">14:00 Afternoon</button>
+              <button type="button" data-slot="16:30" aria-pressed="false" class="slot-btn rounded-full border px-4 py-2 text-xs font-bold" style="border-color:#3B5E4C;background:#F7FAF7;color:#1C2B23;">16:30 Dusk</button>
+            </div>
+            <input type="hidden" id="selectedSlot" name="slot" value="09:30" />
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="guestName" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color:#1C2B23;">Full Name</label>
+              <input id="guestName" name="guestName" type="text" required placeholder="Elena Vance" class="w-full rounded-lg border px-3.5 py-2.5 text-sm" style="border-color:#C7D6CA;background:#F7FAF7;color:#1C2B23;" />
+            </div>
+            <div>
+              <label for="guestEmail" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color:#1C2B23;">Email Address</label>
+              <input id="guestEmail" name="guestEmail" type="email" required placeholder="guest@example.com" class="w-full rounded-lg border px-3.5 py-2.5 text-sm" style="border-color:#C7D6CA;background:#F7FAF7;color:#1C2B23;" />
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="ritualSelect" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color:#1C2B23;">Botanical Ritual</label>
+              <select id="ritualSelect" name="ritualSelect" required class="w-full rounded-lg border px-3.5 py-2.5 text-sm" style="border-color:#C7D6CA;background:#F7FAF7;color:#1C2B23;">
+                <option value="">Choose a ritual...</option>
+                <option value="Botanical Lymphatic Facial (60 min)">Botanical Lymphatic Facial (60 min)</option>
+                <option value="Warm Kaolin Clay Cocoon (75 min)">Warm Kaolin Clay Cocoon (75 min)</option>
+                <option value="Forest Steam Inhalation (45 min)">Forest Steam Inhalation (45 min)</option>
+                <option value="Full Conservatory Immersion (90 min)">Full Conservatory Immersion (90 min)</option>
+              </select>
+            </div>
+            <div>
+              <label for="visitDate" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color:#1C2B23;">Preferred Date</label>
+              <input id="visitDate" name="visitDate" type="date" required class="w-full rounded-lg border px-3.5 py-2.5 text-sm" style="border-color:#C7D6CA;background:#F7FAF7;color:#1C2B23;" />
+            </div>
+          </div>
+
+          <div>
+            <label for="skinNotes" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color:#1C2B23;">Skin Sensitivities &amp; Notes</label>
+            <textarea id="skinNotes" name="skinNotes" rows="3" required placeholder="Share any botanical allergies, scent preferences, or focus areas..." class="w-full rounded-lg border px-3.5 py-2.5 text-sm" style="border-color:#C7D6CA;background:#F7FAF7;color:#1C2B23;"></textarea>
+          </div>
+
+          <button type="submit" class="rounded-full px-7 py-3 text-sm font-bold uppercase tracking-wider" style="background:#3B5E4C;color:#FFFFFF;">
+            Submit Demo Reservation
+          </button>
+
+          <div id="bookingConfirm" class="text-sm font-semibold" style="color:#3B5E4C;" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="lg:col-span-5 space-y-6">
+        <div class="rounded-2xl border overflow-hidden" style="background:#FFFFFF;border-color:#C7D6CA;">
+          <img src="assets/img_05.jpg" alt="Curved architectural glass conservatory entrance nestled among native greenery" class="w-full aspect-[16/9] object-cover" />
+          <div class="p-6 space-y-4">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase" style="background:#C68B6B;color:#1C2B23;">Sanctuary Hours</span>
+            <h2 class="f-head text-2xl font-semibold" style="color:#1C2B23;">Sample Reception &amp; Arrival</h2>
+            <ul class="space-y-2 text-sm" style="color:#2E4739;">
+              <li><strong>Tuesday – Friday:</strong> 09:00 – 19:30</li>
+              <li><strong>Saturday – Sunday:</strong> 09:30 – 18:00</li>
+              <li><strong>Sample Telephone:</strong> +44 20 7946 0202</li>
+              <li><strong>Sample Concierge:</strong> concierge@verdant-demo.example</li>
+            </ul>
+            <p class="text-xs leading-relaxed" style="color:#2E4739;">
+              Please arrive 15 minutes ahead of your chosen time slot for herbal tea and warm cedar-basin foot preparation.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="border-t py-10 text-xs" style="background:#F7FAF7;border-color:#C7D6CA;color:#2E4739;">
+    <div class="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong class="text-sm" style="color:#1C2B23;">Verdant Botanical Spa (Sample Demo)</strong>
+        <p class="mt-1">Template ENTIU-BEAUTY-002 · Warm Botanical Sage, Eucalyptus &amp; Clay · 6 Pages · 8 Local Photos</p>
+      </div>
+      <div class="flex flex-wrap gap-4 font-semibold">
+        <a href="index.html" class="hover:underline">Home</a>
+        <a href="sanctuary.html" class="hover:underline">Glasshouse</a>
+        <a href="rituals.html" class="hover:underline">Rituals</a>
+        <a href="apothecary.html" class="hover:underline">Apothecary</a>
+        <a href="durations.html" class="hover:underline">Durations</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var open = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+      var slotInput = document.getElementById('selectedSlot');
+      var slotBtns = document.querySelectorAll('.slot-btn');
+      slotBtns.forEach(function (sb) {
+        sb.addEventListener('click', function () {
+          var val = sb.getAttribute('data-slot');
+          if (slotInput) slotInput.value = val;
+          slotBtns.forEach(function (other) {
+            var active = other === sb;
+            other.setAttribute('aria-pressed', String(active));
+            other.style.background = active ? '#3B5E4C' : '#F7FAF7';
+            other.style.color = active ? '#FFFFFF' : '#1C2B23';
+          });
+        });
+      });
+      var form = document.getElementById('reserveForm');
+      var confirmEl = document.getElementById('bookingConfirm');
+      if (form && confirmEl) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var name = document.getElementById('guestName').value.trim();
+          var ritual = document.getElementById('ritualSelect').value;
+          var dateVal = document.getElementById('visitDate').value;
+          var slotVal = slotInput ? slotInput.value : '09:30';
+          confirmEl.textContent = 'Demo booking confirmed for ' + name + ' — ' + ritual + ' on ' + dateVal + ' at ' + slotVal + '. Connect a form backend before launch.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

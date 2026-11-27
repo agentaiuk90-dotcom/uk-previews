@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floorplate Specifications &amp; Sq-Ft Converter — Meridian Commercial Realty (Sample)</title>
+  <meta name="description" content="Compare commercial tower floorplate specs, ceiling heights, and power density, and convert sq ft to m² with desk capacity estimates." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #1E242B; color: #F1F5F9; font-family: 'Public Sans', sans-serif; }
+    .f-head { font-family: 'Sora', sans-serif; }
+    .h1-clamp { font-size: clamp(1.85rem, 4.5vw, 3.05rem); line-height: 1.1; }
+    .steel-border { border-color: #64748B; }
+    .surface-deep { background: #13171C; }
+    .calc-panel { border-left: 4px solid #B08D57; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#B08D57;color:#13171C;" class="px-4 py-2 text-center text-xs font-bold tracking-wide">
+    ENTIU 4.0 Reference Demo (ENTIU-ESTATE-003) — Illustrative Prime Commercial Real Estate brand. Replace with your business details.
+  </div>
+  <header class="border-b steel-border sticky top-0 z-40 surface-deep">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
+      <a href="index.html" class="f-head text-lg sm:text-xl font-bold tracking-tight" style="color:#FFFFFF;">MERIDIAN <span style="color:#D4B47C;">CRE</span></a>
+      <button type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" class="md:hidden rounded border steel-border px-3 py-2 text-xs font-bold uppercase tracking-wider" style="color:#F1F5F9;background:#1E242B;">Menu</button>
+      <nav aria-label="Primary" class="hidden md:flex flex-wrap items-center gap-6 text-sm font-semibold">
+        <a href="index.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Overview</a>
+        <a href="towers.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Towers</a>
+        <a href="floorplates.html" aria-current="page" class="underline decoration-2 underline-offset-8 font-bold" style="color:#D4B47C;">Floorplates</a>
+        <a href="advisory.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Advisory</a>
+        <a href="market-report.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Market Data</a>
+        <a href="broker-inquiry.html" class="rounded px-4 py-2 text-xs font-bold uppercase tracking-wider" style="background:#B08D57;color:#13171C;">Broker Desk</a>
+      </nav>
+    </div>
+    <nav id="mobileDrawer" aria-label="Mobile Navigation" class="hidden md:hidden border-t steel-border px-5 py-4 space-y-2 text-sm font-semibold" style="background:#262E37;">
+      <a href="index.html" class="block py-1.5" style="color:#F1F5F9;">Overview</a>
+      <a href="towers.html" class="block py-1.5" style="color:#F1F5F9;">Towers</a>
+      <a href="floorplates.html" aria-current="page" class="block py-1.5 underline font-bold" style="color:#D4B47C;">Floorplates</a>
+      <a href="advisory.html" class="block py-1.5" style="color:#F1F5F9;">Advisory</a>
+      <a href="market-report.html" class="block py-1.5" style="color:#F1F5F9;">Market Data</a>
+      <a href="broker-inquiry.html" class="block py-2 text-center rounded text-xs font-bold uppercase tracking-wider" style="background:#B08D57;color:#13171C;">Broker Desk</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-7xl px-5 py-12 grid gap-8 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-6 space-y-4">
+        <p class="text-xs font-bold uppercase tracking-widest" style="color:#D4B47C;">Engineering &amp; Occupancy</p>
+        <h1 class="f-head h1-clamp font-bold" style="color:#FFFFFF;">Technical Floorplate Specifications &amp; Occupancy Calculator.</h1>
+        <p class="text-base leading-relaxed" style="color:#94A3B8;">
+          Evaluate clear slab-to-ceiling heights, raised floor voids, and workstation capacities across Meridian Commercial Realty (Sample) tower stock.
+        </p>
+      </div>
+      <div class="lg:col-span-6 grid gap-4 sm:grid-cols-2">
+        <img src="assets/img_02.jpg" alt="Symmetrical mirrored silver curtain-wall commercial facade reflecting sky and dark steel mullions" class="w-full h-56 object-cover rounded-xl border steel-border" />
+        <img src="assets/img_08.jpg" alt="Minimalist geometric blue curtain-wall commercial office tower angled against a deep sky" class="w-full h-56 object-cover rounded-xl border steel-border" />
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 py-8 grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 rounded-xl border steel-border surface-deep p-6 calc-panel space-y-4" role="region" aria-label="Space and Lease Estimator">
+        <h2 class="f-head text-2xl font-bold" style="color:#FFFFFF;">Interactive Space &amp; Lease Estimator</h2>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div>
+            <label for="areaSqFt" class="block text-xs font-bold uppercase mb-1" style="color:#94A3B8;">Net Internal (sq ft)</label>
+            <input id="areaSqFt" type="number" min="1000" step="500" value="25000" class="w-full rounded border steel-border px-3 py-2 text-sm" style="background:#262E37;color:#FFFFFF;" />
+          </div>
+          <div>
+            <label for="deskRatio" class="block text-xs font-bold uppercase mb-1" style="color:#94A3B8;">Density (m² / Desk)</label>
+            <select id="deskRatio" class="w-full rounded border steel-border px-3 py-2 text-sm" style="background:#262E37;color:#FFFFFF;">
+              <option value="8">8 m² (Agile High-Density)</option>
+              <option value="10" selected>10 m² (Standard HQ)</option>
+              <option value="14">14 m² (Executive Suite)</option>
+            </select>
+          </div>
+          <div>
+            <label for="ratePerSqFt" class="block text-xs font-bold uppercase mb-1" style="color:#94A3B8;">Headline Rent (£/sq ft)</label>
+            <input id="ratePerSqFt" type="number" min="30" max="200" value="98" class="w-full rounded border steel-border px-3 py-2 text-sm" style="background:#262E37;color:#FFFFFF;" />
+          </div>
+        </div>
+        <div class="rounded-lg p-4 grid gap-3 sm:grid-cols-3" style="background:#262E37;">
+          <div><span class="text-xs uppercase" style="color:#94A3B8;">Metric Area</span><p id="outSqm" class="f-head text-xl font-bold" style="color:#FFFFFF;">2,323 m²</p></div>
+          <div><span class="text-xs uppercase" style="color:#94A3B8;">Est. Workstations</span><p id="outDesks" class="f-head text-xl font-bold" style="color:#D4B47C;">232 desks</p></div>
+          <div><span class="text-xs uppercase" style="color:#94A3B8;">Annual Headline (Sample)</span><p id="outRent" class="f-head text-xl font-bold" style="color:#FFFFFF;">£2,450,000</p></div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5 rounded-xl border steel-border surface-deep p-6 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider" style="color:#D4B47C;">Core-to-Window Depth</span>
+        <h2 class="f-head text-2xl font-bold" style="color:#FFFFFF;">Daylight &amp; MEP Benchmarks</h2>
+        <p class="text-sm leading-relaxed" style="color:#94A3B8;">
+          Typical column-free floorplates maintain 12.5m to 14.0m core-to-facade spans, 3.0m clear floor-to-ceiling heights, and 1:8 sq m fresh-air ventilation for dense trading or engineering floors.
+        </p>
+      </aside>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 py-10">
+      <div class="overflow-x-auto max-w-full rounded-xl border steel-border surface-deep">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b steel-border text-xs uppercase tracking-wider" style="color:#D4B47C;">
+              <th class="p-4 font-bold">Building</th>
+              <th class="p-4 font-bold">Typical Floorplate</th>
+              <th class="p-4 font-bold">Clear Height</th>
+              <th class="p-4 font-bold">Power Density</th>
+              <th class="p-4 font-bold text-right">Certification</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y steel-border">
+            <tr><td class="p-4 font-bold">Meridian One</td><td class="p-4">22,500 sq ft (2,090 m²)</td><td class="p-4">3.15 m</td><td class="p-4">35 W/m² + N+1 Gen</td><td class="p-4 text-right">BREEAM Outstanding</td></tr>
+            <tr><td class="p-4 font-bold">Thames Quay Glass</td><td class="p-4">18,200 sq ft (1,691 m²)</td><td class="p-4">2.95 m</td><td class="p-4">28 W/m²</td><td class="p-4 text-right">LEED Platinum</td></tr>
+            <tr><td class="p-4 font-bold">Silesia Innovation Spire</td><td class="p-4">15,800 sq ft (1,468 m²)</td><td class="p-4">3.40 m</td><td class="p-4">45 W/m² Lab-Ready</td><td class="p-4 text-right">LEED Platinum</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t steel-border py-10 text-xs surface-deep" style="color:#94A3B8;">
+    <div class="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong class="text-sm" style="color:#FFFFFF;">Meridian Commercial Realty (Sample Demo)</strong>
+        <p class="mt-1">Template ENTIU-ESTATE-003 · Graphite, Steel &amp; Bronze Glass Towers · 6 Pages · 8 Local Photos</p>
+      </div>
+      <div class="flex flex-wrap gap-5 font-semibold">
+        <a href="index.html" class="hover:underline" style="color:#F1F5F9;">Overview</a>
+        <a href="towers.html" class="hover:underline" style="color:#F1F5F9;">Towers</a>
+        <a href="advisory.html" class="hover:underline" style="color:#F1F5F9;">Advisory</a>
+        <a href="market-report.html" class="hover:underline" style="color:#F1F5F9;">Market Data</a>
+        <a href="broker-inquiry.html" class="hover:underline" style="color:#F1F5F9;">Broker Desk</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var open = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+      var sqEl = document.getElementById('areaSqFt');
+      var drEl = document.getElementById('deskRatio');
+      var rtEl = document.getElementById('ratePerSqFt');
+      var oSqm = document.getElementById('outSqm');
+      var oDsk = document.getElementById('outDesks');
+      var oRnt = document.getElementById('outRent');
+      function updateSpace() {
+        var sqft = parseFloat(sqEl.value) || 0;
+        var ratio = parseFloat(drEl.value) || 10;
+        var rate = parseFloat(rtEl.value) || 0;
+        var sqm = Math.round(sqft / 10.7639);
+        var desks = Math.floor(sqm / ratio);
+        var annual = Math.round(sqft * rate);
+        oSqm.textContent = sqm.toLocaleString('en-US') + ' m²';
+        oDsk.textContent = desks.toLocaleString('en-US') + ' desks';
+        oRnt.textContent = '£' + annual.toLocaleString('en-US');
+      }
+      [sqEl, drEl, rtEl].forEach(function (el) { if (el) el.addEventListener('input', updateSpace); });
+      updateSpace();
+    })();
+  </script>
+</body>
+</html>

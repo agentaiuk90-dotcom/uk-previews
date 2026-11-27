@@ -7,7 +7,7 @@ Verifies real browser behavior across:
   4. Cart -10% discount math (60 -> 54 GBP) & unique ENT-YYYYMMDD-XXXX order ref
   5. Newsletter -10% form validation & activation
   6. All 6 legal draft pages HTTP 200
-  7. Reference Gallery (all 10 template screenshots loaded, 0 broken images)
+  7. Reference Gallery (30/30 template screenshots loaded + 10-industry filter, 0 broken images)
 Saves verified results to docs/ENTIU_TEST_REPORT.md.
 """
 import os
@@ -72,7 +72,7 @@ def main():
         page.fill("#epPass", "secret123")
         page.locator("#entiuPortalModal button[type='submit']").click()
         page.wait_for_timeout(250)
-        promo_ok = page.evaluate("() => window.EntiuPortal.getDiscountPercent() === 10 && window.EntiuPortal.getPromoCode() === 'WELCOME10'")
+        promo_ok = page.evaluate("() => 10 === window.EntiuPortal.getDiscountPercent() && window.EntiuPortal.getPromoCode() === 'WELCOME10'")
         checks.append(("Client Portal registration activates WELCOME10 (-10%)", promo_ok))
 
         # 4. Cart -10% discount math (60 GBP -> 54 GBP)
@@ -90,13 +90,31 @@ def main():
                 legal_ok = False
         checks.append(("All 6 legal draft pages load HTTP 200", legal_ok))
 
-        # 6. Reference Gallery (10/10 screenshots loaded)
+        # 6. Reference Gallery (30/30 screenshots loaded + 10-industry filter)
         page.goto(f"{base}/reference-gallery.html", wait_until="networkidle")
         gal_stats = page.evaluate("""() => {
             const imgs = Array.from(document.querySelectorAll('img'));
             return { total: imgs.length, ok: imgs.filter(i => i.complete && i.naturalWidth > 0).length };
         }""")
-        checks.append((f"Reference Gallery loads all 10 template previews ({gal_stats['ok']}/{gal_stats['total']})", gal_stats["total"] == 10 and gal_stats["ok"] == 10))
+        checks.append((f"Reference Gallery loads 30/30 template previews ({gal_stats['ok']}/{gal_stats['total']})", gal_stats["total"] == 30 and gal_stats["ok"] == 30))
+
+        industries = ["AUTO", "GASTRO", "BUILD", "HOTEL", "BEAUTY", "ESTATE", "PHOTO", "LAW", "CLINIC", "AGENCY"]
+        filter_ok = True
+        for ind in industries:
+            page.locator(f"button[data-filter='{ind}']").first.click()
+            page.wait_for_timeout(80)
+            vis_tids = page.evaluate("""() => Array.from(document.querySelectorAll('main article, [data-template-id], .gallery-card'))
+                .filter(c => getComputedStyle(c).display !== 'none' && !c.hidden && c.offsetParent !== null)
+                .map(c => c.getAttribute('data-template-id') || '')""")
+            if len(vis_tids) != 3 or any(not t.startswith(f"ENTIU-{ind}-") for t in vis_tids):
+                filter_ok = False
+                break
+        page.locator("button[data-filter='ALL']").first.click()
+        page.wait_for_timeout(80)
+        all_vis = page.evaluate("""() => Array.from(document.querySelectorAll('main article, [data-template-id], .gallery-card'))
+            .filter(c => getComputedStyle(c).display !== 'none' && !c.hidden && c.offsetParent !== null).length""")
+        filter_ok = filter_ok and (all_vis == 30)
+        checks.append(("Reference Gallery 10-industry filter shows 3 matching cards per industry and All restores 30", filter_ok))
 
         checks.append((f"Zero JS page errors across entire E2E suite (got {len(js_errors)})", len(js_errors) == 0))
         browser.close()

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>18-Hour Broths &amp; Tare — Kurohana Ramen Bar (Sample)</title>
+  <meta name="description" content="Explore Sapporo miso, Tokyo shoyu, sea-salt shio, and clear shiitake dashi ramen broths at Kurohana Ramen Bar (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" />
+  <style>
+    :root {
+      --bg: #161412; --surface: #201C18; --surface-ticket: #FAF5EB;
+      --ink: #FAF5EB; --muted: #D1C7B8; --vermilion: #D9381E; --vermilion-text: #F25C43; --vermilion-btn: #B82912;
+      --border: rgba(250, 245, 235, 0.2); --font-display: 'Syne', system-ui, sans-serif; --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--vermilion-text); }
+    :focus-visible { outline: 3px solid var(--vermilion-text); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; background: var(--vermilion-btn); color: #FAF5EB; padding: 0.75rem 1.25rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-strip { background: var(--vermilion-btn); color: #FAF5EB; text-align: center; font-size: 0.8125rem; padding: 0.45rem 1rem; }
+    .site-header { background: var(--bg); border-bottom: 2px solid var(--vermilion); }
+    .header-bar { max-width: 1240px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-poster { text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: clamp(1.05rem, 3.2vw, 1.4rem); }
+    .nav-toggle { background: var(--vermilion-btn); color: #FAF5EB; border: 0; padding: 0.5rem 0.9rem; font-weight: 700; cursor: pointer; }
+    .primary-nav { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem 0.9rem; display: none; flex-direction: column; gap: 0.35rem; }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.45rem 0.7rem; border-left: 3px solid transparent; }
+    .primary-nav a[aria-current="page"] { background: var(--surface); border-left-color: var(--vermilion); color: var(--vermilion-text); font-weight: 700; }
+    @media (min-width: 860px) {
+      .site-header { display: flex; align-items: center; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+      .header-bar { margin: 0; padding: 1rem 0; }
+      .nav-toggle { display: none; }
+      .primary-nav { display: flex; flex-direction: row; margin: 0; padding: 0; gap: 0.5rem 1.25rem; }
+      .primary-nav a { border-left: 0; border-bottom: 2px solid transparent; padding: 0.35rem 0.25rem; }
+      .primary-nav a[aria-current="page"] { background: transparent; border-bottom-color: var(--vermilion); }
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.75rem 0; }
+    h1, h2 { font-family: var(--font-display); font-weight: 800; line-height: 1.08; margin: 0 0 1rem; overflow-wrap: break-word; max-width: 100%; }
+    h1 { font-size: clamp(1.65rem, 5.2vw, 3.25rem); }
+    h2 { font-size: clamp(1.35rem, 3.8vw, 2.25rem); }
+    .portrait-split { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+    @media (min-width: 820px) { .portrait-split { grid-template-columns: 1.2fr 0.8fr; } }
+    .portrait-frame { border: 2px solid var(--vermilion); padding: 0.5rem; background: var(--surface); max-width: 420px; width: 100%; }
+    .portrait-frame img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    .broth-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .broth-grid { grid-template-columns: 1fr 1fr; } }
+    .broth-card { background: var(--surface); border: 1px solid var(--border); padding: 1.25rem; }
+    .broth-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1rem; }
+    .broth-card p { color: var(--muted); margin: 0; }
+    .tare-aside { background: var(--surface); border-left: 5px solid var(--vermilion); padding: 1.5rem; }
+    .tare-aside p { color: var(--muted); }
+    .site-footer { background: var(--surface); border-top: 2px solid var(--vermilion); padding: 2.5rem 1.25rem 2rem; }
+    .footer-cols { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .footer-cols { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .site-footer h3 { color: var(--vermilion-text); }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer li { margin-bottom: 0.35rem; font-size: 0.9rem; }
+    .site-footer a { color: var(--ink); text-decoration: none; }
+    .footer-bottom { max-width: 1240px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.8125rem; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-strip">ENTIU 4.0 Reference Demo (ENTIU-GASTRO-003) — 18-Hour Broths &amp; Tare (Sample).</div>
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand-poster" href="index.html">KUROHANA RAMEN BAR (Sample)</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">MENU</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Counter</a>
+      <a href="broths.html" aria-current="page">Broths</a>
+      <a href="izakaya.html">Izakaya</a>
+      <a href="craft.html">Noodle Craft</a>
+      <a href="seating.html">Seating</a>
+      <a href="tickets.html">Ticket Booth</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <div class="portrait-split">
+        <div>
+          <h1>Eighteen-Hour Stocks &amp; Aged Tare</h1>
+          <p style="color:var(--muted);">Our stock kettles run overnight at 96 &deg;C for clear chintan broths and a rolling 102 &deg;C boil for emulsified paitan bowls. Sea-salt shio tare and cedar-aged shoyu are blended to order in warmed ceramic bowls.</p>
+        </div>
+        <div class="portrait-frame">
+          <img src="assets/img_06.jpg" width="1280" height="1707" alt="Traditional dragon-motif bowl of sea-salt shio ramen with tender pork slices, toasted sesame, menma, and finely chopped green onions" />
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Four House Soup Profiles (Sample)</h2>
+      <div class="broth-grid">
+        <article class="broth-card">
+          <img src="assets/img_04.jpg" width="1280" height="961" alt="Rich amber miso ramen in a matte black bowl topped with thick-sliced chashu pork belly, sweet corn, bean sprouts, menma, and soft-boiled egg" />
+          <h3>Sapporo Red &amp; White Miso ($18 Sample)</h3>
+          <p>Wok-seared two-year fermented soybean paste emulsified with roasted garlic aroma oil and pork chashu.</p>
+        </article>
+        <article class="broth-card">
+          <img src="assets/img_02.jpg" width="1280" height="960" alt="Ceramic bowl of clear soy-tare shoyu ramen with marinated ajitama egg, bamboo menma, and scallions beside crispy tempura and maki rolls" />
+          <h3>Tokyo Shoyu Chintan ($17 Sample)</h3>
+          <p>Clear heritage-chicken and smoked bonito stock finished with barrel-aged raw soy sauce.</p>
+        </article>
+        <article class="broth-card">
+          <img src="assets/img_08.jpg" width="1280" height="960" alt="Close-up of steaming clear dashi ramen topped with marinated egg, dark shiitake mushrooms, silken tofu, and sliced leeks" />
+          <h3>Kombu &amp; Wild Shiitake Dashi ($16 Sample)</h3>
+          <p>Plant-forward Hokkaido Rishiri kelp cold-steeped for 24 hours with dried shiitake and toasted sesame.</p>
+        </article>
+        <article class="broth-card">
+          <img src="assets/img_05.jpg" width="1280" height="960" alt="Dark stoneware bowl of Tokyo ramen on a timber counter topped with crisp nori sheets, jammy egg halves, wakame seaweed, and negi scallions" />
+          <h3>Double Niboshi &amp; Nori ($18 Sample)</h3>
+          <p>Savory sardine-infused broth layered with toasted Ariake seaweed and jammy 6-minute ajitama eggs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <aside class="tare-aside">
+        <h2>Tare Salt &amp; Dashi Aging Specs</h2>
+        <p>Shio tare rests in glazed stoneware crocks for 14 days with dried scallops and sun-cured sea salt before service. Counter inquiries (Sample): +1 555-0188.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h3>Kurohana Ramen Bar (Sample)</h3><p>Sample Counter Line: +1 555-0188</p></div>
+      <div><h3>Navigation</h3><ul><li><a href="index.html">Counter</a></li><li><a href="broths.html">Broths</a></li><li><a href="izakaya.html">Izakaya</a></li><li><a href="craft.html">Noodle Craft</a></li><li><a href="seating.html">Seating</a></li><li><a href="tickets.html">Ticket Booth</a></li></ul></div>
+      <div><h3>Hours (Sample)</h3><p>Tue–Sun 11:30–00:30</p></div>
+    </div>
+    <div class="footer-bottom">&copy; Kurohana Ramen Bar (Sample) · ENTIU-GASTRO-003.</div>
+  </footer>
+  <script>
+    (function () {
+      var t = document.getElementById('navToggle'), n = document.getElementById('primary-nav');
+      if (t && n) t.addEventListener('click', function () {
+        var e = t.getAttribute('aria-expanded') === 'true';
+        t.setAttribute('aria-expanded', String(!e));
+        n.classList.toggle('is-open', !e);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Service Matrix &amp; Pricing — Voltcraft EV &amp; Detailing (Sample)</title>
+  <meta name="description" content="Filter EV detailing, high-voltage battery lab, and fleet service packages with transparent sample pricing at Voltcraft EV &amp; Detailing (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #0E141B; --surface: #151E28; --surface-elevated: #1B2734;
+      --ink: #F8FAFC; --silver: #CBD5E1; --muted: #94A3B8; --cyan: #00D1FF;
+      --border: rgba(203, 213, 225, 0.2);
+      --font-sans: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--cyan); }
+    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; background: var(--cyan); color: #0E141B; padding: 0.75rem 1.25rem; font-weight: 700; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-banner { background: var(--surface); color: var(--silver); border-bottom: 1px solid var(--cyan); padding: 0.45rem 1rem; font-family: var(--font-mono); font-size: 0.75rem; text-align: center; }
+    .demo-banner strong { color: var(--cyan); }
+    .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .header-top { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-mark { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 0.6rem; }
+    .brand-dot { width: 10px; height: 10px; background: var(--cyan); display: inline-block; }
+    .nav-toggle { background: var(--cyan); color: #0E141B; border: 0; padding: 0.45rem 0.9rem; font-family: var(--font-mono); font-weight: 600; cursor: pointer; }
+    .primary-nav { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem 0.9rem; display: none; flex-direction: column; gap: 0.35rem; }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a { color: var(--silver); text-decoration: none; font-weight: 500; padding: 0.45rem 0.65rem; border-radius: 4px; }
+    .primary-nav a[aria-current="page"] { background: var(--surface-elevated); color: var(--cyan); font-weight: 700; }
+    @media (min-width: 900px) {
+      .site-header { display: flex; align-items: center; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+      .header-top { margin: 0; padding: 0.9rem 0; }
+      .nav-toggle { display: none; }
+      .primary-nav { display: flex; flex-direction: row; margin: 0; padding: 0; gap: 0.5rem 1.25rem; }
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.75rem 0; }
+    h1, h2, h3 { margin: 0 0 0.85rem; line-height: 1.15; }
+    h1 { font-size: clamp(1.9rem, 4.5vw, 3.1rem); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .mono-kicker { font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.12em; display: block; margin-bottom: 0.5rem; }
+    .pkg-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0; }
+    .pkg-tab { background: var(--surface); color: var(--silver); border: 1px solid var(--border); padding: 0.5rem 1rem; font-family: var(--font-mono); font-size: 0.8125rem; cursor: pointer; }
+    .pkg-tab[aria-pressed="true"] { background: var(--cyan); color: #0E141B; border-color: var(--cyan); font-weight: 700; }
+    .table-wrap { overflow-x: auto; max-width: 100%; background: var(--surface); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-family: var(--font-mono); font-size: 0.875rem; }
+    th, td { text-align: left; padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-elevated); color: var(--cyan); }
+    tr.is-hidden { display: none; }
+    .bundles-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .bundles-grid { grid-template-columns: 1fr 1fr; } }
+    .bundle-card { background: var(--surface); border: 1px solid var(--border); padding: 1.25rem; }
+    .bundle-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 1rem; }
+    .bundle-card p { color: var(--silver); margin: 0; }
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 2.5rem 1.25rem 2rem; }
+    .footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1fr; } }
+    .site-footer h3 { font-size: 1rem; color: var(--cyan); font-family: var(--font-mono); }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer li { margin-bottom: 0.35rem; font-size: 0.875rem; }
+    .site-footer a { color: var(--silver); text-decoration: none; }
+    .footer-meta { max-width: 1240px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-banner"><strong>ENTIU-AUTO-003 REFERENCE DEMO</strong> — Sample Package Pricing Matrix.</div>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand-mark" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>Voltcraft EV &amp; Detailing (Sample)</span></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">MENU</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Telemetry</a>
+      <a href="lab.html">HV Lab</a>
+      <a href="ceramic.html">Ceramic &amp; PPF</a>
+      <a href="charging.html">Charging</a>
+      <a href="packages.html" aria-current="page">Packages</a>
+      <a href="book-slot.html">Book Bay</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <span class="mono-kicker">Transparent Rate Card (Sample)</span>
+      <h1>Service Matrix &amp; Bay Pricing</h1>
+      <div class="pkg-tabs" role="group" aria-label="Filter service packages">
+        <button type="button" class="pkg-tab" data-cat="all" aria-pressed="true">ALL</button>
+        <button type="button" class="pkg-tab" data-cat="detailing" aria-pressed="false">DETAILING</button>
+        <button type="button" class="pkg-tab" data-cat="hv" aria-pressed="false">HV LAB</button>
+        <button type="button" class="pkg-tab" data-cat="fleet" aria-pressed="false">FLEET</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Package</th><th>Category</th><th>Sample Rate</th><th>Bay Time</th></tr>
+          </thead>
+          <tbody>
+            <tr data-cat="hv"><td>HV Cell SoH &amp; Thermal Printout</td><td>HV LAB</td><td>$240 (Sample)</td><td>3.5 hrs</td></tr>
+            <tr data-cat="detailing"><td>Single-Stage Polish + 5-Yr SiO2</td><td>DETAILING</td><td>$1,290 (Sample)</td><td>12 hrs</td></tr>
+            <tr data-cat="detailing"><td>Full Front Satin / Gloss PPF</td><td>DETAILING</td><td>$2,450 (Sample)</td><td>18 hrs</td></tr>
+            <tr data-cat="fleet"><td>5-Vehicle Fleet EVSE &amp; SoH Audit</td><td>FLEET</td><td>$980 (Sample)</td><td>1 day</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Featured Bay Bundles</h2>
+      <div class="bundles-grid">
+        <article class="bundle-card">
+          <img src="assets/img_02.jpg" width="1280" height="703" alt="Black electric compact hatchback connected to a dual-pedestal public Level 2 charging bay in bright daylight" />
+          <h3>Commuter EV Baseline Bundle</h3>
+          <p>Combines HV battery SoH reporting with glass rain-repellent coating and charge-port sealing.</p>
+        </article>
+        <article class="bundle-card">
+          <img src="assets/img_08.jpg" width="1280" height="953" alt="High-output yellow-and-cyan indoor Virta EV fast-charging pillar framed by steel safety bollards in an underground garage" />
+          <h3>Commercial Fleet Care Plan</h3>
+          <p>Quarterly telemetry logs plus rapid-turnover exterior ceramic top-ups for urban EV fleets.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><h3>Voltcraft EV &amp; Detailing (Sample)</h3><p>Sample Phone: +1 555-0142</p></div>
+      <div><h3>Navigation</h3><ul><li><a href="index.html">Telemetry</a></li><li><a href="lab.html">HV Lab</a></li><li><a href="ceramic.html">Ceramic &amp; PPF</a></li></ul></div>
+      <div><h3>Systems</h3><ul><li><a href="charging.html">Charging</a></li><li><a href="packages.html">Packages</a></li><li><a href="book-slot.html">Book Bay</a></li></ul></div>
+      <div><h3>Compliance</h3><p>ENTIU-AUTO-003 Demo</p></div>
+    </div>
+    <div class="footer-meta">&copy; Voltcraft EV &amp; Detailing (Sample) · ENTIU-AUTO-003.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var t = document.getElementById('navToggle'), n = document.getElementById('primary-nav');
+      if (t && n) t.addEventListener('click', function () {
+        var e = t.getAttribute('aria-expanded') === 'true';
+        t.setAttribute('aria-expanded', String(!e));
+        n.classList.toggle('is-open', !e);
+      });
+      var tabs = document.querySelectorAll('.pkg-tab');
+      var rows = document.querySelectorAll('tbody tr[data-cat]');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var c = tab.getAttribute('data-cat');
+          tabs.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          tab.setAttribute('aria-pressed', 'true');
+          rows.forEach(function (r) {
+            r.classList.toggle('is-hidden', c !== 'all' && r.getAttribute('data-cat') !== c);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

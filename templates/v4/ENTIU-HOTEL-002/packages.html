@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seasonal Retreats &amp; Alpine Dining — Haus Bergblick Lodge (Sample)</title>
+  <meta name="description" content="Winter ski packages, summer mountain traverses, and half-board alpine dining at Haus Bergblick Lodge (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background:#F9FAF8; color:#14221D; font-family:'Lato',sans-serif; }
+    h1, h2, .f-serif { font-family:'Playfair Display',serif; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#14221D] text-[#F9FAF8] border-b border-[#2D453B]">
+    <div class="bg-[#E8D8B9] text-[#14221D] text-[11px] font-bold py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-HOTEL-002) — Haus Bergblick Lodge (Sample). Illustrative alpine chalet &amp; thermal spa.
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between md:justify-center gap-4">
+        <a href="index.html" class="f-serif text-xl sm:text-2xl tracking-wide text-[#E8D8B9]">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#E8D8B9] text-xs mr-2 font-sans font-bold">HB</span>
+          Haus Bergblick Lodge <span class="text-xs font-sans font-normal text-[#B9C8C1]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden px-3 py-1.5 rounded border border-[#E8D8B9] text-xs font-bold text-[#E8D8B9]">Menu</button>
+      </div>
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest">
+        <a href="index.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Sanctuary</a>
+        <a href="suites.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Suites</a>
+        <a href="suite-detail.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Ridge Loft</a>
+        <a href="thermal-spa.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Thermal Spa</a>
+        <a href="packages.html" aria-current="page" class="px-3.5 py-1.5 rounded bg-[#E8D8B9] text-[#14221D]">Packages</a>
+        <a href="reservations.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Reservations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="bg-[#14221D] text-[#F9FAF8] py-12 border-b border-[#2D453B]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#E8D8B9]">Curated Alpine Retreats</span>
+        <h1 class="text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] text-[#F9FAF8]">Two seasons of high-mountain stays</h1>
+        <p class="text-base text-[#B9C8C1] max-w-2xl">Switch between Winter Ski &amp; Thermal escapes and Summer Alpine Ridge retreats.</p>
+        <div class="flex flex-wrap gap-2 pt-2" role="group" aria-label="Season selector">
+          <button type="button" data-season="all" aria-pressed="true" class="sn-btn px-4 py-2 rounded text-xs font-bold bg-[#E8D8B9] text-[#14221D]">All Seasons (4)</button>
+          <button type="button" data-season="winter" aria-pressed="false" class="sn-btn px-4 py-2 rounded text-xs font-bold bg-[#1C3029] text-[#F9FAF8] border border-[#2D453B]">Winter Ski</button>
+          <button type="button" data-season="summer" aria-pressed="false" class="sn-btn px-4 py-2 rounded text-xs font-bold bg-[#1C3029] text-[#F9FAF8] border border-[#2D453B]">Summer Alpine</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#DCE2DC]">
+      <h2 class="text-3xl text-[#14221D] mb-6">Seasonal retreat packages</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article data-season="winter" class="pk-card bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl overflow-hidden flex flex-col">
+          <img src="assets/img_03.jpg" alt="Ski-in ski-out timber chalets beside the mountain gondola lift on fresh winter snow" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold uppercase text-[#43574F]">Winter Ski · 4 Nights · €1,940</span>
+            <h3 class="text-xl font-bold text-[#14221D]">First-Track Ski &amp; Thermal Circuit</h3>
+            <p class="text-sm text-[#43574F]">Includes 3-day gondola ski pass, heated boot storage, and nightly arnica sauna recovery.</p>
+          </div>
+        </article>
+        <article data-season="summer" class="pk-card bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl overflow-hidden flex flex-col">
+          <img src="assets/img_06.jpg" alt="High-altitude snow-covered limestone summit rising above autumn alpine larch slopes" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold uppercase text-[#43574F]">Summer Alpine · 5 Nights · €1,680</span>
+            <h3 class="text-xl font-bold text-[#14221D]">Limestone Ridge Guided Traverse</h3>
+            <p class="text-sm text-[#43574F]">Two guided high-ridge hikes, mountain-hut cheese lunch, and evening thermal spring soak.</p>
+          </div>
+        </article>
+        <article data-season="winter" class="pk-card bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl overflow-hidden flex flex-col">
+          <img src="assets/img_07.jpg" alt="Timber woodland trail cabin at the edge of the spruce forest for guided alpine excursions" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold uppercase text-[#43574F]">Winter Ski · 3 Nights · €1,280</span>
+            <h3 class="text-xl font-bold text-[#14221D]">Backcountry Cabin Snowshoe Escape</h3>
+            <p class="text-sm text-[#43574F]">Guided twilight forest trail to our timber woodland cabin for mulled cider and hearth supper.</p>
+          </div>
+        </article>
+        <article data-season="summer" class="pk-card bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl overflow-hidden flex flex-col">
+          <img src="assets/img_08.jpg" alt="Panoramic view across snow-blanketed alpine ridges from the high-altitude terrace" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-6 space-y-2">
+            <span class="text-xs font-bold uppercase text-[#43574F]">Summer Alpine · 7 Nights · €2,650</span>
+            <h3 class="text-xl font-bold text-[#14221D]">High-Altitude Wellness Sabbatical</h3>
+            <p class="text-sm text-[#43574F]">Full week of breathwork, pine-oil massage, e-bike trails, and farm-to-lodge dining.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <aside class="bg-[#14221D] text-[#F9FAF8] rounded-xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-6 border border-[#2D453B]">
+        <div class="space-y-2 max-w-xl">
+          <span class="text-xs font-bold uppercase text-[#E8D8B9]">Half-Board Alpine Dining</span>
+          <h3 class="text-2xl f-serif text-[#F9FAF8]">Four-course Tyrolean larder &amp; wood-oven sourdough</h3>
+          <p class="text-sm text-[#B9C8C1]">Mountain pasture cheeses, brook char, and cellar Pinot Noir served nightly by the timber hearth.</p>
+        </div>
+        <a href="reservations.html" class="px-5 py-3 rounded bg-[#E8D8B9] text-[#14221D] text-xs font-bold uppercase">Reserve Package →</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="bg-[#14221D] text-[#F9FAF8] py-8 border-t border-[#2D453B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between gap-4 text-xs text-[#B9C8C1]">
+      <span>Haus Bergblick Lodge (Sample) · Template ENTIU-HOTEL-002</span>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html" class="hover:text-[#E8D8B9]">Sanctuary</a>
+        <a href="suites.html" class="hover:text-[#E8D8B9]">Suites</a>
+        <a href="suite-detail.html" class="hover:text-[#E8D8B9]">Ridge Loft</a>
+        <a href="thermal-spa.html" class="hover:text-[#E8D8B9]">Thermal Spa</a>
+        <a href="reservations.html" class="hover:text-[#E8D8B9]">Reservations</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const btn = document.getElementById('navToggle'), nav = document.getElementById('mainNav');
+      if (btn && nav) btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      const btns = document.querySelectorAll('.sn-btn'), cards = document.querySelectorAll('.pk-card');
+      btns.forEach(b => b.addEventListener('click', () => {
+        const s = b.getAttribute('data-season');
+        btns.forEach(x => {
+          const on = x === b;
+          x.setAttribute('aria-pressed', String(on));
+          x.className = on
+            ? 'sn-btn px-4 py-2 rounded text-xs font-bold bg-[#E8D8B9] text-[#14221D]'
+            : 'sn-btn px-4 py-2 rounded text-xs font-bold bg-[#1C3029] text-[#F9FAF8] border border-[#2D453B]';
+        });
+        cards.forEach(c => c.style.display = (s === 'all' || c.getAttribute('data-season') === s) ? 'flex' : 'none');
+      }));
+    })();
+  </script>
+</body>
+</html>

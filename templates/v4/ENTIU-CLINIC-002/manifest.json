@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-CLINIC-002",
+  "version": "1.0.0",
+  "industry": "Orthodontics & Smile Studio",
+  "creative_direction": "Modern Friendly Pearl, Teal & Coral",
+  "pages": [
+    "index.html",
+    "aligners.html",
+    "diagnostics.html",
+    "specialists.html",
+    "pricing.html",
+    "assessment.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Alignia Smile Studio (Sample)"
+}

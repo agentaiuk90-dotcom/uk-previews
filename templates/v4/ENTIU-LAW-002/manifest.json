@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-LAW-002",
+  "version": "1.0.0",
+  "industry": "Corporate M&A & Tech Counsel",
+  "creative_direction": "Executive Midnight Navy & Steel Slate",
+  "pages": [
+    "index.html",
+    "practices.html",
+    "mandates.html",
+    "partners.html",
+    "briefings.html",
+    "inquiry.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Halcyon Legal Partners (Sample)"
+}

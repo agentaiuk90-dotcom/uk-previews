@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Commission Tiers &amp; Timelines — Brooklands Heritage Motors (Sample)</title>
+  <meta name="description" content="Compare Preservation, Mechanical, and Concours restoration commission tiers with interactive timeline estimates at Brooklands Heritage Motors (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #F6F2E9; --surface: #EFE9DC; --surface-card: #FFFFFF;
+      --ink: #1F1A17; --muted: #52473F; --oxblood: #6E1E1E;
+      --brass: #B58938; --dark-bar: #241715; --brass-on-dark: #D4A853;
+      --border: rgba(31, 26, 23, 0.16);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Work Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--oxblood); }
+    :focus-visible { outline: 3px solid var(--oxblood); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; background: var(--oxblood); color: #F6F2E9; padding: 0.75rem 1.25rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-strip { background: var(--dark-bar); color: #F6F2E9; font-size: 0.8125rem; text-align: center; padding: 0.5rem 1rem; border-bottom: 2px solid var(--brass); }
+    .demo-strip strong { color: var(--brass-on-dark); }
+    .site-header { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .utility-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.45rem 1.25rem; font-size: 0.8125rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+    .crest-row { max-width: 1200px; margin: 0 auto; padding: 1.15rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-crest { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }
+    .brand-title { font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.95rem); font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--oxblood); font-weight: 600; }
+    .nav-toggle { background: var(--oxblood); color: #F6F2E9; border: 1px solid var(--oxblood); padding: 0.55rem 0.95rem; font-weight: 600; cursor: pointer; }
+    .primary-nav { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem 0.85rem; display: none; flex-direction: column; gap: 0.35rem; }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a { padding: 0.5rem 0.75rem; text-decoration: none; color: var(--ink); font-weight: 500; border-left: 3px solid transparent; }
+    .primary-nav a[aria-current="page"] { color: var(--oxblood); font-weight: 700; border-left-color: var(--oxblood); background: var(--surface); }
+    @media (min-width: 768px) {
+      .crest-row { justify-content: center; text-align: center; }
+      .brand-crest { align-items: center; }
+      .nav-toggle { display: none; }
+      .primary-nav { display: flex; flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding-bottom: 0.95rem; }
+      .primary-nav a { border-left: none; border-bottom: 2px solid transparent; padding: 0.35rem 0.25rem; }
+      .primary-nav a[aria-current="page"] { border-bottom-color: var(--oxblood); background: transparent; }
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.75rem 0; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.14; margin: 0 0 0.9rem; color: var(--ink); }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); }
+    .table-wrap { overflow-x: auto; max-width: 100%; background: var(--surface-card); border: 1px solid var(--border); margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { text-align: left; padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--dark-bar); color: #F6F2E9; }
+    .estimator-panel { background: var(--surface); border: 1px solid var(--brass); padding: 1.5rem; }
+    .estimator-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 0.85rem; }
+    .estimator-controls select { padding: 0.55rem 0.75rem; border: 1px solid var(--muted); background: #FFFFFF; color: var(--ink); font-family: var(--font-body); max-width: 100%; width: min(100%, 380px); }
+    .spotlights-grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem; }
+    @media (min-width: 768px) { .spotlights-grid { grid-template-columns: 1fr 1fr; } }
+    .spotlight-card { background: var(--surface-card); border: 1px solid var(--border); padding: 1.25rem; }
+    .spotlight-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1rem; }
+    .site-footer { background: var(--dark-bar); color: #EFE9DC; padding: 3rem 1.25rem 2rem; border-top: 4px solid var(--brass); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .footer-inner { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .site-footer h3 { color: var(--brass-on-dark); font-size: 1.25rem; }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer li { margin-bottom: 0.35rem; }
+    .site-footer a { color: var(--brass-on-dark); text-decoration: none; }
+    .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.25rem; border-top: 1px solid rgba(239, 233, 220, 0.2); font-size: 0.8125rem; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-strip"><strong>ENTIU 4.0 Reference Demo (ENTIU-AUTO-002)</strong> — Sample commission matrix &amp; illustrative GBP guide figures.</div>
+  <header class="site-header">
+    <div class="utility-bar">
+      <span>Transparent Bay Scheduling · Quarterly Build Reviews</span>
+      <span>Sample Line: +44 20 7946 0142</span>
+    </div>
+    <div class="crest-row">
+      <a class="brand-crest" href="index.html">
+        <span class="brand-title">Brooklands Heritage Motors (Sample)</span>
+        <span class="brand-sub">Coachwork · Saddlery · Concours Preservation</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">Menu</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Overview</a>
+      <a href="atelier.html">The Atelier</a>
+      <a href="restoration.html">Restoration</a>
+      <a href="marques.html">Marques</a>
+      <a href="commission.html" aria-current="page">Commissions</a>
+      <a href="inquire.html">Inquire</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <h1>Commission Tiers &amp; Milestone Scheduling</h1>
+      <p>Each commission operates on a fixed quarterly stage budget with open-book parts invoicing and documented metallurgical testing.</p>
+    </section>
+
+    <section class="container">
+      <h2>Three-Tier Scope Matrix (Sample Pricing)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Commission Tier</th>
+              <th>Sample Budget Guide</th>
+              <th>Bay Duration</th>
+              <th>Primary Inclusions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tier I · Preservation &amp; Safety</td>
+              <td>£18,500 (Sample)</td>
+              <td>3–5 months</td>
+              <td>Braking, fuel lines, suspension bushes, wax protection, patina retention</td>
+            </tr>
+            <tr>
+              <td>Tier II · Mechanical &amp; Cabin</td>
+              <td>£48,000 (Sample)</td>
+              <td>7–10 months</td>
+              <td>Engine &amp; gearbox rebuild, wiring loom, full leather &amp; veneer trim</td>
+            </tr>
+            <tr>
+              <td>Tier III · Rotisserie Concours</td>
+              <td>£115,000+ (Sample)</td>
+              <td>14–20 months</td>
+              <td>Bare-metal coachwork, triple chrome, concours paint, archival book</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="estimator-panel">
+        <div class="estimator-controls">
+          <label for="tierSelect"><strong>Interactive Timeline Estimator:</strong></label>
+          <select id="tierSelect">
+            <option value="preservation">Tier I — Preservation (3–5 months)</option>
+            <option value="mechanical">Tier II — Mechanical &amp; Cabin (7–10 months)</option>
+            <option value="concours">Tier III — Rotisserie Concours (14–20 months)</option>
+          </select>
+        </div>
+        <p id="tierReadout">Sample schedule: 16 weeks total — 4 weeks stripping &amp; assessment, 8 weeks mechanical overhaul, 4 weeks road testing.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Tier Spotlights</h2>
+      <div class="spotlights-grid">
+        <article class="spotlight-card">
+          <img src="assets/img_07.jpg" width="1280" height="894" alt="Gloss-black modern-classic BMW E39 executive saloon staged on an indoor classic car auction floor beside a silver sports coupe" />
+          <h3>Preservation Tier — Originality First</h3>
+          <p>Designed for low-mileage survivor saloons and coupes where factory paint and original upholstery should be conserved rather than replaced.</p>
+        </article>
+        <article class="spotlight-card">
+          <img src="assets/img_04.jpg" width="1280" height="960" alt="Classic 1980s manual cockpit with tan interior trim, four-speed floor shifter, analog speedometer cluster, and perforated vinyl seating" />
+          <h3>Driver-Spec Cabin &amp; Drivetrain</h3>
+          <p>Focused mechanical and ergonomic renewal tailored for long-distance continental touring and historic regularity rallies.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h3>Brooklands Heritage Motors (Sample)</h3>
+        <p>ENTIU-AUTO-002 Reference Template. Sample Telephone: +44 20 7946 0142.</p>
+      </div>
+      <div>
+        <h3>Atelier Navigation</h3>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="atelier.html">The Atelier</a></li>
+          <li><a href="restoration.html">Restoration</a></li>
+          <li><a href="marques.html">Completed Marques</a></li>
+          <li><a href="commission.html">Commissions</a></li>
+          <li><a href="inquire.html">Inquire</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Next Step</h3>
+        <p><a href="inquire.html">Book a chassis assessment &rarr;</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; Brooklands Heritage Motors (Sample) · ENTIU-AUTO-002 Reference Demo.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('primary-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var exp = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!exp));
+          nav.classList.toggle('is-open', !exp);
+        });
+      }
+      var sel = document.getElementById('tierSelect');
+      var out = document.getElementById('tierReadout');
+      var copy = {
+        preservation: 'Sample schedule: 16 weeks total — 4 weeks stripping & assessment, 8 weeks mechanical overhaul, 4 weeks road testing.',
+        mechanical: 'Sample schedule: 36 weeks total — 8 weeks drivetrain blueprinting, 16 weeks saddlery & wiring, 12 weeks calibration.',
+        concours: 'Sample schedule: 72 weeks total — 24 weeks metalwork & jigging, 20 weeks paint & chrome, 28 weeks assembly & shakedown.'
+      };
+      if (sel && out) {
+        sel.addEventListener('change', function () {
+          out.textContent = copy[sel.value] || copy.preservation;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

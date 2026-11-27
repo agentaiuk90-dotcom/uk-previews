@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Brooklands Heritage Motors (Sample) — Classic Coachwork &amp; Restoration</title>
+  <meta name="description" content="Concours coachwork, mechanical preservation, and bespoke saddlery for pre-war and classic grand tourers at Brooklands Heritage Motors (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #F6F2E9;
+      --surface: #EFE9DC;
+      --surface-card: #FFFFFF;
+      --ink: #1F1A17;
+      --muted: #52473F;
+      --oxblood: #6E1E1E;
+      --oxblood-dark: #521414;
+      --brass: #B58938;
+      --dark-bar: #241715;
+      --brass-on-dark: #D4A853;
+      --border: rgba(31, 26, 23, 0.16);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Work Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--oxblood); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--oxblood-dark); }
+    :focus-visible { outline: 3px solid var(--oxblood); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--oxblood); color: #F6F2E9; padding: 0.75rem 1.25rem; z-index: 100; font-weight: 600;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-strip {
+      background-color: var(--dark-bar);
+      color: #F6F2E9;
+      font-size: 0.8125rem;
+      text-align: center;
+      padding: 0.5rem 1rem;
+      border-bottom: 2px solid var(--brass);
+    }
+    .demo-strip strong { color: var(--brass-on-dark); }
+    .site-header {
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .utility-bar {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 1.25rem;
+      font-size: 0.8125rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+    }
+    .utility-bar a { color: var(--oxblood); font-weight: 600; text-decoration: none; }
+    .crest-row {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-crest {
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-crest .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+    .brand-crest .brand-sub {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--oxblood);
+      font-weight: 600;
+    }
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: var(--oxblood);
+      color: #F6F2E9;
+      border: 1px solid var(--oxblood);
+      padding: 0.55rem 0.95rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary-nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem 0.85rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a {
+      padding: 0.5rem 0.75rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      border-left: 3px solid transparent;
+    }
+    .primary-nav a[aria-current="page"] {
+      color: var(--oxblood);
+      font-weight: 700;
+      border-left-color: var(--oxblood);
+      background-color: var(--surface);
+    }
+    @media (min-width: 768px) {
+      .crest-row { justify-content: center; text-align: center; }
+      .brand-crest { align-items: center; }
+      .nav-toggle { display: none; }
+      .primary-nav {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        padding-bottom: 0.95rem;
+      }
+      .primary-nav a { border-left: none; border-bottom: 2px solid transparent; padding: 0.35rem 0.25rem; }
+      .primary-nav a[aria-current="page"] { border-bottom-color: var(--oxblood); background: transparent; }
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 3.25rem 0; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0 0 1rem; color: var(--ink); }
+    h1 { font-size: clamp(2.1rem, 5.2vw, 3.85rem); }
+    h2 { font-size: clamp(1.65rem, 3.4vw, 2.55rem); }
+    h3 { font-size: 1.45rem; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oxblood);
+      border-bottom: 2px solid var(--brass);
+      padding-bottom: 0.25rem;
+      margin-bottom: 1rem;
+    }
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--oxblood);
+      color: #F6F2E9;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.85rem 1.5rem;
+      border: 1px solid var(--oxblood);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+    .btn-primary:hover { background-color: var(--oxblood-dark); color: #F6F2E9; }
+    .btn-outline {
+      display: inline-block;
+      background-color: transparent;
+      color: var(--oxblood);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.85rem 1.5rem;
+      border: 1px solid var(--oxblood);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+    .btn-outline:hover { background-color: var(--surface); }
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-copy p { font-size: 1.0625rem; color: var(--muted); max-width: 54ch; margin: 0 0 1.5rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .hero-frame {
+      background-color: var(--surface);
+      padding: 0.75rem;
+      border: 1px solid var(--brass);
+    }
+    .hero-frame img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .hero-caption { font-size: 0.8125rem; color: var(--muted); margin: 0.55rem 0 0; }
+    @media (min-width: 960px) {
+      .hero-split { grid-template-columns: 1.05fr 1.25fr; gap: 3rem; }
+    }
+    .stage-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .stage-tab {
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.05rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .stage-tab[aria-pressed="true"] {
+      background-color: var(--oxblood);
+      color: #F6F2E9;
+      border-color: var(--oxblood);
+    }
+    .stage-readout {
+      background-color: var(--surface);
+      border-left: 4px solid var(--brass);
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+      font-size: 0.9375rem;
+    }
+    .stages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .stages-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .stage-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .stage-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .stage-card-body { padding: 1.25rem; }
+    .badge-brass {
+      display: inline-block;
+      background-color: var(--brass);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      margin-bottom: 0.65rem;
+    }
+    .stage-card p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+    .timeline-section { background-color: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .table-wrap { overflow-x: auto; max-width: 100%; background-color: var(--surface-card); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { text-align: left; padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.9375rem; }
+    th { background-color: var(--dark-bar); color: #F6F2E9; font-weight: 600; }
+    .quote-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .quote-grid { grid-template-columns: 1fr 1.25fr; }
+    }
+    .bespoke-aside {
+      background-color: var(--dark-bar);
+      color: #F6F2E9;
+      padding: 1.75rem;
+      border-top: 4px solid var(--brass);
+    }
+    .bespoke-aside h3 { color: var(--brass-on-dark); }
+    .bespoke-aside p { color: #EFE9DC; }
+    .bespoke-aside li { color: #EFE9DC; margin-bottom: 0.45rem; }
+    .estimate-form {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .field label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--ink); }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--muted);
+      background-color: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+    .field-full { grid-column: 1 / -1; }
+    .form-status { margin: 0.85rem 0 0; font-weight: 600; color: var(--oxblood); min-height: 1.25rem; }
+    .site-footer {
+      background-color: var(--dark-bar);
+      color: #EFE9DC;
+      padding: 3rem 1.25rem 2rem;
+      border-top: 4px solid var(--brass);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 768px) {
+      .footer-inner { grid-template-columns: 1.4fr 1fr 1fr; }
+    }
+    .site-footer h3 { color: var(--brass-on-dark); font-size: 1.25rem; margin-bottom: 0.75rem; }
+    .site-footer p, .site-footer li { font-size: 0.9rem; color: #EFE9DC; margin: 0 0 0.4rem; }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer a { color: var(--brass-on-dark); text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(239, 233, 220, 0.2);
+      font-size: 0.8125rem;
+      color: #EFE9DC;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-strip">
+    <strong>ENTIU 4.0 Reference Demo (ENTIU-AUTO-002)</strong> — Illustrative heritage restoration brand &amp; sample pricing. Replace with your workshop details.
+  </div>
+
+  <header class="site-header">
+    <div class="utility-bar">
+      <span>Atelier Hours (Sample): Mon–Fri 08:30–17:30 · Weybridge Coachworks</span>
+      <span>Private Line (Sample): <a href="tel:+442079460142">+44 20 7946 0142</a></span>
+    </div>
+    <div class="crest-row">
+      <a class="brand-crest" href="index.html">
+        <span class="brand-title">Brooklands Heritage Motors (Sample)</span>
+        <span class="brand-sub">Coachwork · Saddlery · Concours Preservation</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">Menu</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="atelier.html">The Atelier</a>
+      <a href="restoration.html">Restoration</a>
+      <a href="marques.html">Marques</a>
+      <a href="commission.html">Commissions</a>
+      <a href="inquire.html">Inquire</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <div class="hero-split">
+        <div class="hero-copy">
+          <span class="eyebrow">Est. 1968 · Illustrative Archive</span>
+          <h1>Coachbuilt Preservation for Historic Grand Tourers</h1>
+          <p>From bare-chassis metallurgy and traditional cellulose finishing to hand-skived Connolly leather trim, our six-bay Weybridge atelier returns significant twentieth-century motorcars to authentic factory specification.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="inquire.html">Book Chassis Assessment</a>
+            <a class="btn-outline" href="marques.html">Explore Completed Marques</a>
+          </div>
+        </div>
+        <figure class="hero-frame" style="margin:0;">
+          <img src="assets/img_01.jpg" width="1280" height="853" alt="Sunlit classic European coupe interior with three-spoke steering wheel, walnut dashboard trim, round analog gauges, and tan leather seats" />
+          <figcaption class="hero-caption">Sample Showcase — Grand tourer cockpit trimmed in vegetable-tanned hide and French-polished burr walnut.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Three Disciplines Under One Roof</h2>
+      <div class="stage-tabs" role="group" aria-label="Restoration stage selector">
+        <button type="button" class="stage-tab" data-stage="saddlery" aria-pressed="true">01 · Trim &amp; Saddlery</button>
+        <button type="button" class="stage-tab" data-stage="coachwork" aria-pressed="false">02 · Coachwork &amp; Paint</button>
+        <button type="button" class="stage-tab" data-stage="rally" aria-pressed="false">03 · Rally &amp; Concours Prep</button>
+      </div>
+      <div class="stage-readout" id="stageReadout">
+        <strong>Stage 01 — Trim &amp; Saddlery:</strong> Typical bay allocation 180–260 hours (Sample). Includes pattern archival, walnut dash re-veneering, and hand-stitched wool carpets.
+      </div>
+      <div class="stages-grid">
+        <article class="stage-card">
+          <img src="assets/img_03.jpg" width="1280" height="853" alt="Hand-stitched tan leather gearshift gaiter, brushed aluminum center console, and vintage toggle switches inside a classic grand tourer" />
+          <div class="stage-card-body">
+            <span class="badge-brass">Saddlery Bench</span>
+            <h3>Hand-Stitched Leather &amp; Woodwork</h3>
+            <p>Period-correct hides dyed to original factory swatches, paired with solid brass switchgear refurbishment.</p>
+          </div>
+        </article>
+        <article class="stage-card">
+          <img src="assets/img_06.jpg" width="1280" height="1280" alt="Close-up of gleaming vermilion-orange classic car bodywork, polished chrome bumper edge, whitewall tire, and five-spoke chrome wheel" />
+          <div class="stage-card-body">
+            <span class="badge-brass">Metal &amp; Paint</span>
+            <h3>English Wheel &amp; Brightwork</h3>
+            <p>Lead-loaded panel fabrication, copper-nickel-chrome triple plating, and multi-coat wet-sanded lacquer.</p>
+          </div>
+        </article>
+        <article class="stage-card">
+          <img src="assets/img_05.jpg" width="1280" height="853" alt="Metallic blue 1960s two-door targa-top Toyota Sports 800 coupe parked beside a red classic Mini at an outdoor heritage motoring meet" />
+          <div class="stage-card-body">
+            <span class="badge-brass">Road &amp; Event</span>
+            <h3>Touring &amp; Concours Calibration</h3>
+            <p>Rolling-road carburettor balancing, corner-weight setup, and scrutineering documentation for heritage tours.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="timeline-section">
+      <div class="container">
+        <h2>Atelier Heritage &amp; Benchmark Timeline (Sample)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Era</th>
+                <th>Milestone</th>
+                <th>Signature Marque Focus</th>
+                <th>Typical Turnaround</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1968–1979</td>
+                <td>Founded as a two-bay ash-frame &amp; panel workshop</td>
+                <td>Pre-war Austin &amp; post-war British tourers</td>
+                <td>14–18 months</td>
+              </tr>
+              <tr>
+                <td>1980–1997</td>
+                <td>Added dedicated saddlery &amp; walnut veneer studio</td>
+                <td>1960s European &amp; Japanese lightweight coupes</td>
+                <td>10–14 months</td>
+              </tr>
+              <tr>
+                <td>1998–2014</td>
+                <td>Opened climate-controlled youngtimer storage vault</td>
+                <td>1970s–1990s analogue grand tourers &amp; saloons</td>
+                <td>4–8 months</td>
+              </tr>
+              <tr>
+                <td>2015–Present</td>
+                <td>Full 3D metrology &amp; archival provenance dossier</td>
+                <td>Concours d'Elegance &amp; historic rally entrants</td>
+                <td>Bespoke schedule</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="quote-grid">
+        <aside class="bespoke-aside">
+          <h3>Bespoke Commission Dossier</h3>
+          <p>Every motorcar accepted into our Weybridge bays receives a bound photographic logbook and metallurgical inspection report before a single spanner is turned.</p>
+          <ul>
+            <li>Enclosed twin-deck UK &amp; Continental collection</li>
+            <li>Sample labour rate: £115/hr + materials (Illustrative)</li>
+            <li>Direct monthly progress briefings with lead craftsman</li>
+          </ul>
+        </aside>
+        <form class="estimate-form" id="quickEstimateForm">
+          <h2>Request a Preliminary Bay Estimate</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="estName">Owner or Custodian Name</label>
+              <input id="estName" name="owner_name" type="text" required pattern=".*\S.*" title="Please enter at least one non-space character." placeholder="e.g. Alistair Finch" />
+            </div>
+            <div class="field">
+              <label for="estEmail">Email Address</label>
+              <input id="estEmail" name="email" type="email" required placeholder="owner@example.com" />
+            </div>
+            <div class="field">
+              <label for="estEra">Vehicle Era</label>
+              <select id="estEra" name="era" required>
+                <option value="pre-1960">Pre-1960 Vintage &amp; Post-War</option>
+                <option value="1960-1979">1960–1979 Classic Grand Tourer</option>
+                <option value="1980-1999">1980–1999 Modern Classic</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="estScope">Primary Scope</label>
+              <select id="estScope" name="scope" required>
+                <option value="preservation">Mechanical Recommissioning</option>
+                <option value="saddlery">Interior Trim &amp; Veneer</option>
+                <option value="concours">Full Rotisserie Concours</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <button type="submit" class="btn-primary">Calculate Sample Dossier Request</button>
+            </div>
+          </div>
+          <p class="form-status" id="quickEstimateStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h3>Brooklands Heritage Motors (Sample)</h3>
+        <p>Template ID: ENTIU-AUTO-002 — Illustrative classic restoration showcase. Replace all copy, sample rates, and contact records before deployment.</p>
+        <p>Sample Telephone: +44 20 7946 0142</p>
+      </div>
+      <div>
+        <h3>Atelier Navigation</h3>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="atelier.html">The Atelier</a></li>
+          <li><a href="restoration.html">Restoration</a></li>
+          <li><a href="marques.html">Completed Marques</a></li>
+          <li><a href="commission.html">Commissions</a></li>
+          <li><a href="inquire.html">Inquire</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Workshop Location (Sample)</h3>
+        <p>Bay 4, Old Track Precinct<br />Weybridge, Surrey (Illustrative)</p>
+        <p>Appointments by prior arrangement.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; Brooklands Heritage Motors (Sample) · ENTIU GLOBAL 4.0 Reference Template (`ENTIU-AUTO-002`). Demo use only.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('primary-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          nav.classList.toggle('is-open', !expanded);
+        });
+      }
+
+      var stageData = {
+        saddlery: '<strong>Stage 01 — Trim &amp; Saddlery:</strong> Typical bay allocation 180–260 hours (Sample). Includes pattern archival, walnut dash re-veneering, and hand-stitched wool carpets.',
+        coachwork: '<strong>Stage 02 — Coachwork &amp; Paint:</strong> Typical bay allocation 340–480 hours (Sample). Includes media strip, English wheel panel fabrication, and wet-sanded cellulose finish.',
+        rally: '<strong>Stage 03 — Rally &amp; Concours Prep:</strong> Typical bay allocation 90–140 hours (Sample). Includes rolling-road jetting, corner-weight balance, and FIA/FIVA passport prep.'
+      };
+      var readout = document.getElementById('stageReadout');
+      var tabs = document.querySelectorAll('.stage-tab');
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabs.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          var key = btn.getAttribute('data-stage');
+          if (readout && stageData[key]) readout.innerHTML = stageData[key];
+        });
+      });
+
+      var form = document.getElementById('quickEstimateForm');
+      var status = document.getElementById('quickEstimateStatus');
+      if (form && status) {
+        var reqFields = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        function checkWhitespace() {
+          reqFields.forEach(function (el) {
+            if (el.value.length > 0 && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-blank value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        }
+        reqFields.forEach(function (el) { el.addEventListener('input', checkWhitespace); });
+        form.addEventListener('submit', function (e) {
+          checkWhitespace();
+          if (!form.checkValidity()) {
+            e.preventDefault();
+            status.textContent = '';
+            form.reportValidity();
+            return;
+          }
+          e.preventDefault();
+          var scope = document.getElementById('estScope').value;
+          status.textContent = '✓ Sample estimate request validated for ' + scope + ' tier (connect form backend on deployment).';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

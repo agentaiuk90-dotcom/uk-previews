@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Table Reservations — Krog Solvik (Sample)</title>
+  <meta name="description" content="Book an evening tasting table, dietary seating, or terrace lunch at Krog Solvik (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #ECEAE4; --surface: #E3DFD6; --surface-card: #F6F4EF;
+      --ink: #1A241E; --moss: #2F4236; --moss-deep: #223128;
+      --sienna-accent: #B4532A; --sienna-text: #9A421E; --border: rgba(47, 66, 54, 0.2);
+      --font-display: 'Fraunces', Georgia, serif; --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--sienna-text); }
+    :focus-visible { outline: 3px solid var(--sienna-text); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; background: var(--moss); color: #F6F4EF; padding: 0.75rem 1.25rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-ribbon { background: var(--moss-deep); color: #F6F4EF; text-align: center; font-size: 0.8125rem; padding: 0.45rem 1rem; border-bottom: 2px solid var(--sienna-accent); }
+    .page-shell { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .rail-header { background: var(--moss); color: #ECEAE4; padding: 1rem 1.25rem; }
+    .rail-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .rail-brand { text-decoration: none; color: #F6F4EF; display: flex; flex-direction: column; }
+    .rail-title { font-family: var(--font-display); font-size: 1.55rem; font-weight: 600; line-height: 1.1; }
+    .rail-sub { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #ECEAE4; margin-top: 0.2rem; }
+    .nav-toggle { background: var(--sienna-text); color: #FFFFFF; border: 0; padding: 0.5rem 0.9rem; font-weight: 600; cursor: pointer; }
+    .rail-nav { display: none; flex-direction: column; gap: 0.35rem; margin-top: 1rem; }
+    .rail-nav.is-open { display: flex; }
+    .rail-nav a { color: #ECEAE4; text-decoration: none; padding: 0.55rem 0.75rem; font-weight: 500; border-left: 3px solid transparent; }
+    .rail-nav a[aria-current="page"] { background: var(--moss-deep); border-left-color: var(--sienna-accent); color: #FFFFFF; font-weight: 700; }
+    @media (min-width: 1024px) {
+      .page-shell { grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+      .rail-header { position: sticky; top: 0; height: 100vh; max-height: 100vh; overflow-y: auto; padding: 2rem 1.5rem; display: flex; flex-direction: column; gap: 2rem; }
+      .nav-toggle { display: none; }
+      .rail-nav { display: flex; margin-top: 0; }
+    }
+    .content-col { min-width: 0; display: flex; flex-direction: column; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; width: 100%; }
+    section { padding: 2.5rem 0; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; margin: 0 0 0.85rem; }
+    h1 { font-size: clamp(1.9rem, 4.4vw, 3.2rem); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .res-split { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
+    @media (min-width: 820px) { .res-split { grid-template-columns: 1.25fr 1fr; } }
+    .res-form { background: var(--surface-card); border: 1px solid var(--border); padding: 1.5rem; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .field input, .field select, .field textarea { width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--moss); background: #FFFFFF; color: var(--ink); font-family: var(--font-body); }
+    .btn-sienna { background: var(--sienna-text); color: #FFFFFF; border: 0; padding: 0.85rem 1.45rem; font-weight: 600; cursor: pointer; font-family: var(--font-body); }
+    .form-status { margin: 0.85rem 0 0; font-weight: 600; color: var(--moss); min-height: 1.25rem; }
+    .policy-aside { background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; }
+    .policy-aside img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1rem; }
+    .table-wrap { overflow-x: auto; max-width: 100%; background: var(--surface-card); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 480px; }
+    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--moss); color: #F6F4EF; }
+    .site-footer { background: var(--moss-deep); color: #ECEAE4; padding: 2.5rem 1.25rem 2rem; margin-top: auto; }
+    .footer-cols { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 720px) { .footer-cols { grid-template-columns: 1.3fr 1fr 1fr; } }
+    .site-footer h3 { color: #F6F4EF; font-size: 1.15rem; }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer li { margin-bottom: 0.35rem; font-size: 0.9rem; }
+    .site-footer a { color: #ECEAE4; text-decoration: none; }
+    .footer-note { max-width: 1040px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid rgba(236, 234, 228, 0.2); font-size: 0.8125rem; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-ribbon"><strong>ENTIU 4.0 Reference Demo (ENTIU-GASTRO-002)</strong> — Demo Table Reservation Form.</div>
+  <div class="page-shell">
+    <header class="rail-header">
+      <div class="rail-brand-row">
+        <a class="rail-brand" href="index.html"><span class="rail-title">Krog Solvik (Sample)</span><span class="rail-sub">Nordic Bistro · Natural Wine</span></a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="rail-nav" id="navToggle">Menu</button>
+      </div>
+      <nav class="rail-nav" id="rail-nav" aria-label="Main navigation">
+        <a href="index.html">Seasonal Overview</a>
+        <a href="foraging.html">Larder &amp; Growers</a>
+        <a href="tasting.html">Tasting Menu</a>
+        <a href="cellar.html">Natural Cellar</a>
+        <a href="chefs-table.html">Chef's Table</a>
+        <a href="reserve.html" aria-current="page">Reserve</a>
+      </nav>
+    </header>
+    <div class="content-col">
+      <main id="main-content">
+        <section class="wrap">
+          <h1>Table Reservations</h1>
+          <div class="res-split">
+            <form class="res-form" id="tableReserveForm">
+              <div class="field"><label for="resName">Guest Name</label><input id="resName" name="name" type="text" required pattern=".*\S.*" title="Please enter at least one non-space character." placeholder="e.g. Freja Holm" /></div>
+              <div class="field"><label for="resEmail">Email Address</label><input id="resEmail" name="email" type="email" required placeholder="guest@example.com" /></div>
+              <div class="field"><label for="resPhone">Phone (Optional)</label><input id="resPhone" name="phone" type="tel" placeholder="+44 20 7946 0288" /></div>
+              <div class="field">
+                <label for="resGuests">Guests</label>
+                <select id="resGuests" name="guests" required>
+                  <option value="2">2 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6 Guests</option>
+                </select>
+              </div>
+              <div class="field"><label for="resDate">Date</label><input id="resDate" name="date" type="date" required /></div>
+              <div class="field">
+                <label for="resSeat">Seating Preference</label>
+                <select id="resSeat" name="seating" required>
+                  <option value="dining">Main Dining Room (18:00 / 20:30)</option>
+                  <option value="counter">Chef's Counter</option>
+                  <option value="terrace">Saturday Terrace Lunch</option>
+                </select>
+              </div>
+              <div class="field"><label for="resNotes">Dietary Notes</label><textarea id="resNotes" name="notes" rows="3" placeholder="Allergies or celebration notes..."></textarea></div>
+              <button type="submit" class="btn-sienna">Confirm Table Request</button>
+              <p class="form-status" id="reserveStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <aside class="policy-aside">
+              <img src="assets/img_04.jpg" width="1280" height="960" alt="Intimate corner dining table dressed in pressed white cloth with curved timber armchairs, stemware, and a single bud vase" />
+              <h3>Seating &amp; Cancellation Policy</h3>
+              <p>Tables are held for 15 minutes past reservation time. Please notify us 48 hours ahead for dietary adjustments or cancellations.</p>
+              <p><strong>Sample Host Desk:</strong> +44 20 7946 0288</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="wrap">
+          <h2>Opening Hours (Sample)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Day</th><th>Service</th><th>Hours</th></tr></thead>
+              <tbody>
+                <tr><td>Wednesday–Friday</td><td>Evening Tasting</td><td>17:30–23:00</td></tr>
+                <tr><td>Saturday</td><td>Terrace Lunch &amp; Dinner</td><td>12:30–15:00 &amp; 17:30–23:30</td></tr>
+                <tr><td>Sunday–Tuesday</td><td>Closed / Private Events</td><td>By arrangement</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <div class="footer-cols">
+          <div><h3>Krog Solvik (Sample)</h3><p>Sample Phone: +44 20 7946 0288</p></div>
+          <div><h3>Navigation</h3><ul><li><a href="index.html">Seasonal Overview</a></li><li><a href="foraging.html">Larder &amp; Growers</a></li><li><a href="tasting.html">Tasting Menu</a></li><li><a href="cellar.html">Natural Cellar</a></li><li><a href="chefs-table.html">Chef's Table</a></li><li><a href="reserve.html">Reserve</a></li></ul></div>
+          <div><h3>Address (Sample)</h3><p>Quayside Timber Loft (Illustrative)</p></div>
+        </div>
+        <div class="footer-note">&copy; Krog Solvik (Sample) · ENTIU-GASTRO-002.</div>
+      </footer>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var t = document.getElementById('navToggle'), n = document.getElementById('rail-nav');
+      if (t && n) t.addEventListener('click', function () {
+        var e = t.getAttribute('aria-expanded') === 'true';
+        t.setAttribute('aria-expanded', String(!e));
+        n.classList.toggle('is-open', !e);
+      });
+      var rf = document.getElementById('tableReserveForm'), rs = document.getElementById('reserveStatus');
+      if (rf && rs) {
+        var reqFields = rf.querySelectorAll('input[type="text"][required], textarea[required]');
+        function checkWhitespace() {
+          reqFields.forEach(function (el) {
+            if (el.value.length > 0 && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-blank value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        }
+        reqFields.forEach(function (el) { el.addEventListener('input', checkWhitespace); });
+        rf.addEventListener('submit', function (e) {
+          checkWhitespace();
+          if (!rf.checkValidity()) { e.preventDefault(); rs.textContent = ''; rf.reportValidity(); return; }
+          e.preventDefault();
+          rs.textContent = '✓ Reservation request validated (Sample demo — connect booking widget on deployment).';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

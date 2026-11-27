@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stylist Tier Calculator &amp; Rate Card — Atelier Voss Hair Studio (Sample)</title>
+  <meta name="description" content="Calculate your estimated hair cutting or color session rate by stylist tier and review patch-test guidelines." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #FFFFFF; color: #0A0A0A; font-family: 'Montserrat', sans-serif; }
+    .f-head { font-family: 'Bodoni Moda', serif; }
+    .wordmark-clamp { font-size: clamp(1.65rem, 6.2vw, 3.35rem); line-height: 1; }
+    .h1-clamp { font-size: clamp(2rem, 5.5vw, 3.75rem); line-height: 1.06; }
+    .chrome-line { border-color: #E4E4E7; }
+    .calc-frame { border: 2px solid #0A0A0A; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#0A0A0A;color:#FFFFFF;" class="px-4 py-2 text-center text-xs font-medium tracking-wide">
+    ENTIU 4.0 Reference Demo (ENTIU-BEAUTY-003) — Illustrative Editorial Hair &amp; Color Studio brand. Replace with your business details.
+  </div>
+  <header class="border-b chrome-line sticky top-0 z-40" style="background:#FFFFFF;">
+    <div class="mx-auto max-w-7xl px-5 pt-4 pb-3 flex items-center justify-between gap-4 border-b chrome-line">
+      <a href="index.html" class="f-head wordmark-clamp font-bold uppercase tracking-tight" style="color:#0A0A0A;">ATELIER VOSS</a>
+      <button type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" class="md:hidden border px-3 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#0A0A0A;color:#0A0A0A;background:#FFFFFF;">Menu</button>
+    </div>
+    <nav aria-label="Primary" class="hidden md:flex mx-auto max-w-7xl px-5 py-3 items-center justify-between text-xs font-semibold uppercase tracking-[0.16em]">
+      <div class="flex items-center gap-7">
+        <a href="index.html" class="hover:underline underline-offset-8" style="color:#52525B;">Studio</a>
+        <a href="cuts-color.html" class="hover:underline underline-offset-8" style="color:#52525B;">Cuts &amp; Color</a>
+        <a href="lookbook.html" class="hover:underline underline-offset-8" style="color:#52525B;">Lookbook</a>
+        <a href="stylists.html" class="hover:underline underline-offset-8" style="color:#52525B;">Stylists</a>
+        <a href="rates.html" aria-current="page" class="underline decoration-2 underline-offset-8 font-bold" style="color:#0A0A0A;">Rate Card</a>
+      </div>
+      <a href="appointments.html" class="px-4 py-2 font-bold" style="background:#0A0A0A;color:#FFFFFF;">Book a Chair</a>
+    </nav>
+    <div id="mobileDrawer" class="hidden md:hidden border-t chrome-line px-5 py-4 space-y-2 text-xs font-semibold uppercase tracking-widest" style="background:#FFFFFF;">
+      <a href="index.html" class="block py-1.5" style="color:#52525B;">Studio</a>
+      <a href="cuts-color.html" class="block py-1.5" style="color:#52525B;">Cuts &amp; Color</a>
+      <a href="lookbook.html" class="block py-1.5" style="color:#52525B;">Lookbook</a>
+      <a href="stylists.html" class="block py-1.5" style="color:#52525B;">Stylists</a>
+      <a href="rates.html" aria-current="page" class="block py-1.5 underline font-bold" style="color:#0A0A0A;">Rate Card</a>
+      <a href="appointments.html" class="block py-2 text-center font-bold" style="background:#0A0A0A;color:#FFFFFF;">Book a Chair</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-7xl px-5 py-12 grid gap-10 lg:grid-cols-12 items-start border-b chrome-line">
+      <div class="lg:col-span-5 space-y-4">
+        <p class="text-xs font-bold uppercase tracking-[0.22em]" style="color:#52525B;">Illustrative Service Tariff</p>
+        <h1 class="f-head h1-clamp font-bold" style="color:#0A0A0A;">Rate Card &amp; Chair Calculator.</h1>
+        <p class="text-sm sm:text-base leading-relaxed" style="color:#52525B;">Select a stylist tier, primary service, and optional bond or gloss enhancement to preview estimated chair time and sample pricing.</p>
+      </div>
+      <div class="lg:col-span-7 calc-frame p-6 sm:p-8 space-y-5" role="region" aria-label="Stylist Tier and Service Calculator">
+        <h2 class="f-head text-2xl font-bold" style="color:#0A0A0A;">Stylist Tier &amp; Service Calculator</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="calcTier" class="block text-xs font-bold uppercase tracking-wider mb-1">Stylist Tier</label>
+            <select id="calcTier" class="w-full border chrome-line px-3.5 py-2.5 text-sm" style="background:#FFFFFF;color:#0A0A0A;">
+              <option value="0">Junior Stylist</option>
+              <option value="1" selected>Senior Stylist</option>
+              <option value="2">Art Director</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcService" class="block text-xs font-bold uppercase tracking-wider mb-1">Core Service</label>
+            <select id="calcService" class="w-full border chrome-line px-3.5 py-2.5 text-sm" style="background:#FFFFFF;color:#0A0A0A;">
+              <option value="cut" data-rates="68,92,125" data-mins="60">Precision Cut &amp; Finish (60 min)</option>
+              <option value="balayage" data-rates="155,195,250" data-mins="150">Full Balayage &amp; Root Melt (150 min)</option>
+              <option value="gloss" data-rates="58,74,95" data-mins="60">Ammonia-Free Mirror Gloss (60 min)</option>
+            </select>
+          </div>
+        </div>
+        <label class="flex items-center gap-2 text-sm font-medium">
+          <input type="checkbox" id="calcBond" />
+          Include Peptide Bond &amp; Ultrasonic Steam Treatment (+30 min, +£35)
+        </label>
+        <div class="p-4 flex flex-wrap items-center justify-between gap-4" style="background:#0A0A0A;color:#FFFFFF;">
+          <div>
+            <span class="text-xs uppercase tracking-widest" style="color:#D4D4D8;">Estimated Total (Sample)</span>
+            <p id="calcResult" class="f-head text-2xl font-bold mt-1">£92 · 60 min</p>
+          </div>
+          <a href="appointments.html" class="px-4 py-2.5 text-xs font-bold uppercase tracking-wider" style="background:#E4E4E7;color:#0A0A0A;">Book Selection</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 py-12 grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-8 overflow-x-auto max-w-full border chrome-line">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr style="background:#0A0A0A;color:#FFFFFF;">
+              <th class="p-4 text-xs uppercase font-bold">Full Menu (Sample)</th>
+              <th class="p-4 text-xs uppercase font-bold">Duration</th>
+              <th class="p-4 text-xs uppercase font-bold">Junior</th>
+              <th class="p-4 text-xs uppercase font-bold">Senior</th>
+              <th class="p-4 text-xs uppercase font-bold text-right">Director</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y chrome-line">
+            <tr><td class="p-4 font-semibold">Precision Cut &amp; Finish</td><td class="p-4">60 min</td><td class="p-4">£68</td><td class="p-4">£92</td><td class="p-4 text-right font-bold">£125</td></tr>
+            <tr><td class="p-4 font-semibold">Full Balayage &amp; Root Melt</td><td class="p-4">150 min</td><td class="p-4">£155</td><td class="p-4">£195</td><td class="p-4 text-right font-bold">£250</td></tr>
+            <tr><td class="p-4 font-semibold">Partial Ribbon Highlights</td><td class="p-4">120 min</td><td class="p-4">£120</td><td class="p-4">£155</td><td class="p-4 text-right font-bold">£198</td></tr>
+            <tr><td class="p-4 font-semibold">Ammonia-Free Mirror Gloss</td><td class="p-4">60 min</td><td class="p-4">£58</td><td class="p-4">£74</td><td class="p-4 text-right font-bold">£95</td></tr>
+            <tr><td class="p-4 font-semibold">Peptide Bond &amp; Gloss</td><td class="p-4">75 min</td><td class="p-4">£85</td><td class="p-4">£102</td><td class="p-4 text-right font-bold">£125</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="lg:col-span-4 border chrome-line p-6 space-y-3" style="background:#E4E4E7;">
+        <h2 class="f-head text-2xl font-bold" style="color:#0A0A0A;">Consultations &amp; Patch Testing</h2>
+        <p class="text-sm leading-relaxed" style="color:#0A0A0A;">
+          First-time color guests require a complimentary 5-minute skin allergy patch test at least 48 hours prior to chemical service. Consultations are always complimentary.
+        </p>
+        <a href="appointments.html" class="inline-block text-xs font-bold uppercase tracking-wider underline" style="color:#0A0A0A;">Schedule Patch Test &rarr;</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="border-t chrome-line py-10 text-xs" style="background:#FFFFFF;color:#52525B;">
+    <div class="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong class="text-sm" style="color:#0A0A0A;">Atelier Voss Hair Studio (Sample Demo)</strong>
+        <p class="mt-1">Template ENTIU-BEAUTY-003 · Stark Monochrome &amp; Chrome Editorial · 6 Pages · 8 Local Photos</p>
+      </div>
+      <div class="flex flex-wrap gap-5 font-semibold uppercase tracking-wider">
+        <a href="index.html" class="hover:underline" style="color:#0A0A0A;">Studio</a>
+        <a href="cuts-color.html" class="hover:underline" style="color:#0A0A0A;">Cuts &amp; Color</a>
+        <a href="lookbook.html" class="hover:underline" style="color:#0A0A0A;">Lookbook</a>
+        <a href="stylists.html" class="hover:underline" style="color:#0A0A0A;">Stylists</a>
+        <a href="appointments.html" class="hover:underline" style="color:#0A0A0A;">Appointments</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var open = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+      var tier = document.getElementById('calcTier');
+      var svc = document.getElementById('calcService');
+      var bond = document.getElementById('calcBond');
+      var res = document.getElementById('calcResult');
+      function recalc() {
+        if (!tier || !svc || !res) return;
+        var tierIdx = parseInt(tier.value, 10) || 0;
+        var opt = svc.options[svc.selectedIndex];
+        var rates = (opt.getAttribute('data-rates') || '68,92,125').split(',').map(Number);
+        var mins = parseInt(opt.getAttribute('data-mins') || '60', 10);
+        var total = rates[tierIdx] !== undefined ? rates[tierIdx] : rates[0];
+        if (bond && bond.checked) {
+          total += 35;
+          mins += 30;
+        }
+        res.textContent = '£' + total + ' · ' + mins + ' min';
+      }
+      if (tier) tier.addEventListener('change', recalc);
+      if (svc) svc.addEventListener('change', recalc);
+      if (bond) bond.addEventListener('change', recalc);
+      recalc();
+    })();
+  </script>
+</body>
+</html>

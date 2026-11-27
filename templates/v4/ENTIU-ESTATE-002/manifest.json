@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-ESTATE-002",
+  "version": "1.0.0",
+  "industry": "Luxury Coastal Real Estate",
+  "creative_direction": "Limestone & Aegean Blue Mediterranean Villas",
+  "pages": [
+    "index.html",
+    "villas.html",
+    "villa-dossier.html",
+    "regions.html",
+    "residency.html",
+    "viewing.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Solmar Coastal Properties (Sample)"
+}

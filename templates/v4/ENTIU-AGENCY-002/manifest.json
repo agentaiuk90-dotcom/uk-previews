@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-AGENCY-002",
+  "version": "1.0.0",
+  "industry": "Creative & Digital Agency",
+  "creative_direction": "Swiss Minimalist Brand & Product Studio",
+  "pages": [
+    "brief.html",
+    "index.html",
+    "monograph.html",
+    "practice.html",
+    "sprint-systems.html",
+    "work.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Monolith Design Co. (Sample)"
+}

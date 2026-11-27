@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Larch &amp; Beam Architecture (Sample) — Timber Architecture &amp; Eco Homes</title>
+  <meta name="description" content="Passive-house timber architecture, CLT structural systems, and low-carbon eco residences by Larch & Beam Architecture (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-birch: #F8F5F0;
+      --surface-light: #FFFFFF;
+      --surface-warm: #EFECE6;
+      --border-warm: #D9D0C3;
+      --accent-cedar: #8C5A3C;
+      --accent-cedar-hover: #73472D;
+      --ink-forest: #1F2924;
+      --muted-sage: #4A554E;
+    }
+    body {
+      background-color: var(--bg-birch);
+      color: var(--ink-forest);
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'DM Serif Display', serif;
+    }
+    .sticky-shell {
+      background-color: rgba(248, 245, 240, 0.96);
+      backdrop-filter: blur(10px);
+    }
+    .blueprint-hero {
+      background-color: #F8F5F0;
+      background-image: radial-gradient(#C8BDB0 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .blueprint-hero.grid-off {
+      background-image: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#D9D0C3]">
+    <div class="bg-[#1F2924] text-[#F8F5F0] text-[11px] font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-BUILD-002) — Larch &amp; Beam Architecture (Sample). Illustrative passive-timber practice.
+    </div>
+    <div class="sticky-shell">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#1F2924] min-w-0">
+          Larch &amp; Beam <span class="text-[#8C5A3C] text-sm font-sans font-semibold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#1F2924] text-xs font-semibold text-[#1F2924] bg-[#FFFFFF]">
+          Menu
+        </button>
+        <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs font-semibold">
+          <a href="index.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#8C5A3C] text-white">Studio</a>
+          <a href="passive-systems.html" class="px-3 py-1.5 rounded text-[#1F2924] hover:bg-[#EFECE6]">Systems</a>
+          <a href="residences.html" class="px-3 py-1.5 rounded text-[#1F2924] hover:bg-[#EFECE6]">Residences</a>
+          <a href="materials.html" class="px-3 py-1.5 rounded text-[#1F2924] hover:bg-[#EFECE6]">Materials</a>
+          <a href="process.html" class="px-3 py-1.5 rounded text-[#1F2924] hover:bg-[#EFECE6]">Process</a>
+          <a href="commission.html" class="px-3 py-1.5 rounded text-[#1F2924] hover:bg-[#EFECE6]">Commission</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section id="hero" class="blueprint-hero border-b border-[#D9D0C3]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid gap-10 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6 min-w-0 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFECE6] border border-[#D9D0C3] text-[11px] font-semibold uppercase tracking-widest text-[#8C5A3C]">
+            Passive Timber Architecture · RIBA 1–6
+          </div>
+          <h1 class="text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.06] tracking-tight text-[#1F2924]">
+            Breathable mass-timber homes engineered for net-zero living.
+          </h1>
+          <p class="text-base text-[#4A554E] leading-relaxed max-w-xl">
+            Larch &amp; Beam Architecture (Sample) pairs precision cross-laminated timber with airtight wood-fibre envelopes to build serene, carbon-negative residences across temperate and upland sites.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="commission.html" class="px-5 py-3 rounded bg-[#8C5A3C] hover:bg-[#73472D] text-white text-sm font-semibold">
+              Commission a Feasibility Brief
+            </a>
+            <a href="residences.html" class="px-5 py-3 rounded border border-[#1F2924] bg-[#FFFFFF] text-[#1F2924] hover:bg-[#EFECE6] text-sm font-semibold">
+              Explore Residences
+            </a>
+            <button type="button" id="blueprintToggle" aria-pressed="true" class="px-3.5 py-2.5 rounded border border-[#D9D0C3] bg-[#FFFFFF] text-xs font-semibold text-[#1F2924] hover:bg-[#EFECE6]">
+              Grid Overlay: On
+            </button>
+          </div>
+        </div>
+        <figure class="lg:col-span-6 min-w-0 bg-[#FFFFFF] p-3 rounded-xl border border-[#D9D0C3] shadow-sm">
+          <img src="assets/img_01.jpg" alt="Warm timber-lined open-plan kitchen and living space with wood-burning stove and French garden doors" class="w-full aspect-[3/2] object-cover rounded-lg" />
+          <figcaption class="mt-2.5 flex flex-wrap justify-between gap-2 text-xs text-[#4A554E] px-1">
+            <span>Kinross Courtyard House (Illustrative Project)</span>
+            <span class="font-semibold text-[#8C5A3C]">0.11 W/m²K Wall Assembly</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="pillars" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#D9D0C3]">
+      <div class="max-w-2xl mb-8">
+        <h2 class="text-3xl sm:text-4xl text-[#1F2924]">Three passive-house performance pillars</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="bg-[#FFFFFF] border border-[#D9D0C3] rounded-xl p-6 space-y-3 min-w-0">
+          <span class="inline-block px-2.5 py-1 rounded bg-[#EFECE6] text-xs font-bold text-[#8C5A3C]">0.11 W/m²K</span>
+          <h3 class="text-lg font-semibold text-[#1F2924]">Vapour-Open Wall Envelope</h3>
+          <p class="text-sm text-[#4A554E] leading-relaxed">240 mm wood-fibre insulation over structural CLT eliminates thermal bridging while regulating indoor humidity naturally.</p>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#D9D0C3] rounded-xl p-6 space-y-3 min-w-0">
+          <span class="inline-block px-2.5 py-1 rounded bg-[#EFECE6] text-xs font-bold text-[#8C5A3C]">13 kWh/m²·yr</span>
+          <h3 class="text-lg font-semibold text-[#1F2924]">Ultra-Low Space Heating</h3>
+          <p class="text-sm text-[#4A554E] leading-relaxed">Triple-glazed larch-alu casements and 92% efficiency MVHR heat recovery keep winter interiors stable at 21°C.</p>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#D9D0C3] rounded-xl p-6 space-y-3 min-w-0">
+          <span class="inline-block px-2.5 py-1 rounded bg-[#EFECE6] text-xs font-bold text-[#8C5A3C]">-42 t CO₂</span>
+          <h3 class="text-lg font-semibold text-[#1F2924]">Sequestered Timber Carbon</h3>
+          <p class="text-sm text-[#4A554E] leading-relaxed">PEFC-certified European larch and spruce lock away biogenic carbon across a 100-year structural design life.</p>
+        </article>
+      </div>
+
+      <div id="uvalueEstimator" class="mt-10 bg-[#EFECE6] border border-[#D9D0C3] rounded-xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#8C5A3C]">Interactive Envelope Tool</p>
+            <h3 class="text-xl font-semibold text-[#1F2924] mt-1">Passive-House Wall U-Value &amp; Heating Estimator</h3>
+          </div>
+          <span class="text-xs text-[#4A554E]">Illustrative calculation for feasibility planning</span>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3 items-end">
+          <div>
+            <label for="estAssembly" class="block text-xs font-semibold text-[#1F2924] mb-1.5">Timber Wall System</label>
+            <select id="estAssembly" class="w-full rounded border border-[#D9D0C3] bg-[#FFFFFF] px-3 py-2 text-sm text-[#1F2924]">
+              <option value="clt">CLT + 240mm Wood-Fibre (0.11 W/m²K)</option>
+              <option value="stud">Twin-Stud Larch + Cellulose (0.13 W/m²K)</option>
+              <option value="post">Post &amp; Beam + Hemp-Lime (0.16 W/m²K)</option>
+            </select>
+          </div>
+          <div>
+            <label for="estArea" class="block text-xs font-semibold text-[#1F2924] mb-1.5">Gross Internal Area (m²)</label>
+            <input id="estArea" type="number" min="80" max="600" value="185" class="w-full rounded border border-[#D9D0C3] bg-[#FFFFFF] px-3 py-2 text-sm text-[#1F2924]" />
+          </div>
+          <div>
+            <button type="button" id="estCalcBtn" class="w-full px-4 py-2.5 rounded bg-[#1F2924] hover:bg-[#314038] text-[#F8F5F0] text-sm font-semibold">
+              Recalculate Envelope Output
+            </button>
+          </div>
+        </div>
+        <div id="estOutput" aria-live="polite" class="mt-4 p-4 rounded bg-[#FFFFFF] border border-[#D9D0C3] text-sm text-[#1F2924]">
+          Estimated performance for <strong>185 m²</strong> (CLT + 240mm Wood-Fibre): <strong>U-Value 0.11 W/m²K</strong> · <strong>2,405 kWh/yr</strong> space heating demand · <strong>~41 t CO₂</strong> biogenic storage.
+        </div>
+      </div>
+    </section>
+
+    <section id="materials-preview" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#D9D0C3] grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 space-y-6 min-w-0">
+        <h2 class="text-3xl sm:text-4xl text-[#1F2924]">Crafted from untreated larch, oak, and acoustic spruce</h2>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <figure class="bg-[#FFFFFF] p-2.5 rounded-xl border border-[#D9D0C3]">
+            <img src="assets/img_02.jpg" alt="Shingled timber mountain cabin set against dense spruce woodland in winter snow" class="w-full aspect-[3/2] object-cover rounded-lg" />
+            <figcaption class="mt-2 text-xs text-[#4A554E] px-1">Cairngorm Larch Cabin — Shingled weatherboard</figcaption>
+          </figure>
+          <figure class="bg-[#FFFFFF] p-2.5 rounded-xl border border-[#D9D0C3]">
+            <img src="assets/img_08.jpg" alt="Contemporary Nordic vertical-board timber home framed by a painted wooden courtyard fence" class="w-full aspect-[3/2] object-cover rounded-lg" />
+            <figcaption class="mt-2 text-xs text-[#4A554E] px-1">Malmi Courtyard Residence — Vertical board-on-board</figcaption>
+          </figure>
+        </div>
+        <p class="text-sm text-[#4A554E] leading-relaxed">
+          Every project begins in our timber library, matching regional rain exposure and solar orientation to durable heartwood profiles that weather to silver-grey without synthetic sealants.
+        </p>
+        <a href="materials.html" class="inline-block text-sm font-semibold text-[#8C5A3C] hover:text-[#73472D] underline underline-offset-4">
+          Inspect Full Material Specification Index →
+        </a>
+      </div>
+      <aside class="lg:col-span-5 bg-[#FFFFFF] border border-[#D9D0C3] rounded-xl p-6 space-y-4 min-w-0">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#8C5A3C]">Material Specification Index</span>
+        <h3 class="text-xl font-semibold text-[#1F2924]">Primary Studio Timber Schedule</h3>
+        <ul class="divide-y divide-[#EFECE6] text-sm">
+          <li class="py-2.5 flex justify-between gap-2"><span class="font-medium text-[#1F2924]">Siberian / Scottish Larch</span><span class="text-[#4A554E]">620 kg/m³ · Class 3</span></li>
+          <li class="py-2.5 flex justify-between gap-2"><span class="font-medium text-[#1F2924]">Spruce CLT (5-Ply)</span><span class="text-[#4A554E]">140–220 mm · C24</span></li>
+          <li class="py-2.5 flex justify-between gap-2"><span class="font-medium text-[#1F2924]">Wood-Fibre Batts</span><span class="text-[#4A554E]">0.036 W/m·K · Vapour Open</span></li>
+          <li class="py-2.5 flex justify-between gap-2"><span class="font-medium text-[#1F2924]">European White Oak</span><span class="text-[#4A554E]">Joinery &amp; Cantilever Treads</span></li>
+        </ul>
+        <img src="assets/img_07.jpg" alt="Cross-section timber species specimens of ash, oak, and spruce mounted for architectural material comparison" class="w-full max-w-[260px] mx-auto aspect-square object-cover rounded-lg border border-[#D9D0C3]" />
+      </aside>
+    </section>
+
+    <section id="phases" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#D9D0C3]">
+      <h2 class="text-3xl sm:text-4xl text-[#1F2924] mb-6">RIBA-aligned timber delivery timeline</h2>
+      <div class="overflow-x-auto bg-[#FFFFFF] border border-[#D9D0C3] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[560px]">
+          <thead class="bg-[#EFECE6] text-[#1F2924]">
+            <tr>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D9D0C3]">Stage</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D9D0C3]">Architectural Scope</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D9D0C3]">Key Deliverable</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D9D0C3]">Duration</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#EFECE6] text-[#4A554E]">
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-[#1F2924]">RIBA 1–2</td>
+              <td class="py-3.5 px-4">Site ecology, solar study &amp; PHPP energy model</td>
+              <td class="py-3.5 px-4">Concept massing &amp; carbon baseline</td>
+              <td class="py-3.5 px-4">6–8 weeks</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-[#1F2924]">RIBA 3</td>
+              <td class="py-3.5 px-4">Planning submission &amp; ecology mitigation</td>
+              <td class="py-3.5 px-4">Full planning &amp; material sample board</td>
+              <td class="py-3.5 px-4">8–12 weeks</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-[#1F2924]">RIBA 4</td>
+              <td class="py-3.5 px-4">3D CNC CLT fabrication drawings &amp; airtight details</td>
+              <td class="py-3.5 px-4">Mill-ready structural &amp; MEP pack</td>
+              <td class="py-3.5 px-4">8 weeks</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-[#1F2924]">RIBA 5–6</td>
+              <td class="py-3.5 px-4">Off-site timber erection, blower-door test &amp; handover</td>
+              <td class="py-3.5 px-4">Verified &le; 0.6 ACH50 airtightness</td>
+              <td class="py-3.5 px-4">24–32 weeks</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="cta" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 flex flex-wrap items-center justify-between gap-6">
+      <h2 class="text-3xl text-[#1F2924]">Planning a self-build or rural timber pavilion?</h2>
+      <div class="flex flex-wrap gap-3">
+        <a href="process.html" class="px-5 py-3 rounded border border-[#1F2924] bg-[#FFFFFF] text-sm font-semibold text-[#1F2924] hover:bg-[#EFECE6]">Review Studio Process</a>
+        <a href="commission.html" class="px-5 py-3 rounded bg-[#8C5A3C] hover:bg-[#73472D] text-sm font-semibold text-white">Start Commission Brief →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#1F2924] text-[#F8F5F0] py-12 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#34433B]">
+      <div>
+        <p class="f-disp text-xl">Larch &amp; Beam Architecture (Sample)</p>
+        <p class="mt-2 text-xs text-[#D9D0C3] leading-relaxed">Illustrative passive-house timber architecture studio. All project figures, U-values, and schedules are sample reference copy.</p>
+      </div>
+      <div>
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#D9D0C3] mb-3">Pages</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="hover:underline">Studio</a></li>
+          <li><a href="passive-systems.html" class="hover:underline">Passive Systems</a></li>
+          <li><a href="residences.html" class="hover:underline">Residences</a></li>
+          <li><a href="materials.html" class="hover:underline">Materials</a></li>
+          <li><a href="process.html" class="hover:underline">Process</a></li>
+          <li><a href="commission.html" class="hover:underline">Commission</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#D9D0C3]">
+        <p class="font-semibold uppercase tracking-widest mb-2">Studio Desk (Illustrative)</p>
+        <p>14 Sawmill Yard, Edinburgh / Cotswolds</p>
+        <p>Tel: +44 20 7946 0184</p>
+        <p>Email: studio@larchbeam-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#D9D0C3]">
+      <span>Larch &amp; Beam Architecture (Sample) · Template ENTIU-BUILD-002</span>
+      <span>Warm Birch, Cedar &amp; Forest Charcoal · 6 Business Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const navToggle = document.getElementById('navToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          const open = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      const hero = document.getElementById('hero');
+      const bpBtn = document.getElementById('blueprintToggle');
+      if (hero && bpBtn) {
+        bpBtn.addEventListener('click', function () {
+          const off = hero.classList.toggle('grid-off');
+          bpBtn.setAttribute('aria-pressed', String(!off));
+          bpBtn.textContent = off ? 'Grid Overlay: Off' : 'Grid Overlay: On';
+        });
+      }
+
+      const estBtn = document.getElementById('estCalcBtn');
+      const estAsm = document.getElementById('estAssembly');
+      const estArea = document.getElementById('estArea');
+      const estOut = document.getElementById('estOutput');
+      const profiles = {
+        clt: { label: 'CLT + 240mm Wood-Fibre', u: '0.11 W/m²K', kwh: 13, co2: 0.22 },
+        stud: { label: 'Twin-Stud Larch + Cellulose', u: '0.13 W/m²K', kwh: 15, co2: 0.17 },
+        post: { label: 'Post & Beam + Hemp-Lime', u: '0.16 W/m²K', kwh: 18, co2: 0.19 }
+      };
+      function updateEst() {
+        const p = profiles[estAsm.value] || profiles.clt;
+        const parsed = parseInt(estArea.value, 10);
+        const area = Number.isNaN(parsed) ? 185 : Math.max(80, Math.min(600, parsed));
+        const demand = Math.round(area * p.kwh);
+        const carbon = Math.round(area * p.co2);
+        estOut.innerHTML = 'Estimated performance for <strong>' + area + ' m²</strong> (' + p.label + '): <strong>U-Value ' + p.u + '</strong> · <strong>' + demand.toLocaleString() + ' kWh/yr</strong> space heating demand · <strong>~' + carbon + ' t CO₂</strong> biogenic storage.';
+      }
+      if (estBtn && estAsm && estArea && estOut) {
+        estBtn.addEventListener('click', updateEst);
+        estAsm.addEventListener('change', updateEst);
+      }
+    })();
+  </script>
+</body>
+</html>

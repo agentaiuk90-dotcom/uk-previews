@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Book Chassis Assessment — Brooklands Heritage Motors (Sample)</title>
+  <meta name="description" content="Schedule an enclosed transport pickup or private workshop chassis inspection with Brooklands Heritage Motors (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #F6F2E9; --surface: #EFE9DC; --surface-card: #FFFFFF;
+      --ink: #1F1A17; --muted: #52473F; --oxblood: #6E1E1E; --oxblood-dark: #521414;
+      --brass: #B58938; --dark-bar: #241715; --brass-on-dark: #D4A853;
+      --border: rgba(31, 26, 23, 0.16);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Work Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--oxblood); }
+    :focus-visible { outline: 3px solid var(--oxblood); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; background: var(--oxblood); color: #F6F2E9; padding: 0.75rem 1.25rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-strip { background: var(--dark-bar); color: #F6F2E9; font-size: 0.8125rem; text-align: center; padding: 0.5rem 1rem; border-bottom: 2px solid var(--brass); }
+    .demo-strip strong { color: var(--brass-on-dark); }
+    .site-header { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .utility-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.45rem 1.25rem; font-size: 0.8125rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+    .crest-row { max-width: 1200px; margin: 0 auto; padding: 1.15rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-crest { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }
+    .brand-title { font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.95rem); font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--oxblood); font-weight: 600; }
+    .nav-toggle { background: var(--oxblood); color: #F6F2E9; border: 1px solid var(--oxblood); padding: 0.55rem 0.95rem; font-weight: 600; cursor: pointer; }
+    .primary-nav { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem 0.85rem; display: none; flex-direction: column; gap: 0.35rem; }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a { padding: 0.5rem 0.75rem; text-decoration: none; color: var(--ink); font-weight: 500; border-left: 3px solid transparent; }
+    .primary-nav a[aria-current="page"] { color: var(--oxblood); font-weight: 700; border-left-color: var(--oxblood); background: var(--surface); }
+    @media (min-width: 768px) {
+      .crest-row { justify-content: center; text-align: center; }
+      .brand-crest { align-items: center; }
+      .nav-toggle { display: none; }
+      .primary-nav { display: flex; flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding-bottom: 0.95rem; }
+      .primary-nav a { border-left: none; border-bottom: 2px solid transparent; padding: 0.35rem 0.25rem; }
+      .primary-nav a[aria-current="page"] { border-bottom-color: var(--oxblood); background: transparent; }
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.75rem 0; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.14; margin: 0 0 0.9rem; color: var(--ink); }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); }
+    .inquire-split { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
+    @media (min-width: 880px) { .inquire-split { grid-template-columns: 1.3fr 1fr; } }
+    .booking-form { background: var(--surface-card); border: 1px solid var(--border); padding: 1.75rem; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .field input, .field select, .field textarea { width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--muted); font-family: var(--font-body); font-size: 0.9375rem; background: #FFFFFF; color: var(--ink); }
+    .btn-primary { background: var(--oxblood); color: #F6F2E9; border: 1px solid var(--oxblood); padding: 0.85rem 1.5rem; font-weight: 600; cursor: pointer; font-family: var(--font-body); }
+    .btn-primary:hover { background: var(--oxblood-dark); }
+    .form-status { margin: 0.85rem 0 0; font-weight: 600; color: var(--oxblood); min-height: 1.25rem; }
+    .transport-aside { background: var(--surface); border: 1px solid var(--brass); padding: 1.5rem; }
+    .transport-aside img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1rem; }
+    .faq-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 768px) { .faq-grid { grid-template-columns: repeat(3, 1fr); } }
+    .faq-card { background: var(--surface-card); border: 1px solid var(--border); padding: 1.25rem; }
+    .site-footer { background: var(--dark-bar); color: #EFE9DC; padding: 3rem 1.25rem 2rem; border-top: 4px solid var(--brass); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .footer-inner { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .site-footer h3 { color: var(--brass-on-dark); font-size: 1.25rem; }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer li { margin-bottom: 0.35rem; }
+    .site-footer a { color: var(--brass-on-dark); text-decoration: none; }
+    .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.25rem; border-top: 1px solid rgba(239, 233, 220, 0.2); font-size: 0.8125rem; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-strip"><strong>ENTIU 4.0 Reference Demo (ENTIU-AUTO-002)</strong> — Demo inquiry form. Connect a backend endpoint before publishing.</div>
+  <header class="site-header">
+    <div class="utility-bar">
+      <span>Enclosed Transport Dispatch · Weybridge</span>
+      <span>Sample Line: +44 20 7946 0142</span>
+    </div>
+    <div class="crest-row">
+      <a class="brand-crest" href="index.html">
+        <span class="brand-title">Brooklands Heritage Motors (Sample)</span>
+        <span class="brand-sub">Coachwork · Saddlery · Concours Preservation</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">Menu</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Overview</a>
+      <a href="atelier.html">The Atelier</a>
+      <a href="restoration.html">Restoration</a>
+      <a href="marques.html">Marques</a>
+      <a href="commission.html">Commissions</a>
+      <a href="inquire.html" aria-current="page">Inquire</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <h1>Book a Chassis Assessment</h1>
+      <div class="inquire-split">
+        <form class="booking-form" id="chassisInquiryForm">
+          <div class="field">
+            <label for="inqName">Owner / Representative Name</label>
+            <input id="inqName" name="name" type="text" required pattern=".*\S.*" title="Please enter at least one non-space character." placeholder="e.g. Alistair Finch" />
+          </div>
+          <div class="field">
+            <label for="inqEmail">Email Address</label>
+            <input id="inqEmail" name="email" type="email" required placeholder="owner@example.com" />
+          </div>
+          <div class="field">
+            <label for="inqPhone">Telephone (Optional)</label>
+            <input id="inqPhone" name="phone" type="tel" placeholder="+44 20 7946 0142" />
+          </div>
+          <div class="field">
+            <label for="inqChassis">Marque, Model &amp; Year</label>
+            <input id="inqChassis" name="chassis" type="text" required pattern=".*\S.*" title="Please enter at least one non-space character." placeholder="e.g. 1966 Coupe" />
+          </div>
+          <div class="field">
+            <label for="inqTier">Preferred Commission Tier</label>
+            <select id="inqTier" name="tier" required>
+              <option value="preservation">Tier I — Preservation &amp; Safety</option>
+              <option value="mechanical">Tier II — Mechanical &amp; Cabin</option>
+              <option value="concours">Tier III — Rotisserie Concours</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inqNotes">Condition Notes</label>
+            <textarea id="inqNotes" name="notes" rows="3" placeholder="Brief history or storage notes..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Submit Assessment Request</button>
+          <p class="form-status" id="inquiryStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="transport-aside">
+          <img src="assets/img_08.jpg" width="1280" height="960" alt="Crimson-and-black pre-war Austin open-top tourer stopped at a coastal heritage rally checkpoint with a marshal inspecting route notes" />
+          <h3>Enclosed Transport &amp; Inspection</h3>
+          <p>Air-ride enclosed transporters operate weekly across the UK and Western Europe. On-site pre-purchase appraisals can also be arranged.</p>
+          <p><strong>Sample Telephone:</strong> +44 20 7946 0142</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Commissioning Questions</h2>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>Can I visit my car during the build?</h3>
+          <p>Yes — owners are invited to scheduled bay reviews at metalwork, primer, and trim milestones.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Do you work on non-British marques?</h3>
+          <p>Our craftsmen restore European, Japanese, and American coachbuilt tourers alongside British classics.</p>
+        </article>
+        <article class="faq-card">
+          <h3>How are parts sourced?</h3>
+          <p>Original New-Old-Stock components are prioritized; obsolete castings are CAD-scanned and machined in-house.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h3>Brooklands Heritage Motors (Sample)</h3>
+        <p>ENTIU-AUTO-002 Reference Template. Sample Telephone: +44 20 7946 0142.</p>
+      </div>
+      <div>
+        <h3>Atelier Navigation</h3>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="atelier.html">The Atelier</a></li>
+          <li><a href="restoration.html">Restoration</a></li>
+          <li><a href="marques.html">Completed Marques</a></li>
+          <li><a href="commission.html">Commissions</a></li>
+          <li><a href="inquire.html">Inquire</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Transport Desk</h3>
+        <p>Weybridge Coachworks (Illustrative Demo).</p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; Brooklands Heritage Motors (Sample) · ENTIU-AUTO-002 Reference Demo.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('primary-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var exp = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!exp));
+          nav.classList.toggle('is-open', !exp);
+        });
+      }
+      var form = document.getElementById('chassisInquiryForm');
+      var status = document.getElementById('inquiryStatus');
+      if (form && status) {
+        var reqFields = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        function checkWhitespace() {
+          reqFields.forEach(function (el) {
+            if (el.value.length > 0 && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-blank value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        }
+        reqFields.forEach(function (el) { el.addEventListener('input', checkWhitespace); });
+        form.addEventListener('submit', function (e) {
+          checkWhitespace();
+          if (!form.checkValidity()) {
+            e.preventDefault();
+            status.textContent = '';
+            form.reportValidity();
+            return;
+          }
+          e.preventDefault();
+          status.textContent = '✓ Assessment request validated (Sample demo — connect form backend on deployment).';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

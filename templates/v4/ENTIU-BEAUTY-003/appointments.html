@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Chair — Atelier Voss Hair Studio (Sample)</title>
+  <meta name="description" content="Submit a chair appointment request at Atelier Voss Hair Studio (Sample). Validated demo intake form and 48-hour salon policy." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #FFFFFF; color: #0A0A0A; font-family: 'Montserrat', sans-serif; }
+    .f-head { font-family: 'Bodoni Moda', serif; }
+    .wordmark-clamp { font-size: clamp(1.65rem, 6.2vw, 3.35rem); line-height: 1; }
+    .h1-clamp { font-size: clamp(2rem, 5.5vw, 3.75rem); line-height: 1.06; }
+    .chrome-line { border-color: #E4E4E7; }
+    .policy-box { background: #0A0A0A; color: #FFFFFF; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#0A0A0A;color:#FFFFFF;" class="px-4 py-2 text-center text-xs font-medium tracking-wide">
+    ENTIU 4.0 Reference Demo (ENTIU-BEAUTY-003) — Illustrative Editorial Hair &amp; Color Studio brand. Replace with your business details.
+  </div>
+  <header class="border-b chrome-line sticky top-0 z-40" style="background:#FFFFFF;">
+    <div class="mx-auto max-w-7xl px-5 pt-4 pb-3 flex items-center justify-between gap-4 border-b chrome-line">
+      <a href="index.html" class="f-head wordmark-clamp font-bold uppercase tracking-tight" style="color:#0A0A0A;">ATELIER VOSS</a>
+      <button type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" class="md:hidden border px-3 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#0A0A0A;color:#0A0A0A;background:#FFFFFF;">Menu</button>
+    </div>
+    <nav aria-label="Primary" class="hidden md:flex mx-auto max-w-7xl px-5 py-3 items-center justify-between text-xs font-semibold uppercase tracking-[0.16em]">
+      <div class="flex items-center gap-7">
+        <a href="index.html" class="hover:underline underline-offset-8" style="color:#52525B;">Studio</a>
+        <a href="cuts-color.html" class="hover:underline underline-offset-8" style="color:#52525B;">Cuts &amp; Color</a>
+        <a href="lookbook.html" class="hover:underline underline-offset-8" style="color:#52525B;">Lookbook</a>
+        <a href="stylists.html" class="hover:underline underline-offset-8" style="color:#52525B;">Stylists</a>
+        <a href="rates.html" class="hover:underline underline-offset-8" style="color:#52525B;">Rate Card</a>
+      </div>
+      <a href="appointments.html" aria-current="page" class="px-4 py-2 font-bold underline" style="background:#0A0A0A;color:#FFFFFF;">Book a Chair</a>
+    </nav>
+    <div id="mobileDrawer" class="hidden md:hidden border-t chrome-line px-5 py-4 space-y-2 text-xs font-semibold uppercase tracking-widest" style="background:#FFFFFF;">
+      <a href="index.html" class="block py-1.5" style="color:#52525B;">Studio</a>
+      <a href="cuts-color.html" class="block py-1.5" style="color:#52525B;">Cuts &amp; Color</a>
+      <a href="lookbook.html" class="block py-1.5" style="color:#52525B;">Lookbook</a>
+      <a href="stylists.html" class="block py-1.5" style="color:#52525B;">Stylists</a>
+      <a href="rates.html" class="block py-1.5" style="color:#52525B;">Rate Card</a>
+      <a href="appointments.html" aria-current="page" class="block py-2 text-center font-bold underline" style="background:#0A0A0A;color:#FFFFFF;">Book a Chair</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-7xl px-5 py-12 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 border chrome-line p-6 sm:p-10 space-y-6">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.22em]" style="color:#52525B;">Chair Intake (Demo)</p>
+          <h1 class="f-head h1-clamp font-bold mt-1" style="color:#0A0A0A;">Book a Chair.</h1>
+          <p class="text-sm mt-2" style="color:#52525B;">Complete all required fields below to simulate a chair reservation request.</p>
+        </div>
+
+        <form id="apptForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="apptName" class="block text-xs font-bold uppercase tracking-wider mb-1">Full Name</label>
+              <input id="apptName" name="apptName" type="text" required placeholder="Nora Sterling" class="w-full border chrome-line px-3.5 py-2.5 text-sm" style="background:#FFFFFF;color:#0A0A0A;" />
+            </div>
+            <div>
+              <label for="apptEmail" class="block text-xs font-bold uppercase tracking-wider mb-1">Email Address</label>
+              <input id="apptEmail" name="apptEmail" type="email" required placeholder="client@example.com" class="w-full border chrome-line px-3.5 py-2.5 text-sm" style="background:#FFFFFF;color:#0A0A0A;" />
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="apptTier" class="block text-xs font-bold uppercase tracking-wider mb-1">Stylist Tier</label>
+              <select id="apptTier" name="apptTier" required class="w-full border chrome-line px-3.5 py-2.5 text-sm" style="background:#FFFFFF;color:#0A0A0A;">
+                <option value="">Select tier...</option>
+                <option value="Junior Stylist">Junior Stylist</option>
+                <option value="Senior Stylist">Senior Stylist</option>
+                <option value="Art Director">Art Director</option>
+              </select>
+            </div>
+            <div>
+              <label for="apptService" class="block text-xs font-bold uppercase tracking-wider mb-1">Service</label>
+              <select id="apptService" name="apptService" required class="w-full border chrome-line px-3.5 py-2.5 text-sm" style="background:#FFFFFF;color:#0A0A0A;">
+                <option value="">Select service...</option>
+                <option value="Precision Cut & Finish">Precision Cut &amp; Finish</option>
+                <option value="Lived-In Dimensional Balayage">Lived-In Dimensional Balayage</option>
+                <option value="Tonal Ammonia-Free Gloss">Tonal Ammonia-Free Gloss</option>
+                <option value="Peptide Bond & Steam Ritual">Peptide Bond &amp; Steam Ritual</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="apptDate" class="block text-xs font-bold uppercase tracking-wider mb-1">Preferred Date</label>
+            <input id="apptDate" name="apptDate" type="date" required class="w-full border chrome-line px-3.5 py-2.5 text-sm" style="background:#FFFFFF;color:#0A0A0A;" />
+          </div>
+
+          <div>
+            <label for="apptBrief" class="block text-xs font-bold uppercase tracking-wider mb-1">Hair History &amp; Style Brief</label>
+            <textarea id="apptBrief" name="apptBrief" rows="3" required placeholder="Mention color history over the past 12 months and desired length/tone..." class="w-full border chrome-line px-3.5 py-2.5 text-sm" style="background:#FFFFFF;color:#0A0A0A;"></textarea>
+          </div>
+
+          <button type="submit" class="px-7 py-3 text-xs font-bold uppercase tracking-widest" style="background:#0A0A0A;color:#FFFFFF;">
+            Submit Appointment Request
+          </button>
+
+          <div id="apptConfirm" class="text-sm font-semibold" style="color:#0A0A0A;" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="lg:col-span-5 space-y-6">
+        <div class="border chrome-line overflow-hidden">
+          <img src="assets/img_07.jpg" alt="Boutique London-style hair studio reception and curated haircare product shelf" class="w-full aspect-[4/3] object-cover" />
+          <div class="policy-box p-6 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-[0.2em]" style="color:#D4D4D8;">48-Hour Notice &amp; Sample Desk</p>
+            <h2 class="f-head text-2xl font-bold" style="color:#FFFFFF;">Salon Reception (Sample)</h2>
+            <ul class="space-y-1.5 text-sm" style="color:#D4D4D8;">
+              <li><strong>Sample Telephone:</strong> +44 20 7946 0303</li>
+              <li><strong>Sample Email:</strong> studio@ateliervoss-demo.example</li>
+              <li><strong>Notice Policy:</strong> 48 hours for rescheduling or color adjustments.</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="border-t chrome-line py-10 text-xs" style="background:#FFFFFF;color:#52525B;">
+    <div class="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong class="text-sm" style="color:#0A0A0A;">Atelier Voss Hair Studio (Sample Demo)</strong>
+        <p class="mt-1">Template ENTIU-BEAUTY-003 · Stark Monochrome &amp; Chrome Editorial · 6 Pages · 8 Local Photos</p>
+      </div>
+      <div class="flex flex-wrap gap-5 font-semibold uppercase tracking-wider">
+        <a href="index.html" class="hover:underline" style="color:#0A0A0A;">Studio</a>
+        <a href="cuts-color.html" class="hover:underline" style="color:#0A0A0A;">Cuts &amp; Color</a>
+        <a href="lookbook.html" class="hover:underline" style="color:#0A0A0A;">Lookbook</a>
+        <a href="stylists.html" class="hover:underline" style="color:#0A0A0A;">Stylists</a>
+        <a href="rates.html" class="hover:underline" style="color:#0A0A0A;">Rates</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var open = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+      var form = document.getElementById('apptForm');
+      var confirmEl = document.getElementById('apptConfirm');
+      if (form && confirmEl) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var nm = document.getElementById('apptName').value.trim();
+          var svc = document.getElementById('apptService').value;
+          var tier = document.getElementById('apptTier').value;
+          var dt = document.getElementById('apptDate').value;
+          confirmEl.textContent = 'Demo appointment logged for ' + nm + ' — ' + svc + ' (' + tier + ') on ' + dt + '. Connect salon scheduling software before launch.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

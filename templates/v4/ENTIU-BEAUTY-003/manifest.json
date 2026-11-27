@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-BEAUTY-003",
+  "version": "1.0.0",
+  "industry": "Editorial Hair & Color Studio",
+  "creative_direction": "Stark Monochrome & Chrome Editorial",
+  "pages": [
+    "index.html",
+    "cuts-color.html",
+    "lookbook.html",
+    "stylists.html",
+    "rates.html",
+    "appointments.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Atelier Voss Hair Studio (Sample)"
+}

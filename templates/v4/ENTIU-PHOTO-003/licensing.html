@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Licensing &amp; Cost-Share Calculator — Kestrel Architectural Visuals (Sample)</title>
+  <meta name="description" content="Transparent multi-party architectural photography licensing tiers and interactive stakeholder cost-share calculator." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --bg:#F8FAFC; --surface:#FFFFFF; --band:#EFF4F9; --ink:#0F172A; --muted:#475569; --accent:#2563EB; --border:#CBD5E1; }
+    html, body { max-width: 100%; overflow-x: clip; background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; }
+    .f-head { font-family: 'Bricolage Grotesque', sans-serif; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#0F172A;color:#F8FAFC;" class="px-4 py-1.5 text-center text-[11px] font-medium">
+    ENTIU 4.0 Reference Demo (ENTIU-PHOTO-003) — Illustrative Commercial Architecture &amp; Editorial brand. Replace with your business details.
+  </div>
+
+  <header class="border-b border-[#CBD5E1] bg-[#FFFFFF] sticky top-0 z-40">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <a href="index.html" class="f-head text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">Kestrel Visuals</a>
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider">
+        <a href="index.html" class="text-[#0F172A] hover:text-[#2563EB]">Overview</a>
+        <a href="portfolio.html" class="text-[#0F172A] hover:text-[#2563EB]">Portfolio</a>
+        <a href="sectors.html" class="text-[#0F172A] hover:text-[#2563EB]">Sectors</a>
+        <a href="studio.html" class="text-[#0F172A] hover:text-[#2563EB]">Studio</a>
+        <a href="licensing.html" aria-current="page" class="text-[#2563EB] underline underline-offset-8 decoration-2">Licensing</a>
+        <a href="commission.html" class="text-[#0F172A] hover:text-[#2563EB]">Commission</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="commission.html" class="hidden sm:inline-block bg-[#2563EB] text-[#FFFFFF] px-4 py-2 text-xs font-semibold rounded hover:bg-[#1D4ED8]">Book Shoot</a>
+        <button type="button" id="drawerOpen" aria-expanded="false" aria-controls="quickIndexDrawer" class="border border-[#CBD5E1] bg-[#EFF4F9] px-3.5 py-2 text-xs font-semibold text-[#0F172A] rounded hover:border-[#2563EB]">Index ≡</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 border-b border-[#CBD5E1]">
+      <div class="grid gap-8 lg:grid-cols-12 items-center mb-10">
+        <div class="lg:col-span-7 min-w-0">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">05 · LICENSING &amp; COST-SHARE</p>
+          <h1 class="mt-2 f-head text-3xl sm:text-5xl font-extrabold text-[#0F172A]">Shared Multi-Party Licensing for Project Teams</h1>
+          <p class="mt-3 text-sm text-[#475569]">Split production and licensing fees across architects, structural engineers, facade fabricators, and property developers while keeping clean copyright provenance.</p>
+        </div>
+        <div class="lg:col-span-5 min-w-0">
+          <div class="aspect-[4/3] overflow-hidden rounded border border-[#CBD5E1]">
+            <img src="assets/img_04.jpg" alt="Symmetrical concrete colonnade framing a single pedestrian crossing a sunlit stone plaza" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="bg-[#FFFFFF] border border-[#CBD5E1] p-5 rounded min-w-0">
+          <h2 class="f-head text-lg font-bold text-[#0F172A]">Single Practice Archive</h2>
+          <p class="mt-2 text-xs text-[#475569]">Perpetual portfolio, RIBA/AIA award entries, monograph, and editorial press release rights for one studio.</p>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#CBD5E1] p-5 rounded min-w-0">
+          <h2 class="f-head text-lg font-bold text-[#0F172A]">Co-Commissioned Team Split</h2>
+          <p class="mt-2 text-xs text-[#475569]">Up to four contributing project firms co-fund the shoot at +25% per additional partner rather than separate full commissions.</p>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#CBD5E1] p-5 rounded min-w-0">
+          <h2 class="f-head text-lg font-bold text-[#0F172A]">Commercial Campaign Buyout</h2>
+          <p class="mt-2 text-xs text-[#475569]">Extended paid advertising, leasing brochures, hoarding graphics, and global digital distribution rights.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bg-[#EFF4F9] border-b border-[#CBD5E1] py-12">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 class="f-head text-2xl font-bold text-[#0F172A] mb-4">Usage Rights Comparison Matrix</h2>
+        <div class="w-full overflow-x-auto border border-[#CBD5E1] bg-[#FFFFFF] rounded">
+          <table class="w-full text-left text-xs border-collapse min-w-[500px]">
+            <thead class="bg-[#0F172A] text-[#F8FAFC]">
+              <tr>
+                <th class="px-4 py-3 font-semibold">License Scope</th>
+                <th class="px-4 py-3 font-semibold">Parties Covered</th>
+                <th class="px-4 py-3 font-semibold">Paid Media / Hoarding</th>
+                <th class="px-4 py-3 font-semibold text-right">Term</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#CBD5E1]">
+              <tr><td class="px-4 py-3 font-semibold">Practice &amp; Editorial</td><td class="px-4 py-3">1 Firm</td><td class="px-4 py-3">Excluded</td><td class="px-4 py-3 text-right font-semibold">Perpetual</td></tr>
+              <tr class="bg-[#EFF4F9]"><td class="px-4 py-3 font-semibold">Consortium Co-License</td><td class="px-4 py-3">2–4 Project Firms</td><td class="px-4 py-3">Optional Add-On</td><td class="px-4 py-3 text-right font-semibold">Perpetual</td></tr>
+              <tr><td class="px-4 py-3 font-semibold">Developer Global Ad</td><td class="px-4 py-3">Developer + Agency</td><td class="px-4 py-3">Included</td><td class="px-4 py-3 text-right font-semibold">5 Years</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 py-12">
+      <div class="bg-[#FFFFFF] border-2 border-[#0F172A] p-6 sm:p-8 rounded">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#2563EB]">INTERACTIVE COST-SHARE TOOL</p>
+        <h2 class="mt-1 f-head text-2xl sm:text-3xl font-bold text-[#0F172A]">Multi-Party Licensing Split Calculator</h2>
+        <p class="mt-2 text-xs text-[#475569]">Estimate per-partner GBP fee split across Architect, Structural Engineer, Developer, and Main Contractor, then request a demo quote sheet.</p>
+
+        <form id="costShareForm" class="mt-6 space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="min-w-0">
+              <label for="csBase" class="block text-xs font-semibold uppercase mb-1.5">Commission Tier</label>
+              <select id="csBase" name="baseFee" class="w-full border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2.5 text-xs rounded">
+                <option value="1850">Single-Day Location Survey (£1,850)</option>
+                <option value="3200">Two-Day Architectural Campaign (£3,200)</option>
+                <option value="4600">Three-Day Landmark + Dusk (£4,600)</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label for="csParties" class="block text-xs font-semibold uppercase mb-1.5">Sharing Partners (1–4)</label>
+              <input id="csParties" name="parties" type="number" min="1" max="4" value="2" required class="w-full border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2.5 text-xs rounded" />
+            </div>
+          </div>
+
+          <div class="bg-[#EFF4F9] border border-[#CBD5E1] p-4 rounded flex flex-wrap justify-between items-center gap-3">
+            <span class="text-xs font-semibold text-[#0F172A]">Total Shared Package: <strong id="csTotal" class="text-[#2563EB]">£2,313</strong></span>
+            <span class="text-xs font-semibold text-[#0F172A]">Cost Per Partner: <strong id="csPerParty" class="text-[#2563EB]">£1,157</strong></span>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="min-w-0">
+              <label for="csLead" class="block text-xs font-semibold uppercase mb-1.5">Lead Practice Name *</label>
+              <input id="csLead" name="lead" type="text" required minlength="2" placeholder="Hawthorne &amp; Mercer Architects" class="w-full border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2.5 text-xs rounded" />
+            </div>
+            <div class="min-w-0">
+              <label for="csEmail" class="block text-xs font-semibold uppercase mb-1.5">Practice Email *</label>
+              <input id="csEmail" name="email" type="email" required placeholder="press@practice-example.com" class="w-full border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2.5 text-xs rounded" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto bg-[#2563EB] text-[#FFFFFF] px-6 py-3 text-xs font-semibold uppercase tracking-wider rounded hover:bg-[#1D4ED8]">Generate Demo Cost-Share Quote →</button>
+          <div data-form-status role="status" aria-live="polite" class="text-xs font-semibold text-[#2563EB] min-h-[1rem]"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="quickIndexDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading" class="hidden fixed inset-0 z-50 bg-[#0F172A]/60 flex justify-end">
+    <div class="w-full max-w-sm bg-[#FFFFFF] h-full p-6 border-l border-[#CBD5E1] flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between border-b border-[#CBD5E1] pb-4">
+          <strong id="drawerHeading" class="f-head text-lg font-bold text-[#0F172A]">Quick Index — Kestrel</strong>
+          <button type="button" id="drawerClose" class="border border-[#CBD5E1] bg-[#EFF4F9] px-3 py-1 text-xs font-semibold text-[#0F172A] rounded">Close [ESC]</button>
+        </div>
+        <ul class="mt-6 space-y-3 text-sm font-semibold">
+          <li><a href="index.html" class="block py-1.5 text-[#0F172A] hover:text-[#2563EB]">01 · Studio Overview</a></li>
+          <li><a href="portfolio.html" class="block py-1.5 text-[#0F172A] hover:text-[#2563EB]">02 · Architectural Portfolio</a></li>
+          <li><a href="sectors.html" class="block py-1.5 text-[#0F172A] hover:text-[#2563EB]">03 · Practice Sectors</a></li>
+          <li><a href="studio.html" class="block py-1.5 text-[#0F172A] hover:text-[#2563EB]">04 · Cyclorama Studio &amp; Gear</a></li>
+          <li><a href="licensing.html" class="block py-1.5 text-[#2563EB]">05 · Multi-Party Licensing</a></li>
+          <li><a href="commission.html" class="block py-1.5 text-[#0F172A] hover:text-[#2563EB]">06 · Commission Brief</a></li>
+        </ul>
+      </div>
+      <div class="border-t border-[#CBD5E1] pt-4 text-xs text-[#475569]">
+        <p class="font-semibold text-[#0F172A]">Barbican Design Wharf (Sample)</p>
+        <p class="mt-1">+44 20 7946 0419 · studio@kestrel-visuals-demo.example</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-[#CBD5E1] bg-[#0F172A] text-[#F8FAFC] py-10 text-xs">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 flex flex-wrap justify-between gap-4 items-center">
+      <div>
+        <strong class="f-head text-lg font-bold">Kestrel Architectural Visuals (Sample Demo)</strong>
+        <p class="mt-1 text-[#CBD5E1]">Suite 12, Barbican Design Wharf, London EC2Y 8DS (Sample) · +44 20 7946 0419</p>
+      </div>
+      <span class="text-[#CBD5E1]">Template ENTIU-PHOTO-003 · Cool Gallery Grid &amp; Cobalt Precision · 6 Pages · 8 Local Assets</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('drawerOpen');
+      var closeBtn = document.getElementById('drawerClose');
+      var drawer = document.getElementById('quickIndexDrawer');
+      function toggleDrawer(show) {
+        if (!drawer || !openBtn) return;
+        drawer.classList.toggle('hidden', !show);
+        openBtn.setAttribute('aria-expanded', String(show));
+      }
+      if (openBtn) openBtn.addEventListener('click', function () { toggleDrawer(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { toggleDrawer(false); });
+      if (drawer) drawer.addEventListener('click', function (e) { if (e.target === drawer) toggleDrawer(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggleDrawer(false); });
+
+      var baseEl = document.getElementById('csBase');
+      var partiesEl = document.getElementById('csParties');
+      var totalEl = document.getElementById('csTotal');
+      var perEl = document.getElementById('csPerParty');
+      function recalc() {
+        var base = parseInt(baseEl.value, 10);
+        var p = Math.min(4, Math.max(1, parseInt(partiesEl.value || '1', 10)));
+        var total = Math.round(base * (1 + 0.25 * (p - 1)));
+        var each = Math.round(total / p);
+        totalEl.textContent = '£' + total.toLocaleString('en-GB');
+        perEl.textContent = '£' + each.toLocaleString('en-GB');
+        return { total: total, each: each, p: p };
+      }
+      if (baseEl) baseEl.addEventListener('change', recalc);
+      if (partiesEl) partiesEl.addEventListener('input', recalc);
+      recalc();
+
+      var form = document.getElementById('costShareForm');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!form.checkValidity()) { form.reportValidity(); return; }
+          var r = recalc();
+          var out = form.querySelector('[data-form-status]');
+          if (out) {
+            out.textContent = '✓ Demo cost-share estimate validated (£' + r.each + ' per party across ' + r.p + ' stakeholders — connect backend on launch).';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

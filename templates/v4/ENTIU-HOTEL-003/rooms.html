@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Rooms &amp; Loft Suites — The Mercer Quarter Hotel (Sample)</title>
+  <meta name="description" content="Explore architectural corner studios, loft apartments, and penthouse suites at The Mercer Quarter Hotel (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background:#FAFAFA; color:#18181B; font-family:'Outfit',sans-serif; }
+    h1, h2, .f-ed { font-family:'Instrument Serif',serif; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#FAFAFA] border-b border-[#E4E4E7]">
+    <div class="bg-[#C08497] text-[#18181B] text-[11px] font-semibold py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-HOTEL-003) — The Mercer Quarter Hotel (Sample). Illustrative urban boutique hotel.
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E7]">
+      <a href="index.html" class="f-ed text-2xl sm:text-3xl tracking-tight text-[#18181B]">The Mercer Quarter <span class="font-sans text-xs font-medium text-[#7D3F55]">(Sample)</span></a>
+      <div class="flex items-center gap-3 text-xs">
+        <a href="concierge.html" class="px-4 py-2 rounded-full bg-[#18181B] text-[#FAFAFA] font-medium">Reserve</a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden px-3 py-1.5 rounded border border-[#18181B] font-medium text-[#18181B]">Menu</button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2">
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex flex-col md:flex-row md:items-center gap-2 md:gap-5 text-xs uppercase tracking-widest font-medium">
+        <a href="index.html" class="px-2.5 py-1 rounded text-[#18181B] hover:bg-[#E4E4E7]">House</a>
+        <a href="rooms.html" aria-current="page" class="px-2.5 py-1 rounded bg-[#18181B] text-[#FAFAFA]">Rooms</a>
+        <a href="neighborhood.html" class="px-2.5 py-1 rounded text-[#18181B] hover:bg-[#E4E4E7]">Neighborhood</a>
+        <a href="rooftop-bar.html" class="px-2.5 py-1 rounded text-[#18181B] hover:bg-[#E4E4E7]">Mezzanine Bar</a>
+        <a href="experiences.html" class="px-2.5 py-1 rounded text-[#18181B] hover:bg-[#E4E4E7]">Experiences</a>
+        <a href="concierge.html" class="px-2.5 py-1 rounded text-[#18181B] hover:bg-[#E4E4E7]">Concierge</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#E4E4E7] space-y-4">
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#7D3F55]">Guest Quarters</span>
+      <h1 class="text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.06] text-[#18181B]">Design rooms &amp; architectural lofts</h1>
+      <p class="text-base text-[#52525B] max-w-2xl">Each room pairs bespoke oak millwork, Belgian linen drapery, and curated neighborhood monographs.</p>
+      <div class="flex flex-wrap gap-2 pt-2" role="group" aria-label="Room category filter">
+        <button type="button" data-rm="all" aria-pressed="true" class="rm-btn px-4 py-2 rounded-full text-xs font-semibold bg-[#18181B] text-[#FAFAFA]">All Categories (3)</button>
+        <button type="button" data-rm="loft" aria-pressed="false" class="rm-btn px-4 py-2 rounded-full text-xs font-semibold bg-[#FFFFFF] border border-[#E4E4E7] text-[#18181B]">Lofts</button>
+        <button type="button" data-rm="corner" aria-pressed="false" class="rm-btn px-4 py-2 rounded-full text-xs font-semibold bg-[#FFFFFF] border border-[#E4E4E7] text-[#18181B]">Corner Suites</button>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#E4E4E7]">
+      <h2 class="text-3xl text-[#18181B] mb-6">Editorial room showcase</h2>
+      <div class="space-y-6">
+        <article data-rm="corner" class="rm-card bg-[#FFFFFF] border border-[#E4E4E7] rounded-xl overflow-hidden grid md:grid-cols-12 items-center">
+          <img src="assets/img_01.jpg" alt="Sunlit boutique hotel suite salon with tall arched windows, teak sideboard, and cane daybed" class="md:col-span-5 w-full aspect-[3/2] object-cover" />
+          <div class="md:col-span-7 p-6 sm:p-8 space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#7D3F55]">Corner Suite · 62 m² · $470 / night</span>
+            <h3 class="text-2xl font-medium text-[#18181B]">Arched Corner Studio</h3>
+            <p class="text-sm text-[#52525B]">Tall arched casements overlooking Mercer Lane, paired with custom teak cabinetry and cane daybed lounge.</p>
+          </div>
+        </article>
+        <article data-rm="loft" class="rm-card bg-[#FFFFFF] border border-[#E4E4E7] rounded-xl overflow-hidden grid md:grid-cols-12 items-center">
+          <img src="assets/img_05.jpg" alt="Corner urban apartment suite with sliding wood pocket doors, dining nook, and city rooftop views" class="md:col-span-5 w-full aspect-[3/2] object-cover" />
+          <div class="md:col-span-7 p-6 sm:p-8 space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#7D3F55]">Loft · 42 m² · $340 / night</span>
+            <h3 class="text-2xl font-medium text-[#18181B]">Quarter Loft Apartment</h3>
+            <p class="text-sm text-[#52525B]">Separable sleeping alcove behind sliding timber pocket doors with espresso bar and dining banquette.</p>
+          </div>
+        </article>
+        <article data-rm="corner" class="rm-card bg-[#FFFFFF] border border-[#E4E4E7] rounded-xl overflow-hidden grid md:grid-cols-12 items-center">
+          <img src="assets/img_07.jpg" alt="Floor-to-ceiling picture-window penthouse suite with tailored daybed and horizon view" class="md:col-span-5 w-full aspect-[3/2] object-cover" />
+          <div class="md:col-span-7 p-6 sm:p-8 space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#7D3F55]">Corner Suite · 78 m² · $590 / night</span>
+            <h3 class="text-2xl font-medium text-[#18181B]">Penthouse Picture Suite</h3>
+            <p class="text-sm text-[#52525B]">Top-floor panorama windows, freestanding limestone soaking tub, and private vinyl listening console.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <h2 class="text-3xl text-[#18181B] mb-6">Amenities &amp; floor comparison</h2>
+      <div class="overflow-x-auto bg-[#FFFFFF] border border-[#E4E4E7] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[540px]">
+          <thead class="bg-[#18181B] text-[#C08497]">
+            <tr><th class="py-3.5 px-4">Room Type</th><th class="py-3.5 px-4">Floors</th><th class="py-3.5 px-4">Key Feature</th><th class="py-3.5 px-4">Guide Rate</th></tr>
+          </thead>
+          <tbody class="divide-y divide-[#E4E4E7] text-[#52525B]">
+            <tr><td class="py-3 px-4 font-semibold text-[#18181B]">Quarter Loft Apartment</td><td class="py-3 px-4">2–4</td><td class="py-3 px-4">Sliding oak pocket doors</td><td class="py-3 px-4">$340</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#18181B]">Arched Corner Studio</td><td class="py-3 px-4">3–5</td><td class="py-3 px-4">Dual-aspect arched windows</td><td class="py-3 px-4">$470</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#18181B]">Penthouse Picture Suite</td><td class="py-3 px-4">6 (Top)</td><td class="py-3 px-4">Skyline glazing &amp; vinyl deck</td><td class="py-3 px-4">$590</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#18181B] text-[#FAFAFA] py-8 border-t border-[#3F3F46]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between gap-4 text-xs text-[#A1A1AA]">
+      <span>The Mercer Quarter Hotel (Sample) · Template ENTIU-HOTEL-003</span>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html" class="hover:text-[#C08497]">House</a>
+        <a href="neighborhood.html" class="hover:text-[#C08497]">Neighborhood</a>
+        <a href="rooftop-bar.html" class="hover:text-[#C08497]">Mezzanine Bar</a>
+        <a href="experiences.html" class="hover:text-[#C08497]">Experiences</a>
+        <a href="concierge.html" class="hover:text-[#C08497]">Concierge</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const btn = document.getElementById('navToggle'), nav = document.getElementById('mainNav');
+      if (btn && nav) btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      const btns = document.querySelectorAll('.rm-btn'), cards = document.querySelectorAll('.rm-card');
+      btns.forEach(b => b.addEventListener('click', () => {
+        const rm = b.getAttribute('data-rm');
+        btns.forEach(x => {
+          const on = x === b;
+          x.setAttribute('aria-pressed', String(on));
+          x.className = on
+            ? 'rm-btn px-4 py-2 rounded-full text-xs font-semibold bg-[#18181B] text-[#FAFAFA]'
+            : 'rm-btn px-4 py-2 rounded-full text-xs font-semibold bg-[#FFFFFF] border border-[#E4E4E7] text-[#18181B]';
+        });
+        cards.forEach(c => c.style.display = (rm === 'all' || c.getAttribute('data-rm') === rm) ? 'grid' : 'none');
+      }));
+    })();
+  </script>
+</body>
+</html>

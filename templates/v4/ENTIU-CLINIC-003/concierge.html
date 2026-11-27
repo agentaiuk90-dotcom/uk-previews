@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Private Concierge Booking — Aureole MedSpa &amp; Derm (Sample)</title>
+  <meta name="description" content="Schedule a private dermatology consultation at Aureole MedSpa &amp; Derm (Sample) with discreet suite arrival and client-side validation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --maison-alabaster: #FBF8F6;
+      --maison-blush: #F4ECE6;
+      --maison-espresso: #2C221E;
+      --maison-muted: #5C4B44;
+      --maison-gold: #C5A059;
+      --maison-gold-ink: #7A5B1C;
+      --maison-border: #E5D8CE;
+    }
+    body { background-color: var(--maison-alabaster); color: var(--maison-espresso); font-family: 'Jost', sans-serif; }
+    h1, h2, h3, .f-serif { font-family: 'Marcellus', serif; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div class="w-full bg-[#2C221E] text-[#FBF8F6] border-b border-[#C5A059] text-xs sm:text-sm py-2 px-4 text-center">
+    ENTIU 4.0 Reference Demo (ENTIU-CLINIC-003) — Illustrative Aesthetic Dermatology &amp; Longevity brand (Sample). Replace with your business details.
+  </div>
+
+  <header class="bg-[#FBF8F6] border-b border-[#E5D8CE]">
+    <div class="border-b border-[#E5D8CE] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C4B44]">
+      <span>Tue–Sat &middot; 09:00–19:00 (By Appointment)</span>
+      <div class="flex items-center gap-4">
+        <a href="tel:+442079460000" class="font-medium text-[#2C221E] underline">+44 20 7946 0000</a>
+        <a href="concierge.html" class="font-semibold text-[#7A5B1C] underline">Private Booking</a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col items-center gap-4">
+      <div class="w-full flex items-center justify-between md:justify-center">
+        <a href="index.html" class="text-center">
+          <span class="f-serif text-2xl sm:text-3xl tracking-[0.22em] text-[#2C221E] uppercase block">AUREOLE</span>
+          <span class="text-[11px] tracking-[0.18em] uppercase text-[#7A5B1C] block">MedSpa &amp; Dermatology (Sample)</span>
+        </a>
+        <button id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" class="md:hidden px-3 py-1.5 border border-[#C5A059] text-xs uppercase tracking-widest text-[#2C221E] bg-white">
+          Menu
+        </button>
+      </div>
+      <nav id="primaryNav" aria-label="Primary" class="hidden md:flex flex-col md:flex-row items-center gap-2 md:gap-6 w-full md:w-auto text-sm tracking-wide">
+        <a href="index.html" class="px-2 py-1.5 text-[#2C221E] hover:text-[#7A5B1C]">Maison</a>
+        <a href="protocols.html" class="px-2 py-1.5 text-[#2C221E] hover:text-[#7A5B1C]">Protocols</a>
+        <a href="sanctuary.html" class="px-2 py-1.5 text-[#2C221E] hover:text-[#7A5B1C]">Sanctuary</a>
+        <a href="physicians.html" class="px-2 py-1.5 text-[#2C221E] hover:text-[#7A5B1C]">Physicians</a>
+        <a href="preparations.html" class="px-2 py-1.5 text-[#2C221E] hover:text-[#7A5B1C]">Preparations</a>
+        <a href="concierge.html" aria-current="page" class="px-3 py-1.5 bg-[#2C221E] text-[#FBF8F6] font-medium">Concierge</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Section 1: Discreet Booking Layout -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 bg-white border border-[#E5D8CE] p-6 sm:p-10 space-y-6 min-w-0">
+          <div class="space-y-2">
+            <p class="text-xs uppercase tracking-[0.2em] font-semibold text-[#7A5B1C]">Discreet Intake &middot; Sample</p>
+            <h1 class="f-serif text-[#2C221E] leading-tight break-words" style="font-size: clamp(1.85rem, 3.4vw, 2.75rem);">
+              Private concierge reservation
+            </h1>
+            <p class="text-sm text-[#5C4B44]">All fields marked * are validated locally in demo mode prior to connecting a clinical booking endpoint.</p>
+          </div>
+
+          <form id="conciergeForm" class="space-y-4">
+            <div>
+              <label for="cfName" class="block text-xs uppercase tracking-wider font-semibold text-[#2C221E] mb-1.5">Salutation &amp; Full Name *</label>
+              <input id="cfName" name="full_name" type="text" required pattern=".*\S.*" placeholder="Dr. / Ms. Evelyn Vance" class="w-full px-4 py-3 border border-[#E5D8CE] bg-[#FBF8F6] text-sm text-[#2C221E]" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cfEmail" class="block text-xs uppercase tracking-wider font-semibold text-[#2C221E] mb-1.5">Email Address *</label>
+                <input id="cfEmail" name="email" type="email" required placeholder="evelyn@example.com" class="w-full px-4 py-3 border border-[#E5D8CE] bg-[#FBF8F6] text-sm text-[#2C221E]" />
+              </div>
+              <div>
+                <label for="cfPref" class="block text-xs uppercase tracking-wider font-semibold text-[#2C221E] mb-1.5">Contact Preference</label>
+                <select id="cfPref" name="contact_pref" class="w-full px-4 py-3 border border-[#E5D8CE] bg-[#FBF8F6] text-sm text-[#2C221E]">
+                  <option value="Encrypted Email">Encrypted Email</option>
+                  <option value="Telephone Desk">Telephone Desk</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="cfFocus" class="block text-xs uppercase tracking-wider font-semibold text-[#2C221E] mb-1.5">Treatment Focus *</label>
+              <select id="cfFocus" name="focus" required class="w-full px-4 py-3 border border-[#E5D8CE] bg-[#FBF8F6] text-sm text-[#2C221E]">
+                <option value="">Choose consultation focus...</option>
+                <option value="45-Min Skin Mapping">45-Min Diagnostic Skin Mapping</option>
+                <option value="Fractional Barrier Laser">Fractional Barrier Laser</option>
+                <option value="Lymphatic Dermal Sculpt">Lymphatic Dermal Sculpt</option>
+                <option value="Cellular Longevity Peel">Cellular Longevity Peel</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cfNotes" class="block text-xs uppercase tracking-wider font-semibold text-[#2C221E] mb-1.5">Private Notes (Optional)</label>
+              <textarea id="cfNotes" name="notes" rows="3" placeholder="Share preferred suite arrival windows or sensitivity notes..." class="w-full px-4 py-3 border border-[#E5D8CE] bg-[#FBF8F6] text-sm text-[#2C221E]"></textarea>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <input id="cfConsent" type="checkbox" required class="mt-1 h-4 w-4 accent-[#2C221E]" />
+              <label for="cfConsent" class="text-xs sm:text-sm text-[#5C4B44]">I acknowledge this is an illustrative demo form with local validation only. *</label>
+            </div>
+
+            <button type="submit" class="px-8 py-3.5 bg-[#2C221E] text-[#FBF8F6] text-xs uppercase tracking-widest font-semibold hover:bg-[#3F312B]">
+              Request Concierge Confirmation
+            </button>
+          </form>
+
+          <div id="conciergePageOut" class="hidden border border-[#C5A059] bg-[#FBF8F6] p-4 text-sm font-medium text-[#2C221E]"></div>
+        </div>
+
+        <aside class="lg:col-span-5 bg-white border border-[#E5D8CE] p-6 space-y-5 min-w-0">
+          <img src="assets/img_05.jpg" alt="Illuminated monochrome aesthetic clinic signage mounted on dark facade at dusk" class="w-full aspect-[3/4] object-cover object-center rounded-sm" />
+          <div class="space-y-2">
+            <h2 class="f-serif text-xl text-[#2C221E]">18 Curzon Mews (Sample)</h2>
+            <p class="text-sm text-[#5C4B44]">Private entrance &middot; Tue–Sat 09:00–19:00</p>
+            <p class="text-sm font-medium text-[#7A5B1C]">Concierge Line: <a href="tel:+442079460000" class="underline">+44 20 7946 0000</a></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Private Consultation Standards 3-Col Strip -->
+    <section class="bg-[#F4ECE6] border-t border-[#E5D8CE] py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white border border-[#E5D8CE] p-6">
+          <p class="f-serif text-lg text-[#2C221E]">45-Min Skin Mapping</p>
+          <p class="text-sm text-[#5C4B44] mt-1">Objective baseline dermal assessment before any optical or topical plan.</p>
+        </div>
+        <div class="bg-white border border-[#E5D8CE] p-6">
+          <p class="f-serif text-lg text-[#2C221E]">Zero Obligation</p>
+          <p class="text-sm text-[#5C4B44] mt-1">Consultations conclude with calm guidance and unhurried reflection time.</p>
+        </div>
+        <div class="bg-white border border-[#E5D8CE] p-6">
+          <p class="f-serif text-lg text-[#2C221E]">Written Care Dossier</p>
+          <p class="text-sm text-[#5C4B44] mt-1">Receive an itemised protocol cadence, pause list, and clear fee schedule.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#2C221E] text-[#FBF8F6] border-t-2 border-[#C5A059]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-2">
+        <p class="f-serif text-xl tracking-wider uppercase">Aureole MedSpa &amp; Derm (Sample Demo)</p>
+        <p class="text-sm text-[#E5D8CE]">18 Curzon Mews, Sample Quarter &middot; Direct Desk: <a href="tel:+442079460000" class="text-[#C5A059] underline">+44 20 7946 0000</a></p>
+        <p class="text-xs text-[#D6C7BC]">concierge@aureole-derm.example &middot; Illustrative maison profile.</p>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-[#C5A059] font-semibold mb-3">Maison Directory</p>
+        <ul class="grid grid-cols-2 gap-2 text-sm text-[#F4ECE6]">
+          <li><a href="index.html" class="underline hover:text-[#C5A059]">Maison</a></li>
+          <li><a href="protocols.html" class="underline hover:text-[#C5A059]">Protocols</a></li>
+          <li><a href="sanctuary.html" class="underline hover:text-[#C5A059]">Sanctuary</a></li>
+          <li><a href="physicians.html" class="underline hover:text-[#C5A059]">Physicians</a></li>
+          <li><a href="preparations.html" class="underline hover:text-[#C5A059]">Preparations</a></li>
+          <li><a href="concierge.html" class="underline hover:text-[#C5A059]">Concierge</a></li>
+        </ul>
+      </div>
+      <div class="space-y-2 text-sm text-[#E5D8CE]">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#C5A059] font-semibold">Hours &amp; Metadata</p>
+        <p>Tue–Sat &middot; 09:00–19:00</p>
+        <p class="text-xs text-[#D6C7BC]">ENTIU-CLINIC-003 &middot; Aesthetic Dermatology &amp; Longevity &middot; 6 Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuToggle');
+    const primaryNav = document.getElementById('primaryNav');
+    if (menuBtn && primaryNav) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        primaryNav.classList.toggle('hidden');
+        primaryNav.classList.toggle('flex');
+      });
+    }
+
+    const cForm = document.getElementById('conciergeForm');
+    const cOut = document.getElementById('conciergePageOut');
+    if (cForm && cOut) {
+      const trimFields = cForm.querySelectorAll('input[type="text"][required], textarea[required]');
+      const syncTrimValidity = (el) => {
+        if (el.hasAttribute('required') && el.value.length > 0 && el.value.trim() === '') {
+          el.setCustomValidity('Please enter non-whitespace text.');
+          cOut.classList.add('hidden');
+        } else {
+          el.setCustomValidity('');
+        }
+      };
+      trimFields.forEach((el) => {
+        el.addEventListener('input', () => syncTrimValidity(el));
+        el.addEventListener('change', () => syncTrimValidity(el));
+        el.addEventListener('invalid', () => syncTrimValidity(el));
+      });
+      cForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        trimFields.forEach(syncTrimValidity);
+        if (!cForm.checkValidity()) {
+          cOut.classList.add('hidden');
+          cOut.textContent = '';
+          cForm.reportValidity();
+          return;
+        }
+        const name = document.getElementById('cfName').value.trim();
+        const focus = document.getElementById('cfFocus').value;
+        cOut.textContent = 'Private reservation validated (Demo): ' + name + ' — Focus: ' + focus + '. No external transmission occurred.';
+        cOut.classList.remove('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

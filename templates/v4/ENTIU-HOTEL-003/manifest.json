@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-HOTEL-003",
+  "version": "1.0.0",
+  "industry": "Urban Boutique Design Hotel",
+  "creative_direction": "Editorial Ink, Dusty Rose & Alabaster",
+  "pages": [
+    "index.html",
+    "rooms.html",
+    "neighborhood.html",
+    "rooftop-bar.html",
+    "experiences.html",
+    "concierge.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "The Mercer Quarter Hotel (Sample)"
+}

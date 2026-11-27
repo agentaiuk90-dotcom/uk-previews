@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-AGENCY-003",
+  "version": "1.0.0",
+  "industry": "Creative & Digital Agency",
+  "creative_direction": "Digital Art & Interactive Lab (Deep Indigo, Neon Violet & Mint)",
+  "pages": [
+    "experiments.html",
+    "index.html",
+    "installation.html",
+    "lab-collective.html",
+    "rfp.html",
+    "spatial-web.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Parallax Interactive Lab (Sample)"
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sensory Ritual Menu — Verdant Botanical Spa (Sample)</title>
+  <meta name="description" content="Filter botanical facial, clay body, and thermal scalp rituals tailored to your skin and nervous system." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #EDF2ED; color: #1C2B23; font-family: 'Nunito Sans', sans-serif; }
+    .f-head { font-family: 'Lora', serif; }
+    .ritual-tab[aria-pressed="true"] { background: #3B5E4C; color: #FFFFFF; border-color: #3B5E4C; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#3B5E4C;color:#FFFFFF;" class="px-4 py-2 text-center text-xs font-semibold tracking-wide">
+    ENTIU 4.0 Reference Demo (ENTIU-BEAUTY-002) — Illustrative Botanical Holistic Spa brand. Replace with your business details.
+  </div>
+  <header class="border-b sticky top-0 z-40" style="background:#EDF2ED;border-color:#C7D6CA;">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
+      <a href="index.html" class="f-head text-xl sm:text-2xl font-semibold tracking-tight" style="color:#1C2B23;">
+        Verdant <span class="italic font-normal" style="color:#7A4326;">Botanical Spa</span>
+      </a>
+      <button type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" class="md:hidden rounded-lg border px-3 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#3B5E4C;color:#1C2B23;background:#FFFFFF;">
+        Menu
+      </button>
+      <nav aria-label="Primary" class="hidden md:flex flex-wrap items-center gap-6 text-sm font-semibold">
+        <a href="index.html" class="hover:underline underline-offset-8" style="color:#2E4739;">Sanctuary Home</a>
+        <a href="sanctuary.html" class="hover:underline underline-offset-8" style="color:#2E4739;">Glasshouse</a>
+        <a href="rituals.html" aria-current="page" class="underline decoration-2 underline-offset-8" style="color:#1C2B23;">Rituals</a>
+        <a href="apothecary.html" class="hover:underline underline-offset-8" style="color:#2E4739;">Apothecary</a>
+        <a href="durations.html" class="hover:underline underline-offset-8" style="color:#2E4739;">Durations</a>
+        <a href="reserve.html" class="rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider" style="background:#3B5E4C;color:#FFFFFF;">Reserve</a>
+      </nav>
+    </div>
+    <div id="mobileDrawer" class="hidden md:hidden border-t px-5 py-4 space-y-2 text-sm font-semibold" style="background:#F7FAF7;border-color:#C7D6CA;">
+      <a href="index.html" class="block py-1.5" style="color:#2E4739;">Sanctuary Home</a>
+      <a href="sanctuary.html" class="block py-1.5" style="color:#2E4739;">Glasshouse</a>
+      <a href="rituals.html" aria-current="page" class="block py-1.5 underline font-bold" style="color:#1C2B23;">Rituals</a>
+      <a href="apothecary.html" class="block py-1.5" style="color:#2E4739;">Apothecary</a>
+      <a href="durations.html" class="block py-1.5" style="color:#2E4739;">Durations</a>
+      <a href="reserve.html" class="block py-2 text-center rounded-full text-xs font-bold uppercase tracking-wider" style="background:#3B5E4C;color:#FFFFFF;">Reserve Visit</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-7xl px-5 py-12 space-y-6">
+      <div class="max-w-3xl space-y-3">
+        <p class="text-xs font-bold uppercase tracking-widest" style="color:#7A4326;">Sensory Ritual Directory</p>
+        <h1 class="f-head text-3xl sm:text-5xl font-semibold leading-tight" style="color:#1C2B23;">
+          Botanical facials, mineral clay wraps, and thermal scalp care.
+        </h1>
+        <p class="text-base leading-relaxed" style="color:#2E4739;">Filter our six signature treatments by discipline to compare durations, key botanicals, and skin suitability.</p>
+      </div>
+      <div class="flex flex-wrap gap-3" role="group" aria-label="Filter rituals by category">
+        <button type="button" data-filter="all" aria-pressed="true" class="ritual-tab rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#3B5E4C;">All Rituals</button>
+        <button type="button" data-filter="facial" aria-pressed="false" class="ritual-tab rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#3B5E4C;background:#FFFFFF;color:#1C2B23;">Facial</button>
+        <button type="button" data-filter="body" aria-pressed="false" class="ritual-tab rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#3B5E4C;background:#FFFFFF;color:#1C2B23;">Botanical Body</button>
+        <button type="button" data-filter="thermal" aria-pressed="false" class="ritual-tab rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#3B5E4C;background:#FFFFFF;color:#1C2B23;">Thermal &amp; Scalp</button>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 pb-12">
+      <div id="ritualGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <article data-category="facial" class="ritual-card rounded-2xl border overflow-hidden flex flex-col justify-between" style="background:#FFFFFF;border-color:#C7D6CA;">
+          <img src="assets/img_07.jpg" alt="Calm facial treatment suite prepared with warm linens and ambient spa lighting" class="w-full h-52 object-cover" />
+          <div class="p-6 space-y-2 flex-1">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase" style="background:#C68B6B;color:#1C2B23;">Facial · 60 min</span>
+            <h2 class="f-head text-xl font-semibold" style="color:#1C2B23;">Botanical Lymphatic Facial</h2>
+            <p class="text-sm leading-relaxed" style="color:#2E4739;">Sculptural manual drainage with chilled jade stones, rosehip seed oil, and chamomile hydrosol.</p>
+          </div>
+          <div class="px-6 pb-5 text-sm font-bold" style="color:#3B5E4C;">Illustrative Rate: £105</div>
+        </article>
+
+        <article data-category="facial" class="ritual-card rounded-2xl border overflow-hidden flex flex-col justify-between" style="background:#FFFFFF;border-color:#C7D6CA;">
+          <div class="p-6 space-y-2 flex-1">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase" style="background:#C68B6B;color:#1C2B23;">Facial · 75 min</span>
+            <h2 class="f-head text-xl font-semibold" style="color:#1C2B23;">Barrier-Restore Oat &amp; Honey Mask</h2>
+            <p class="text-sm leading-relaxed" style="color:#2E4739;">Designed for reactive and wind-sensitized skin using colloidal oat ceramides and warm steam towels.</p>
+          </div>
+          <div class="px-6 pb-5 text-sm font-bold" style="color:#3B5E4C;">Illustrative Rate: £125</div>
+        </article>
+
+        <article data-category="body" class="ritual-card rounded-2xl border overflow-hidden flex flex-col justify-between" style="background:#FFFFFF;border-color:#C7D6CA;">
+          <img src="assets/img_08.jpg" alt="Therapist performing a restorative botanical reflexology and foot massage ritual" class="w-full h-52 object-cover" />
+          <div class="p-6 space-y-2 flex-1">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase" style="background:#C68B6B;color:#1C2B23;">Botanical Body · 60 min</span>
+            <h2 class="f-head text-xl font-semibold" style="color:#1C2B23;">Eucalyptus &amp; Reflexology Grounding</h2>
+            <p class="text-sm leading-relaxed" style="color:#2E4739;">Warm cedar-basin foot soak followed by slow reflexology release and juniper lower-leg balm.</p>
+          </div>
+          <div class="px-6 pb-5 text-sm font-bold" style="color:#3B5E4C;">Illustrative Rate: £95</div>
+        </article>
+
+        <article data-category="body" class="ritual-card rounded-2xl border overflow-hidden flex flex-col justify-between" style="background:#FFFFFF;border-color:#C7D6CA;">
+          <div class="p-6 space-y-2 flex-1">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase" style="background:#C68B6B;color:#1C2B23;">Botanical Body · 75 min</span>
+            <h2 class="f-head text-xl font-semibold" style="color:#1C2B23;">Warm Kaolin Clay Cocoon</h2>
+            <p class="text-sm leading-relaxed" style="color:#2E4739;">Dry-brushing exfoliation followed by warm French red and green clay mineral wrap and scalp press.</p>
+          </div>
+          <div class="px-6 pb-5 text-sm font-bold" style="color:#3B5E4C;">Illustrative Rate: £135</div>
+        </article>
+
+        <article data-category="thermal" class="ritual-card rounded-2xl border overflow-hidden flex flex-col justify-between" style="background:#FFFFFF;border-color:#C7D6CA;">
+          <img src="assets/img_06.jpg" alt="Light-filled botanical pavilion housing rare restorative medicinal plant species" class="w-full h-52 object-cover" />
+          <div class="p-6 space-y-2 flex-1">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase" style="background:#C68B6B;color:#1C2B23;">Thermal &amp; Scalp · 45 min</span>
+            <h2 class="f-head text-xl font-semibold" style="color:#1C2B23;">Forest Steam Inhalation</h2>
+            <p class="text-sm leading-relaxed" style="color:#2E4739;">Guided breathwork inside our eucalyptus glasshouse suite with cool hydrosol temple compresses.</p>
+          </div>
+          <div class="px-6 pb-5 text-sm font-bold" style="color:#3B5E4C;">Illustrative Rate: £75</div>
+        </article>
+
+        <article data-category="thermal" class="ritual-card rounded-2xl border overflow-hidden flex flex-col justify-between" style="background:#FFFFFF;border-color:#C7D6CA;">
+          <div class="p-6 space-y-2 flex-1">
+            <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase" style="background:#C68B6B;color:#1C2B23;">Thermal &amp; Scalp · 60 min</span>
+            <h2 class="f-head text-xl font-semibold" style="color:#1C2B23;">Cedar &amp; Rosehip Scalp Press</h2>
+            <p class="text-sm leading-relaxed" style="color:#2E4739;">Warm botanical oil infusion along the hairline with slow neck decompression and herbal steam mist.</p>
+          </div>
+          <div class="px-6 pb-5 text-sm font-bold" style="color:#3B5E4C;">Illustrative Rate: £98</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 pb-14">
+      <div class="rounded-2xl border p-6 sm:p-8 space-y-4" style="background:#FFFFFF;border-color:#C7D6CA;">
+        <h2 class="f-head text-2xl font-semibold" style="color:#1C2B23;">Intensity &amp; Skin Suitability Guide</h2>
+        <div class="overflow-x-auto max-w-full">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b-2" style="border-color:#3B5E4C;color:#1C2B23;">
+                <th class="py-3 pr-4 font-bold">Ritual</th>
+                <th class="py-3 pr-4 font-bold">Pressure / Thermal</th>
+                <th class="py-3 pr-4 font-bold">Skin Profile</th>
+                <th class="py-3 font-bold">Recommended Add-On</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color:#C7D6CA;color:#2E4739;">
+              <tr><td class="py-3 pr-4 font-semibold" style="color:#1C2B23;">Botanical Lymphatic Facial</td><td class="py-3 pr-4">Feather-light rhythmic</td><td class="py-3 pr-4">All, including sensitive</td><td class="py-3">Rosewater eye compress</td></tr>
+              <tr><td class="py-3 pr-4 font-semibold" style="color:#1C2B23;">Warm Kaolin Clay Cocoon</td><td class="py-3 pr-4">Warm mineral wrap</td><td class="py-3 pr-4">Normal to congested</td><td class="py-3">Cedar scalp press</td></tr>
+              <tr><td class="py-3 pr-4 font-semibold" style="color:#1C2B23;">Forest Steam Inhalation</td><td class="py-3 pr-4">42°C herbal vapor</td><td class="py-3 pr-4">Respiratory &amp; tension</td><td class="py-3">Foot reflexology soak</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t py-10 text-xs" style="background:#F7FAF7;border-color:#C7D6CA;color:#2E4739;">
+    <div class="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong class="text-sm" style="color:#1C2B23;">Verdant Botanical Spa (Sample Demo)</strong>
+        <p class="mt-1">Template ENTIU-BEAUTY-002 · Warm Botanical Sage, Eucalyptus &amp; Clay · 6 Pages · 8 Local Photos</p>
+      </div>
+      <div class="flex flex-wrap gap-4 font-semibold">
+        <a href="index.html" class="hover:underline">Home</a>
+        <a href="sanctuary.html" class="hover:underline">Glasshouse</a>
+        <a href="apothecary.html" class="hover:underline">Apothecary</a>
+        <a href="durations.html" class="hover:underline">Durations</a>
+        <a href="reserve.html" class="hover:underline">Reserve</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var open = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+      var tabs = document.querySelectorAll('.ritual-tab');
+      var cards = document.querySelectorAll('.ritual-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-pressed', String(active));
+            t.style.background = active ? '#3B5E4C' : '#FFFFFF';
+            t.style.color = active ? '#FFFFFF' : '#1C2B23';
+          });
+          cards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

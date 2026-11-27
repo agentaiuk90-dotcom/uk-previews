@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade-A Commercial Towers — Meridian Commercial Realty (Sample)</title>
+  <meta name="description" content="Filter institutional Grade-A commercial towers by asset class and LEED/BREEAM certification at Meridian Commercial Realty (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #1E242B; color: #F1F5F9; font-family: 'Public Sans', sans-serif; }
+    .f-head { font-family: 'Sora', sans-serif; }
+    .h1-clamp { font-size: clamp(1.85rem, 4.5vw, 3.1rem); line-height: 1.1; }
+    .steel-border { border-color: #64748B; }
+    .surface-deep { background: #13171C; }
+    .tower-card { border-top: 3px solid #B08D57; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#B08D57;color:#13171C;" class="px-4 py-2 text-center text-xs font-bold tracking-wide">
+    ENTIU 4.0 Reference Demo (ENTIU-ESTATE-003) — Illustrative Prime Commercial Real Estate brand. Replace with your business details.
+  </div>
+  <header class="border-b steel-border sticky top-0 z-40 surface-deep">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
+      <a href="index.html" class="f-head text-lg sm:text-xl font-bold tracking-tight" style="color:#FFFFFF;">MERIDIAN <span style="color:#D4B47C;">CRE</span></a>
+      <button type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" class="md:hidden rounded border steel-border px-3 py-2 text-xs font-bold uppercase tracking-wider" style="color:#F1F5F9;background:#1E242B;">Menu</button>
+      <nav aria-label="Primary" class="hidden md:flex flex-wrap items-center gap-6 text-sm font-semibold">
+        <a href="index.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Overview</a>
+        <a href="towers.html" aria-current="page" class="underline decoration-2 underline-offset-8 font-bold" style="color:#D4B47C;">Towers</a>
+        <a href="floorplates.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Floorplates</a>
+        <a href="advisory.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Advisory</a>
+        <a href="market-report.html" class="hover:underline underline-offset-8" style="color:#F1F5F9;">Market Data</a>
+        <a href="broker-inquiry.html" class="rounded px-4 py-2 text-xs font-bold uppercase tracking-wider" style="background:#B08D57;color:#13171C;">Broker Desk</a>
+      </nav>
+    </div>
+    <nav id="mobileDrawer" aria-label="Mobile Navigation" class="hidden md:hidden border-t steel-border px-5 py-4 space-y-2 text-sm font-semibold" style="background:#262E37;">
+      <a href="index.html" class="block py-1.5" style="color:#F1F5F9;">Overview</a>
+      <a href="towers.html" aria-current="page" class="block py-1.5 underline font-bold" style="color:#D4B47C;">Towers</a>
+      <a href="floorplates.html" class="block py-1.5" style="color:#F1F5F9;">Floorplates</a>
+      <a href="advisory.html" class="block py-1.5" style="color:#F1F5F9;">Advisory</a>
+      <a href="market-report.html" class="block py-1.5" style="color:#F1F5F9;">Market Data</a>
+      <a href="broker-inquiry.html" class="block py-2 text-center rounded text-xs font-bold uppercase tracking-wider" style="background:#B08D57;color:#13171C;">Broker Desk</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-7xl px-5 py-10 space-y-6">
+      <div class="space-y-2 max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-widest" style="color:#D4B47C;">Commercial Inventory (Sample)</p>
+        <h1 class="f-head h1-clamp font-bold" style="color:#FFFFFF;">Available Grade-A Office &amp; Mixed-Use Towers.</h1>
+      </div>
+
+      <div class="rounded-xl border steel-border surface-deep p-5 grid gap-4 sm:grid-cols-3 items-end" role="region" aria-label="Tower Filter Controls">
+        <div>
+          <label for="twClass" class="block text-xs font-bold uppercase mb-1" style="color:#94A3B8;">Asset Class</label>
+          <select id="twClass" class="w-full rounded border steel-border px-3 py-2 text-sm" style="background:#262E37;color:#FFFFFF;">
+            <option value="all">All Asset Classes (4)</option>
+            <option value="hq">Flagship HQ</option>
+            <option value="waterfront">Waterfront Mixed-Use</option>
+            <option value="flex">Life-Science / Flex</option>
+          </select>
+        </div>
+        <div>
+          <label for="twCert" class="block text-xs font-bold uppercase mb-1" style="color:#94A3B8;">ESG Certification</label>
+          <select id="twCert" class="w-full rounded border steel-border px-3 py-2 text-sm" style="background:#262E37;color:#FFFFFF;">
+            <option value="all">All Ratings</option>
+            <option value="leed">LEED Platinum</option>
+            <option value="breeam">BREEAM Outstanding</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span id="twCount" class="text-sm font-semibold" style="color:#D4B47C;">Showing 4 towers</span>
+          <button type="button" id="twReset" class="rounded border steel-border px-3.5 py-2 text-xs font-bold uppercase" style="background:#1E242B;color:#F1F5F9;">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 pb-14">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4 items-stretch">
+        <article data-class="hq" data-cert="breeam" class="tower-card rounded-xl border steel-border surface-deep overflow-hidden flex flex-col justify-between">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="assets/img_01.jpg" alt="Low-angle architectural view between twin blue-glass and steel corporate high-rise towers" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5 space-y-2 flex-1">
+            <span class="inline-block rounded px-2.5 py-1 text-xs font-bold uppercase" style="background:#64748B;color:#FFFFFF;">BREEAM Outstanding</span>
+            <h2 class="f-head text-lg font-bold" style="color:#FFFFFF;">Meridian One Twin Core</h2>
+            <p class="text-xs leading-relaxed" style="color:#94A3B8;">185,000 sq ft Flagship HQ · £112/sq ft (Sample)</p>
+          </div>
+          <div class="px-5 pb-5"><a href="floorplates.html" class="text-xs font-bold uppercase underline" style="color:#D4B47C;">Floorplate Specs &rarr;</a></div>
+        </article>
+
+        <article data-class="hq" data-cert="leed" class="tower-card rounded-xl border steel-border surface-deep overflow-hidden flex flex-col justify-between">
+          <div class="aspect-[3/4] overflow-hidden">
+            <img src="assets/img_03.jpg" alt="Vertical blue-glass corporate facade mirroring an adjacent historic clocktower above street trees" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5 space-y-2 flex-1">
+            <span class="inline-block rounded px-2.5 py-1 text-xs font-bold uppercase" style="background:#64748B;color:#FFFFFF;">LEED Platinum</span>
+            <h2 class="f-head text-lg font-bold" style="color:#FFFFFF;">Oakland Clocktower Annex</h2>
+            <p class="text-xs leading-relaxed" style="color:#94A3B8;">92,000 sq ft Flagship HQ · $96/sq ft (Sample)</p>
+          </div>
+          <div class="px-5 pb-5"><a href="floorplates.html" class="text-xs font-bold uppercase underline" style="color:#D4B47C;">Floorplate Specs &rarr;</a></div>
+        </article>
+
+        <article data-class="flex" data-cert="leed" class="tower-card rounded-xl border steel-border surface-deep overflow-hidden flex flex-col justify-between">
+          <div class="aspect-[3/4] overflow-hidden">
+            <img src="assets/img_04.jpg" alt="Tall modern steel-and-blue-glass high-rise office tower with glazed street-level podium entrance" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5 space-y-2 flex-1">
+            <span class="inline-block rounded px-2.5 py-1 text-xs font-bold uppercase" style="background:#64748B;color:#FFFFFF;">LEED Platinum</span>
+            <h2 class="f-head text-lg font-bold" style="color:#FFFFFF;">Silesia Innovation Spire</h2>
+            <p class="text-xs leading-relaxed" style="color:#94A3B8;">110,000 sq ft Life-Science / Flex · €42/m² (Sample)</p>
+          </div>
+          <div class="px-5 pb-5"><a href="floorplates.html" class="text-xs font-bold uppercase underline" style="color:#D4B47C;">Floorplate Specs &rarr;</a></div>
+        </article>
+
+        <article data-class="waterfront" data-cert="breeam" class="tower-card rounded-xl border steel-border surface-deep overflow-hidden flex flex-col justify-between">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="assets/img_07.jpg" alt="28-story contemporary glass high-rise tower with ground-floor commercial retail podium" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5 space-y-2 flex-1">
+            <span class="inline-block rounded px-2.5 py-1 text-xs font-bold uppercase" style="background:#64748B;color:#FFFFFF;">BREEAM Outstanding</span>
+            <h2 class="f-head text-lg font-bold" style="color:#FFFFFF;">Cosmopolitan Podium Complex</h2>
+            <p class="text-xs leading-relaxed" style="color:#94A3B8;">140,000 sq ft Waterfront Mixed-Use · $88/sq ft (Sample)</p>
+          </div>
+          <div class="px-5 pb-5"><a href="broker-inquiry.html" class="text-xs font-bold uppercase underline" style="color:#D4B47C;">Request Mandate &rarr;</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t steel-border py-10 text-xs surface-deep" style="color:#94A3B8;">
+    <div class="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong class="text-sm" style="color:#FFFFFF;">Meridian Commercial Realty (Sample Demo)</strong>
+        <p class="mt-1">Template ENTIU-ESTATE-003 · Graphite, Steel &amp; Bronze Glass Towers · 6 Pages · 8 Local Photos</p>
+      </div>
+      <div class="flex flex-wrap gap-5 font-semibold">
+        <a href="index.html" class="hover:underline" style="color:#F1F5F9;">Overview</a>
+        <a href="floorplates.html" class="hover:underline" style="color:#F1F5F9;">Floorplates</a>
+        <a href="advisory.html" class="hover:underline" style="color:#F1F5F9;">Advisory</a>
+        <a href="market-report.html" class="hover:underline" style="color:#F1F5F9;">Market Data</a>
+        <a href="broker-inquiry.html" class="hover:underline" style="color:#F1F5F9;">Broker Desk</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var open = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+      var cEl = document.getElementById('twClass');
+      var rEl = document.getElementById('twCert');
+      var cntEl = document.getElementById('twCount');
+      var cards = document.querySelectorAll('.tower-card');
+      function filterTowers() {
+        var c = cEl.value, r = rEl.value, shown = 0;
+        cards.forEach(function (card) {
+          var ok = (c === 'all' || card.getAttribute('data-class') === c) &&
+                   (r === 'all' || card.getAttribute('data-cert') === r);
+          card.classList.toggle('hidden', !ok);
+          if (ok) shown++;
+        });
+        if (cntEl) cntEl.textContent = 'Showing ' + shown + ' tower(s)';
+      }
+      if (cEl) cEl.addEventListener('change', filterTowers);
+      if (rEl) rEl.addEventListener('change', filterTowers);
+      var rst = document.getElementById('twReset');
+      if (rst) rst.addEventListener('click', function () { cEl.value = 'all'; rEl.value = 'all'; filterTowers(); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Alignia Smile Studio (Sample) — Digital Orthodontics &amp; Clear Aligners</title>
+  <meta name="description" content="Alignia Smile Studio (Sample): patient-first digital orthodontics, 3D intraoral scanning, clear aligner pathways, and transparent 0% EMI plans." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --clinic-pearl: #F7FAFC;
+      --clinic-surface: #FFFFFF;
+      --clinic-mint: #F0FDFA;
+      --clinic-ink: #0F172A;
+      --clinic-muted: #475569;
+      --clinic-teal: #0F766E;
+      --clinic-accent: #0D9488;
+      --clinic-coral: #F97316;
+      --clinic-border: #CBD5E1;
+    }
+    body {
+      background-color: var(--clinic-pearl);
+      color: var(--clinic-ink);
+      font-family: 'Nunito', sans-serif;
+    }
+    h1, h2, h3, .f-head {
+      font-family: 'Lexend', sans-serif;
+    }
+    .clinic-card {
+      background-color: var(--clinic-surface);
+      border: 1px solid var(--clinic-border);
+      border-radius: 1.25rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .clinic-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.14);
+    }
+    .stage-btn[aria-pressed="true"] {
+      border-color: var(--clinic-teal);
+      background-color: var(--clinic-mint);
+      box-shadow: 0 8px 20px -10px rgba(15, 118, 110, 0.35);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div class="w-full bg-[#0F766E] text-white text-xs sm:text-sm py-2 px-4 text-center font-semibold">
+    ENTIU 4.0 Reference Demo (ENTIU-CLINIC-002) — Illustrative Orthodontics &amp; Smile Studio brand (Sample). Replace with your business details.
+  </div>
+
+  <header class="bg-white border-b border-[#CBD5E1] sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 min-w-0">
+        <span class="w-10 h-10 rounded-xl bg-[#0F766E] text-white font-bold f-head flex items-center justify-center shrink-0">AS</span>
+        <span class="min-w-0">
+          <span class="block f-head font-bold text-base sm:text-lg text-[#0F172A] truncate">Alignia Smile Studio</span>
+          <span class="block text-xs text-[#475569] font-semibold">Orthodontics &amp; Aligners (Sample)</span>
+        </span>
+      </a>
+
+      <button id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-[#CBD5E1] bg-[#F7FAFC] text-[#0F172A] text-sm font-bold">
+        <span>Menu</span>
+      </button>
+
+      <nav id="primaryNav" aria-label="Primary" class="hidden md:flex flex-col md:flex-row md:items-center gap-2 md:gap-1.5 w-full md:w-auto pt-2 md:pt-0">
+        <a href="index.html" aria-current="page" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#0F766E] text-white">Home</a>
+        <a href="aligners.html" class="px-3.5 py-2 rounded-lg text-sm font-bold text-[#0F172A] hover:bg-[#F0FDFA]">Aligners</a>
+        <a href="diagnostics.html" class="px-3.5 py-2 rounded-lg text-sm font-bold text-[#0F172A] hover:bg-[#F0FDFA]">Diagnostics</a>
+        <a href="specialists.html" class="px-3.5 py-2 rounded-lg text-sm font-bold text-[#0F172A] hover:bg-[#F0FDFA]">Specialists</a>
+        <a href="pricing.html" class="px-3.5 py-2 rounded-lg text-sm font-bold text-[#0F172A] hover:bg-[#F0FDFA]">Pricing</a>
+        <a href="assessment.html" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#F97316] text-[#0F172A] hover:bg-[#EA580C]">Assessment</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Section 1: Patient Journey Split Hero -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 min-w-0 space-y-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F97316] text-[#0F172A] text-xs font-extrabold tracking-wide uppercase">
+            Digital Orthodontics &middot; Sample
+          </span>
+          <h1 class="f-head font-extrabold text-[#0F172A] leading-tight break-words" style="font-size: clamp(1.85rem, 4vw, 3.35rem);">
+            Calm, predictable aligner care engineered around your smile.
+          </h1>
+          <p class="text-base sm:text-lg text-[#475569] leading-relaxed">
+            Alignia Smile Studio (Sample) pairs radiation-conscious 3D intraoral scanning with specialist-supervised clear aligners and interest-free monthly payment schedules.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="assessment.html" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-[#0F766E] text-white font-bold text-sm sm:text-base hover:bg-[#115E59]">
+              Book Smile Assessment
+            </a>
+            <a href="aligners.html" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl border-2 border-[#0F766E] bg-white text-[#0F766E] font-bold text-sm sm:text-base hover:bg-[#F0FDFA]">
+              Explore Aligner Pathways
+            </a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="rounded-xl bg-white border border-[#CBD5E1] p-3.5">
+              <p class="f-head font-bold text-lg text-[#0F766E]">14-Day</p>
+              <p class="text-xs text-[#475569] font-semibold">Custom Tray Cycles</p>
+            </div>
+            <div class="rounded-xl bg-white border border-[#CBD5E1] p-3.5">
+              <p class="f-head font-bold text-lg text-[#0F766E]">0% APR</p>
+              <p class="text-xs text-[#475569] font-semibold">12–24 Month Plans</p>
+            </div>
+            <div class="rounded-xl bg-white border border-[#CBD5E1] p-3.5">
+              <p class="f-head font-bold text-lg text-[#0F766E]">3D Scan</p>
+              <p class="text-xs text-[#475569] font-semibold">Putty-Free Impressions</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 min-w-0">
+          <div class="relative rounded-3xl bg-white border border-[#CBD5E1] p-3 sm:p-4 shadow-sm">
+            <img src="assets/img_01.jpg" alt="Modern ergonomic orthodontic treatment chair with overhead LED lamp in bright studio room" class="w-full aspect-[3/2] object-cover rounded-2xl" />
+            <div class="mt-4 rounded-2xl bg-[#F0FDFA] border border-[#0D9488]/40 p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="f-head font-bold text-sm text-[#0F172A]">Illustrative Studio Suite (Sample)</p>
+                <p class="text-xs text-[#475569]">Digital treatment simulation previewed at your first 45-minute visit.</p>
+              </div>
+              <a href="diagnostics.html" class="text-xs font-extrabold text-[#0F766E] underline">See 3D Diagnostics</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive 3-Stage Aligner Timeline -->
+    <section class="bg-white border-y border-[#CBD5E1] py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">Patient Journey</p>
+            <h2 class="f-head font-bold text-2xl sm:text-3xl text-[#0F172A] mt-1">Three clear stages from scan to retention</h2>
+          </div>
+          <p class="text-sm text-[#475569] max-w-md">Select a stage below to inspect clinical milestones, chairside visits, and remote check-in cadence.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="min-w-0">
+            <button type="button" class="stage-btn w-full text-left p-6 rounded-2xl border-2 border-[#CBD5E1] bg-white transition" data-stage="0" aria-pressed="true">
+              <span class="inline-block px-2.5 py-1 rounded-md bg-[#0F766E] text-white text-xs font-bold mb-3">Stage 01</span>
+              <h3 class="f-head font-bold text-lg text-[#0F172A]">3D Digital Scan &amp; Bite Map</h3>
+              <p class="text-sm text-[#475569] mt-2">Optical wand capture in under 8 minutes with immediate arch simulation.</p>
+            </button>
+          </article>
+          <article class="min-w-0">
+            <button type="button" class="stage-btn w-full text-left p-6 rounded-2xl border-2 border-[#CBD5E1] bg-white transition" data-stage="1" aria-pressed="false">
+              <span class="inline-block px-2.5 py-1 rounded-md bg-[#F97316] text-[#0F172A] text-xs font-bold mb-3">Stage 02</span>
+              <h3 class="f-head font-bold text-lg text-[#0F172A]">Custom Aligner Series</h3>
+              <p class="text-sm text-[#475569] mt-2">Medical-grade multi-layer trays calibrated to gentle bi-weekly movement.</p>
+            </button>
+          </article>
+          <article class="min-w-0">
+            <button type="button" class="stage-btn w-full text-left p-6 rounded-2xl border-2 border-[#CBD5E1] bg-white transition" data-stage="2" aria-pressed="false">
+              <span class="inline-block px-2.5 py-1 rounded-md bg-[#0F172A] text-white text-xs font-bold mb-3">Stage 03</span>
+              <h3 class="f-head font-bold text-lg text-[#0F172A]">Retention &amp; Annual Review</h3>
+              <p class="text-sm text-[#475569] mt-2">Dual-arch nighttime retainers included to safeguard long-term alignment.</p>
+            </button>
+          </article>
+        </div>
+
+        <div id="stageDetailPanel" class="rounded-2xl bg-[#F0FDFA] border border-[#0D9488]/40 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <p id="stageKicker" class="text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">Active Stage &middot; Visit 01</p>
+            <h3 id="stageTitle" class="f-head font-bold text-xl text-[#0F172A]">3D Digital Scan &amp; Orthodontic Blueprint</h3>
+            <p id="stageCopy" class="text-sm sm:text-base text-[#475569]">During your 45-minute diagnostic visit, our orthodontist captures optical 3D impressions and low-dose panoramic imaging to map root position before generating a week-by-week movement preview.</p>
+          </div>
+          <div class="shrink-0">
+            <a href="diagnostics.html" class="inline-flex items-center px-5 py-3 rounded-xl bg-[#0F766E] text-white font-bold text-sm hover:bg-[#115E59]">Review Diagnostic Protocol</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Insurance & 0% EMI Quick Matrix -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">Transparent Fees</p>
+          <h2 class="f-head font-bold text-2xl sm:text-3xl text-[#0F172A] mt-1">Insurance &amp; 0% EMI Plan Overview (Illustrative)</h2>
+        </div>
+        <a href="pricing.html" class="text-sm font-extrabold text-[#0F766E] underline">Open Interactive EMI Calculator</a>
+      </div>
+
+      <div class="clinic-card overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[560px]">
+          <thead>
+            <tr class="bg-[#F0FDFA] border-b border-[#CBD5E1]">
+              <th class="py-4 px-5 f-head font-bold text-sm text-[#0F172A]">Plan Tier</th>
+              <th class="py-4 px-5 f-head font-bold text-sm text-[#0F172A]">Illustrative Total</th>
+              <th class="py-4 px-5 f-head font-bold text-sm text-[#0F172A]">0% Monthly EMI (12 mo)</th>
+              <th class="py-4 px-5 f-head font-bold text-sm text-[#0F172A]">Typical Insurance Offset</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#CBD5E1] text-sm">
+            <tr>
+              <td class="py-4 px-5 font-bold text-[#0F172A]">Express Relapse Alignment (6–10 Trays)</td>
+              <td class="py-4 px-5 text-[#475569]">£1,850 (Sample)</td>
+              <td class="py-4 px-5 font-bold text-[#0F766E]">£129 / mo (with £300 deposit)</td>
+              <td class="py-4 px-5 text-[#475569]">Up to £450 orthodontic benefit</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-bold text-[#0F172A]">Moderate Arch &amp; Crowding (12–22 Trays)</td>
+              <td class="py-4 px-5 text-[#475569]">£3,200 (Sample)</td>
+              <td class="py-4 px-5 font-bold text-[#0F766E]">£225 / mo (with £500 deposit)</td>
+              <td class="py-4 px-5 text-[#475569]">Up to £1,000 lifetime cover</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-bold text-[#0F172A]">Comprehensive Bite &amp; Ceramic Hybrid</td>
+              <td class="py-4 px-5 text-[#475569]">£4,400 (Sample)</td>
+              <td class="py-4 px-5 font-bold text-[#0F766E]">£300 / mo (with £800 deposit)</td>
+              <td class="py-4 px-5 text-[#475569]">Up to £1,500 + HSA/FSA eligible</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Specialist Aside + Suite Preview -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 clinic-card p-6 sm:p-8 flex flex-col justify-between gap-6 min-w-0">
+          <div class="space-y-3">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">Digital Planning Lab</p>
+            <h2 class="f-head font-bold text-2xl text-[#0F172A]">Every movement reviewed by a registered orthodontist</h2>
+            <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+              Unlike mail-order trays, our studio pairs calibrated 3D root-torque modeling with scheduled clinical checks so gum health and occlusion remain protected throughout treatment.
+            </p>
+          </div>
+          <img src="assets/img_02.jpg" alt="Orthodontic digital planning workstation with laptop, dental arch models, and clinical lamp" class="w-full aspect-video object-cover rounded-2xl" />
+        </div>
+
+        <aside class="lg:col-span-5 rounded-2xl bg-[#0F172A] text-white p-6 sm:p-8 flex flex-col justify-between gap-6 min-w-0">
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#F97316] text-[#0F172A] text-xs font-extrabold uppercase">Lead Orthodontist Note (Sample)</span>
+            <h3 class="f-head font-bold text-xl text-white">Dr. Hannah Patel, DDS (Illustrative Profile)</h3>
+            <p class="text-sm text-[#CBD5E1] leading-relaxed">
+              &ldquo;Predictable alignment starts with measuring bone support and TMJ comfort—not rushing tray swaps. Our goal is a balanced bite that lasts decades with minimal nighttime retention.&rdquo;
+            </p>
+            <ul class="space-y-2 text-sm text-[#E2E8F0]">
+              <li>&bull; 14+ years specialist orthodontic practice (Sample)</li>
+              <li>&bull; Dedicated pediatric, teen &amp; adult aligner clinics</li>
+              <li>&bull; Direct studio desk: <a href="tel:+442079460000" class="underline text-[#5EEAD4] font-bold">+44 20 7946 0000</a></li>
+            </ul>
+          </div>
+          <a href="specialists.html" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#0F766E] text-white font-bold text-sm hover:bg-[#115E59]">
+            Meet the Care Team
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 5: Inline Smile Assessment Form -->
+    <section class="bg-[#F0FDFA] border-t border-[#CBD5E1] py-12 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="clinic-card p-6 sm:p-10">
+          <div class="mb-6">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">Quick Inquiry (Demo)</p>
+            <h2 class="f-head font-bold text-2xl sm:text-3xl text-[#0F172A] mt-1">Request a 3D Smile Assessment</h2>
+            <p class="text-sm text-[#475569] mt-1">Complete the fields below to preview client-side form validation. Connect to your clinic booking backend before launch.</p>
+          </div>
+
+          <form id="quickSmileForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="qsName" class="block text-sm font-bold text-[#0F172A] mb-1.5">Full Name *</label>
+              <input id="qsName" name="full_name" type="text" required pattern=".*\S.*" placeholder="Alex Morgan" class="w-full px-4 py-3 rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] text-sm focus:outline-none focus:border-[#0F766E]" />
+            </div>
+            <div>
+              <label for="qsEmail" class="block text-sm font-bold text-[#0F172A] mb-1.5">Email Address *</label>
+              <input id="qsEmail" name="email" type="email" required placeholder="alex@example.com" class="w-full px-4 py-3 rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] text-sm focus:outline-none focus:border-[#0F766E]" />
+            </div>
+            <div>
+              <label for="qsGoal" class="block text-sm font-bold text-[#0F172A] mb-1.5">Primary Smile Goal *</label>
+              <select id="qsGoal" name="goal" required class="w-full px-4 py-3 rounded-xl border border-[#CBD5E1] bg-white text-[#0F172A] text-sm focus:outline-none focus:border-[#0F766E]">
+                <option value="">Choose a pathway...</option>
+                <option value="Clear Aligners">Clear Aligners (Adult)</option>
+                <option value="Teen Aligners">Teen Arch Guidance</option>
+                <option value="Ceramic Braces">Ceramic / Precision Braces</option>
+                <option value="Retainer Replacement">3D Scan &amp; Retainers</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full px-6 py-3 rounded-xl bg-[#0F766E] text-white font-bold text-sm hover:bg-[#115E59]">
+                Request Assessment Slot
+              </button>
+            </div>
+          </form>
+          <div id="smileOut" class="hidden mt-4 rounded-xl bg-[#F0FDFA] border border-[#0F766E] p-4 text-sm font-bold text-[#0F172A]"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#0F172A] text-[#F8FAFC] border-t border-[#1E293B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-2">
+        <p class="f-head font-bold text-lg text-white">Alignia Smile Studio (Sample Demo)</p>
+        <p class="text-sm text-[#CBD5E1]">42 Harbor Walk, Sample District &middot; Reserved Demo Line: <a href="tel:+442079460000" class="text-[#5EEAD4] underline">+44 20 7946 0000</a></p>
+        <p class="text-xs text-[#94A3B8]">hello@alignia-smile.example &middot; Illustrative clinic copy only.</p>
+      </div>
+      <div>
+        <p class="f-head font-bold text-sm uppercase tracking-wider text-[#5EEAD4] mb-3">Studio Pages</p>
+        <ul class="grid grid-cols-2 gap-2 text-sm text-[#CBD5E1]">
+          <li><a href="index.html" class="hover:text-white underline">Home</a></li>
+          <li><a href="aligners.html" class="hover:text-white underline">Aligners</a></li>
+          <li><a href="diagnostics.html" class="hover:text-white underline">Diagnostics</a></li>
+          <li><a href="specialists.html" class="hover:text-white underline">Specialists</a></li>
+          <li><a href="pricing.html" class="hover:text-white underline">Pricing</a></li>
+          <li><a href="assessment.html" class="hover:text-white underline">Assessment</a></li>
+        </ul>
+      </div>
+      <div class="space-y-2 text-sm text-[#CBD5E1]">
+        <p class="f-head font-bold text-sm uppercase tracking-wider text-[#5EEAD4]">Template Metadata</p>
+        <p>ENTIU-CLINIC-002 &middot; Orthodontics &amp; Smile Studio</p>
+        <p class="text-xs text-[#94A3B8]">6 Business Pages &middot; 8 Local Assets &middot; ENTIU 4.0 Reference</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuToggle');
+    const primaryNav = document.getElementById('primaryNav');
+    if (menuBtn && primaryNav) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        primaryNav.classList.toggle('hidden');
+        primaryNav.classList.toggle('flex');
+      });
+    }
+
+    const stages = [
+      {
+        kicker: 'Active Stage \u00b7 Visit 01',
+        title: '3D Digital Scan & Orthodontic Blueprint',
+        copy: 'During your 45-minute diagnostic visit, our orthodontist captures optical 3D impressions and low-dose panoramic imaging to map root position before generating a week-by-week movement preview.'
+      },
+      {
+        kicker: 'Active Stage \u00b7 Weeks 2\u201324',
+        title: 'Custom Multi-Layer Aligner Series & Bi-Monthly Checks',
+        copy: 'You switch trays every 14 days from home while brief 15-minute studio checks every 8 weeks confirm tooth tracking, enamel spacing, and gingival comfort.'
+      },
+      {
+        kicker: 'Active Stage \u00b7 Post-Completion',
+        title: 'Dual-Arch Retainers & Annual Stability Review',
+        copy: 'Once bite goals are achieved, we 3D-scan your finished smile to fabricate precision nighttime retainers with complimentary 12-month stability reviews.'
+      }
+    ];
+
+    const stageBtns = document.querySelectorAll('.stage-btn');
+    stageBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.stage || 0);
+        stageBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        const data = stages[idx];
+        if (data) {
+          document.getElementById('stageKicker').textContent = data.kicker;
+          document.getElementById('stageTitle').textContent = data.title;
+          document.getElementById('stageCopy').textContent = data.copy;
+        }
+      });
+    });
+
+    const qForm = document.getElementById('quickSmileForm');
+    const qOut = document.getElementById('smileOut');
+    if (qForm && qOut) {
+      const trimFields = qForm.querySelectorAll('input[type="text"][required], textarea[required]');
+      const syncTrimValidity = (el) => {
+        if (el.hasAttribute('required') && el.value.length > 0 && el.value.trim() === '') {
+          el.setCustomValidity('Please enter non-whitespace text.');
+          qOut.classList.add('hidden');
+        } else {
+          el.setCustomValidity('');
+        }
+      };
+      trimFields.forEach((el) => {
+        el.addEventListener('input', () => syncTrimValidity(el));
+        el.addEventListener('change', () => syncTrimValidity(el));
+        el.addEventListener('invalid', () => syncTrimValidity(el));
+      });
+      qForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        trimFields.forEach(syncTrimValidity);
+        if (!qForm.checkValidity()) {
+          qOut.classList.add('hidden');
+          qOut.textContent = '';
+          qForm.reportValidity();
+          return;
+        }
+        const name = document.getElementById('qsName').value.trim();
+        const goal = document.getElementById('qsGoal').value;
+        qOut.textContent = 'Demo confirmation: Thank you, ' + name + '. Your ' + goal + ' inquiry has been validated locally (no data transmitted).';
+        qOut.classList.remove('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editorial Lookbook &amp; Studio Architecture — Atelier Voss Hair Studio (Sample)</title>
+  <meta name="description" content="Browse the monochrome architectural interior, styling stations, and dark-stone facade of Atelier Voss Hair Studio (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #FFFFFF; color: #0A0A0A; font-family: 'Montserrat', sans-serif; }
+    .f-head { font-family: 'Bodoni Moda', serif; }
+    .wordmark-clamp { font-size: clamp(1.65rem, 6.2vw, 3.35rem); line-height: 1; }
+    .h1-clamp { font-size: clamp(2rem, 5.5vw, 3.75rem); line-height: 1.06; }
+    .chrome-line { border-color: #E4E4E7; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#0A0A0A;color:#FFFFFF;" class="px-4 py-2 text-center text-xs font-medium tracking-wide">
+    ENTIU 4.0 Reference Demo (ENTIU-BEAUTY-003) — Illustrative Editorial Hair &amp; Color Studio brand. Replace with your business details.
+  </div>
+  <header class="border-b chrome-line sticky top-0 z-40" style="background:#FFFFFF;">
+    <div class="mx-auto max-w-7xl px-5 pt-4 pb-3 flex items-center justify-between gap-4 border-b chrome-line">
+      <a href="index.html" class="f-head wordmark-clamp font-bold uppercase tracking-tight" style="color:#0A0A0A;">ATELIER VOSS</a>
+      <button type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" class="md:hidden border px-3 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#0A0A0A;color:#0A0A0A;background:#FFFFFF;">Menu</button>
+    </div>
+    <nav aria-label="Primary" class="hidden md:flex mx-auto max-w-7xl px-5 py-3 items-center justify-between text-xs font-semibold uppercase tracking-[0.16em]">
+      <div class="flex items-center gap-7">
+        <a href="index.html" class="hover:underline underline-offset-8" style="color:#52525B;">Studio</a>
+        <a href="cuts-color.html" class="hover:underline underline-offset-8" style="color:#52525B;">Cuts &amp; Color</a>
+        <a href="lookbook.html" aria-current="page" class="underline decoration-2 underline-offset-8 font-bold" style="color:#0A0A0A;">Lookbook</a>
+        <a href="stylists.html" class="hover:underline underline-offset-8" style="color:#52525B;">Stylists</a>
+        <a href="rates.html" class="hover:underline underline-offset-8" style="color:#52525B;">Rate Card</a>
+      </div>
+      <a href="appointments.html" class="px-4 py-2 font-bold" style="background:#0A0A0A;color:#FFFFFF;">Book a Chair</a>
+    </nav>
+    <div id="mobileDrawer" class="hidden md:hidden border-t chrome-line px-5 py-4 space-y-2 text-xs font-semibold uppercase tracking-widest" style="background:#FFFFFF;">
+      <a href="index.html" class="block py-1.5" style="color:#52525B;">Studio</a>
+      <a href="cuts-color.html" class="block py-1.5" style="color:#52525B;">Cuts &amp; Color</a>
+      <a href="lookbook.html" aria-current="page" class="block py-1.5 underline font-bold" style="color:#0A0A0A;">Lookbook</a>
+      <a href="stylists.html" class="block py-1.5" style="color:#52525B;">Stylists</a>
+      <a href="rates.html" class="block py-1.5" style="color:#52525B;">Rate Card</a>
+      <a href="appointments.html" class="block py-2 text-center font-bold" style="background:#0A0A0A;color:#FFFFFF;">Book a Chair</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-7xl px-5 py-12 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-[0.22em]" style="color:#52525B;">Visual Archive</p>
+          <h1 class="f-head h1-clamp font-bold" style="color:#0A0A0A;">Editorial Lookbook &amp; Studio Architecture.</h1>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter lookbook frames">
+          <button type="button" data-look="all" aria-pressed="true" class="look-btn border px-3.5 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#0A0A0A;background:#0A0A0A;color:#FFFFFF;">All</button>
+          <button type="button" data-look="floor" aria-pressed="false" class="look-btn border px-3.5 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#0A0A0A;background:#FFFFFF;color:#0A0A0A;">Monochrome Floor</button>
+          <button type="button" data-look="craft" aria-pressed="false" class="look-btn border px-3.5 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#0A0A0A;background:#FFFFFF;color:#0A0A0A;">Editorial Craft</button>
+          <button type="button" data-look="facade" aria-pressed="false" class="look-btn border px-3.5 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#0A0A0A;background:#FFFFFF;color:#0A0A0A;">Facade</button>
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-start">
+        <article data-look="floor" class="look-card border chrome-line">
+          <img src="assets/img_01.jpg" alt="Minimalist architectural hair salon interior with full-length styling mirrors" class="w-full h-56 object-cover" />
+          <div class="p-5"><h2 class="f-head text-lg font-bold">Frame 01 — Angled Mirror Gallery</h2></div>
+        </article>
+        <article data-look="floor" class="look-card border chrome-line">
+          <img src="assets/img_02.jpg" alt="Contemporary hair styling stations illuminated by crisp editorial overhead lighting" class="w-full h-56 object-cover" />
+          <div class="p-5"><h2 class="f-head text-lg font-bold">Frame 02 — Overhead Daylight Rig</h2></div>
+        </article>
+        <article data-look="craft" class="look-card border chrome-line">
+          <img src="assets/img_06.jpg" alt="Bespoke grooming and hair shaping chair inside a creative studio workspace" class="w-full h-56 object-cover" />
+          <div class="p-5"><h2 class="f-head text-lg font-bold">Frame 03 — Master Chair Craft</h2></div>
+        </article>
+        <article data-look="facade" class="look-card border chrome-line">
+          <img src="assets/img_07.jpg" alt="Boutique London-style hair studio reception and curated haircare product shelf" class="w-full h-56 object-cover" />
+          <div class="p-5"><h2 class="f-head text-lg font-bold">Frame 04 — Reception &amp; Curated Shelf</h2></div>
+        </article>
+        <article data-look="facade" class="look-card border chrome-line md:col-span-2 lg:col-span-2">
+          <img src="assets/img_08.jpg" alt="High-contrast editorial hair atelier with sculptural mirrors and monochrome finishes" class="w-full aspect-[16/9] object-cover" />
+          <div class="p-5"><h2 class="f-head text-lg font-bold">Frame 05 — Sculptural Atelier Hall</h2></div>
+        </article>
+      </div>
+
+      <aside class="border p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4" style="background:#E4E4E7;border-color:#0A0A0A;">
+        <div class="max-w-2xl">
+          <h2 class="f-head text-2xl font-bold" style="color:#0A0A0A;">Art Direction Notes</h2>
+          <p class="text-sm mt-1" style="color:#0A0A0A;">True-spectrum 5000K architectural lighting ensures tonal color formulations read accurately under both natural daylight and studio flash.</p>
+        </div>
+        <a href="appointments.html" class="px-5 py-3 text-xs font-bold uppercase tracking-wider" style="background:#0A0A0A;color:#FFFFFF;">Reserve Editorial Session</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="border-t chrome-line py-10 text-xs" style="background:#FFFFFF;color:#52525B;">
+    <div class="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong class="text-sm" style="color:#0A0A0A;">Atelier Voss Hair Studio (Sample Demo)</strong>
+        <p class="mt-1">Template ENTIU-BEAUTY-003 · Stark Monochrome &amp; Chrome Editorial · 6 Pages · 8 Local Photos</p>
+      </div>
+      <div class="flex flex-wrap gap-5 font-semibold uppercase tracking-wider">
+        <a href="index.html" class="hover:underline" style="color:#0A0A0A;">Studio</a>
+        <a href="cuts-color.html" class="hover:underline" style="color:#0A0A0A;">Cuts &amp; Color</a>
+        <a href="stylists.html" class="hover:underline" style="color:#0A0A0A;">Stylists</a>
+        <a href="rates.html" class="hover:underline" style="color:#0A0A0A;">Rates</a>
+        <a href="appointments.html" class="hover:underline" style="color:#0A0A0A;">Appointments</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var open = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+      var btns = document.querySelectorAll('.look-btn');
+      var cards = document.querySelectorAll('.look-card');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-look');
+          btns.forEach(function (x) {
+            var on = x === b;
+            x.setAttribute('aria-pressed', String(on));
+            x.style.background = on ? '#0A0A0A' : '#FFFFFF';
+            x.style.color = on ? '#FFFFFF' : '#0A0A0A';
+          });
+          cards.forEach(function (c) {
+            c.classList.toggle('hidden', k !== 'all' && c.getAttribute('data-look') !== k);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

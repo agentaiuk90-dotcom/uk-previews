@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Commission RFP &amp; Estimator — Parallax Interactive Lab (Sample)</title>
+  <meta name="description" content="Scope a WebGL microsite or spatial light installation with our interactive RFP budget estimator and validated discovery form at Parallax Interactive Lab (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --lab-bg: #0B0914; --lab-surface: #151226; --lab-ink: #F8FAFC; --lab-violet: #A855F7; --lab-mint: #34D399; }
+    body { background-color: var(--lab-bg); color: var(--lab-ink); font-family: 'Manrope', sans-serif; }
+    .f-head, h1, h2, h3 { font-family: 'Unbounded', sans-serif; }
+    .f-mono { font-family: 'JetBrains Mono', monospace; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div class="w-full text-xs sm:text-sm py-2 px-4 text-center font-semibold" style="background:#34D399;color:#0B0914;">
+    ENTIU 4.0 Reference Demo (ENTIU-AGENCY-003) — Illustrative Digital Art &amp; Interactive Lab (Parallax Interactive Lab (Sample)). Replace with your business details.
+  </div>
+
+  <header class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+    <div class="rounded-2xl bg-[#151226] border border-[#A855F7]/30 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="f-head text-sm sm:text-base font-bold tracking-tight text-[#F8FAFC]">
+        PARALLAX LAB <span class="text-[#34D399] f-mono text-xs font-normal">(Sample)</span>
+      </a>
+      <nav aria-label="Primary" class="flex flex-wrap items-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-medium">
+        <a href="index.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Lab</a>
+        <a href="experiments.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Experiments</a>
+        <a href="spatial-web.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Spatial Web</a>
+        <a href="installation.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Installation</a>
+        <a href="lab-collective.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Collective</a>
+        <a href="rfp.html" aria-current="page" class="px-3 py-1.5 rounded-full bg-[#34D399] text-[#0B0914] font-bold">RFP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Section 1: RFP Header -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
+      <p class="f-mono text-xs uppercase text-[#34D399]">Commission Scoping &middot; Sample</p>
+      <h1 class="f-head font-bold text-[#F8FAFC] leading-tight break-words mt-2 max-w-4xl" style="font-size: clamp(1.6rem, 4vw, 3rem);">
+        Scope an interactive installation or WebGL flagship.
+      </h1>
+    </section>
+
+    <!-- Section 2: Estimator Aside + RFP Form -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-5 rounded-2xl bg-[#151226] border border-[#A855F7]/30 p-6 space-y-5 min-w-0">
+        <img src="assets/img_08.jpg" alt="Ultrawide curved interactive lab workstation illuminated by neon violet ambient lighting" class="w-full aspect-video object-cover rounded-xl" />
+        <h2 class="f-head text-lg text-[#F8FAFC]">RFP Budget &amp; Sprint Estimator</h2>
+        <div class="space-y-2.5 text-sm text-[#CBD5E1]">
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span><input type="checkbox" class="rfp-opt mr-2 accent-[#34D399]" data-budget="18000" data-weeks="5" checked />WebGL Microsite Core</span>
+            <span class="f-mono text-xs text-[#34D399]">£18,000</span>
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span><input type="checkbox" class="rfp-opt mr-2 accent-[#34D399]" data-budget="24000" data-weeks="6" />Museum Installation Node</span>
+            <span class="f-mono text-xs text-[#34D399]">+£24,000</span>
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span><input type="checkbox" class="rfp-opt mr-2 accent-[#34D399]" data-budget="9000" data-weeks="2" />Audio-Reactive Stage Sync</span>
+            <span class="f-mono text-xs text-[#34D399]">+£9,000</span>
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span><input type="checkbox" class="rfp-opt mr-2 accent-[#34D399]" data-budget="6000" data-weeks="2" />Custom Shader Kit Handoff</span>
+            <span class="f-mono text-xs text-[#34D399]">+£6,000</span>
+          </label>
+        </div>
+        <div class="border-t border-[#A855F7]/30 pt-4 space-y-1">
+          <p class="f-mono text-xs uppercase text-[#C084FC]">Illustrative Guide Budget</p>
+          <p id="rfpBudgetOut" class="f-head text-2xl text-[#34D399]">£18,000 (Sample)</p>
+          <p class="f-mono text-xs text-[#CBD5E1]">Estimated Sprint Window: <strong id="rfpWeeksOut" class="text-[#F8FAFC]">5 Weeks</strong></p>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-7 rounded-2xl bg-[#151226] border border-[#A855F7]/30 p-6 sm:p-8 space-y-5 min-w-0">
+        <h2 class="f-head text-2xl text-[#F8FAFC]">Commission RFP Submission (Demo)</h2>
+        <form id="rfpForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="rfpName" class="block f-mono text-xs uppercase text-[#CBD5E1] mb-1.5">Producer / Lead Name *</label>
+              <input id="rfpName" name="name" type="text" required pattern=".*\S.*" placeholder="Alexei Volkov" class="w-full px-4 py-3 rounded-xl bg-[#0B0914] border border-[#A855F7]/40 text-sm text-[#F8FAFC]" />
+            </div>
+            <div>
+              <label for="rfpEmail" class="block f-mono text-xs uppercase text-[#CBD5E1] mb-1.5">Work Email *</label>
+              <input id="rfpEmail" name="email" type="email" required placeholder="alexei@example.com" class="w-full px-4 py-3 rounded-xl bg-[#0B0914] border border-[#A855F7]/40 text-sm text-[#F8FAFC]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="rfpType" class="block f-mono text-xs uppercase text-[#CBD5E1] mb-1.5">Primary Medium *</label>
+              <select id="rfpType" name="medium" required class="w-full px-4 py-3 rounded-xl bg-[#0B0914] border border-[#A855F7]/40 text-sm text-[#F8FAFC]">
+                <option value="">Choose medium...</option>
+                <option value="WebGL / WebGPU Flagship">WebGL / WebGPU Flagship</option>
+                <option value="Architectural DMX Facade">Architectural DMX Facade</option>
+                <option value="Museum Projection Wall">Museum Projection Wall</option>
+              </select>
+            </div>
+            <div>
+              <label for="rfpWindow" class="block f-mono text-xs uppercase text-[#CBD5E1] mb-1.5">Exhibition / Launch Date *</label>
+              <input id="rfpWindow" name="launch_date" type="date" required class="w-full px-4 py-3 rounded-xl bg-[#0B0914] border border-[#A855F7]/40 text-sm text-[#F8FAFC]" />
+            </div>
+          </div>
+
+          <div>
+            <label for="rfpBrief" class="block f-mono text-xs uppercase text-[#CBD5E1] mb-1.5">Technical Brief &amp; Venue Specs *</label>
+            <textarea id="rfpBrief" name="brief" rows="4" required placeholder="Describe target resolution, frame-rate targets, or architectural venue constraints..." class="w-full px-4 py-3 rounded-xl bg-[#0B0914] border border-[#A855F7]/40 text-sm text-[#F8FAFC]"></textarea>
+          </div>
+
+          <button type="submit" class="px-7 py-3.5 rounded-full bg-[#34D399] text-[#0B0914] font-bold text-sm hover:bg-[#2BC08B]">
+            Submit Commission RFP
+          </button>
+        </form>
+        <div id="rfpConfirm" class="hidden rounded-xl border border-[#34D399] bg-[#0B0914] p-4 text-sm font-semibold text-[#34D399]"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Delivery Tiers Table -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-4">
+      <h2 class="f-head text-2xl text-[#F8FAFC]">Commission SLA &amp; Support Matrix (Sample)</h2>
+      <div class="rounded-2xl bg-[#151226] border border-[#A855F7]/30 overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[460px]">
+          <thead>
+            <tr class="border-b border-[#A855F7]/30 f-mono text-xs uppercase text-[#C084FC]">
+              <th class="py-3 px-5">Phase</th>
+              <th class="py-3 px-5">Deliverable</th>
+              <th class="py-3 px-5">Verification</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#A855F7]/20 text-sm text-[#CBD5E1]">
+            <tr><td class="py-3 px-5 font-semibold text-[#F8FAFC]">01. Shader Spike</td><td class="py-3 px-5">Interactive prototype link</td><td class="py-3 px-5 f-mono text-[#34D399]">60 FPS benchmark</td></tr>
+            <tr><td class="py-3 px-5 font-semibold text-[#F8FAFC]">02. Integration</td><td class="py-3 px-5">Production WebGL / DMX build</td><td class="py-3 px-5 f-mono text-[#34D399]">Reduced-motion fallback</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rounded-2xl bg-[#151226] border border-[#A855F7]/30 p-4 flex flex-col sm:flex-row items-center gap-4">
+        <img src="assets/img_04.jpg" alt="Long-exposure neon magenta and cyan kinetic light trails across a night avenue" class="w-full sm:w-48 aspect-[3/2] object-cover rounded-xl shrink-0" />
+        <p class="text-xs sm:text-sm text-[#CBD5E1]">Need urgent festival turnaround? Call our Canal Foundry technical desk on <a href="tel:+442079460188" class="text-[#34D399] underline font-bold">+44 20 7946 0188</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#151226] border-t border-[#A855F7]/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div class="space-y-2">
+        <p class="f-head font-bold text-base text-[#F8FAFC]">Parallax Interactive Lab (Sample Demo)</p>
+        <p class="text-[#CBD5E1]">Unit 09, Canal Foundry Sample Quarter &middot; <a href="tel:+442079460188" class="text-[#34D399] underline">+44 20 7946 0188</a></p>
+        <p class="f-mono text-xs text-[#94A3B8]">lab@parallax-interactive.example</p>
+      </div>
+      <div>
+        <p class="f-mono text-xs uppercase text-[#C084FC] mb-2">Navigation</p>
+        <ul class="grid grid-cols-2 gap-1.5 text-[#CBD5E1]">
+          <li><a href="index.html" class="underline hover:text-[#34D399]">Lab</a></li>
+          <li><a href="experiments.html" class="underline hover:text-[#34D399]">Experiments</a></li>
+          <li><a href="spatial-web.html" class="underline hover:text-[#34D399]">Spatial Web</a></li>
+          <li><a href="installation.html" class="underline hover:text-[#34D399]">Installation</a></li>
+          <li><a href="lab-collective.html" class="underline hover:text-[#34D399]">Collective</a></li>
+          <li><a href="rfp.html" class="underline hover:text-[#34D399]">RFP</a></li>
+        </ul>
+      </div>
+      <div class="space-y-1.5 text-[#CBD5E1]">
+        <p class="f-mono text-xs uppercase text-[#C084FC]">Runtime Specs</p>
+        <p class="text-xs">ENTIU-AGENCY-003 &middot; Digital Art &amp; Interactive Lab</p>
+        <p class="text-xs text-[#94A3B8]">6 Business Pages &middot; 8 Local Assets &middot; CC0 / CC BY 4.0</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function updateRfpEstimate() {
+      let total = 0;
+      let weeks = 0;
+      document.querySelectorAll('.rfp-opt:checked').forEach(cb => {
+        total += Number(cb.dataset.budget || 0);
+        weeks += Number(cb.dataset.weeks || 0);
+      });
+      document.getElementById('rfpBudgetOut').textContent = '\u00a3' + total.toLocaleString('en-GB') + ' (Sample)';
+      document.getElementById('rfpWeeksOut').textContent = weeks + ' Weeks';
+    }
+    document.querySelectorAll('.rfp-opt').forEach(cb => cb.addEventListener('change', updateRfpEstimate));
+    updateRfpEstimate();
+
+    const rForm = document.getElementById('rfpForm');
+    const rOut = document.getElementById('rfpConfirm');
+    if (rForm && rOut) {
+      const trimFields = rForm.querySelectorAll('input[type="text"][required], textarea[required]');
+      const syncTrimValidity = (el) => {
+        if (el.hasAttribute('required') && el.value.length > 0 && el.value.trim() === '') {
+          el.setCustomValidity('Please enter non-whitespace text.');
+          rOut.classList.add('hidden');
+        } else {
+          el.setCustomValidity('');
+        }
+      };
+      trimFields.forEach((el) => {
+        el.addEventListener('input', () => syncTrimValidity(el));
+        el.addEventListener('change', () => syncTrimValidity(el));
+        el.addEventListener('invalid', () => syncTrimValidity(el));
+      });
+      rForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        trimFields.forEach(syncTrimValidity);
+        if (!rForm.checkValidity()) {
+          rOut.classList.add('hidden');
+          rOut.textContent = '';
+          rForm.reportValidity();
+          return;
+        }
+        const name = document.getElementById('rfpName').value.trim();
+        const med = document.getElementById('rfpType').value;
+        rOut.textContent = 'RFP validated locally (Demo): ' + name + ' — Medium: ' + med + '. Connect a form endpoint before production launch.';
+        rOut.classList.remove('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

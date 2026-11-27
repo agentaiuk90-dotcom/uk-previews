@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coastal Villa Portfolio — Solmar Coastal Properties (Sample)</title>
+  <meta name="description" content="Filter Mediterranean coastal villas by region, bedroom count, and EUR ceiling, and save favorites to your shortlist." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #FAF7F2; color: #1B2430; font-family: 'Source Sans 3', sans-serif; }
+    .f-head { font-family: 'Cinzel', serif; }
+    .h1-clamp { font-size: clamp(1.85rem, 4.5vw, 3.2rem); line-height: 1.12; }
+    .coast-border { border-color: rgba(27, 36, 48, 0.14); }
+    .shortlist-btn[aria-pressed="true"] { background: #6B705C; color: #FFFFFF; border-color: #6B705C; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#1D4E89;color:#FFFFFF;" class="px-4 py-2 text-center text-xs font-semibold tracking-wide">
+    ENTIU 4.0 Reference Demo (ENTIU-ESTATE-002) — Illustrative Mediterranean Coastal Real Estate brand. Replace with your business details.
+  </div>
+  <header class="border-b coast-border sticky top-0 z-40" style="background:#FAF7F2;">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
+      <a href="index.html" class="f-head text-lg sm:text-xl font-bold tracking-wider uppercase" style="color:#1B2430;">Solmar Coastal</a>
+      <button type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" class="md:hidden rounded border px-3 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#1D4E89;color:#1B2430;background:#FFFFFF;">Menu</button>
+      <nav aria-label="Primary" class="hidden md:flex flex-wrap items-center gap-6 text-sm font-semibold">
+        <a href="index.html" class="hover:underline underline-offset-8" style="color:#1B2430;">Home</a>
+        <a href="villas.html" aria-current="page" class="underline decoration-2 underline-offset-8 font-bold" style="color:#1D4E89;">Villas</a>
+        <a href="villa-dossier.html" class="hover:underline underline-offset-8" style="color:#1B2430;">Dossier</a>
+        <a href="regions.html" class="hover:underline underline-offset-8" style="color:#1B2430;">Regions</a>
+        <a href="residency.html" class="hover:underline underline-offset-8" style="color:#1B2430;">Residency</a>
+        <a href="viewing.html" class="rounded px-4 py-2 text-xs font-bold uppercase tracking-wider" style="background:#1D4E89;color:#FFFFFF;">Viewing</a>
+      </nav>
+    </div>
+    <nav id="mobileDrawer" aria-label="Mobile Navigation" class="hidden md:hidden border-t coast-border px-5 py-4 space-y-2 text-sm font-semibold" style="background:#FFFFFF;">
+      <a href="index.html" class="block py-1.5" style="color:#1B2430;">Home</a>
+      <a href="villas.html" aria-current="page" class="block py-1.5 underline font-bold" style="color:#1D4E89;">Villas</a>
+      <a href="villa-dossier.html" class="block py-1.5" style="color:#1B2430;">Dossier</a>
+      <a href="regions.html" class="block py-1.5" style="color:#1B2430;">Regions</a>
+      <a href="residency.html" class="block py-1.5" style="color:#1B2430;">Residency</a>
+      <a href="viewing.html" class="block py-2 text-center rounded text-xs font-bold uppercase tracking-wider" style="background:#1D4E89;color:#FFFFFF;">Private Viewing</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-7xl px-5 py-10 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-widest" style="color:#4E5342;">Illustrative Portfolio</p>
+          <h1 class="f-head h1-clamp font-semibold" style="color:#1B2430;">Curated Sea-View Villas &amp; Cliffside Estates.</h1>
+        </div>
+        <p id="shortlistCounter" class="rounded px-4 py-2 text-xs font-bold uppercase tracking-wider" style="background:#F1ECE3;color:#1B2430;">
+          Shortlist Saved: 0
+        </p>
+      </div>
+
+      <div class="rounded-2xl border coast-border p-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 items-end" style="background:#FFFFFF;" role="region" aria-label="Filter Villas">
+        <div>
+          <label for="fRegion" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color:#4E5342;">Region</label>
+          <select id="fRegion" class="w-full rounded border coast-border px-3 py-2 text-sm" style="background:#FAF7F2;color:#1B2430;">
+            <option value="all">All Coasts</option>
+            <option value="costa-blanca">Costa Blanca</option>
+            <option value="riviera-amalfi">Amalfi &amp; Riviera</option>
+            <option value="tuscany-aegean">Tuscan Coast</option>
+          </select>
+        </div>
+        <div>
+          <label for="fBeds" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color:#4E5342;">Bedrooms</label>
+          <select id="fBeds" class="w-full rounded border coast-border px-3 py-2 text-sm" style="background:#FAF7F2;color:#1B2430;">
+            <option value="0">Any Bedrooms</option>
+            <option value="5">5+ Bedrooms</option>
+            <option value="6">6+ Bedrooms</option>
+          </select>
+        </div>
+        <div>
+          <label for="fPrice" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color:#4E5342;">Max EUR Guide</label>
+          <select id="fPrice" class="w-full rounded border coast-border px-3 py-2 text-sm" style="background:#FAF7F2;color:#1B2430;">
+            <option value="10">All Budgets</option>
+            <option value="5">Up to €5.0M</option>
+            <option value="3.5">Up to €3.5M</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" id="fSeafront" /> Seafront Only</label>
+          <button type="button" id="fReset" class="ml-auto rounded border coast-border px-3 py-2 text-xs font-bold uppercase" style="background:#F1ECE3;color:#1B2430;">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 pb-12 grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-8 space-y-6">
+        <div id="villaGrid" class="grid gap-6 sm:grid-cols-2">
+          <article data-id="philmonte" data-region="costa-blanca" data-beds="5" data-price="3.4" data-sea="true" class="villa-card rounded-2xl border coast-border overflow-hidden flex flex-col justify-between" style="background:#FFFFFF;">
+            <img src="assets/img_03.jpg" alt="Mediterranean Revival limestone villa with arched colonnade loggia, turquoise shutters, and manicured lawn" class="w-full h-52 object-cover" />
+            <div class="p-6 space-y-3 flex-1">
+              <div class="flex items-center justify-between text-xs font-bold uppercase" style="color:#4E5342;">
+                <span>Costa Blanca · 5 Beds</span><span>€3,400,000 (Sample)</span>
+              </div>
+              <h2 class="f-head text-xl font-semibold" style="color:#1B2430;">Villa Philmonte Heritage</h2>
+              <p class="text-sm" style="color:#1B2430;">Arched limestone loggia, 540 m² living space, and private coastal pine garden.</p>
+            </div>
+            <div class="px-6 pb-5 flex items-center justify-between gap-2">
+              <a href="villa-dossier.html" class="text-xs font-bold uppercase tracking-wider underline" style="color:#1D4E89;">Open Dossier</a>
+              <button type="button" data-save="philmonte" aria-pressed="false" class="shortlist-btn rounded border coast-border px-3 py-1.5 text-xs font-bold uppercase" style="background:#FAF7F2;color:#1B2430;">Save Shortlist</button>
+            </div>
+          </article>
+
+          <article data-id="cypris" data-region="riviera-amalfi" data-beds="6" data-price="6.2" data-sea="true" class="villa-card rounded-2xl border coast-border overflow-hidden flex flex-col justify-between" style="background:#FFFFFF;">
+            <img src="assets/img_04.jpg" alt="Arched brick-and-limestone coastal belvedere pavilion overlooking the Riviera cliffside path and sea" class="w-full h-52 object-cover" />
+            <div class="p-6 space-y-3 flex-1">
+              <div class="flex items-center justify-between text-xs font-bold uppercase" style="color:#4E5342;">
+                <span>French Riviera · 6 Beds</span><span>€6,200,000 (Sample)</span>
+              </div>
+              <h2 class="f-head text-xl font-semibold" style="color:#1B2430;">Cap-Martin Belvedere</h2>
+              <p class="text-sm" style="color:#1B2430;">Direct cliff-path sea access, panoramic colonnade gallery, and guest pavilion.</p>
+            </div>
+            <div class="px-6 pb-5 flex items-center justify-between gap-2">
+              <a href="villa-dossier.html" class="text-xs font-bold uppercase tracking-wider underline" style="color:#1D4E89;">Open Dossier</a>
+              <button type="button" data-save="cypris" aria-pressed="false" class="shortlist-btn rounded border coast-border px-3 py-1.5 text-xs font-bold uppercase" style="background:#FAF7F2;color:#1B2430;">Save Shortlist</button>
+            </div>
+          </article>
+
+          <article data-id="ravello" data-region="riviera-amalfi" data-beds="5" data-price="4.8" data-sea="true" class="villa-card rounded-2xl border coast-border overflow-hidden flex flex-col justify-between" style="background:#FFFFFF;">
+            <img src="assets/img_06.jpg" alt="Historic stone Mediterranean cliffside estate with arched loggia windows and shaded coastal garden pergola" class="w-full h-52 object-cover" />
+            <div class="p-6 space-y-3 flex-1">
+              <div class="flex items-center justify-between text-xs font-bold uppercase" style="color:#4E5342;">
+                <span>Amalfi Coast · 5 Beds</span><span>€4,800,000 (Sample)</span>
+              </div>
+              <h2 class="f-head text-xl font-semibold" style="color:#1B2430;">Ravello Cliffside Estate</h2>
+              <p class="text-sm" style="color:#1B2430;">Restored medieval stonework, cypress pergola walks, and terraced lemon groves.</p>
+            </div>
+            <div class="px-6 pb-5 flex items-center justify-between gap-2">
+              <a href="villa-dossier.html" class="text-xs font-bold uppercase tracking-wider underline" style="color:#1D4E89;">Open Dossier</a>
+              <button type="button" data-save="ravello" aria-pressed="false" class="shortlist-btn rounded border coast-border px-3 py-1.5 text-xs font-bold uppercase" style="background:#FAF7F2;color:#1B2430;">Save Shortlist</button>
+            </div>
+          </article>
+
+          <article data-id="livorno" data-region="tuscany-aegean" data-beds="4" data-price="2.7" data-sea="false" class="villa-card rounded-2xl border coast-border overflow-hidden flex flex-col justify-between" style="background:#FFFFFF;">
+            <img src="assets/img_07.jpg" alt="Restored ochre-stucco coastal heritage villa courtyard shaded by a mature plane tree" class="w-full h-52 object-cover" />
+            <div class="p-6 space-y-3 flex-1">
+              <div class="flex items-center justify-between text-xs font-bold uppercase" style="color:#4E5342;">
+                <span>Tuscan Coast · 4 Beds</span><span>€2,700,000 (Sample)</span>
+              </div>
+              <h2 class="f-head text-xl font-semibold" style="color:#1B2430;">Tuscan Coast Courtyard Villa</h2>
+              <p class="text-sm" style="color:#1B2430;">Ochre stucco facade, shaded plane-tree courtyard, and 10 minutes from yacht marina.</p>
+            </div>
+            <div class="px-6 pb-5 flex items-center justify-between gap-2">
+              <a href="villa-dossier.html" class="text-xs font-bold uppercase tracking-wider underline" style="color:#1D4E89;">Open Dossier</a>
+              <button type="button" data-save="livorno" aria-pressed="false" class="shortlist-btn rounded border coast-border px-3 py-1.5 text-xs font-bold uppercase" style="background:#FAF7F2;color:#1B2430;">Save Shortlist</button>
+            </div>
+          </article>
+        </div>
+        <div id="emptyState" class="hidden rounded-2xl border coast-border p-8 text-center" style="background:#FFFFFF;">
+          <p class="font-semibold" style="color:#1B2430;">No sample villas match all selected filters. Click Reset to view all 4 listings.</p>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 rounded-2xl border coast-border p-6 space-y-4" style="background:#F1ECE3;">
+        <span class="inline-block rounded px-3 py-1 text-xs font-bold uppercase" style="background:#6B705C;color:#FFFFFF;">Transaction Costs</span>
+        <h2 class="f-head text-2xl font-semibold" style="color:#1B2430;">Illustrative Buyer Closing Budget</h2>
+        <ul class="space-y-2 text-sm" style="color:#1B2430;">
+          <li><strong>Transfer Duty / Stamp:</strong> 7% – 10% (region-dependent)</li>
+          <li><strong>Notary &amp; Land Registry:</strong> ~1.2% – 1.8%</li>
+          <li><strong>Independent Legal Survey:</strong> ~1.0%</li>
+        </ul>
+        <a href="viewing.html" class="inline-block rounded px-5 py-2.5 text-xs font-bold uppercase tracking-wider" style="background:#1D4E89;color:#FFFFFF;">Request Cost Breakdown</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="py-10 text-xs" style="background:#1B2430;color:#FAF7F2;">
+    <div class="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong class="text-sm" style="color:#FAF7F2;">Solmar Coastal Properties (Sample Demo)</strong>
+        <p class="mt-1" style="color:#F1ECE3;">Template ENTIU-ESTATE-002 · Limestone &amp; Aegean Blue Mediterranean Villas · 6 Pages · 8 Local Photos</p>
+      </div>
+      <nav aria-label="Footer" class="flex flex-wrap gap-5 font-semibold">
+        <a href="index.html" class="hover:underline" style="color:#FAF7F2;">Home</a>
+        <a href="villa-dossier.html" class="hover:underline" style="color:#FAF7F2;">Dossier</a>
+        <a href="regions.html" class="hover:underline" style="color:#FAF7F2;">Regions</a>
+        <a href="residency.html" class="hover:underline" style="color:#FAF7F2;">Residency</a>
+        <a href="viewing.html" class="hover:underline" style="color:#FAF7F2;">Viewing</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var open = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+      var fReg = document.getElementById('fRegion');
+      var fBed = document.getElementById('fBeds');
+      var fPri = document.getElementById('fPrice');
+      var fSea = document.getElementById('fSeafront');
+      var fRes = document.getElementById('fReset');
+      var cards = document.querySelectorAll('.villa-card');
+      var empty = document.getElementById('emptyState');
+      function applyFilters() {
+        var r = fReg.value;
+        var b = parseInt(fBed.value, 10);
+        var p = parseFloat(fPri.value);
+        var s = fSea.checked;
+        var shown = 0;
+        cards.forEach(function (c) {
+          var ok = (r === 'all' || c.getAttribute('data-region') === r) &&
+                   parseInt(c.getAttribute('data-beds'), 10) >= b &&
+                   parseFloat(c.getAttribute('data-price')) <= p &&
+                   (!s || c.getAttribute('data-sea') === 'true');
+          c.classList.toggle('hidden', !ok);
+          if (ok) shown++;
+        });
+        if (empty) empty.classList.toggle('hidden', shown > 0);
+      }
+      [fReg, fBed, fPri, fSea].forEach(function (el) { if (el) el.addEventListener('change', applyFilters); });
+      if (fRes) {
+        fRes.addEventListener('click', function () {
+          fReg.value = 'all'; fBed.value = '0'; fPri.value = '10'; fSea.checked = false;
+          applyFilters();
+        });
+      }
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qReg = params.get('region');
+        if (qReg === 'cyclades') qReg = 'tuscany-aegean';
+        if (qReg && fReg && fReg.querySelector('option[value="' + qReg + '"]')) {
+          fReg.value = qReg;
+        }
+        var qBeds = params.get('beds');
+        if (qBeds && fBed && fBed.querySelector('option[value="' + qBeds + '"]')) {
+          fBed.value = qBeds;
+        }
+        var qPrice = params.get('budget');
+        if (qPrice && fPri && fPri.querySelector('option[value="' + qPrice + '"]')) {
+          fPri.value = qPrice;
+        }
+        if (qReg || qBeds || qPrice) applyFilters();
+      } catch (e) {}
+      var saved = [];
+      try { saved = JSON.parse(localStorage.getItem('solmar_shortlist') || '[]'); } catch (e) { saved = []; }
+      var counter = document.getElementById('shortlistCounter');
+      function syncShortlist() {
+        document.querySelectorAll('.shortlist-btn').forEach(function (sb) {
+          var id = sb.getAttribute('data-save');
+          var on = saved.indexOf(id) !== -1;
+          sb.setAttribute('aria-pressed', String(on));
+          sb.style.background = on ? '#6B705C' : '#FAF7F2';
+          sb.style.color = on ? '#FFFFFF' : '#1B2430';
+          sb.textContent = on ? 'Saved' : 'Save Shortlist';
+        });
+        if (counter) counter.textContent = 'Shortlist Saved: ' + saved.length;
+      }
+      document.querySelectorAll('.shortlist-btn').forEach(function (sb) {
+        sb.addEventListener('click', function () {
+          var id = sb.getAttribute('data-save');
+          var idx = saved.indexOf(id);
+          if (idx === -1) saved.push(id); else saved.splice(idx, 1);
+          try { localStorage.setItem('solmar_shortlist', JSON.stringify(saved)); } catch (e) {}
+          syncShortlist();
+        });
+      });
+      syncShortlist();
+    })();
+  </script>
+</body>
+</html>

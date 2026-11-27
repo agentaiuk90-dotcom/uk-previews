@@ -3,141 +3,449 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ENTIU 4.0 — 10-Industry Reference Collection (60 Pages, 80 Unique Photos)</title>
+  <title>ENTIU 4.0 — 30-Template 10-Industry Reference Collection (180 Pages, 240 Unique Photos)</title>
   <meta name="robots" content="noindex, nofollow" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#090b10] text-zinc-100 font-sans antialiased">
-  <header class="border-b border-white/10 px-6 py-5">
+  <header class="border-b border-white/10 px-4 sm:px-6 py-5">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
-      <div>
+      <div class="min-w-0">
         <div class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">ENTIU GLOBAL 4.0 · REFERENCE COLLECTION</div>
-        <h1 class="text-2xl font-extrabold text-white">10 Independent 6-Page Templates (60 Real Pages · 80 Exclusive Photos)</h1>
+        <h1 class="mt-1 text-xl sm:text-2xl font-extrabold text-white break-words">30 Independent 6-Page Templates (180 Real Pages · 240 Exclusive Photos)</h1>
+        <p class="mt-1 text-xs text-zinc-400">10 core industries · 3 distinct design concepts per industry · 0 duplicated layouts or images</p>
       </div>
-      <a href="index.html" class="rounded-full border border-white/20 px-4 py-2 text-xs font-bold text-white hover:bg-white/10">← Storefront</a>
+      <a href="index.html" class="shrink-0 rounded-full border border-white/20 px-4 py-2 text-xs font-bold text-white hover:bg-white/10">← Storefront</a>
     </div>
   </header>
-  <main class="mx-auto max-w-7xl px-6 py-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-    
-    <article class="rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col">
+
+  <nav aria-label="Filter templates by industry" class="mx-auto max-w-7xl px-4 sm:px-6 pt-6">
+    <div role="tablist" aria-label="Industry filter" class="flex flex-wrap items-center gap-2">
+      <button type="button" role="tab" aria-selected="true" data-filter="ALL" data-industry="ALL" class="filter-btn rounded-full px-3.5 py-1.5 text-xs font-bold transition bg-emerald-400 text-zinc-950">All (30)</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="AUTO" data-industry="AUTO" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-3.5 py-1.5 text-xs font-bold text-zinc-200 transition hover:border-emerald-400/60 hover:text-white">AUTO (3)</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="GASTRO" data-industry="GASTRO" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-3.5 py-1.5 text-xs font-bold text-zinc-200 transition hover:border-emerald-400/60 hover:text-white">GASTRO (3)</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="BUILD" data-industry="BUILD" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-3.5 py-1.5 text-xs font-bold text-zinc-200 transition hover:border-emerald-400/60 hover:text-white">BUILD (3)</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="HOTEL" data-industry="HOTEL" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-3.5 py-1.5 text-xs font-bold text-zinc-200 transition hover:border-emerald-400/60 hover:text-white">HOTEL (3)</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="BEAUTY" data-industry="BEAUTY" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-3.5 py-1.5 text-xs font-bold text-zinc-200 transition hover:border-emerald-400/60 hover:text-white">BEAUTY (3)</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="ESTATE" data-industry="ESTATE" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-3.5 py-1.5 text-xs font-bold text-zinc-200 transition hover:border-emerald-400/60 hover:text-white">ESTATE (3)</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="PHOTO" data-industry="PHOTO" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-3.5 py-1.5 text-xs font-bold text-zinc-200 transition hover:border-emerald-400/60 hover:text-white">PHOTO (3)</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="LAW" data-industry="LAW" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-3.5 py-1.5 text-xs font-bold text-zinc-200 transition hover:border-emerald-400/60 hover:text-white">LAW (3)</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="CLINIC" data-industry="CLINIC" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-3.5 py-1.5 text-xs font-bold text-zinc-200 transition hover:border-emerald-400/60 hover:text-white">CLINIC (3)</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="AGENCY" data-industry="AGENCY" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-3.5 py-1.5 text-xs font-bold text-zinc-200 transition hover:border-emerald-400/60 hover:text-white">AGENCY (3)</button>
+    </div>
+    <p id="galleryCount" class="mt-3 text-xs text-zinc-400">Showing 30 of 30 templates across 10 industries</p>
+  </nav>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 py-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+    <!-- AUTO -->
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-AUTO-001" data-industry="AUTO">
       <img src="templates/v4/ENTIU-AUTO-001/screenshots/desktop_1440.png" alt="ENTIU-AUTO-001 preview" class="h-48 w-full object-cover border-b border-white/10" />
-      <div class="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] font-mono font-bold text-emerald-400">ENTIU-AUTO-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
-          <h2 class="mt-1 text-lg font-extrabold text-white">Korsak Performance Garage</h2>
-          <p class="mt-1 text-xs text-zinc-400">Automotive · Dark Motorsport Precision</p>
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-AUTO-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Korsak Performance (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Automotive Workshop · Motorsport Performance Dark</p>
         </div>
-        <a href="templates/v4/ENTIU-AUTO-001/index.html" target="_blank" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+        <a href="templates/v4/ENTIU-AUTO-001/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
       </div>
     </article>
 
-    <article class="rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col">
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-AUTO-002" data-industry="AUTO">
+      <img src="templates/v4/ENTIU-AUTO-002/screenshots/desktop_1440.png" alt="ENTIU-AUTO-002 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-AUTO-002 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Brooklands Heritage Motors (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Classic Heritage Auto Restoration · Warm Cream &amp; Oxblood Editorial Atelier</p>
+        </div>
+        <a href="templates/v4/ENTIU-AUTO-002/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-AUTO-003" data-industry="AUTO">
+      <img src="templates/v4/ENTIU-AUTO-003/screenshots/desktop_1440.png" alt="ENTIU-AUTO-003 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-AUTO-003 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Voltcraft EV &amp; Detailing (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">EV Diagnostics &amp; Precision Detailing · Cool Slate &amp; Electric Cyan Telemetry Lab</p>
+        </div>
+        <a href="templates/v4/ENTIU-AUTO-003/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <!-- GASTRO -->
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-GASTRO-001" data-industry="GASTRO">
       <img src="templates/v4/ENTIU-GASTRO-001/screenshots/desktop_1440.png" alt="ENTIU-GASTRO-001 preview" class="h-48 w-full object-cover border-b border-white/10" />
-      <div class="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] font-mono font-bold text-emerald-400">ENTIU-GASTRO-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
-          <h2 class="mt-1 text-lg font-extrabold text-white">Maison Verre Fine Dining</h2>
-          <p class="mt-1 text-xs text-zinc-400">Restaurant · Warm Ivory Editorial</p>
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-GASTRO-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Maison Verre (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Fine Dining Restaurant · Warm Ivory Editorial Magazine</p>
         </div>
-        <a href="templates/v4/ENTIU-GASTRO-001/index.html" target="_blank" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+        <a href="templates/v4/ENTIU-GASTRO-001/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
       </div>
     </article>
 
-    <article class="rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col">
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-GASTRO-002" data-industry="GASTRO">
+      <img src="templates/v4/ENTIU-GASTRO-002/screenshots/desktop_1440.png" alt="ENTIU-GASTRO-002 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-GASTRO-002 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Krog Solvik (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Nordic Bistro &amp; Natural Wine · Stone, Moss &amp; Burnt Sienna Nordic Editorial</p>
+        </div>
+        <a href="templates/v4/ENTIU-GASTRO-002/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-GASTRO-003" data-industry="GASTRO">
+      <img src="templates/v4/ENTIU-GASTRO-003/screenshots/desktop_1440.png" alt="ENTIU-GASTRO-003 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-GASTRO-003 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Kurohana Ramen Bar (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Tokyo Ramen &amp; Izakaya Bar · Charcoal, Vermilion &amp; Warm Rice Poster Brutalism</p>
+        </div>
+        <a href="templates/v4/ENTIU-GASTRO-003/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <!-- BUILD -->
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-BUILD-001" data-industry="BUILD">
       <img src="templates/v4/ENTIU-BUILD-001/screenshots/desktop_1440.png" alt="ENTIU-BUILD-001 preview" class="h-48 w-full object-cover border-b border-white/10" />
-      <div class="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] font-mono font-bold text-emerald-400">ENTIU-BUILD-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
-          <h2 class="mt-1 text-lg font-extrabold text-white">Nordhaus Architectural Build</h2>
-          <p class="mt-1 text-xs text-zinc-400">Construction · Stark Swiss Grid</p>
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-BUILD-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Nordhaus Build (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Architecture &amp; Construction · Stark Swiss Grid Monochrome</p>
         </div>
-        <a href="templates/v4/ENTIU-BUILD-001/index.html" target="_blank" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+        <a href="templates/v4/ENTIU-BUILD-001/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
       </div>
     </article>
 
-    <article class="rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col">
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-BUILD-002" data-industry="BUILD">
+      <img src="templates/v4/ENTIU-BUILD-002/screenshots/desktop_1440.png" alt="ENTIU-BUILD-002 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-BUILD-002 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Larch &amp; Beam Architecture (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Timber Architecture &amp; Eco Homes · Warm Birch, Cedar &amp; Forest Charcoal</p>
+        </div>
+        <a href="templates/v4/ENTIU-BUILD-002/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-BUILD-003" data-industry="BUILD">
+      <img src="templates/v4/ENTIU-BUILD-003/screenshots/desktop_1440.png" alt="ENTIU-BUILD-003 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-BUILD-003 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Foundry Works Contracting (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Industrial Loft &amp; Commercial Fit-Out · Concrete, Hazard Amber &amp; Carbon</p>
+        </div>
+        <a href="templates/v4/ENTIU-BUILD-003/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <!-- HOTEL -->
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-HOTEL-001" data-industry="HOTEL">
       <img src="templates/v4/ENTIU-HOTEL-001/screenshots/desktop_1440.png" alt="ENTIU-HOTEL-001 preview" class="h-48 w-full object-cover border-b border-white/10" />
-      <div class="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] font-mono font-bold text-emerald-400">ENTIU-HOTEL-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
-          <h2 class="mt-1 text-lg font-extrabold text-white">Aurelia Coastal Hotel</h2>
-          <p class="mt-1 text-xs text-zinc-400">Boutique Hotel · Warm Coastal Sand & Terracotta</p>
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-HOTEL-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Aurelia Coastal Hotel (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Boutique Hotel · Warm Coastal Sand &amp; Terracotta</p>
         </div>
-        <a href="templates/v4/ENTIU-HOTEL-001/index.html" target="_blank" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+        <a href="templates/v4/ENTIU-HOTEL-001/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
       </div>
     </article>
 
-    <article class="rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col">
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-HOTEL-002" data-industry="HOTEL">
+      <img src="templates/v4/ENTIU-HOTEL-002/screenshots/desktop_1440.png" alt="ENTIU-HOTEL-002 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-HOTEL-002 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Haus Bergblick Lodge (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Alpine Chalet &amp; Thermal Lodge · Deep Pine, Champagne &amp; Snow</p>
+        </div>
+        <a href="templates/v4/ENTIU-HOTEL-002/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-HOTEL-003" data-industry="HOTEL">
+      <img src="templates/v4/ENTIU-HOTEL-003/screenshots/desktop_1440.png" alt="ENTIU-HOTEL-003 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-HOTEL-003 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">The Mercer Quarter Hotel (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Urban Boutique Design Hotel · Editorial Ink, Dusty Rose &amp; Alabaster</p>
+        </div>
+        <a href="templates/v4/ENTIU-HOTEL-003/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <!-- BEAUTY -->
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-BEAUTY-001" data-industry="BEAUTY">
       <img src="templates/v4/ENTIU-BEAUTY-001/screenshots/desktop_1440.png" alt="ENTIU-BEAUTY-001 preview" class="h-48 w-full object-cover border-b border-white/10" />
-      <div class="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] font-mono font-bold text-emerald-400">ENTIU-BEAUTY-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
-          <h2 class="mt-1 text-lg font-extrabold text-white">Lumière Atelier</h2>
-          <p class="mt-1 text-xs text-zinc-400">Beauty & Skincare Salon · Soft Minimalism Powder & Plum</p>
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-BEAUTY-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Lumière Atelier (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Beauty &amp; Skincare Salon · Soft Minimalism Powder &amp; Plum</p>
         </div>
-        <a href="templates/v4/ENTIU-BEAUTY-001/index.html" target="_blank" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+        <a href="templates/v4/ENTIU-BEAUTY-001/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
       </div>
     </article>
 
-    <article class="rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col">
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-BEAUTY-002" data-industry="BEAUTY">
+      <img src="templates/v4/ENTIU-BEAUTY-002/screenshots/desktop_1440.png" alt="ENTIU-BEAUTY-002 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-BEAUTY-002 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Verdant Botanical Spa (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Botanical Holistic Spa · Warm Botanical Sage, Eucalyptus &amp; Clay</p>
+        </div>
+        <a href="templates/v4/ENTIU-BEAUTY-002/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-BEAUTY-003" data-industry="BEAUTY">
+      <img src="templates/v4/ENTIU-BEAUTY-003/screenshots/desktop_1440.png" alt="ENTIU-BEAUTY-003 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-BEAUTY-003 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Atelier Voss Hair Studio (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Editorial Hair &amp; Color Studio · Stark Monochrome &amp; Chrome Editorial</p>
+        </div>
+        <a href="templates/v4/ENTIU-BEAUTY-003/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <!-- ESTATE -->
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-ESTATE-001" data-industry="ESTATE">
       <img src="templates/v4/ENTIU-ESTATE-001/screenshots/desktop_1440.png" alt="ENTIU-ESTATE-001 preview" class="h-48 w-full object-cover border-b border-white/10" />
-      <div class="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] font-mono font-bold text-emerald-400">ENTIU-ESTATE-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
-          <h2 class="mt-1 text-lg font-extrabold text-white">Vanguard Prime Estates</h2>
-          <p class="mt-1 text-xs text-zinc-400">Luxury Real Estate · Deep Navy & Architectural Gold</p>
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-ESTATE-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Vanguard Prime Estates (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Luxury Real Estate · Deep Navy &amp; Architectural Gold</p>
         </div>
-        <a href="templates/v4/ENTIU-ESTATE-001/index.html" target="_blank" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+        <a href="templates/v4/ENTIU-ESTATE-001/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
       </div>
     </article>
 
-    <article class="rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col">
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-ESTATE-002" data-industry="ESTATE">
+      <img src="templates/v4/ENTIU-ESTATE-002/screenshots/desktop_1440.png" alt="ENTIU-ESTATE-002 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-ESTATE-002 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Solmar Coastal Properties (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Luxury Coastal Real Estate · Limestone &amp; Aegean Blue Mediterranean Villas</p>
+        </div>
+        <a href="templates/v4/ENTIU-ESTATE-002/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-ESTATE-003" data-industry="ESTATE">
+      <img src="templates/v4/ENTIU-ESTATE-003/screenshots/desktop_1440.png" alt="ENTIU-ESTATE-003 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-ESTATE-003 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Meridian Commercial Realty (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Commercial Real Estate · Graphite, Steel &amp; Bronze Glass Towers</p>
+        </div>
+        <a href="templates/v4/ENTIU-ESTATE-003/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <!-- PHOTO -->
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-PHOTO-001" data-industry="PHOTO">
       <img src="templates/v4/ENTIU-PHOTO-001/screenshots/desktop_1440.png" alt="ENTIU-PHOTO-001 preview" class="h-48 w-full object-cover border-b border-white/10" />
-      <div class="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] font-mono font-bold text-emerald-400">ENTIU-PHOTO-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
-          <h2 class="mt-1 text-lg font-extrabold text-white">Soren Lindqvist</h2>
-          <p class="mt-1 text-xs text-zinc-400">Editorial Photography · Monochrome Gallery Portfolio</p>
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-PHOTO-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Soren Lindqvist (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Editorial Photography · Monochrome Gallery Portfolio</p>
         </div>
-        <a href="templates/v4/ENTIU-PHOTO-001/index.html" target="_blank" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+        <a href="templates/v4/ENTIU-PHOTO-001/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
       </div>
     </article>
 
-    <article class="rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col">
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-PHOTO-002" data-industry="PHOTO">
+      <img src="templates/v4/ENTIU-PHOTO-002/screenshots/desktop_1440.png" alt="ENTIU-PHOTO-002 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-PHOTO-002 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Silvergrain Documentary (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Analog Film &amp; Documentary Studio · Contact-Sheet Paper &amp; Darkroom Red</p>
+        </div>
+        <a href="templates/v4/ENTIU-PHOTO-002/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-PHOTO-003" data-industry="PHOTO">
+      <img src="templates/v4/ENTIU-PHOTO-003/screenshots/desktop_1440.png" alt="ENTIU-PHOTO-003 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-PHOTO-003 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Kestrel Architectural Visuals (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Commercial Architecture &amp; Editorial · Cool Gallery Grid &amp; Cobalt Precision</p>
+        </div>
+        <a href="templates/v4/ENTIU-PHOTO-003/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <!-- LAW -->
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-LAW-001" data-industry="LAW">
       <img src="templates/v4/ENTIU-LAW-001/screenshots/desktop_1440.png" alt="ENTIU-LAW-001 preview" class="h-48 w-full object-cover border-b border-white/10" />
-      <div class="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] font-mono font-bold text-emerald-400">ENTIU-LAW-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
-          <h2 class="mt-1 text-lg font-extrabold text-white">Alder & Vance</h2>
-          <p class="mt-1 text-xs text-zinc-400">Corporate & Commercial Law · Modern Heritage Deep Forest & Ivory</p>
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-LAW-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Alder &amp; Vance (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Corporate &amp; Commercial Law · Modern Heritage Deep Forest &amp; Ivory</p>
         </div>
-        <a href="templates/v4/ENTIU-LAW-001/index.html" target="_blank" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+        <a href="templates/v4/ENTIU-LAW-001/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
       </div>
     </article>
 
-    <article class="rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col">
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-LAW-002" data-industry="LAW">
+      <img src="templates/v4/ENTIU-LAW-002/screenshots/desktop_1440.png" alt="ENTIU-LAW-002 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-LAW-002 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Halcyon Legal Partners (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Corporate M&amp;A &amp; Tech Counsel · Executive Midnight Navy &amp; Steel Slate</p>
+        </div>
+        <a href="templates/v4/ENTIU-LAW-002/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-LAW-003" data-industry="LAW">
+      <img src="templates/v4/ENTIU-LAW-003/screenshots/desktop_1440.png" alt="ENTIU-LAW-003 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-LAW-003 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Bramwell Chambers (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Chambers &amp; Civil Litigation · Parchment &amp; Burgundy Chambers Heritage</p>
+        </div>
+        <a href="templates/v4/ENTIU-LAW-003/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <!-- CLINIC -->
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-CLINIC-001" data-industry="CLINIC">
       <img src="templates/v4/ENTIU-CLINIC-001/screenshots/desktop_1440.png" alt="ENTIU-CLINIC-001 preview" class="h-48 w-full object-cover border-b border-white/10" />
-      <div class="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] font-mono font-bold text-emerald-400">ENTIU-CLINIC-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
-          <h2 class="mt-1 text-lg font-extrabold text-white">Veridian Dental</h2>
-          <p class="mt-1 text-xs text-zinc-400">Dental & Implant Clinic · Modern Medical Crisp White & Arctic</p>
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-CLINIC-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Veridian Dental (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Dental &amp; Implant Clinic · Modern Medical Crisp White &amp; Arctic</p>
         </div>
-        <a href="templates/v4/ENTIU-CLINIC-001/index.html" target="_blank" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+        <a href="templates/v4/ENTIU-CLINIC-001/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
       </div>
     </article>
 
-    <article class="rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col">
-      <img src="templates/v4/ENTIU-AGENCY-001/screenshots/desktop_1440.png" alt="ENTIU-AGENCY-001 preview" class="h-48 w-full object-cover border-b border-white/10" />
-      <div class="p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] font-mono font-bold text-emerald-400">ENTIU-AGENCY-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
-          <h2 class="mt-1 text-lg font-extrabold text-white">KINETIK STUDIO</h2>
-          <p class="mt-1 text-xs text-zinc-400">Creative & Digital Agency · Contemporary Brutalist Obsidian & Lime</p>
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-CLINIC-002" data-industry="CLINIC">
+      <img src="templates/v4/ENTIU-CLINIC-002/screenshots/desktop_1440.png" alt="ENTIU-CLINIC-002 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-CLINIC-002 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Alignia Smile Studio (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Orthodontics &amp; Smile Studio · Modern Friendly Pearl, Teal &amp; Coral</p>
         </div>
-        <a href="templates/v4/ENTIU-AGENCY-001/index.html" target="_blank" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+        <a href="templates/v4/ENTIU-CLINIC-002/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-CLINIC-003" data-industry="CLINIC">
+      <img src="templates/v4/ENTIU-CLINIC-003/screenshots/desktop_1440.png" alt="ENTIU-CLINIC-003 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-CLINIC-003 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Aureole MedSpa &amp; Derm (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Aesthetic Dermatology &amp; Longevity · Luxury Clinical Alabaster, Champagne Gold &amp; Espresso</p>
+        </div>
+        <a href="templates/v4/ENTIU-CLINIC-003/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <!-- AGENCY -->
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-AGENCY-001" data-industry="AGENCY">
+      <img src="templates/v4/ENTIU-AGENCY-001/screenshots/desktop_1440.png" alt="ENTIU-AGENCY-001 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-AGENCY-001 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">KINETIK STUDIO (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Creative &amp; Digital Agency · Contemporary Brutalist Obsidian &amp; Lime</p>
+        </div>
+        <a href="templates/v4/ENTIU-AGENCY-001/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-AGENCY-002" data-industry="AGENCY">
+      <img src="templates/v4/ENTIU-AGENCY-002/screenshots/desktop_1440.png" alt="ENTIU-AGENCY-002 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-AGENCY-002 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Monolith Design Co. (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Creative &amp; Digital Agency · Swiss Minimalist Brand &amp; Product Studio</p>
+        </div>
+        <a href="templates/v4/ENTIU-AGENCY-002/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
+      </div>
+    </article>
+
+    <article class="gallery-card rounded-2xl border border-white/10 bg-zinc-900 overflow-hidden flex flex-col min-w-0" data-template-id="ENTIU-AGENCY-003" data-industry="AGENCY">
+      <img src="templates/v4/ENTIU-AGENCY-003/screenshots/desktop_1440.png" alt="ENTIU-AGENCY-003 preview" class="h-48 w-full object-cover border-b border-white/10" />
+      <div class="p-5 flex-1 flex flex-col justify-between min-w-0">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-mono font-bold text-emerald-400 break-words">ENTIU-AGENCY-003 · 6 PAGES · 8 UNIQUE PHOTOS</span>
+          <h2 class="mt-1 text-lg font-extrabold text-white break-words">Parallax Interactive Lab (Sample)</h2>
+          <p class="mt-1 text-xs text-zinc-400 break-words">Creative &amp; Digital Agency · Digital Art &amp; Interactive Lab (Deep Indigo, Neon Violet &amp; Mint)</p>
+        </div>
+        <a href="templates/v4/ENTIU-AGENCY-003/index.html" target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-full bg-white py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Live 6-Page Demo ↗</a>
       </div>
     </article>
   </main>
+
+  <script>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.gallery-card'));
+      var countEl = document.getElementById('galleryCount');
+
+      function applyFilter(ind) {
+        var visible = 0;
+        cards.forEach(function (card) {
+          var show = (ind === 'ALL') || (card.dataset.industry === ind);
+          card.hidden = !show;
+          card.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        });
+
+        buttons.forEach(function (btn) {
+          var active = btn.dataset.filter === ind;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (active) {
+            btn.className = 'filter-btn rounded-full px-3.5 py-1.5 text-xs font-bold transition bg-emerald-400 text-zinc-950';
+          } else {
+            btn.className = 'filter-btn rounded-full border border-white/15 bg-zinc-900 px-3.5 py-1.5 text-xs font-bold text-zinc-200 transition hover:border-emerald-400/60 hover:text-white';
+          }
+        });
+
+        if (countEl) {
+          countEl.textContent = ind === 'ALL'
+            ? 'Showing ' + visible + ' of 30 templates across 10 industries'
+            : 'Showing ' + visible + ' of 30 templates (' + ind + ')';
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.dataset.filter || 'ALL');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

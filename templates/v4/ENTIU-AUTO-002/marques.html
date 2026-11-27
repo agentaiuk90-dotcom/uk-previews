@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Completed Marques Archive — Brooklands Heritage Motors (Sample)</title>
+  <meta name="description" content="Filter completed vintage, 1960s grand tourer, and modern classic restorations by Brooklands Heritage Motors (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #F6F2E9; --surface: #EFE9DC; --surface-card: #FFFFFF;
+      --ink: #1F1A17; --muted: #52473F; --oxblood: #6E1E1E;
+      --brass: #B58938; --dark-bar: #241715; --brass-on-dark: #D4A853;
+      --border: rgba(31, 26, 23, 0.16);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Work Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--oxblood); }
+    :focus-visible { outline: 3px solid var(--oxblood); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; background: var(--oxblood); color: #F6F2E9; padding: 0.75rem 1.25rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-strip { background: var(--dark-bar); color: #F6F2E9; font-size: 0.8125rem; text-align: center; padding: 0.5rem 1rem; border-bottom: 2px solid var(--brass); }
+    .demo-strip strong { color: var(--brass-on-dark); }
+    .site-header { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .utility-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.45rem 1.25rem; font-size: 0.8125rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+    .crest-row { max-width: 1200px; margin: 0 auto; padding: 1.15rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-crest { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }
+    .brand-title { font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.95rem); font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--oxblood); font-weight: 600; }
+    .nav-toggle { background: var(--oxblood); color: #F6F2E9; border: 1px solid var(--oxblood); padding: 0.55rem 0.95rem; font-weight: 600; cursor: pointer; }
+    .primary-nav { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem 0.85rem; display: none; flex-direction: column; gap: 0.35rem; }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a { padding: 0.5rem 0.75rem; text-decoration: none; color: var(--ink); font-weight: 500; border-left: 3px solid transparent; }
+    .primary-nav a[aria-current="page"] { color: var(--oxblood); font-weight: 700; border-left-color: var(--oxblood); background: var(--surface); }
+    @media (min-width: 768px) {
+      .crest-row { justify-content: center; text-align: center; }
+      .brand-crest { align-items: center; }
+      .nav-toggle { display: none; }
+      .primary-nav { display: flex; flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding-bottom: 0.95rem; }
+      .primary-nav a { border-left: none; border-bottom: 2px solid transparent; padding: 0.35rem 0.25rem; }
+      .primary-nav a[aria-current="page"] { border-bottom-color: var(--oxblood); background: transparent; }
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.75rem 0; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.14; margin: 0 0 0.9rem; color: var(--ink); }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
+    .filter-btn { background: var(--surface); color: var(--ink); border: 1px solid var(--border); padding: 0.55rem 1rem; font-weight: 600; cursor: pointer; font-family: var(--font-body); }
+    .filter-btn[aria-pressed="true"] { background: var(--oxblood); color: #F6F2E9; border-color: var(--oxblood); }
+    .archive-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .archive-grid { grid-template-columns: 1fr 1fr; } }
+    .archive-card { background: var(--surface-card); border: 1px solid var(--border); padding: 1.25rem; }
+    .archive-card.is-hidden { display: none; }
+    .archive-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1rem; }
+    .era-tag { display: inline-block; background: var(--brass); color: var(--ink); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.55rem; margin-bottom: 0.6rem; text-transform: uppercase; }
+    .sale-aside { background: var(--surface); border-left: 5px solid var(--oxblood); padding: 1.75rem; }
+    .site-footer { background: var(--dark-bar); color: #EFE9DC; padding: 3rem 1.25rem 2rem; border-top: 4px solid var(--brass); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .footer-inner { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .site-footer h3 { color: var(--brass-on-dark); font-size: 1.25rem; }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer li { margin-bottom: 0.35rem; }
+    .site-footer a { color: var(--brass-on-dark); text-decoration: none; }
+    .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.25rem; border-top: 1px solid rgba(239, 233, 220, 0.2); font-size: 0.8125rem; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-strip"><strong>ENTIU 4.0 Reference Demo (ENTIU-AUTO-002)</strong> — Sample archive catalogue. Replace entries with verified workshop builds.</div>
+  <header class="site-header">
+    <div class="utility-bar">
+      <span>Completed Commissions · Chassis Archive</span>
+      <span>Sample Line: +44 20 7946 0142</span>
+    </div>
+    <div class="crest-row">
+      <a class="brand-crest" href="index.html">
+        <span class="brand-title">Brooklands Heritage Motors (Sample)</span>
+        <span class="brand-sub">Coachwork · Saddlery · Concours Preservation</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">Menu</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Overview</a>
+      <a href="atelier.html">The Atelier</a>
+      <a href="restoration.html">Restoration</a>
+      <a href="marques.html" aria-current="page">Marques</a>
+      <a href="commission.html">Commissions</a>
+      <a href="inquire.html">Inquire</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <h1>Completed Marques &amp; Concours Archive</h1>
+      <p>Filter illustrative workshop builds across pre-1970 open tourers, 1970s–1990s classics, and bespoke cabin commissions.</p>
+      <div class="filter-bar" role="group" aria-label="Filter archive by era">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Builds (4)</button>
+        <button type="button" class="filter-btn" data-filter="pre1970" aria-pressed="false">Pre-1970</button>
+        <button type="button" class="filter-btn" data-filter="modern" aria-pressed="false">1970s–1990s</button>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Selected Dossiers (Sample)</h2>
+      <div class="archive-grid">
+        <article class="archive-card" data-era="pre1970">
+          <img src="assets/img_05.jpg" width="1280" height="853" alt="Metallic blue 1960s two-door targa-top Toyota Sports 800 coupe parked beside a red classic Mini at an outdoor heritage motoring meet" />
+          <span class="era-tag">Pre-1970 · Lightweight Coupe</span>
+          <h3>1967 Sports 800 Targa (Sample Build)</h3>
+          <p>Lightweight twin-cylinder air-cooled mechanical rebuild, aluminium targa seal fabrication, and factory metallic lacquer.</p>
+        </article>
+        <article class="archive-card" data-era="pre1970">
+          <img src="assets/img_08.jpg" width="1280" height="960" alt="Crimson-and-black pre-war Austin open-top tourer stopped at a coastal heritage rally checkpoint with a marshal inspecting route notes" />
+          <span class="era-tag">Pre-1970 · Pre-War Tourer</span>
+          <h3>1934 Austin Open Tourer (Sample Build)</h3>
+          <p>Ash body framing renewal, hand-formed mudguards, and coastal rally cooling system upgrade.</p>
+        </article>
+        <article class="archive-card" data-era="modern">
+          <img src="assets/img_04.jpg" width="1280" height="960" alt="Classic 1980s manual cockpit with tan interior trim, four-speed floor shifter, analog speedometer cluster, and perforated vinyl seating" />
+          <span class="era-tag">1970s–1990s · Cockpit Trim</span>
+          <h3>1982 Liftback Interior Preservation (Sample)</h3>
+          <p>Perforated tan upholstery conservation, four-speed linkage rebushing, and original cluster illumination refurbishment.</p>
+        </article>
+        <article class="archive-card" data-era="modern">
+          <img src="assets/img_07.jpg" width="1280" height="894" alt="Gloss-black modern-classic BMW E39 executive saloon staged on an indoor classic car auction floor beside a silver sports coupe" />
+          <span class="era-tag">1970s–1990s · Executive Saloon</span>
+          <h3>1998 E39 Saloon Recommissioning (Sample)</h3>
+          <p>Subframe bush renewal, paint correction, and concours auction preparation for a collector estate.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <aside class="sale-aside">
+        <h2>Private Treaty &amp; Provenance Verification</h2>
+        <p>Commissioning owners may request sealed provenance certificates prior to auction consignment or private collection transfer. Telephone inquiries (Sample): +44 20 7946 0142.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h3>Brooklands Heritage Motors (Sample)</h3>
+        <p>ENTIU-AUTO-002 Reference Template. Sample Telephone: +44 20 7946 0142.</p>
+      </div>
+      <div>
+        <h3>Atelier Navigation</h3>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="atelier.html">The Atelier</a></li>
+          <li><a href="restoration.html">Restoration</a></li>
+          <li><a href="marques.html">Completed Marques</a></li>
+          <li><a href="commission.html">Commissions</a></li>
+          <li><a href="inquire.html">Inquire</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Archive Inquiries</h3>
+        <p>By appointment at Weybridge Coachworks (Sample).</p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; Brooklands Heritage Motors (Sample) · ENTIU-AUTO-002 Reference Demo.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('primary-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var exp = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!exp));
+          nav.classList.toggle('is-open', !exp);
+        });
+      }
+      var btns = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('.archive-card');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-filter');
+          btns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          cards.forEach(function (card) {
+            var match = f === 'all' || card.getAttribute('data-era') === f;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

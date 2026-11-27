@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arrange a Private Viewing — Solmar Coastal Properties (Sample)</title>
+  <meta name="description" content="Schedule a confidential coastal villa tour with Solmar Coastal Properties (Sample) and review regional advisory desks." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #FAF7F2; color: #1B2430; font-family: 'Source Sans 3', sans-serif; }
+    .f-head { font-family: 'Cinzel', serif; }
+    .h1-clamp { font-size: clamp(1.85rem, 4.5vw, 3.1rem); line-height: 1.12; }
+    .coast-border { border-color: rgba(27, 36, 48, 0.14); }
+    .faq-item { border-bottom: 1px solid rgba(27, 36, 48, 0.14); }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#1D4E89;color:#FFFFFF;" class="px-4 py-2 text-center text-xs font-semibold tracking-wide">
+    ENTIU 4.0 Reference Demo (ENTIU-ESTATE-002) — Illustrative Mediterranean Coastal Real Estate brand. Replace with your business details.
+  </div>
+  <header class="border-b coast-border sticky top-0 z-40" style="background:#FAF7F2;">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
+      <a href="index.html" class="f-head text-lg sm:text-xl font-bold tracking-wider uppercase" style="color:#1B2430;">Solmar Coastal</a>
+      <button type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" class="md:hidden rounded border px-3 py-2 text-xs font-bold uppercase tracking-wider" style="border-color:#1D4E89;color:#1B2430;background:#FFFFFF;">Menu</button>
+      <nav aria-label="Primary" class="hidden md:flex flex-wrap items-center gap-6 text-sm font-semibold">
+        <a href="index.html" class="hover:underline underline-offset-8" style="color:#1B2430;">Home</a>
+        <a href="villas.html" class="hover:underline underline-offset-8" style="color:#1B2430;">Villas</a>
+        <a href="villa-dossier.html" class="hover:underline underline-offset-8" style="color:#1B2430;">Dossier</a>
+        <a href="regions.html" class="hover:underline underline-offset-8" style="color:#1B2430;">Regions</a>
+        <a href="residency.html" class="hover:underline underline-offset-8" style="color:#1B2430;">Residency</a>
+        <a href="viewing.html" aria-current="page" class="rounded px-4 py-2 text-xs font-bold uppercase tracking-wider underline" style="background:#1D4E89;color:#FFFFFF;">Viewing</a>
+      </nav>
+    </div>
+    <nav id="mobileDrawer" aria-label="Mobile Navigation" class="hidden md:hidden border-t coast-border px-5 py-4 space-y-2 text-sm font-semibold" style="background:#FFFFFF;">
+      <a href="index.html" class="block py-1.5" style="color:#1B2430;">Home</a>
+      <a href="villas.html" class="block py-1.5" style="color:#1B2430;">Villas</a>
+      <a href="villa-dossier.html" class="block py-1.5" style="color:#1B2430;">Dossier</a>
+      <a href="regions.html" class="block py-1.5" style="color:#1B2430;">Regions</a>
+      <a href="residency.html" class="block py-1.5" style="color:#1B2430;">Residency</a>
+      <a href="viewing.html" aria-current="page" class="block py-2 text-center rounded text-xs font-bold uppercase tracking-wider underline" style="background:#1D4E89;color:#FFFFFF;">Private Viewing</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-7xl px-5 py-12 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 rounded-2xl border coast-border p-6 sm:p-10 space-y-6" style="background:#FFFFFF;">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest" style="color:#4E5342;">Confidential Appointment (Demo)</p>
+          <h1 class="f-head h1-clamp font-semibold mt-1" style="color:#1B2430;">Schedule a Confidential Coastal Viewing.</h1>
+          <p class="text-sm mt-2" style="color:#1B2430;">Indicate your preferred region, arrival dates, and transfer preference. All fields are validated natively before submission.</p>
+        </div>
+        <form id="viewingForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="vwName" class="block text-xs font-bold uppercase mb-1">Full Name</label>
+              <input id="vwName" type="text" required placeholder="Dominic Bellamy" class="w-full rounded border coast-border px-3.5 py-2.5 text-sm" style="background:#FAF7F2;color:#1B2430;" />
+            </div>
+            <div>
+              <label for="vwEmail" class="block text-xs font-bold uppercase mb-1">Email Address</label>
+              <input id="vwEmail" type="email" required placeholder="client@example.com" class="w-full rounded border coast-border px-3.5 py-2.5 text-sm" style="background:#FAF7F2;color:#1B2430;" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="vwRegion" class="block text-xs font-bold uppercase mb-1">Preferred Coastline</label>
+              <select id="vwRegion" required class="w-full rounded border coast-border px-3.5 py-2.5 text-sm" style="background:#FAF7F2;color:#1B2430;">
+                <option value="">Select coastline...</option>
+                <option value="Costa Blanca">Costa Blanca, Spain</option>
+                <option value="Amalfi & Riviera">Amalfi &amp; French Riviera</option>
+                <option value="Aegean Cyclades">Aegean Cyclades, Greece</option>
+              </select>
+            </div>
+            <div>
+              <label for="vwTransfer" class="block text-xs font-bold uppercase mb-1">Arrival / Transfer Mode</label>
+              <select id="vwTransfer" required class="w-full rounded border coast-border px-3.5 py-2.5 text-sm" style="background:#FAF7F2;color:#1B2430;">
+                <option value="">Select transfer...</option>
+                <option value="Private Chauffeur">Private Chauffeur from Airport</option>
+                <option value="Coastal Tender / Yacht">Coastal Tender / Yacht Pier</option>
+                <option value="Virtual Live Video Tour">Live Video Walkthrough</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="vwDate" class="block text-xs font-bold uppercase mb-1">Target Inspection Date</label>
+            <input id="vwDate" type="date" required class="w-full rounded border coast-border px-3.5 py-2.5 text-sm" style="background:#FAF7F2;color:#1B2430;" />
+          </div>
+          <div>
+            <label for="vwNotes" class="block text-xs font-bold uppercase mb-1">Shortlist Criteria</label>
+            <textarea id="vwNotes" rows="3" required placeholder="Share preferred villas, mooring needs, or advisor requirements..." class="w-full rounded border coast-border px-3.5 py-2.5 text-sm" style="background:#FAF7F2;color:#1B2430;"></textarea>
+          </div>
+          <button type="submit" class="rounded px-7 py-3 text-sm font-bold uppercase tracking-wider" style="background:#1D4E89;color:#FFFFFF;">
+            Submit Viewing Inquiry
+          </button>
+          <div id="viewingConfirm" class="text-sm font-semibold" style="color:#1D4E89;" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="lg:col-span-5 space-y-6">
+        <div class="rounded-2xl border coast-border overflow-hidden" style="background:#FFFFFF;">
+          <img src="assets/img_07.jpg" alt="Restored ochre-stucco coastal heritage villa courtyard shaded by a mature plane tree" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-6 space-y-3">
+            <span class="inline-block rounded px-3 py-1 text-xs font-bold uppercase" style="background:#6B705C;color:#FFFFFF;">Regional Desks (Sample)</span>
+            <h2 class="f-head text-2xl font-semibold" style="color:#1B2430;">Advisory Offices</h2>
+            <ul class="space-y-2 text-sm" style="color:#1B2430;">
+              <li><strong>Sample Telephone:</strong> +44 20 7946 0412</li>
+              <li><strong>Sample Email:</strong> concierge@solmar-coastal.example</li>
+              <li><strong>Desks:</strong> Alicante · Nice · Athens (By Appointment)</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 pb-14">
+      <div class="rounded-2xl border coast-border p-6 sm:p-8 space-y-4" style="background:#FFFFFF;">
+        <h2 class="f-head text-2xl font-semibold" style="color:#1B2430;">Private Inspection FAQ</h2>
+        <div class="faq-item pb-3">
+          <h3 class="font-bold text-base" style="color:#1B2430;">Can architectural surveys be arranged prior to travel?</h3>
+          <p class="text-sm mt-1" style="color:#1B2430;">Yes — independent structural and maritime boundary reports can be prepared ahead of your on-site visit.</p>
+        </div>
+        <div class="pb-1">
+          <h3 class="font-bold text-base" style="color:#1B2430;">Do remote video tours cover mechanical rooms and shoreline access?</h3>
+          <p class="text-sm mt-1" style="color:#1B2430;">Live walkthroughs include solar plant rooms, cisterns, and exact footpath distances to nearby coves.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-10 text-xs" style="background:#1B2430;color:#FAF7F2;">
+    <div class="mx-auto max-w-7xl px-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <strong class="text-sm" style="color:#FAF7F2;">Solmar Coastal Properties (Sample Demo)</strong>
+        <p class="mt-1" style="color:#F1ECE3;">Template ENTIU-ESTATE-002 · Limestone &amp; Aegean Blue Mediterranean Villas · 6 Pages · 8 Local Photos</p>
+      </div>
+      <nav aria-label="Footer" class="flex flex-wrap gap-5 font-semibold">
+        <a href="index.html" class="hover:underline" style="color:#FAF7F2;">Home</a>
+        <a href="villas.html" class="hover:underline" style="color:#FAF7F2;">Villas</a>
+        <a href="villa-dossier.html" class="hover:underline" style="color:#FAF7F2;">Dossier</a>
+        <a href="regions.html" class="hover:underline" style="color:#FAF7F2;">Regions</a>
+        <a href="residency.html" class="hover:underline" style="color:#FAF7F2;">Residency</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var open = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+      var vf = document.getElementById('viewingForm');
+      var vc = document.getElementById('viewingConfirm');
+      if (vf && vc) {
+        vf.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!vf.checkValidity()) { vf.reportValidity(); return; }
+          var nm = document.getElementById('vwName').value.trim();
+          var rg = document.getElementById('vwRegion').value;
+          var dt = document.getElementById('vwDate').value;
+          vc.textContent = 'Demo viewing request validated for ' + nm + ' (' + rg + ' on ' + dt + '). Connect your brokerage CRM endpoint on launch.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

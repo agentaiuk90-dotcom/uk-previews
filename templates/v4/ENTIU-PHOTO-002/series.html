@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentary Series &amp; Contact Sheets — Silvergrain Documentary (Sample)</title>
+  <meta name="description" content="Filterable 35mm documentary monographs, darkroom process plates, and optical equipment archives." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --paper:#F4F1EA; --surface:#EAE4D7; --ink:#231F1D; --muted:#4E4743; --accent:#A63A3A; --border:#C9BFAE; }
+    html, body { max-width: 100%; overflow-x: clip; background: var(--paper); color: var(--ink); font-family: 'Space Mono', monospace; }
+    .f-head { font-family: 'Newsreader', serif; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div style="background:#231F1D;color:#F4F1EA;" class="px-4 py-1.5 text-center text-[11px] leading-snug">
+    ENTIU 4.0 Reference Demo (ENTIU-PHOTO-002) — Illustrative Analog Film &amp; Documentary Studio brand. Replace with your business details.
+  </div>
+
+  <header class="border-b-2 border-[#231F1D] bg-[#F4F1EA] sticky top-0 z-40">
+    <div class="bg-[#EAE4D7] border-b border-[#C9BFAE] px-4 py-1.5 text-[11px] text-[#231F1D]">
+      <div class="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-2">
+        <span>SHEET 02 / MONOGRAPH ARCHIVE · CONTACT FRAMES 01–06</span>
+        <span>CLERKENWELL · +44 20 7946 0182</span>
+      </div>
+    </div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="f-head text-2xl font-semibold tracking-tight text-[#231F1D]">Silvergrain Documentary</a>
+      <button type="button" id="navToggle" aria-expanded="false" aria-controls="primaryNav" class="md:hidden border border-[#231F1D] px-3 py-1.5 text-xs font-bold text-[#231F1D] bg-[#EAE4D7]">MENU</button>
+      <nav id="primaryNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-3 md:gap-5 text-xs uppercase tracking-wider pt-2 md:pt-0">
+        <a href="index.html" class="text-[#231F1D] hover:text-[#A63A3A]">Contact Sheet</a>
+        <a href="series.html" aria-current="page" class="font-bold text-[#A63A3A] underline underline-offset-4">Series</a>
+        <a href="darkroom.html" class="text-[#231F1D] hover:text-[#A63A3A]">Darkroom</a>
+        <a href="equipment.html" class="text-[#231F1D] hover:text-[#A63A3A]">Field Kit</a>
+        <a href="exhibitions.html" class="text-[#231F1D] hover:text-[#A63A3A]">Exhibitions</a>
+        <a href="commissions.html" class="text-[#231F1D] hover:text-[#A63A3A]">Commissions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 border-b border-[#C9BFAE]">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#A63A3A]">02 · MONOGRAPH INDEX</p>
+      <h1 class="mt-2 f-head text-3xl sm:text-5xl font-medium text-[#231F1D]">Documentary Contact Sheets &amp; Proof Plates</h1>
+      <p class="mt-3 max-w-2xl text-xs leading-relaxed text-[#4E4743]">Filter negative sleeves by assignment discipline or open any plate in the loupe lightbox to inspect emulsion stock, developer chemistry, and lens focal length.</p>
+      <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter archive series">
+        <button type="button" data-filter="all" class="filter-btn bg-[#231F1D] text-[#F4F1EA] border border-[#231F1D] px-4 py-2 text-xs font-bold uppercase">All Frames (6)</button>
+        <button type="button" data-filter="street" class="filter-btn bg-[#EAE4D7] text-[#231F1D] border border-[#231F1D] px-4 py-2 text-xs font-bold uppercase">35mm Street</button>
+        <button type="button" data-filter="darkroom" class="filter-btn bg-[#EAE4D7] text-[#231F1D] border border-[#231F1D] px-4 py-2 text-xs font-bold uppercase">Darkroom</button>
+        <button type="button" data-filter="optics" class="filter-btn bg-[#EAE4D7] text-[#231F1D] border border-[#231F1D] px-4 py-2 text-xs font-bold uppercase">Field Optics</button>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 py-12 border-b border-[#C9BFAE]">
+      <div id="seriesGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <article data-cat="optics" class="series-card border-2 border-[#231F1D] bg-[#FFFFFF] p-4 flex flex-col min-w-0">
+          <div class="aspect-[3/2] overflow-hidden border border-[#231F1D] bg-[#FFFFFF]">
+            <img src="assets/img_01.jpg" alt="Silver Asahi Pentax Spotmatic SP II 35mm SLR camera fitted with a Carl Zeiss Jena Tessar 50mm f/2.8 lens" class="w-full h-full object-cover" />
+          </div>
+          <div class="mt-3 text-[11px] font-bold text-[#A63A3A]">PLATE 01 · FIELD OPTICS</div>
+          <h2 class="mt-1 f-head text-xl font-semibold text-[#231F1D]">Mechanical Screw-Mount Essay</h2>
+          <p class="mt-2 text-xs text-[#4E4743] flex-1">Stop-down metering across post-war industrial canals with 50mm Tessar glass.</p>
+          <button type="button" class="open-lightbox mt-4 border border-[#231F1D] bg-[#EAE4D7] px-3 py-2 text-xs font-bold uppercase text-[#231F1D] hover:bg-[#231F1D] hover:text-[#F4F1EA]" data-src="assets/img_01.jpg" data-title="Mechanical Screw-Mount Essay" data-meta="Asahi Pentax Spotmatic SP II · Carl Zeiss Jena Tessar 50mm f/2.8 · Ilford FP4+">Inspect Frame ↗</button>
+        </article>
+
+        <article data-cat="street" class="series-card border-2 border-[#231F1D] bg-[#FFFFFF] p-4 flex flex-col min-w-0">
+          <div class="aspect-[4/3] overflow-hidden border border-[#231F1D] bg-[#EAE4D7]">
+            <img src="assets/img_02.jpg" loading="lazy" alt="Top-down view of a brassed black Nikon FE 35mm film camera with a 24mm f/2.8 wide-angle lens" class="w-full h-full object-cover" />
+          </div>
+          <div class="mt-3 text-[11px] font-bold text-[#A63A3A]">PLATE 02 · 35MM STREET</div>
+          <h2 class="mt-1 f-head text-xl font-semibold text-[#231F1D]">24mm Market Dawn Reportage</h2>
+          <p class="mt-2 text-xs text-[#4E4743] flex-1">Pre-dawn Billingsgate and Smithfield shifts documented at hyperfocal 24mm zone focus.</p>
+          <button type="button" class="open-lightbox mt-4 border border-[#231F1D] bg-[#EAE4D7] px-3 py-2 text-xs font-bold uppercase text-[#231F1D] hover:bg-[#231F1D] hover:text-[#F4F1EA]" data-src="assets/img_02.jpg" data-title="24mm Market Dawn Reportage" data-meta="Nikon FE Black Brassed · Nikkor 24mm f/2.8 AI · Kodak Tri-X 400 @ EI 800">Inspect Frame ↗</button>
+        </article>
+
+        <article data-cat="darkroom" class="series-card border-2 border-[#231F1D] bg-[#FFFFFF] p-4 flex flex-col min-w-0">
+          <div class="aspect-[3/2] overflow-hidden border border-[#231F1D] bg-[#EAE4D7]">
+            <img src="assets/img_03.jpg" loading="lazy" alt="Open rear film door of a mechanical 35mm SLR loaded with a black-and-white TX 400 film cassette" class="w-full h-full object-cover" />
+          </div>
+          <div class="mt-3 text-[11px] font-bold text-[#A63A3A]">PLATE 03 · DARKROOM</div>
+          <h2 class="mt-1 f-head text-xl font-semibold text-[#231F1D]">Tri-X 400 Bulk Roll Study</h2>
+          <p class="mt-2 text-xs text-[#4E4743] flex-1">Hand-spooled 36-exposure cassettes processed in diluted Rodinal 1+50 for crisp edge acutance.</p>
+          <button type="button" class="open-lightbox mt-4 border border-[#231F1D] bg-[#EAE4D7] px-3 py-2 text-xs font-bold uppercase text-[#231F1D] hover:bg-[#231F1D] hover:text-[#F4F1EA]" data-src="assets/img_03.jpg" data-title="Tri-X 400 Bulk Roll Study" data-meta="Kodak TX 400 · Rodinal 1+50 @ 20°C · 13 min intermittent agitation">Inspect Frame ↗</button>
+        </article>
+
+        <article data-cat="darkroom" class="series-card border-2 border-[#231F1D] bg-[#FFFFFF] p-4 flex flex-col min-w-0">
+          <div class="aspect-[3/2] overflow-hidden border border-[#231F1D] bg-[#EAE4D7]">
+            <img src="assets/img_04.jpg" loading="lazy" alt="Close-up of a Kosmo 100 black-and-white 35mm film canister with film leader extended" class="w-full h-full object-cover" />
+          </div>
+          <div class="mt-3 text-[11px] font-bold text-[#A63A3A]">PLATE 04 · DARKROOM</div>
+          <h2 class="mt-1 f-head text-xl font-semibold text-[#231F1D]">Orthochromatic &amp; 100 ISO Daylight</h2>
+          <p class="mt-2 text-xs text-[#4E4743] flex-1">Clean tonal separation in high-contrast coastal light using fine-grain 100 ISO stock.</p>
+          <button type="button" class="open-lightbox mt-4 border border-[#231F1D] bg-[#EAE4D7] px-3 py-2 text-xs font-bold uppercase text-[#231F1D] hover:bg-[#231F1D] hover:text-[#F4F1EA]" data-src="assets/img_04.jpg" data-title="Orthochromatic &amp; 100 ISO Daylight" data-meta="Kosmo 100/36 · XTOL 1+1 · Printed on Ilford Multigrade FB Classic">Inspect Frame ↗</button>
+        </article>
+
+        <article data-cat="street" class="series-card border-2 border-[#231F1D] bg-[#FFFFFF] p-4 flex flex-col min-w-0">
+          <div class="aspect-[4/3] overflow-hidden border border-[#231F1D] bg-[#EAE4D7]">
+            <img src="assets/img_06.jpg" loading="lazy" alt="Black Leica M6 35mm rangefinder camera with a Summilux-M 50mm lens photographed in low-key studio light" class="w-full h-full object-cover" />
+          </div>
+          <div class="mt-3 text-[11px] font-bold text-[#A63A3A]">PLATE 05 · 35MM STREET</div>
+          <h2 class="mt-1 f-head text-xl font-semibold text-[#231F1D]">Nocturne Concert Hall Suite</h2>
+          <p class="mt-2 text-xs text-[#4E4743] flex-1">Available-light backstage portraits captured wide open at f/1.4 without artificial flash.</p>
+          <button type="button" class="open-lightbox mt-4 border border-[#231F1D] bg-[#EAE4D7] px-3 py-2 text-xs font-bold uppercase text-[#231F1D] hover:bg-[#231F1D] hover:text-[#F4F1EA]" data-src="assets/img_06.jpg" data-title="Nocturne Concert Hall Suite" data-meta="Leica M6 TTL · Summilux-M 50mm f/1.4 · Ilford Delta 3200">Inspect Frame ↗</button>
+        </article>
+
+        <article data-cat="optics" class="series-card border-2 border-[#231F1D] bg-[#FFFFFF] p-4 flex flex-col min-w-0">
+          <div class="aspect-[4/3] overflow-hidden border border-[#231F1D] bg-[#FFFFFF]">
+            <img src="assets/img_08.jpg" loading="lazy" alt="1982 silver-and-black Nikon FE SLR camera with a 50mm Series E prime lens on a clean studio surface" class="w-full h-full object-cover" />
+          </div>
+          <div class="mt-3 text-[11px] font-bold text-[#A63A3A]">PLATE 06 · FIELD OPTICS</div>
+          <h2 class="mt-1 f-head text-xl font-semibold text-[#231F1D]">Civic Architecture Survey</h2>
+          <p class="mt-2 text-xs text-[#4E4743] flex-1">Post-industrial brick depots and public libraries archived over four winter seasons.</p>
+          <button type="button" class="open-lightbox mt-4 border border-[#231F1D] bg-[#EAE4D7] px-3 py-2 text-xs font-bold uppercase text-[#231F1D] hover:bg-[#231F1D] hover:text-[#F4F1EA]" data-src="assets/img_08.jpg" data-title="Civic Architecture Survey" data-meta="Nikon FE (1982) · Series E 50mm f/1.8 · Ilford Pan F Plus 50">Inspect Frame ↗</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 py-12">
+      <aside class="border-2 border-[#231F1D] bg-[#EAE4D7] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-6">
+        <div class="max-w-2xl min-w-0">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#A63A3A]">CURATORIAL ARCHIVE POLICY</p>
+          <h2 class="mt-1 f-head text-2xl font-medium text-[#231F1D]">Signed Edition Provenance &amp; Negative Sleeves</h2>
+          <p class="mt-2 text-xs leading-relaxed text-[#4E4743]">Every contact sheet frame may be ordered as a signed silver gelatin edition of 15, stamped on verso with negative roll index, paper batch, and toning date.</p>
+        </div>
+        <a href="commissions.html" class="bg-[#A63A3A] text-[#FFFFFF] px-5 py-3 text-xs font-bold uppercase tracking-wider hover:bg-[#8B2E2E]">Request Collector Price List</a>
+      </aside>
+    </section>
+  </main>
+
+  <div id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle" class="hidden fixed inset-0 z-50 bg-[#231F1D]/90 p-4 sm:p-8 flex items-center justify-center">
+    <div class="w-full max-w-3xl border-2 border-[#F4F1EA] bg-[#F4F1EA] p-4 sm:p-6 text-[#231F1D]">
+      <div class="flex items-center justify-between gap-4 border-b border-[#C9BFAE] pb-3">
+        <strong id="lbTitle" class="f-head text-xl font-semibold">Frame Preview</strong>
+        <button type="button" id="lbClose" class="border border-[#231F1D] bg-[#EAE4D7] px-3 py-1 text-xs font-bold uppercase">Close [ESC]</button>
+      </div>
+      <div class="mt-4 aspect-[3/2] bg-[#FFFFFF] border border-[#231F1D] overflow-hidden">
+        <img id="lbImg" src="assets/img_01.jpg" alt="Selected documentary plate preview" class="w-full h-full object-contain" />
+      </div>
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <p id="lbMeta" class="text-xs text-[#4E4743]"></p>
+        <div class="flex gap-2">
+          <button type="button" id="lbPrev" class="border border-[#231F1D] bg-[#EAE4D7] px-3 py-1.5 text-xs font-bold uppercase">← Prev</button>
+          <button type="button" id="lbNext" class="border border-[#231F1D] bg-[#EAE4D7] px-3 py-1.5 text-xs font-bold uppercase">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t-2 border-[#231F1D] bg-[#231F1D] text-[#F4F1EA] py-10 text-xs">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 grid gap-6 md:grid-cols-2 items-center">
+      <div>
+        <strong class="f-head text-lg font-medium">Silvergrain Documentary (Sample Demo)</strong>
+        <p class="mt-1 text-[#EAE4D7]">Unit 4, Clerkenwell Workshops, London EC1R 0AT (Sample) · +44 20 7946 0182</p>
+      </div>
+      <div class="md:text-right text-[#EAE4D7]">
+        <span>Template ENTIU-PHOTO-002 · Contact-Sheet Paper &amp; Darkroom Red · 6 Pages · 8 Local Assets</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('primaryNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          nav.classList.toggle('hidden');
+          nav.classList.toggle('flex');
+        });
+      }
+      var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      var cards = Array.from(document.querySelectorAll('.series-card'));
+      filterBtns.forEach(function (fb) {
+        fb.addEventListener('click', function () {
+          var cat = fb.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            b.className = 'filter-btn bg-[#EAE4D7] text-[#231F1D] border border-[#231F1D] px-4 py-2 text-xs font-bold uppercase';
+          });
+          fb.className = 'filter-btn bg-[#231F1D] text-[#F4F1EA] border border-[#231F1D] px-4 py-2 text-xs font-bold uppercase';
+          cards.forEach(function (c) {
+            c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+          });
+        });
+      });
+
+      var modal = document.getElementById('lightboxModal');
+      var lbImg = document.getElementById('lbImg');
+      var lbTitle = document.getElementById('lbTitle');
+      var lbMeta = document.getElementById('lbMeta');
+      var triggers = Array.from(document.querySelectorAll('.open-lightbox'));
+      var activeIndex = 0;
+
+      function getVisibleTriggers() {
+        return triggers.filter(function (t) {
+          var card = t.closest('.series-card');
+          return !card || card.style.display !== 'none';
+        });
+      }
+
+      function showTrigger(t) {
+        if (!t) return;
+        var vis = getVisibleTriggers();
+        if (!vis.length) return;
+        var idx = vis.indexOf(t);
+        activeIndex = idx >= 0 ? idx : 0;
+        var active = vis[activeIndex];
+        lbImg.src = active.getAttribute('data-src');
+        lbImg.alt = active.getAttribute('data-title');
+        lbTitle.textContent = active.getAttribute('data-title');
+        lbMeta.textContent = active.getAttribute('data-meta');
+        modal.classList.remove('hidden');
+      }
+
+      function stepVisible(delta) {
+        var vis = getVisibleTriggers();
+        if (!vis.length) return;
+        activeIndex = (activeIndex + delta + vis.length) % vis.length;
+        showTrigger(vis[activeIndex]);
+      }
+
+      triggers.forEach(function (t) {
+        t.addEventListener('click', function () { showTrigger(t); });
+      });
+      var closeBtn = document.getElementById('lbClose');
+      if (closeBtn) closeBtn.addEventListener('click', function () { modal.classList.add('hidden'); });
+      var prevBtn = document.getElementById('lbPrev');
+      if (prevBtn) prevBtn.addEventListener('click', function () { stepVisible(-1); });
+      var nextBtn = document.getElementById('lbNext');
+      if (nextBtn) nextBtn.addEventListener('click', function () { stepVisible(1); });
+      document.addEventListener('keydown', function (e) {
+        if (modal && !modal.classList.contains('hidden')) {
+          if (e.key === 'Escape') modal.classList.add('hidden');
+          if (e.key === 'ArrowLeft') stepVisible(-1);
+          if (e.key === 'ArrowRight') stepVisible(1);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

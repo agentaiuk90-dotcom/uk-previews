@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-LAW-003",
+  "version": "1.0.0",
+  "industry": "Chambers & Civil Litigation",
+  "creative_direction": "Parchment & Burgundy Chambers Heritage",
+  "pages": [
+    "index.html",
+    "barristers.html",
+    "litigation.html",
+    "hearings.html",
+    "fees.html",
+    "clerks.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Bramwell Chambers (Sample)"
+}

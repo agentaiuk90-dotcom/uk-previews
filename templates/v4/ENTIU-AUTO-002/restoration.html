@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Restoration Disciplines — Brooklands Heritage Motors (Sample)</title>
+  <meta name="description" content="Explore metalwork, coachbuilding, interior saddlery, and mechanical recommissioning disciplines at Brooklands Heritage Motors (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #F6F2E9; --surface: #EFE9DC; --surface-card: #FFFFFF;
+      --ink: #1F1A17; --muted: #52473F; --oxblood: #6E1E1E;
+      --brass: #B58938; --dark-bar: #241715; --brass-on-dark: #D4A853;
+      --border: rgba(31, 26, 23, 0.16);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Work Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--oxblood); }
+    :focus-visible { outline: 3px solid var(--oxblood); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; background: var(--oxblood); color: #F6F2E9; padding: 0.75rem 1.25rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-strip { background: var(--dark-bar); color: #F6F2E9; font-size: 0.8125rem; text-align: center; padding: 0.5rem 1rem; border-bottom: 2px solid var(--brass); }
+    .demo-strip strong { color: var(--brass-on-dark); }
+    .site-header { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .utility-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.45rem 1.25rem; font-size: 0.8125rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+    .crest-row { max-width: 1200px; margin: 0 auto; padding: 1.15rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-crest { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }
+    .brand-title { font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.95rem); font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--oxblood); font-weight: 600; }
+    .nav-toggle { background: var(--oxblood); color: #F6F2E9; border: 1px solid var(--oxblood); padding: 0.55rem 0.95rem; font-weight: 600; cursor: pointer; }
+    .primary-nav { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem 0.85rem; display: none; flex-direction: column; gap: 0.35rem; }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a { padding: 0.5rem 0.75rem; text-decoration: none; color: var(--ink); font-weight: 500; border-left: 3px solid transparent; }
+    .primary-nav a[aria-current="page"] { color: var(--oxblood); font-weight: 700; border-left-color: var(--oxblood); background: var(--surface); }
+    @media (min-width: 768px) {
+      .crest-row { justify-content: center; text-align: center; }
+      .brand-crest { align-items: center; }
+      .nav-toggle { display: none; }
+      .primary-nav { display: flex; flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding-bottom: 0.95rem; }
+      .primary-nav a { border-left: none; border-bottom: 2px solid transparent; padding: 0.35rem 0.25rem; }
+      .primary-nav a[aria-current="page"] { border-bottom-color: var(--oxblood); background: transparent; }
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.75rem 0; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.14; margin: 0 0 0.9rem; color: var(--ink); }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); }
+    .disc-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .disc-grid { grid-template-columns: 1fr 1fr; } }
+    .disc-card { background: var(--surface-card); border: 1px solid var(--border); padding: 1.25rem; }
+    .disc-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1rem; }
+    .checklist-box { background: var(--surface); border: 1px solid var(--brass); padding: 1.5rem; }
+    .step-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .step-btn {
+      width: 100%; text-align: left; padding: 0.85rem 1rem;
+      background: var(--surface-card); color: var(--ink); border: 1px solid var(--border);
+      font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+    }
+    .step-btn[aria-pressed="true"] { background: var(--oxblood); color: #F6F2E9; border-color: var(--oxblood); }
+    .table-wrap { overflow-x: auto; max-width: 100%; background: var(--surface-card); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 540px; }
+    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--dark-bar); color: #F6F2E9; }
+    .site-footer { background: var(--dark-bar); color: #EFE9DC; padding: 3rem 1.25rem 2rem; border-top: 4px solid var(--brass); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .footer-inner { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .site-footer h3 { color: var(--brass-on-dark); font-size: 1.25rem; }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer li { margin-bottom: 0.35rem; }
+    .site-footer a { color: var(--brass-on-dark); text-decoration: none; }
+    .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.25rem; border-top: 1px solid rgba(239, 233, 220, 0.2); font-size: 0.8125rem; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-strip"><strong>ENTIU 4.0 Reference Demo (ENTIU-AUTO-002)</strong> — Sample restoration disciplines &amp; illustrative labour hours.</div>
+  <header class="site-header">
+    <div class="utility-bar">
+      <span>Four Core Engineering Disciplines</span>
+      <span>Sample Line: +44 20 7946 0142</span>
+    </div>
+    <div class="crest-row">
+      <a class="brand-crest" href="index.html">
+        <span class="brand-title">Brooklands Heritage Motors (Sample)</span>
+        <span class="brand-sub">Coachwork · Saddlery · Concours Preservation</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">Menu</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Overview</a>
+      <a href="atelier.html">The Atelier</a>
+      <a href="restoration.html" aria-current="page">Restoration</a>
+      <a href="marques.html">Marques</a>
+      <a href="commission.html">Commissions</a>
+      <a href="inquire.html">Inquire</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <h1>Restoration Disciplines &amp; Bay Standards</h1>
+      <p>Every vehicle enters a structured workflow where sheet-metal, powertrain, woodwork, and saddlery teams collaborate from one master build book.</p>
+    </section>
+
+    <section class="container">
+      <h2>Four Craft Departments</h2>
+      <div class="disc-grid">
+        <article class="disc-card">
+          <img src="assets/img_02.jpg" width="1280" height="960" alt="Restored 1960s classic sedan cabin featuring mint-green and cream dashboard, two-tone steering wheel, chrome switches, and woven bench upholstery" />
+          <h3>01 · Heritage Cabin &amp; Veneer</h3>
+          <p>Bench and bucket seat spring rebuilding, woven cloth matching, and book-matched burred timber restoration.</p>
+        </article>
+        <article class="disc-card">
+          <img src="assets/img_03.jpg" width="1280" height="853" alt="Hand-stitched tan leather gearshift gaiter, brushed aluminum center console, and vintage toggle switches inside a classic grand tourer" />
+          <h3>02 · Console &amp; Switchgear</h3>
+          <p>Braided cloth wiring looms, mechanical gauge calibration, and brushed alloy fascia refurbishment.</p>
+        </article>
+        <article class="disc-card">
+          <img src="assets/img_06.jpg" width="1280" height="1280" alt="Close-up of gleaming vermilion-orange classic car bodywork, polished chrome bumper edge, whitewall tire, and five-spoke chrome wheel" />
+          <h3>03 · Paint &amp; Brightwork</h3>
+          <p>Six-stage epoxy sealing, coach-line masking, and triple-plated brass and steel bumper re-chroming.</p>
+        </article>
+        <article class="disc-card">
+          <img src="assets/img_05.jpg" width="1280" height="853" alt="Metallic blue 1960s two-door targa-top Toyota Sports 800 coupe parked beside a red classic Mini at an outdoor heritage motoring meet" />
+          <h3>04 · Chassis &amp; Dynamic Tuning</h3>
+          <p>Twin-carburettor flow balancing, gearbox synchro renewal, and 250-mile road-prove shakedown.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Interactive Five-Stage Inspection Checklist</h2>
+      <div class="checklist-box">
+        <p id="checklistSummary">Completed steps: 1 of 5 (Click any stage below to inspect or toggle readiness).</p>
+        <div class="step-list">
+          <button type="button" class="step-btn" aria-pressed="true">Stage 1 — Chassis Geometry &amp; Laser Jig Verification</button>
+          <button type="button" class="step-btn" aria-pressed="false">Stage 2 — Dry-Ice &amp; Soda Shell Strip</button>
+          <button type="button" class="step-btn" aria-pressed="false">Stage 3 — Powertrain Bench Dyno Run-In</button>
+          <button type="button" class="step-btn" aria-pressed="false">Stage 4 — Wet-Sand Cellulose Polish &amp; Brightwork Fitment</button>
+          <button type="button" class="step-btn" aria-pressed="false">Stage 5 — 250-Mile Road Trial &amp; Archive Handover</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Sample Labour &amp; Materials Benchmarks</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Discipline</th>
+              <th>Sample Hours</th>
+              <th>Sample Rate</th>
+              <th>Primary Deliverable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Structural Sill &amp; Floorpan Metallurgy</td><td>140–240 hrs</td><td>£115 / hr (Sample)</td><td>Lead-free TIG &amp; gas-welded shell</td></tr>
+            <tr><td>Cellulose or Two-Pack Refinish</td><td>160–220 hrs</td><td>£120 / hr (Sample)</td><td>3,000-grit hand-finished gloss</td></tr>
+            <tr><td>Full Hide &amp; Wool Carpet Saddlery</td><td>120–190 hrs</td><td>£110 / hr (Sample)</td><td>Factory-pattern leather interior</td></tr>
+            <tr><td>Engine &amp; Transaxle Blueprinting</td><td>95–150 hrs</td><td>£125 / hr (Sample)</td><td>Dyno sheet &amp; cold-start log</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h3>Brooklands Heritage Motors (Sample)</h3>
+        <p>ENTIU-AUTO-002 Reference Template. Sample Telephone: +44 20 7946 0142.</p>
+      </div>
+      <div>
+        <h3>Atelier Navigation</h3>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="atelier.html">The Atelier</a></li>
+          <li><a href="restoration.html">Restoration</a></li>
+          <li><a href="marques.html">Completed Marques</a></li>
+          <li><a href="commission.html">Commissions</a></li>
+          <li><a href="inquire.html">Inquire</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Quality Standard</h3>
+        <p>Sample estimates are illustrative only.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; Brooklands Heritage Motors (Sample) · ENTIU-AUTO-002 Reference Demo.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('primary-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var exp = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!exp));
+          nav.classList.toggle('is-open', !exp);
+        });
+      }
+      var btns = document.querySelectorAll('.step-btn');
+      var summary = document.getElementById('checklistSummary');
+      function updateCount() {
+        var count = 0;
+        btns.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') count++; });
+        if (summary) summary.textContent = 'Selected inspection stages: ' + count + ' of ' + btns.length + ' (Sample workflow preview).';
+      }
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cur = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!cur));
+          updateCount();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

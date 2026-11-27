@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-GASTRO-002",
+  "version": "1.0.0",
+  "industry": "Nordic Bistro & Natural Wine",
+  "creative_direction": "Stone, Moss & Burnt Sienna Nordic Editorial",
+  "pages": [
+    "index.html",
+    "foraging.html",
+    "tasting.html",
+    "cellar.html",
+    "chefs-table.html",
+    "reserve.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Krog Solvik (Sample)"
+}

@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-PHOTO-003",
+  "version": "1.0.0",
+  "industry": "Commercial Architecture & Editorial",
+  "creative_direction": "Cool Gallery Grid & Cobalt Precision",
+  "pages": [
+    "index.html",
+    "portfolio.html",
+    "sectors.html",
+    "studio.html",
+    "licensing.html",
+    "commission.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Kestrel Architectural Visuals (Sample)"
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check Availability &amp; Concierge — Haus Bergblick Lodge (Sample)</title>
+  <meta name="description" content="Reserve your alpine suite, add thermal spa passes, and review valley transfer schedules at Haus Bergblick Lodge (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background:#F9FAF8; color:#14221D; font-family:'Lato',sans-serif; }
+    h1, h2, .f-serif { font-family:'Playfair Display',serif; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#14221D] text-[#F9FAF8] border-b border-[#2D453B]">
+    <div class="bg-[#E8D8B9] text-[#14221D] text-[11px] font-bold py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-HOTEL-002) — Haus Bergblick Lodge (Sample). Illustrative alpine chalet &amp; thermal spa.
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between md:justify-center gap-4">
+        <a href="index.html" class="f-serif text-xl sm:text-2xl tracking-wide text-[#E8D8B9]">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#E8D8B9] text-xs mr-2 font-sans font-bold">HB</span>
+          Haus Bergblick Lodge <span class="text-xs font-sans font-normal text-[#B9C8C1]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden px-3 py-1.5 rounded border border-[#E8D8B9] text-xs font-bold text-[#E8D8B9]">Menu</button>
+      </div>
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest">
+        <a href="index.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Sanctuary</a>
+        <a href="suites.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Suites</a>
+        <a href="suite-detail.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Ridge Loft</a>
+        <a href="thermal-spa.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Thermal Spa</a>
+        <a href="packages.html" class="px-3.5 py-1.5 rounded text-[#F9FAF8] hover:bg-[#1C3029]">Packages</a>
+        <a href="reservations.html" aria-current="page" class="px-3.5 py-1.5 rounded bg-[#E8D8B9] text-[#14221D]">Reservations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl p-6 sm:p-8 space-y-5 min-w-0">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#43574F]">Direct Stay Request</span>
+          <h1 class="mt-1 text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-[#14221D]">Reserve your alpine sanctuary</h1>
+        </div>
+        <form id="resForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="rName" class="block text-xs font-bold text-[#14221D] mb-1">Guest Full Name *</label>
+              <input id="rName" type="text" required placeholder="e.g. Hannah Brandt" class="w-full rounded border border-[#DCE2DC] bg-[#F9FAF8] px-3 py-2 text-sm text-[#14221D]" />
+            </div>
+            <div>
+              <label for="rEmail" class="block text-xs font-bold text-[#14221D] mb-1">Email Address *</label>
+              <input id="rEmail" type="email" required placeholder="hannah@example.com" class="w-full rounded border border-[#DCE2DC] bg-[#F9FAF8] px-3 py-2 text-sm text-[#14221D]" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="rIn" class="block text-xs font-bold text-[#14221D] mb-1">Check-In Date *</label>
+              <input id="rIn" type="date" required class="w-full rounded border border-[#DCE2DC] bg-[#F9FAF8] px-3 py-2 text-sm text-[#14221D]" />
+            </div>
+            <div>
+              <label for="rOut" class="block text-xs font-bold text-[#14221D] mb-1">Check-Out Date *</label>
+              <input id="rOut" type="date" required class="w-full rounded border border-[#DCE2DC] bg-[#F9FAF8] px-3 py-2 text-sm text-[#14221D]" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="rSuite" class="block text-xs font-bold text-[#14221D] mb-1">Suite Selection *</label>
+              <select id="rSuite" required class="w-full rounded border border-[#DCE2DC] bg-[#F9FAF8] px-3 py-2 text-sm text-[#14221D]">
+                <option value="">Choose suite...</option>
+                <option value="420">Gondola Ski-In Suite (€420/nt)</option>
+                <option value="580">Forest Residence (€580/nt)</option>
+                <option value="890">Bergblick Ridge Loft (€890/nt)</option>
+              </select>
+            </div>
+            <div>
+              <label for="rGuests" class="block text-xs font-bold text-[#14221D] mb-1">Guests *</label>
+              <input id="rGuests" type="number" min="1" max="6" value="2" required class="w-full rounded border border-[#DCE2DC] bg-[#F9FAF8] px-3 py-2 text-sm text-[#14221D]" />
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-sm text-[#43574F]">
+            <input id="rSpa" type="checkbox" class="rounded border-[#DCE2DC]" />
+            Add Private Thermal Spa Evening Ritual (+€65 per guest)
+          </label>
+          <button type="submit" class="px-6 py-3 rounded bg-[#14221D] hover:bg-[#1C3029] text-[#E8D8B9] text-sm font-bold">
+            Request Reservation Summary
+          </button>
+          <div id="resOut" aria-live="polite" class="text-sm font-bold text-[#14221D]"></div>
+        </form>
+      </div>
+
+      <aside class="lg:col-span-5 space-y-6 min-w-0">
+        <div class="bg-[#14221D] text-[#F9FAF8] rounded-xl p-6 space-y-4 border border-[#2D453B]">
+          <h2 class="text-2xl text-[#E8D8B9]">Lodge Arrival &amp; Transfers</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <img src="assets/img_07.jpg" alt="Timber woodland trail cabin at the edge of the spruce forest for guided alpine excursions" class="w-full aspect-[4/3] object-cover rounded-lg" />
+            <img src="assets/img_08.jpg" alt="Panoramic view across snow-blanketed alpine ridges from the high-altitude terrace" class="w-full aspect-[4/3] object-cover rounded-lg" />
+          </div>
+          <p class="text-xs text-[#B9C8C1]">Private electric shuttle from valley rail station · Tel: +44 20 7946 0000 · reservations@hausbergblick.example</p>
+        </div>
+        <div class="overflow-x-auto bg-[#FFFFFF] border border-[#DCE2DC] rounded-xl">
+          <table class="w-full text-left text-xs border-collapse min-w-[360px]">
+            <thead class="bg-[#14221D] text-[#E8D8B9]">
+              <tr><th class="py-2.5 px-3">Route</th><th class="py-2.5 px-3">Duration</th><th class="py-2.5 px-3">Transfer</th></tr>
+            </thead>
+            <tbody class="divide-y divide-[#DCE2DC] text-[#43574F]">
+              <tr><td class="py-2.5 px-3 font-bold text-[#14221D]">Valley Rail Station</td><td class="py-2.5 px-3">22 min</td><td class="py-2.5 px-3">Complimentary EV</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold text-[#14221D]">Regional Heliport</td><td class="py-2.5 px-3">10 min</td><td class="py-2.5 px-3">Private 4x4</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold text-[#14221D]">International Airport</td><td class="py-2.5 px-3">95 min</td><td class="py-2.5 px-3">Chauffeur Sedan</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="bg-[#14221D] text-[#F9FAF8] py-8 border-t border-[#2D453B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between gap-4 text-xs text-[#B9C8C1]">
+      <span>Haus Bergblick Lodge (Sample) · Template ENTIU-HOTEL-002</span>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html" class="hover:text-[#E8D8B9]">Sanctuary</a>
+        <a href="suites.html" class="hover:text-[#E8D8B9]">Suites</a>
+        <a href="suite-detail.html" class="hover:text-[#E8D8B9]">Ridge Loft</a>
+        <a href="thermal-spa.html" class="hover:text-[#E8D8B9]">Thermal Spa</a>
+        <a href="packages.html" class="hover:text-[#E8D8B9]">Packages</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const btn = document.getElementById('navToggle'), nav = document.getElementById('mainNav');
+      if (btn && nav) btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      const form = document.getElementById('resForm'), out = document.getElementById('resOut');
+      const rIn = document.getElementById('rIn'), rOut = document.getElementById('rOut');
+      function validateResDates() {
+        if (rIn && rOut && rIn.value && rOut.value && new Date(rOut.value) < new Date(rIn.value)) {
+          rOut.setCustomValidity('Check-out date must be on or after check-in date.');
+          if (out) {
+            out.className = 'text-sm font-bold text-[#14221D]';
+            out.textContent = '';
+          }
+        } else if (rOut) {
+          rOut.setCustomValidity('');
+        }
+      }
+      if (rIn && rOut) {
+        rIn.addEventListener('input', validateResDates);
+        rIn.addEventListener('change', validateResDates);
+        rOut.addEventListener('input', validateResDates);
+        rOut.addEventListener('change', validateResDates);
+      }
+      if (form && out) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          validateResDates();
+          if (!form.checkValidity()) { out.textContent = ''; form.reportValidity(); return; }
+          const d1 = new Date(rIn.value);
+          const d2 = new Date(rOut.value);
+          const nights = Math.max(1, Math.round((d2 - d1) / 86400000));
+          const rate = parseInt(document.getElementById('rSuite').value, 10) || 420;
+          const guests = Math.max(1, parseInt(document.getElementById('rGuests').value, 10) || 2);
+          const spa = document.getElementById('rSpa').checked ? guests * 65 : 0;
+          const total = nights * rate + spa;
+          out.className = 'p-3.5 rounded bg-[#14221D] text-[#E8D8B9] text-sm font-bold';
+          out.textContent = 'Demo booking logged for ' + document.getElementById('rName').value.trim() + ': ' + nights + ' night(s), Est. €' + total.toLocaleString() + ' — Ref HBL-RES-7019.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

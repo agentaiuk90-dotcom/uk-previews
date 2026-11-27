@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-PHOTO-002",
+  "version": "1.0.0",
+  "industry": "Analog Film & Documentary Studio",
+  "creative_direction": "Contact-Sheet Paper & Darkroom Red",
+  "pages": [
+    "index.html",
+    "series.html",
+    "darkroom.html",
+    "equipment.html",
+    "exhibitions.html",
+    "commissions.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Silvergrain Documentary (Sample)"
+}

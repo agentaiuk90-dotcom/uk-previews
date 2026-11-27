@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>HV Battery Lab — Voltcraft EV &amp; Detailing (Sample)</title>
+  <meta name="description" content="State-of-health battery audits, cell voltage delta logging, and thermal loop inspection at Voltcraft EV &amp; Detailing (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #0E141B; --surface: #151E28; --surface-elevated: #1B2734;
+      --ink: #F8FAFC; --silver: #CBD5E1; --muted: #94A3B8; --cyan: #00D1FF;
+      --border: rgba(203, 213, 225, 0.2);
+      --font-sans: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--cyan); }
+    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; background: var(--cyan); color: #0E141B; padding: 0.75rem 1.25rem; font-weight: 700; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-banner { background: var(--surface); color: var(--silver); border-bottom: 1px solid var(--cyan); padding: 0.45rem 1rem; font-family: var(--font-mono); font-size: 0.75rem; text-align: center; }
+    .demo-banner strong { color: var(--cyan); }
+    .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .header-top { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-mark { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 0.6rem; }
+    .brand-dot { width: 10px; height: 10px; background: var(--cyan); display: inline-block; }
+    .nav-toggle { background: var(--cyan); color: #0E141B; border: 0; padding: 0.45rem 0.9rem; font-family: var(--font-mono); font-weight: 600; cursor: pointer; }
+    .primary-nav { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem 0.9rem; display: none; flex-direction: column; gap: 0.35rem; }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a { color: var(--silver); text-decoration: none; font-weight: 500; padding: 0.45rem 0.65rem; border-radius: 4px; }
+    .primary-nav a[aria-current="page"] { background: var(--surface-elevated); color: var(--cyan); font-weight: 700; }
+    @media (min-width: 900px) {
+      .site-header { display: flex; align-items: center; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+      .header-top { margin: 0; padding: 0.9rem 0; }
+      .nav-toggle { display: none; }
+      .primary-nav { display: flex; flex-direction: row; margin: 0; padding: 0; gap: 0.5rem 1.25rem; }
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.75rem 0; }
+    h1, h2, h3 { margin: 0 0 0.85rem; line-height: 1.15; }
+    h1 { font-size: clamp(1.9rem, 4.5vw, 3.1rem); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .mono-kicker { font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.12em; display: block; margin-bottom: 0.5rem; }
+    .lab-banner { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+    @media (min-width: 880px) { .lab-banner { grid-template-columns: 1fr 1fr; } }
+    .lab-banner img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--border); }
+    .suites-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .suites-grid { grid-template-columns: repeat(3, 1fr); } }
+    .suite-card { background: var(--surface); border: 1px solid var(--border); padding: 1.25rem; }
+    .suite-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 1rem; }
+    .suite-card p { color: var(--silver); margin: 0; }
+    .table-wrap { overflow-x: auto; max-width: 100%; background: var(--surface); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 540px; font-family: var(--font-mono); font-size: 0.875rem; }
+    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-elevated); color: var(--cyan); }
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 2.5rem 1.25rem 2rem; }
+    .footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1fr; } }
+    .site-footer h3 { font-size: 1rem; color: var(--cyan); font-family: var(--font-mono); }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer li { margin-bottom: 0.35rem; font-size: 0.875rem; }
+    .site-footer a { color: var(--silver); text-decoration: none; }
+    .footer-meta { max-width: 1240px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-banner"><strong>ENTIU-AUTO-003 REFERENCE DEMO</strong> — HV Battery Lab (Sample Telemetry Data).</div>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand-mark" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>Voltcraft EV &amp; Detailing (Sample)</span></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">MENU</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Telemetry</a>
+      <a href="lab.html" aria-current="page">HV Lab</a>
+      <a href="ceramic.html">Ceramic &amp; PPF</a>
+      <a href="charging.html">Charging</a>
+      <a href="packages.html">Packages</a>
+      <a href="book-slot.html">Book Bay</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <div class="lab-banner">
+        <div>
+          <span class="mono-kicker">High-Voltage Diagnostics</span>
+          <h1>Cell-Level State of Health &amp; Thermal Telemetry</h1>
+          <p style="color:var(--silver);">Rather than relying on dashboard range guesses, our HV lab captures live CAN/UDS telemetry across every cell brick, BMS thermistor, and DC contactor cycle.</p>
+        </div>
+        <img src="assets/img_03.jpg" width="1280" height="960" alt="Row of illuminated high-speed EV supercharger stalls glowing against wet dark asphalt at night" />
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Three Core Telemetry Suites</h2>
+      <div class="suites-grid">
+        <article class="suite-card">
+          <img src="assets/img_02.jpg" width="1280" height="703" alt="Black electric compact hatchback connected to a dual-pedestal public Level 2 charging bay in bright daylight" />
+          <h3>01 · AC Fleet Baseline Audit</h3>
+          <p>On-board charger efficiency logging and cell voltage balancing across overnight Level 2 sessions.</p>
+        </article>
+        <article class="suite-card">
+          <img src="assets/img_08.jpg" width="1280" height="953" alt="High-output yellow-and-cyan indoor Virta EV fast-charging pillar framed by steel safety bollards in an underground garage" />
+          <h3>02 · DC Curve &amp; Derating Trace</h3>
+          <p>10%–80% fast-charge curve capture verifying peak kW hold and thermal taper points.</p>
+        </article>
+        <article class="suite-card">
+          <img src="assets/img_04.jpg" width="1280" height="853" alt="Macro detail of a black European Type 2 high-voltage EV charging nozzle docked inside a sleek charging bay housing" />
+          <h3>03 · Insulation &amp; Port Check</h3>
+          <p>500V/1000V megohmmeter isolation test and pilot-signal waveform verification.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Sample SoH Diagnostic Benchmarks</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Nominal EV Target</th>
+              <th>Warning Flag</th>
+              <th>Sample Audit Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Usable Capacity Retention</td><td>&ge; 91% (at 60k mi)</td><td>&lt; 85%</td><td>$240 (Sample)</td></tr>
+            <tr><td>Max Cell Voltage Imbalance</td><td>&le; 15 mV</td><td>&gt; 35 mV</td><td>Included</td></tr>
+            <tr><td>HV Isolation Resistance</td><td>&gt; 500 &Omega;/V</td><td>&lt; 100 &Omega;/V</td><td>Included</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><h3>Voltcraft EV &amp; Detailing (Sample)</h3><p>Sample Phone: +1 555-0142</p></div>
+      <div><h3>Navigation</h3><ul><li><a href="index.html">Telemetry</a></li><li><a href="lab.html">HV Lab</a></li><li><a href="ceramic.html">Ceramic &amp; PPF</a></li></ul></div>
+      <div><h3>Systems</h3><ul><li><a href="charging.html">Charging</a></li><li><a href="packages.html">Packages</a></li><li><a href="book-slot.html">Book Bay</a></li></ul></div>
+      <div><h3>Compliance</h3><p>ENTIU-AUTO-003 Demo</p></div>
+    </div>
+    <div class="footer-meta">&copy; Voltcraft EV &amp; Detailing (Sample) · ENTIU-AUTO-003.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var t = document.getElementById('navToggle'), n = document.getElementById('primary-nav');
+      if (t && n) t.addEventListener('click', function () {
+        var e = t.getAttribute('aria-expanded') === 'true';
+        t.setAttribute('aria-expanded', String(!e));
+        n.classList.toggle('is-open', !e);
+      });
+    })();
+  </script>
+</body>
+</html>

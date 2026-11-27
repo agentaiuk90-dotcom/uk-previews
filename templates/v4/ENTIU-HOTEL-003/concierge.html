@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bespoke Concierge &amp; Direct Stay — The Mercer Quarter Hotel (Sample)</title>
+  <meta name="description" content="Plan your arrival, select room tier and cultural add-ons, and send a direct concierge inquiry to The Mercer Quarter Hotel (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background:#FAFAFA; color:#18181B; font-family:'Outfit',sans-serif; }
+    h1, h2, .f-ed { font-family:'Instrument Serif',serif; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#FAFAFA] border-b border-[#E4E4E7]">
+    <div class="bg-[#C08497] text-[#18181B] text-[11px] font-semibold py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-HOTEL-003) — The Mercer Quarter Hotel (Sample). Illustrative urban boutique hotel.
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E7]">
+      <a href="index.html" class="f-ed text-2xl sm:text-3xl tracking-tight text-[#18181B]">The Mercer Quarter <span class="font-sans text-xs font-medium text-[#7D3F55]">(Sample)</span></a>
+      <div class="flex items-center gap-3 text-xs">
+        <span class="hidden sm:inline text-[#52525B]">+1 555-0100</span>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden px-3 py-1.5 rounded border border-[#18181B] font-medium text-[#18181B]">Menu</button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2">
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex flex-col md:flex-row md:items-center gap-2 md:gap-5 text-xs uppercase tracking-widest font-medium">
+        <a href="index.html" class="px-2.5 py-1 rounded text-[#18181B] hover:bg-[#E4E4E7]">House</a>
+        <a href="rooms.html" class="px-2.5 py-1 rounded text-[#18181B] hover:bg-[#E4E4E7]">Rooms</a>
+        <a href="neighborhood.html" class="px-2.5 py-1 rounded text-[#18181B] hover:bg-[#E4E4E7]">Neighborhood</a>
+        <a href="rooftop-bar.html" class="px-2.5 py-1 rounded text-[#18181B] hover:bg-[#E4E4E7]">Mezzanine Bar</a>
+        <a href="experiences.html" class="px-2.5 py-1 rounded text-[#18181B] hover:bg-[#E4E4E7]">Experiences</a>
+        <a href="concierge.html" aria-current="page" class="px-2.5 py-1 rounded bg-[#18181B] text-[#FAFAFA]">Concierge</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#E4E4E7] grid gap-8 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-5 space-y-4 min-w-0">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#7D3F55]">Arrival &amp; Direct Stay</span>
+        <h1 class="text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.06] text-[#18181B]">Thoughtful arrival, tailored to your itinerary</h1>
+        <p class="text-base text-[#52525B]">From quiet stone-lobby check-in to gallery passes and late checkout, our concierge desk prepares each stay personally.</p>
+      </div>
+      <div class="lg:col-span-7 grid gap-4 sm:grid-cols-12 items-center min-w-0">
+        <img src="assets/img_02.jpg" alt="Dark stone reception lobby with warm brass wall reliefs and fresh floral centerpiece" class="sm:col-span-4 w-full aspect-[3/4] object-cover rounded-xl border border-[#E4E4E7]" />
+        <img src="assets/img_08.jpg" alt="Intimate evening drawing-room lounge with carved stone fireplace and tailored armchairs" class="sm:col-span-8 w-full aspect-[2/1] object-cover rounded-xl border border-[#E4E4E7]" />
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 bg-[#FFFFFF] border border-[#E4E4E7] rounded-xl p-6 sm:p-8 min-w-0">
+        <h2 class="text-3xl text-[#18181B] mb-5">Concierge &amp; Room Request</h2>
+        <form id="conciergeForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="cgName" class="block text-xs font-medium text-[#18181B] mb-1">Full Name *</label>
+              <input id="cgName" type="text" required placeholder="e.g. Julian Mercer" class="w-full rounded border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 text-sm text-[#18181B]" />
+            </div>
+            <div>
+              <label for="cgEmail" class="block text-xs font-medium text-[#18181B] mb-1">Email Address *</label>
+              <input id="cgEmail" type="email" required placeholder="julian@example.com" class="w-full rounded border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 text-sm text-[#18181B]" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="cgTier" class="block text-xs font-medium text-[#18181B] mb-1">Room Tier *</label>
+              <select id="cgTier" required class="w-full rounded border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 text-sm text-[#18181B]">
+                <option value="">Select room tier...</option>
+                <option value="340">Quarter Loft ($340/nt)</option>
+                <option value="470">Arched Corner Studio ($470/nt)</option>
+                <option value="590">Penthouse Picture Suite ($590/nt)</option>
+              </select>
+            </div>
+            <div>
+              <label for="cgNights" class="block text-xs font-medium text-[#18181B] mb-1">Nights *</label>
+              <input id="cgNights" type="number" min="1" max="30" value="3" required class="w-full rounded border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 text-sm text-[#18181B]" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-4 text-sm text-[#52525B]">
+            <label class="flex items-center gap-2"><input id="cgLate" type="checkbox" class="rounded" /> Late 14:00 Checkout (+$45)</label>
+            <label class="flex items-center gap-2"><input id="cgPass" type="checkbox" class="rounded" /> Arts District Gallery Pass (+$35)</label>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-full bg-[#C08497] text-[#18181B] text-sm font-semibold">
+            Submit Direct Concierge Inquiry
+          </button>
+          <div id="cgOut" aria-live="polite" class="text-sm font-medium text-[#7D3F55]"></div>
+        </form>
+      </div>
+
+      <aside class="lg:col-span-5 bg-[#18181B] text-[#FAFAFA] rounded-xl p-6 space-y-4 border border-[#3F3F46] min-w-0">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#C08497]">Direct Desk (Illustrative)</span>
+        <h3 class="text-2xl f-ed text-[#FAFAFA]">142 Mercer Lane, Arts District</h3>
+        <p class="text-sm text-[#A1A1AA]">Tel: +1 555-0100 · Email: concierge@mercerquarter.example</p>
+        <p class="text-xs text-[#A1A1AA] leading-relaxed">Demo Notice: Submissions remain local in your browser for preview. Connect Formspree or your PMS API before live deployment.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="bg-[#18181B] text-[#FAFAFA] py-8 border-t border-[#3F3F46]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between gap-4 text-xs text-[#A1A1AA]">
+      <span>The Mercer Quarter Hotel (Sample) · Template ENTIU-HOTEL-003</span>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html" class="hover:text-[#C08497]">House</a>
+        <a href="rooms.html" class="hover:text-[#C08497]">Rooms</a>
+        <a href="neighborhood.html" class="hover:text-[#C08497]">Neighborhood</a>
+        <a href="rooftop-bar.html" class="hover:text-[#C08497]">Mezzanine Bar</a>
+        <a href="experiences.html" class="hover:text-[#C08497]">Experiences</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const btn = document.getElementById('navToggle'), nav = document.getElementById('mainNav');
+      if (btn && nav) btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      const form = document.getElementById('conciergeForm'), out = document.getElementById('cgOut');
+      if (form && out) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          if (!form.checkValidity()) { form.reportValidity(); return; }
+          const rate = parseInt(document.getElementById('cgTier').value, 10) || 340;
+          const nts = Math.max(1, parseInt(document.getElementById('cgNights').value, 10) || 3);
+          const extra = (document.getElementById('cgLate').checked ? 45 : 0) + (document.getElementById('cgPass').checked ? 35 : 0);
+          const total = rate * nts + extra;
+          out.className = 'mt-3 p-3.5 rounded bg-[#18181B] text-[#C08497] text-sm font-medium';
+          out.textContent = 'Demo stay request logged for ' + document.getElementById('cgName').value.trim() + ' (' + nts + ' nights, Est. $' + total.toLocaleString() + ') — Ref MQH-DEMO-6408.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

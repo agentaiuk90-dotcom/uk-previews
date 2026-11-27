@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-HOTEL-002",
+  "version": "1.0.0",
+  "industry": "Alpine Chalet & Thermal Lodge",
+  "creative_direction": "Deep Pine, Champagne & Snow",
+  "pages": [
+    "index.html",
+    "suites.html",
+    "suite-detail.html",
+    "thermal-spa.html",
+    "packages.html",
+    "reservations.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Haus Bergblick Lodge (Sample)"
+}

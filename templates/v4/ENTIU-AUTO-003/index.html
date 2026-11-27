@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Voltcraft EV &amp; Detailing (Sample) — HV Diagnostics &amp; Ceramic Lab</title>
+  <meta name="description" content="High-voltage battery state-of-health diagnostics, thermal telemetry, and precision ceramic protection at Voltcraft EV &amp; Detailing (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #0E141B;
+      --surface: #151E28;
+      --surface-elevated: #1B2734;
+      --ink: #F8FAFC;
+      --silver: #CBD5E1;
+      --muted: #94A3B8;
+      --cyan: #00D1FF;
+      --cyan-hover: #38DFFF;
+      --border: rgba(203, 213, 225, 0.2);
+      --font-sans: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--cyan); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--cyan); color: #0E141B; padding: 0.75rem 1.25rem; z-index: 100; font-weight: 700;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-banner {
+      background-color: var(--surface);
+      color: var(--silver);
+      border-bottom: 1px solid var(--cyan);
+      padding: 0.45rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-align: center;
+    }
+    .demo-banner strong { color: var(--cyan); }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-mark {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .brand-dot { width: 10px; height: 10px; background-color: var(--cyan); display: inline-block; flex-shrink: 0; }
+    .nav-toggle {
+      background-color: var(--cyan);
+      color: #0E141B;
+      border: 0;
+      padding: 0.45rem 0.9rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      cursor: pointer;
+    }
+    .primary-nav {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem 0.9rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a {
+      color: var(--silver);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      padding: 0.45rem 0.65rem;
+      border-radius: 4px;
+    }
+    .primary-nav a[aria-current="page"] {
+      background-color: var(--surface-elevated);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    @media (min-width: 900px) {
+      .site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+      .header-top { margin: 0; padding: 0.9rem 0; }
+      .nav-toggle { display: none; }
+      .primary-nav { display: flex; flex-direction: row; margin: 0; padding: 0; gap: 0.5rem 1.25rem; }
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 3rem 0; }
+    h1, h2, h3 { margin: 0 0 0.85rem; line-height: 1.15; color: var(--ink); font-weight: 700; }
+    h1 { font-size: clamp(1.9rem, 4.8vw, 3.35rem); }
+    h2 { font-size: clamp(1.5rem, 3.2vw, 2.25rem); }
+    .mono-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: block;
+      margin-bottom: 0.65rem;
+    }
+    .telemetry-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 960px) {
+      .telemetry-hero { grid-template-columns: 1.15fr 1fr; gap: 2.75rem; }
+    }
+    .hero-lead { color: var(--silver); max-width: 56ch; margin: 0 0 1.5rem; }
+    .calc-card {
+      background-color: var(--surface);
+      border: 1px solid var(--cyan);
+      padding: 1.35rem;
+    }
+    .calc-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+    @media (min-width: 600px) { .calc-grid { grid-template-columns: 1fr 1fr; } }
+    .field label { display: block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--silver); margin-bottom: 0.3rem; }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      background-color: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+    }
+    .field-full { grid-column: 1 / -1; }
+    .btn-cyan {
+      display: inline-block;
+      background-color: var(--cyan);
+      color: #0E141B;
+      border: 0;
+      padding: 0.8rem 1.35rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-cyan:hover { background-color: var(--cyan-hover); }
+    .calc-output { font-family: var(--font-mono); font-size: 0.875rem; color: var(--cyan); margin: 0.85rem 0 0; }
+    .form-status { font-family: var(--font-mono); font-size: 0.875rem; color: var(--ink); margin: 0.5rem 0 0; min-height: 1.25rem; }
+    .hero-visual { background: var(--surface); border: 1px solid var(--border); padding: 0.75rem; }
+    .hero-visual img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+    .telemetry-readout {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
+      margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--silver);
+    }
+    .telemetry-readout div { background: var(--bg); padding: 0.5rem; border: 1px solid var(--border); }
+    .telemetry-readout strong { color: var(--cyan); display: block; font-size: 0.95rem; }
+    .matrix-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 768px) { .matrix-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1100px) { .matrix-grid { grid-template-columns: repeat(4, 1fr); } }
+    .matrix-card { background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .matrix-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .matrix-card-body { padding: 1.15rem; }
+    .matrix-card p { color: var(--silver); font-size: 0.9rem; margin: 0; }
+    .table-wrap { overflow-x: auto; max-width: 100%; background: var(--surface); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-family: var(--font-mono); font-size: 0.875rem; }
+    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-elevated); color: var(--cyan); }
+    .faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); }
+    .faq-btn {
+      width: 100%; text-align: left; padding: 1rem 1.25rem;
+      background: transparent; color: var(--ink); border: 0;
+      font-family: var(--font-sans); font-size: 1rem; font-weight: 600; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .faq-panel { padding: 0 1.25rem 1rem; color: var(--silver); display: none; }
+    .faq-panel.is-open { display: block; }
+    .cleanroom-aside {
+      background: var(--surface-elevated);
+      border-left: 4px solid var(--cyan);
+      padding: 1.75rem;
+    }
+    .cleanroom-aside p { color: var(--silver); margin: 0 0 1rem; }
+    .site-footer {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2.75rem 1.25rem 2rem;
+    }
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1fr; } }
+    .site-footer h3 { font-size: 1rem; color: var(--cyan); font-family: var(--font-mono); }
+    .site-footer p, .site-footer li { font-size: 0.875rem; color: var(--silver); margin: 0 0 0.4rem; }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer a { color: var(--silver); text-decoration: none; }
+    .site-footer a:hover { color: var(--cyan); }
+    .footer-meta { max-width: 1240px; margin: 1.75rem auto 0; padding-top: 1rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-banner">
+    <strong>ENTIU-AUTO-003 REFERENCE DEMO</strong> — Voltcraft EV &amp; Detailing (Sample). Illustrative lab specs &amp; sample USD estimates.
+  </div>
+
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand-mark" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Voltcraft EV &amp; Detailing (Sample)</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">MENU</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Telemetry</a>
+      <a href="lab.html">HV Lab</a>
+      <a href="ceramic.html">Ceramic &amp; PPF</a>
+      <a href="charging.html">Charging</a>
+      <a href="packages.html">Packages</a>
+      <a href="book-slot.html">Book Bay</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <div class="telemetry-hero">
+        <div>
+          <span class="mono-kicker">HV Telemetry // ISO Cleanroom Bay</span>
+          <h1>Precision Battery Diagnostics &amp; Ceramic Surface Engineering</h1>
+          <p class="hero-lead">Built exclusively for 400V and 800V electric platforms. Combine cell-level state-of-health telemetry with optical-grade multi-layer SiO2 and self-healing polyurethane film.</p>
+
+          <form class="calc-card" id="diagCalcForm">
+            <span class="mono-kicker">Inline Diagnostic &amp; Detailing Estimator (Sample)</span>
+            <div class="calc-grid">
+              <div class="field">
+                <label for="calcVehicle">EV Platform / Model</label>
+                <input id="calcVehicle" name="vehicle" type="text" required pattern=".*\S.*" title="Please enter at least one non-space character." placeholder="e.g. Taycan 4S / Model 3" />
+              </div>
+              <div class="field">
+                <label for="calcEmail">Telemetry Report Email</label>
+                <input id="calcEmail" name="email" type="email" required placeholder="driver@example.com" />
+              </div>
+              <div class="field">
+                <label for="calcService">Diagnostic &amp; Protection Tier</label>
+                <select id="calcService" name="service" required>
+                  <option value="soh">HV Cell SoH Audit ($240 Sample)</option>
+                  <option value="ceramic">SoH Audit + 5-Year Ceramic ($1,490 Sample)</option>
+                  <option value="ppf">SoH Audit + Track Satin PPF ($3,650 Sample)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="calcBattery">Pack Voltage Architecture</label>
+                <select id="calcBattery" name="voltage" required>
+                  <option value="400v">400V Standard Pack</option>
+                  <option value="800v">800V High-Power Pack</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <button type="submit" class="btn-cyan">Generate Sample Telemetry Quote</button>
+              </div>
+            </div>
+            <p class="calc-output" id="calcLiveReadout">Estimated bay slot: 3.5 hrs · Sample estimate: $240</p>
+            <p class="form-status" id="diagFormStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/img_07.jpg" width="1280" height="1024" alt="Glossy slate-grey Porsche Taycan 4S electric sport sedan showing mirror-like paint reflections and yellow brake calipers" />
+          <div class="telemetry-readout">
+            <div><span>CELL DELTA</span><strong>&lt; 12 mV</strong></div>
+            <div><span>GLOSS UNIT</span><strong>98.4 GU</strong></div>
+            <div><span>CLEANROOM</span><strong>ISO-7 BAY</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <span class="mono-kicker">01 // EV Surface &amp; Port Matrix</span>
+      <h2>Four-Tile Ceramic &amp; Charging Hardware Matrix</h2>
+      <div class="matrix-grid">
+        <article class="matrix-card">
+          <img src="assets/img_01.jpg" width="1280" height="964" alt="Overhead close-up of a pearl-white electric hatchback front charge port open with an AC charging connector plugged in" />
+          <div class="matrix-card-body">
+            <h3>Charge Port Dielectric Seal</h3>
+            <p>Hydrophobic trim and gasket dressing around front and fender AC/DC housings to prevent grime tracking.</p>
+          </div>
+        </article>
+        <article class="matrix-card">
+          <img src="assets/img_03.jpg" width="1280" height="960" alt="Row of illuminated high-speed EV supercharger stalls glowing against wet dark asphalt at night" />
+          <div class="matrix-card-body">
+            <h3>DC Fast-Charge Thermal Audit</h3>
+            <p>Infrared thermography during high-amperage DC sessions to flag coolant pump or busbar hot spots.</p>
+          </div>
+        </article>
+        <article class="matrix-card">
+          <img src="assets/img_04.jpg" width="1280" height="853" alt="Macro detail of a black European Type 2 high-voltage EV charging nozzle docked inside a sleek charging bay housing" />
+          <div class="matrix-card-body">
+            <h3>Type 2 / CCS Pin Calibration</h3>
+            <p>Contact resistance measurement and latch actuator lubrication for reliable overnight and rapid charging.</p>
+          </div>
+        </article>
+        <article class="matrix-card">
+          <img src="assets/img_05.jpg" width="1280" height="720" alt="Geometric matte-wrapped electric fastback sedan plugged into a green dual-cable DC rapid charging station" />
+          <div class="matrix-card-body">
+            <h3>Satin PPF &amp; Matte Wrap Care</h3>
+            <p>Non-glossy ceramic topcoats formulated for satin stealth films without streaks or sheen alteration.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <span class="mono-kicker">02 // Lab Benchmarks</span>
+      <h2>Diagnostic &amp; Coating Specification Comparison (Sample)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Protocol Code</th>
+              <th>Measurement Target</th>
+              <th>Tolerance Threshold</th>
+              <th>Bay Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>VC-HV-01</td><td>Module Voltage Spread (Delta)</td><td>&le; 15 mV at 50% SoC</td><td>90 min</td></tr>
+            <tr><td>VC-TH-02</td><td>Chiller &amp; Battery Loop Delta-T</td><td>&le; 3.5 &deg;C under load</td><td>60 min</td></tr>
+            <tr><td>VC-CC-03</td><td>Dual-Layer SiO2 Film Thickness</td><td>2.8 &mu;m cured coat</td><td>12 hrs</td></tr>
+            <tr><td>VC-PPF-04</td><td>Impact Polyurethane Front Clip</td><td>200 &mu;m optically clear</td><td>18 hrs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="container">
+      <span class="mono-kicker">03 // Technical FAQ</span>
+      <h2>Frequently Asked Lab Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="true" aria-controls="faq1">
+            <span>Does infrared curing affect high-voltage battery temperature?</span>
+            <span aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel is-open" id="faq1">
+            Panel lamps are thermally capped at 55 &deg;C with active underbody monitoring so pack cells remain within ambient workshop limits.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq2">
+            <span>Do you disconnect the 12V or HV loop during detailing?</span>
+            <span aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" id="faq2">
+            Exterior ceramic and PPF stages never break the HV interlock; diagnostics are conducted via certified OBD/CAN isolation harnesses.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq3">
+            <span>Can lease or used-EV buyers request an independent SoH printout?</span>
+            <span aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" id="faq3">
+            Yes — our standalone VC-HV-01 audit issues a timestamped PDF cell-balance report (Sample fee $240).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <aside class="cleanroom-aside">
+        <h2>ISO Cleanroom Bay Standards (Sample)</h2>
+        <p>Positive-pressure filtered air, deionized rinse loops, and 5000K colour-matched inspection lighting ensure dust-free coating cure and accurate metallic flake evaluation. Direct lab line (Sample): +1 555-0142.</p>
+        <a class="btn-cyan" href="book-slot.html">Reserve a Cleanroom Bay</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h3>Voltcraft EV &amp; Detailing (Sample)</h3>
+        <p>ENTIU-AUTO-003 Reference Demo. Illustrative EV diagnostics &amp; detailing studio.</p>
+        <p>Sample Phone: +1 555-0142</p>
+      </div>
+      <div>
+        <h3>Lab Modules</h3>
+        <ul>
+          <li><a href="index.html">Telemetry Overview</a></li>
+          <li><a href="lab.html">HV Battery Lab</a></li>
+          <li><a href="ceramic.html">Ceramic &amp; PPF</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Booking &amp; Specs</h3>
+        <ul>
+          <li><a href="charging.html">Charging Systems</a></li>
+          <li><a href="packages.html">Service Packages</a></li>
+          <li><a href="book-slot.html">Reserve Cleanroom Bay</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Facility (Sample)</h3>
+        <p>Bay 9, Metro EV Park (Illustrative)<br />Mon–Sat 08:00–18:00</p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      ENTIU GLOBAL 4.0 Reference Template (`ENTIU-AUTO-003`) · Voltcraft EV &amp; Detailing (Sample). Replace all placeholder figures prior to launch.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('primary-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var exp = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!exp));
+          nav.classList.toggle('is-open', !exp);
+        });
+      }
+
+      var svc = document.getElementById('calcService');
+      var volt = document.getElementById('calcBattery');
+      var live = document.getElementById('calcLiveReadout');
+      function updateCalc() {
+        if (!svc || !volt || !live) return;
+        var prices = { soh: 240, ceramic: 1490, ppf: 3650 };
+        var hrs = { soh: '3.5 hrs', ceramic: '14 hrs', ppf: '24 hrs' };
+        var extra = volt.value === '800v' ? 60 : 0;
+        var total = (prices[svc.value] || 240) + extra;
+        live.textContent = 'Estimated bay slot: ' + (hrs[svc.value] || '3.5 hrs') + ' · Sample estimate: $' + total.toLocaleString('en-US');
+      }
+      if (svc && volt) {
+        svc.addEventListener('change', updateCalc);
+        volt.addEventListener('change', updateCalc);
+      }
+
+      var form = document.getElementById('diagCalcForm');
+      var status = document.getElementById('diagFormStatus');
+      if (form && status) {
+        var reqFields = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        function checkWhitespace() {
+          reqFields.forEach(function (el) {
+            if (el.value.length > 0 && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-blank value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        }
+        reqFields.forEach(function (el) { el.addEventListener('input', checkWhitespace); });
+        form.addEventListener('submit', function (e) {
+          checkWhitespace();
+          if (!form.checkValidity()) {
+            e.preventDefault();
+            status.textContent = '';
+            form.reportValidity();
+            return;
+          }
+          e.preventDefault();
+          updateCalc();
+          status.textContent = '✓ Telemetry quote request confirmed for ' + document.getElementById('calcVehicle').value.trim() + ' (Sample demo).';
+        });
+      }
+
+      document.querySelectorAll('.faq-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var panel = document.getElementById(btn.getAttribute('aria-controls'));
+          var exp = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!exp));
+          if (panel) panel.classList.toggle('is-open', !exp);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

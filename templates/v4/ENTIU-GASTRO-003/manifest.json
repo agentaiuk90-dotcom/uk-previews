@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-GASTRO-003",
+  "version": "1.0.0",
+  "industry": "Tokyo Ramen & Izakaya Bar",
+  "creative_direction": "Charcoal, Vermilion & Warm Rice Poster Brutalism",
+  "pages": [
+    "index.html",
+    "broths.html",
+    "izakaya.html",
+    "craft.html",
+    "seating.html",
+    "tickets.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Kurohana Ramen Bar (Sample)"
+}

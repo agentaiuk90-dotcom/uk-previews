@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-BUILD-003",
+  "version": "1.0.0",
+  "industry": "Industrial Loft & Commercial Fit-Out",
+  "creative_direction": "Concrete, Hazard Amber & Carbon",
+  "pages": [
+    "index.html",
+    "trades.html",
+    "projects.html",
+    "tender-specs.html",
+    "safety.html",
+    "site-survey.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Foundry Works Contracting (Sample)"
+}

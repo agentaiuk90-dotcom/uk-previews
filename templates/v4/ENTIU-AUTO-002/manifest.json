@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-AUTO-002",
+  "version": "1.0.0",
+  "industry": "Classic Heritage Auto Restoration",
+  "creative_direction": "Warm Cream & Oxblood Editorial Atelier",
+  "pages": [
+    "index.html",
+    "atelier.html",
+    "restoration.html",
+    "marques.html",
+    "commission.html",
+    "inquire.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Brooklands Heritage Motors (Sample)"
+}

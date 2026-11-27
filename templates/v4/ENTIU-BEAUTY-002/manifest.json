@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-BEAUTY-002",
+  "version": "1.0.0",
+  "industry": "Botanical Holistic Spa",
+  "creative_direction": "Warm Botanical Sage, Eucalyptus & Clay",
+  "pages": [
+    "index.html",
+    "sanctuary.html",
+    "rituals.html",
+    "apothecary.html",
+    "durations.html",
+    "reserve.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Verdant Botanical Spa (Sample)"
+}

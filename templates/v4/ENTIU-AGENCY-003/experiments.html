@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>R&amp;D Shader Experiments — Parallax Interactive Lab (Sample)</title>
+  <meta name="description" content="Explore 5 interactive WebGL shader, spatial DMX, and audio-reactive R&D prototypes with category filtering at Parallax Interactive Lab (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --lab-bg: #0B0914; --lab-surface: #151226; --lab-ink: #F8FAFC; --lab-violet: #A855F7; --lab-mint: #34D399; }
+    body { background-color: var(--lab-bg); color: var(--lab-ink); font-family: 'Manrope', sans-serif; }
+    .f-head, h1, h2, h3 { font-family: 'Unbounded', sans-serif; }
+    .f-mono { font-family: 'JetBrains Mono', monospace; }
+    .exp-filter[aria-pressed="true"] { background-color: #34D399; color: #0B0914; border-color: #34D399; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div class="w-full text-xs sm:text-sm py-2 px-4 text-center font-semibold" style="background:#34D399;color:#0B0914;">
+    ENTIU 4.0 Reference Demo (ENTIU-AGENCY-003) — Illustrative Digital Art &amp; Interactive Lab (Parallax Interactive Lab (Sample)). Replace with your business details.
+  </div>
+
+  <header class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+    <div class="rounded-2xl bg-[#151226] border border-[#A855F7]/30 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="f-head text-sm sm:text-base font-bold tracking-tight text-[#F8FAFC]">
+        PARALLAX LAB <span class="text-[#34D399] f-mono text-xs font-normal">(Sample)</span>
+      </a>
+      <nav aria-label="Primary" class="flex flex-wrap items-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-medium">
+        <a href="index.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Lab</a>
+        <a href="experiments.html" aria-current="page" class="px-3 py-1.5 rounded-full bg-[#A855F7] text-[#0B0914] font-bold">Experiments</a>
+        <a href="spatial-web.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Spatial Web</a>
+        <a href="installation.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Installation</a>
+        <a href="lab-collective.html" class="px-2.5 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#34D399]">Collective</a>
+        <a href="rfp.html" class="px-3 py-1.5 rounded-full bg-[#34D399] text-[#0B0914] font-bold">RFP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Section 1: Header + Filter -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 space-y-5">
+      <p class="f-mono text-xs uppercase text-[#34D399]">R&amp;D Index &middot; Sample</p>
+      <h1 class="f-head font-bold text-[#F8FAFC] leading-tight break-words" style="font-size: clamp(1.6rem, 4vw, 3rem);">
+        Interactive prototypes and kinetic light studies.
+      </h1>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="exp-filter px-4 py-2 rounded-full border border-[#A855F7]/40 bg-[#151226] text-xs f-mono font-bold text-[#F8FAFC]" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="exp-filter px-4 py-2 rounded-full border border-[#A855F7]/40 bg-[#151226] text-xs f-mono font-bold text-[#F8FAFC]" data-cat="shaders" aria-pressed="false">Shaders</button>
+          <button type="button" class="exp-filter px-4 py-2 rounded-full border border-[#A855F7]/40 bg-[#151226] text-xs f-mono font-bold text-[#F8FAFC]" data-cat="spatial" aria-pressed="false">Spatial</button>
+          <button type="button" class="exp-filter px-4 py-2 rounded-full border border-[#A855F7]/40 bg-[#151226] text-xs f-mono font-bold text-[#F8FAFC]" data-cat="audio" aria-pressed="false">Audio-Reactive</button>
+        </div>
+        <p id="expCount" class="f-mono text-xs text-[#C084FC]">Showing 5 of 5 experiments</p>
+      </div>
+    </section>
+
+    <!-- Section 2: 5 Experiment Article Cards -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <h2 class="sr-only">Lab Prototypes</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="exp-card rounded-2xl bg-[#151226] border border-[#A855F7]/30 p-5 flex flex-col justify-between gap-4" data-cat="shaders">
+          <img src="assets/img_01.jpg" alt="Illuminated mint-green optical fiber spherical light sculpture at night" class="w-full aspect-video object-cover rounded-xl" />
+          <span class="f-mono text-xs text-[#34D399]">EXP-01 &middot; SHADERS</span>
+          <h3 class="f-head text-lg text-[#F8FAFC]">Optic Lattice Dome</h3>
+          <p class="text-sm text-[#CBD5E1]">Raymarched refractive lattice rendered at 60 fps in WebGPU.</p>
+          <a href="rfp.html" class="f-mono text-xs text-[#C084FC] underline">License Similar Study</a>
+        </article>
+
+        <article class="exp-card rounded-2xl bg-[#151226] border border-[#A855F7]/30 p-5 flex flex-col justify-between gap-4" data-cat="shaders">
+          <img src="assets/img_04.jpg" alt="Long-exposure neon magenta and cyan kinetic light trails across a night avenue" class="w-full aspect-[3/2] object-cover rounded-xl" />
+          <span class="f-mono text-xs text-[#34D399]">EXP-02 &middot; SHADERS</span>
+          <h3 class="f-head text-lg text-[#F8FAFC]">Curl-Noise Vector Ribbons</h3>
+          <p class="text-sm text-[#CBD5E1]">GPU-instanced ribbon trails driven by scroll velocity and cursor inertia.</p>
+          <a href="rfp.html" class="f-mono text-xs text-[#C084FC] underline">License Similar Study</a>
+        </article>
+
+        <article class="exp-card rounded-2xl bg-[#151226] border border-[#A855F7]/30 p-5 flex flex-col justify-between gap-4" data-cat="spatial">
+          <img src="assets/img_05.jpg" alt="Reflective dark gallery corner sculpture with mirrored spheres and glowing orbs" class="w-full aspect-video object-cover rounded-xl" />
+          <span class="f-mono text-xs text-[#34D399]">EXP-03 &middot; SPATIAL</span>
+          <h3 class="f-head text-lg text-[#F8FAFC]">Mirrored Proximity Array</h3>
+          <p class="text-sm text-[#CBD5E1]">DMX-addressable light spheres mapped to infrared depth sensors.</p>
+          <a href="spatial-web.html" class="f-mono text-xs text-[#C084FC] underline">Spatial Specs</a>
+        </article>
+
+        <article class="exp-card rounded-2xl bg-[#151226] border border-[#A855F7]/30 p-5 flex flex-col justify-between gap-4" data-cat="spatial">
+          <img src="assets/img_06.jpg" alt="Nighttime architectural projection mapping installation in violet, gold, and magenta" class="w-full aspect-video object-cover rounded-xl" />
+          <span class="f-mono text-xs text-[#34D399]">EXP-04 &middot; SPATIAL</span>
+          <h3 class="f-head text-lg text-[#F8FAFC]">Heritage Facade Projection</h3>
+          <p class="text-sm text-[#CBD5E1]">Photogrammetry-calibrated architectural mapping for civic festivals.</p>
+          <a href="installation.html" class="f-mono text-xs text-[#C084FC] underline">View Pavilion Case</a>
+        </article>
+
+        <article class="exp-card rounded-2xl bg-[#151226] border border-[#A855F7]/30 p-5 flex flex-col justify-between gap-4" data-cat="audio">
+          <img src="assets/img_07.jpg" alt="Dual-wall large-scale digital simulation projection inside a dark industrial gallery" class="w-full aspect-video object-cover rounded-xl" />
+          <span class="f-mono text-xs text-[#34D399]">EXP-05 &middot; AUDIO-REACTIVE</span>
+          <h3 class="f-head text-lg text-[#F8FAFC]">Dual-Wall Biosphere</h3>
+          <p class="text-sm text-[#CBD5E1]">FFT spectrum-reactive particle fluid simulation across dual projection planes.</p>
+          <a href="rfp.html" class="f-mono text-xs text-[#C084FC] underline">Commission Audio Study</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Prototype Registry Table + Lab Note Aside -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8 rounded-2xl bg-[#151226] border border-[#A855F7]/30 overflow-x-auto min-w-0">
+        <h2 class="f-head text-lg text-[#F8FAFC] p-5 border-b border-[#A855F7]/20">Prototype Telemetry (Sample)</h2>
+        <table class="w-full text-left border-collapse min-w-[480px]">
+          <thead>
+            <tr class="border-b border-[#A855F7]/30 f-mono text-xs uppercase text-[#C084FC]">
+              <th class="py-3 px-5">Code</th>
+              <th class="py-3 px-5">Engine</th>
+              <th class="py-3 px-5">Frame Budget</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#A855F7]/20 text-sm text-[#CBD5E1]">
+            <tr><td class="py-3 px-5 font-semibold text-[#F8FAFC]">EXP-01</td><td class="py-3 px-5">WebGPU / WGSL</td><td class="py-3 px-5 f-mono text-[#34D399]">16.6 ms (60 fps)</td></tr>
+            <tr><td class="py-3 px-5 font-semibold text-[#F8FAFC]">EXP-03</td><td class="py-3 px-5">TouchDesigner + sACN</td><td class="py-3 px-5 f-mono text-[#34D399]">22.7 ms (44 Hz)</td></tr>
+            <tr><td class="py-3 px-5 font-semibold text-[#F8FAFC]">EXP-05</td><td class="py-3 px-5">WebAudio + GLSL</td><td class="py-3 px-5 f-mono text-[#34D399]">16.6 ms (60 fps)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="lg:col-span-4 rounded-2xl bg-[#151226] border border-[#A855F7]/30 p-6 space-y-3 min-w-0">
+        <p class="f-mono text-xs uppercase text-[#34D399]">Open R&amp;D Policy</p>
+        <p class="text-sm text-[#CBD5E1]">Selected shader kernels are adapted into bespoke commercial installations with full source handoff.</p>
+        <a href="rfp.html" class="inline-block px-5 py-2.5 rounded-full bg-[#34D399] text-[#0B0914] font-bold text-xs uppercase">Open RFP Estimator</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="bg-[#151226] border-t border-[#A855F7]/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div class="space-y-2">
+        <p class="f-head font-bold text-base text-[#F8FAFC]">Parallax Interactive Lab (Sample Demo)</p>
+        <p class="text-[#CBD5E1]">Unit 09, Canal Foundry Sample Quarter &middot; <a href="tel:+442079460188" class="text-[#34D399] underline">+44 20 7946 0188</a></p>
+        <p class="f-mono text-xs text-[#94A3B8]">lab@parallax-interactive.example</p>
+      </div>
+      <div>
+        <p class="f-mono text-xs uppercase text-[#C084FC] mb-2">Navigation</p>
+        <ul class="grid grid-cols-2 gap-1.5 text-[#CBD5E1]">
+          <li><a href="index.html" class="underline hover:text-[#34D399]">Lab</a></li>
+          <li><a href="experiments.html" class="underline hover:text-[#34D399]">Experiments</a></li>
+          <li><a href="spatial-web.html" class="underline hover:text-[#34D399]">Spatial Web</a></li>
+          <li><a href="installation.html" class="underline hover:text-[#34D399]">Installation</a></li>
+          <li><a href="lab-collective.html" class="underline hover:text-[#34D399]">Collective</a></li>
+          <li><a href="rfp.html" class="underline hover:text-[#34D399]">RFP</a></li>
+        </ul>
+      </div>
+      <div class="space-y-1.5 text-[#CBD5E1]">
+        <p class="f-mono text-xs uppercase text-[#C084FC]">Runtime Specs</p>
+        <p class="text-xs">ENTIU-AGENCY-003 &middot; Digital Art &amp; Interactive Lab</p>
+        <p class="text-xs text-[#94A3B8]">6 Business Pages &middot; 8 Local Assets &middot; CC0 / CC BY 4.0</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const eBtns = document.querySelectorAll('.exp-filter');
+    const eCards = document.querySelectorAll('.exp-card');
+    const eCount = document.getElementById('expCount');
+    eBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        eBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        let n = 0;
+        eCards.forEach(c => {
+          const ok = cat === 'all' || c.dataset.cat === cat;
+          c.classList.toggle('hidden', !ok);
+          if (ok) n++;
+        });
+        if (eCount) eCount.textContent = 'Showing ' + n + ' of ' + eCards.length + ' experiments';
+      });
+    });
+  </script>
+</body>
+</html>

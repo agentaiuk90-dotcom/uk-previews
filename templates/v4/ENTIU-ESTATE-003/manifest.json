@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-ESTATE-003",
+  "version": "1.0.0",
+  "industry": "Commercial Real Estate",
+  "creative_direction": "Graphite, Steel & Bronze Glass Towers",
+  "pages": [
+    "index.html",
+    "towers.html",
+    "floorplates.html",
+    "advisory.html",
+    "market-report.html",
+    "broker-inquiry.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Meridian Commercial Realty (Sample)"
+}

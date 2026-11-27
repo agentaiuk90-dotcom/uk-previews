@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Charging &amp; Thermal Systems — Voltcraft EV &amp; Detailing (Sample)</title>
+  <meta name="description" content="EV charge port sealing, Type 2 and CCS hardware inspection, and interactive kW charge-time estimator at Voltcraft EV &amp; Detailing (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #0E141B; --surface: #151E28; --surface-elevated: #1B2734;
+      --ink: #F8FAFC; --silver: #CBD5E1; --muted: #94A3B8; --cyan: #00D1FF;
+      --border: rgba(203, 213, 225, 0.2);
+      --font-sans: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--cyan); }
+    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; background: var(--cyan); color: #0E141B; padding: 0.75rem 1.25rem; font-weight: 700; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .demo-banner { background: var(--surface); color: var(--silver); border-bottom: 1px solid var(--cyan); padding: 0.45rem 1rem; font-family: var(--font-mono); font-size: 0.75rem; text-align: center; }
+    .demo-banner strong { color: var(--cyan); }
+    .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .header-top { max-width: 1240px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-mark { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 0.6rem; }
+    .brand-dot { width: 10px; height: 10px; background: var(--cyan); display: inline-block; }
+    .nav-toggle { background: var(--cyan); color: #0E141B; border: 0; padding: 0.45rem 0.9rem; font-family: var(--font-mono); font-weight: 600; cursor: pointer; }
+    .primary-nav { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem 0.9rem; display: none; flex-direction: column; gap: 0.35rem; }
+    .primary-nav.is-open { display: flex; }
+    .primary-nav a { color: var(--silver); text-decoration: none; font-weight: 500; padding: 0.45rem 0.65rem; border-radius: 4px; }
+    .primary-nav a[aria-current="page"] { background: var(--surface-elevated); color: var(--cyan); font-weight: 700; }
+    @media (min-width: 900px) {
+      .site-header { display: flex; align-items: center; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+      .header-top { margin: 0; padding: 0.9rem 0; }
+      .nav-toggle { display: none; }
+      .primary-nav { display: flex; flex-direction: row; margin: 0; padding: 0; gap: 0.5rem 1.25rem; }
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+    section { padding: 2.75rem 0; }
+    h1, h2, h3 { margin: 0 0 0.85rem; line-height: 1.15; }
+    h1 { font-size: clamp(1.9rem, 4.5vw, 3.1rem); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .mono-kicker { font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.12em; display: block; margin-bottom: 0.5rem; }
+    .hero-wide { width: 100%; aspect-ratio: 16 / 8; max-height: 440px; object-fit: cover; border: 1px solid var(--border); margin-top: 1.25rem; }
+    .hw-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .hw-grid { grid-template-columns: repeat(3, 1fr); } }
+    .hw-card { background: var(--surface); border: 1px solid var(--border); padding: 1.25rem; }
+    .hw-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1rem; }
+    .hw-card p { color: var(--silver); margin: 0; }
+    .estimator-box { background: var(--surface); border: 1px solid var(--cyan); padding: 1.5rem; }
+    .estimator-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+    .field { flex: 1 1 200px; }
+    .field label { display: block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--silver); margin-bottom: 0.35rem; }
+    .field input, .field select { width: 100%; padding: 0.6rem 0.7rem; background: var(--bg); color: var(--ink); border: 1px solid var(--border); font-family: var(--font-sans); }
+    .btn-cyan { background: var(--cyan); color: #0E141B; border: 0; padding: 0.75rem 1.35rem; font-weight: 700; cursor: pointer; font-family: var(--font-sans); }
+    .est-out { font-family: var(--font-mono); color: var(--cyan); margin: 1rem 0 0; }
+    .fleet-form { background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; }
+    .form-status { font-family: var(--font-mono); color: var(--cyan); margin: 0.85rem 0 0; min-height: 1.25rem; }
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 2.5rem 1.25rem 2rem; }
+    .footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1fr; } }
+    .site-footer h3 { font-size: 1rem; color: var(--cyan); font-family: var(--font-mono); }
+    .site-footer ul { list-style: none; padding: 0; margin: 0; }
+    .site-footer li { margin-bottom: 0.35rem; font-size: 0.875rem; }
+    .site-footer a { color: var(--silver); text-decoration: none; }
+    .footer-meta { max-width: 1240px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-banner"><strong>ENTIU-AUTO-003 REFERENCE DEMO</strong> — Charging &amp; Thermal Systems (Sample).</div>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand-mark" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>Voltcraft EV &amp; Detailing (Sample)</span></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" id="navToggle">MENU</button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Telemetry</a>
+      <a href="lab.html">HV Lab</a>
+      <a href="ceramic.html">Ceramic &amp; PPF</a>
+      <a href="charging.html" aria-current="page">Charging</a>
+      <a href="packages.html">Packages</a>
+      <a href="book-slot.html">Book Bay</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <span class="mono-kicker">EVSE &amp; Thermal Calibration</span>
+      <h1>Charging Port Hardware &amp; Rapid-Charge Bays</h1>
+      <p style="color:var(--silver);max-width:65ch;">We inspect AC/DC receptacles, thermal coolant bypass valves, and public compatibility handshakes across 11 kW to 350 kW chargers.</p>
+      <img class="hero-wide" src="assets/img_06.jpg" width="1280" height="879" alt="Dedicated rapid-charging EV parking bays with painted bay markings and a dark electric crossover actively charging" />
+    </section>
+
+    <section class="container">
+      <h2>Hardware Inspection Modules</h2>
+      <div class="hw-grid">
+        <article class="hw-card">
+          <img src="assets/img_01.jpg" width="1280" height="964" alt="Overhead close-up of a pearl-white electric hatchback front charge port open with an AC charging connector plugged in" />
+          <h3>AC Port &amp; Seal Service</h3>
+          <p>Front nose and fender charge flaps cleaned, drained, and sealed against road salt intrusion.</p>
+        </article>
+        <article class="hw-card">
+          <img src="assets/img_04.jpg" width="1280" height="853" alt="Macro detail of a black European Type 2 high-voltage EV charging nozzle docked inside a sleek charging bay housing" />
+          <h3>Nozzle &amp; Interlock Diagnostics</h3>
+          <p>CP/PP resistance check and motorized locking pin torque inspection.</p>
+        </article>
+        <article class="hw-card">
+          <img src="assets/img_08.jpg" width="1280" height="953" alt="High-output yellow-and-cyan indoor Virta EV fast-charging pillar framed by steel safety bollards in an underground garage" />
+          <h3>Pillar &amp; Cable Testing</h3>
+          <p>Load-bank verification for private fleet wallboxes and underground garage pedestals.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Interactive kW-to-Time Charge Estimator</h2>
+      <div class="estimator-box">
+        <div class="estimator-row">
+          <div class="field">
+            <label for="packKwh">Battery Pack Usable kWh</label>
+            <input id="packKwh" type="number" min="20" max="200" value="80" />
+          </div>
+          <div class="field">
+            <label for="chargerKw">Charger Output (kW)</label>
+            <select id="chargerKw">
+              <option value="11">11 kW Three-Phase AC</option>
+              <option value="50">50 kW Urban DC</option>
+              <option value="150" selected>150 kW Highway DC</option>
+              <option value="250">250 kW 800V Ultra-Fast</option>
+            </select>
+          </div>
+          <button type="button" class="btn-cyan" id="calcChargeBtn">Compute 10%&rarr;80% Time</button>
+        </div>
+        <p class="est-out" id="chargeResult">Sample estimate: ~25 minutes for 56 kWh added at 150 kW (assuming taper).</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Request a Fleet Charger &amp; Port Check</h2>
+      <form class="fleet-form" id="fleetForm">
+        <div class="estimator-row">
+          <div class="field">
+            <label for="fleetOrg">Fleet or Driver Name</label>
+            <input id="fleetOrg" name="org" type="text" required pattern=".*\S.*" title="Please enter at least one non-space character." placeholder="e.g. Metro Courier Fleet" />
+          </div>
+          <div class="field">
+            <label for="fleetEmail">Contact Email</label>
+            <input id="fleetEmail" name="email" type="email" required placeholder="fleet@example.com" />
+          </div>
+          <button type="submit" class="btn-cyan">Request Fleet Check</button>
+        </div>
+        <p class="form-status" id="fleetStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><h3>Voltcraft EV &amp; Detailing (Sample)</h3><p>Sample Phone: +1 555-0142</p></div>
+      <div><h3>Navigation</h3><ul><li><a href="index.html">Telemetry</a></li><li><a href="lab.html">HV Lab</a></li><li><a href="ceramic.html">Ceramic &amp; PPF</a></li></ul></div>
+      <div><h3>Systems</h3><ul><li><a href="charging.html">Charging</a></li><li><a href="packages.html">Packages</a></li><li><a href="book-slot.html">Book Bay</a></li></ul></div>
+      <div><h3>Compliance</h3><p>ENTIU-AUTO-003 Demo</p></div>
+    </div>
+    <div class="footer-meta">&copy; Voltcraft EV &amp; Detailing (Sample) · ENTIU-AUTO-003.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var t = document.getElementById('navToggle'), n = document.getElementById('primary-nav');
+      if (t && n) t.addEventListener('click', function () {
+        var e = t.getAttribute('aria-expanded') === 'true';
+        t.setAttribute('aria-expanded', String(!e));
+        n.classList.toggle('is-open', !e);
+      });
+      var btn = document.getElementById('calcChargeBtn');
+      var res = document.getElementById('chargeResult');
+      if (btn && res) {
+        btn.addEventListener('click', function () {
+          var kwh = Math.max(20, Math.min(200, Number(document.getElementById('packKwh').value) || 80));
+          var kw = Number(document.getElementById('chargerKw').value) || 150;
+          var added = kwh * 0.7;
+          var mins = Math.round((added / (kw * 0.88)) * 60);
+          res.textContent = 'Sample estimate: ~' + mins + ' minutes for ' + added.toFixed(1) + ' kWh added at ' + kw + ' kW.';
+        });
+      }
+      var ff = document.getElementById('fleetForm'), fs = document.getElementById('fleetStatus');
+      if (ff && fs) {
+        var reqFields = ff.querySelectorAll('input[type="text"][required], textarea[required]');
+        function checkWhitespace() {
+          reqFields.forEach(function (el) {
+            if (el.value.length > 0 && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-blank value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        }
+        reqFields.forEach(function (el) { el.addEventListener('input', checkWhitespace); });
+        ff.addEventListener('submit', function (e) {
+          checkWhitespace();
+          if (!ff.checkValidity()) { e.preventDefault(); fs.textContent = ''; ff.reportValidity(); return; }
+          e.preventDefault();
+          fs.textContent = '✓ Fleet charger inspection request logged (Sample demo).';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

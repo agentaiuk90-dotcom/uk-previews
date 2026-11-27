@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Center — ENTIU</title>
+  <meta name="description" content="Answers on ENTIU templates, ZIP installation, turnkey launches, domains, hosting, billing, refunds, and licensing." />
+  <link rel="canonical" href="https://entiu.store/help.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f6f6f7] text-zinc-900 font-sans antialiased min-h-screen flex flex-col">
+  <header class="border-b border-zinc-200 bg-white">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+      <a href="index.html" class="font-extrabold tracking-tight text-zinc-950">ENTIU<span class="text-zinc-400 font-semibold">.store</span></a>
+      <nav class="flex gap-5 text-xs font-semibold text-zinc-600">
+        <a href="marketplace.html" class="hover:text-zinc-950">Marketplace V4</a>
+        <a href="about.html" class="hover:text-zinc-950">About</a>
+        <a href="index.html" class="hover:text-zinc-950">Home</a>
+      </nav>
+    </div>
+  </header>
+  <main class="mx-auto max-w-5xl px-6 py-12 flex-1 w-full">
+    <div class="text-xs font-bold uppercase tracking-widest text-emerald-700">HELP CENTER</div>
+    <h1 class="mt-2 text-3xl font-extrabold text-zinc-950">How can we help?</h1>
+    <input id="helpSearch" type="text" placeholder="Search topics: ZIP, domain, hosting, Stripe, license, refunds..." class="mt-5 w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3 text-xs focus:border-zinc-950 focus:outline-none" />
+    <div id="helpList" class="mt-8 grid gap-4 md:grid-cols-2"></div>
+  </main>
+  <script>
+    const ARTICLES = [
+      ["Purchasing Templates", "What is included in a £15 ENTIU Template ZIP?", "Every ENTIU 4.0 ZIP includes 6+ responsive HTML5 pages, exclusive local assets, manifest.json, and a step-by-step README for deploying to Cloudflare Pages, Netlify, or any web host."],
+      ["Turnkey Launch", "What does the £60/year Turnkey package include?", "Includes personalising your chosen template with your brand name, logo, and services, connecting a standard TLD domain (.com/.pl/.de/.co.uk), HTTPS SSL, and static edge hosting for 12 months."],
+      ["Domains & Renewals", "Who owns my domain and how do renewals work?", "Standard domain renewals and hosting are clearly stated upfront with no hidden monthly agency retainers. Transfer codes (EPP) are available on request."],
+      ["Licenses", "Can I edit the template or use it for multiple clients?", "The Standard Commercial License grants unlimited edits for 1 business website. Reselling or redistributing the raw template is not permitted."],
+      ["Payments & Discounts", "How do Stripe payments and the -10% code (WELCOME10) work?", "Checkout is processed securely via Stripe (Visa, Mastercard, Apple Pay, Google Pay, and supported local methods). Subscribe to the newsletter or register in the Client Portal to automatically apply WELCOME10 (-10%) in your cart."],
+      ["Refunds & Consumer Rights", "What is the refund policy for digital products?", "Statutory consumer rights apply. Please review our draft Refund & Cancellation Policy in legal/refunds.html before purchase."]
+    ];
+    function render(q){
+      const list = ARTICLES.filter(a => !q || a.join(" ").toLowerCase().includes(q));
+      document.getElementById("helpList").innerHTML = list.map(a => `
+        <article class="rounded-2xl border border-zinc-200 bg-white p-5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">${a[0]}</div>
+          <h2 class="mt-1 text-sm font-extrabold text-zinc-950">${a[1]}</h2>
+          <p class="mt-2 text-xs text-zinc-600 leading-relaxed">${a[2]}</p>
+        </article>`).join("");
+    }
+    document.getElementById("helpSearch").addEventListener("input", e => render(e.target.value.trim().toLowerCase()));
+    render("");
+  </script>
+</body>
+</html>

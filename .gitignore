@@ -16,3 +16,5 @@ __pycache__/
 # OS / desktop metadata
 .DS_Store
 Thumbs.db
+
+.wrangler/

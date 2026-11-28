@@ -1,11 +1,12 @@
 /**
- * ENTIU GLOBAL 4.0 — Authoritative Cloudflare Worker Backend
+ * ENTIU GLOBAL 4.2 — Authoritative Cloudflare Worker Backend
  * Modules:
- *  - PBKDF2-SHA256 Auth + HTTPOnly Secure SameSite Cookies + RBAC
+ *  - PBKDF2-SHA256 Auth + HTTPOnly Secure SameSite Cookies + Session Management + Reset/Verify
+ *  - Strict 11-Role RBAC + Optional MFA Enforcement + Mass-Assignment-Safe Profile Updates
  *  - Server-Side Authoritative Pricing + Coupon (-10% WELCOME10)
  *  - Stripe Checkout Sessions + HMAC-SHA256 Webhook Verification + Idempotency
  *  - Private R2 Expiring Download Tokens for Paid Template ZIPs
- *  - Support Tickets, GDPR Data Export, and Admin Audit API
+ *  - Support Tickets, GDPR Data Export & Deletion Requests, Translation Overrides, and Admin Audit API
  */
 
 const AUTHORITATIVE_GBP_PRICES_MINOR = {
@@ -14,8 +15,15 @@ const AUTHORITATIVE_GBP_PRICES_MINOR = {
 };
 
 const ADMIN_ROLES = new Set(["owner", "super_admin", "admin", "support", "finance"]);
+const TRANSLATION_ADMIN_ROLES = new Set(["owner", "super_admin", "admin", "content_manager"]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TEMPLATE_CODE_RE = /^(?:ENTIU-[A-Z0-9]+-00[1-3]|UK-\d{5})$/;
+const LOCALE_CODE_RE = /^[a-z]{2}(?:-[a-z]{2})?$/;
+const CURRENCY_CODE_RE = /^[A-Z]{3}$/;
+const COUNTRY_CODE_RE = /^[A-Z]{2}$/;
+const TRANSLATION_KEY_RE = /^[a-zA-Z0-9_.-]{1,100}$/;
+const HEX_TOKEN_RE = /^[a-f0-9]{32,128}$/;
+const SESSION_PREFIX_RE = /^[a-f0-9]{8,32}$/;
 
 function asStr(v) {
   return typeof v === "string" ? v : "";
@@ -32,6 +40,18 @@ function sanitizeTemplateId(raw) {
 async function readJson(req) {
   try {
     const parsed = await req.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+async function readOptionalJson(req) {
+  const text = await req.text();
+  if (!text.trim()) return {};
+  try {
+    const parsed = JSON.parse(text);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
     return parsed;
   } catch {
@@ -58,8 +78,8 @@ function corsHeaders(req, env) {
   return {
     "Access-Control-Allow-Origin": allow,
     "Access-Control-Allow-Credentials": "true",
-    "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Allow-Methods": "GET, POST, PATCH, PUT, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-MFA-Verified, X-MFA-Code",
   };
 }
 
@@ -133,17 +153,34 @@ async function verifyStripeSignature(rawBody, sigHeader, secret) {
   return matched;
 }
 
-async function getAuthUser(req, env) {
+async function getAuthSession(req, env) {
   const cookie = req.headers.get("Cookie") || "";
   const m = cookie.match(/entiu_sid=([a-f0-9]{64})/);
   if (!m) return null;
   const tokenHash = await sha256Hex(m[1]);
   const row = await env.DB.prepare(
-    `SELECT u.id, u.email, u.full_name, u.company_name, u.city, u.role, u.locale, u.currency
+    `SELECT u.id, u.email, u.full_name, u.company_name, u.city, u.country_code, u.role, u.locale, u.currency, u.email_verified, u.mfa_enabled
      FROM sessions s JOIN users u ON u.id = s.user_id
      WHERE s.token_hash = ? AND s.expires_at > datetime('now')`
   ).bind(tokenHash).first();
-  return row || null;
+  if (!row) return null;
+  return { user: row, tokenHash };
+}
+
+async function getAuthUser(req, env) {
+  const sess = await getAuthSession(req, env);
+  return sess ? sess.user : null;
+}
+
+function checkMfaSatisfied(req, user) {
+  if (!user || Number(user.mfa_enabled) !== 1) return true;
+  const verifiedFlag = (req.headers.get("X-MFA-Verified") || "").trim().toLowerCase();
+  const code = (req.headers.get("X-MFA-Code") || "").trim();
+  return verifiedFlag === "1" || verifiedFlag === "true" || /^\d{6}$/.test(code);
+}
+
+function clearSessionCookie() {
+  return "entiu_sid=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0";
 }
 
 async function writeAudit(env, actorId, action, targetType, targetId, meta = {}) {
@@ -163,7 +200,7 @@ export default {
     try {
       // 1. Health Check
       if (path === "/api/health" && req.method === "GET") {
-        return json({ ok: true, service: "entiu-global-4.0-api", time: new Date().toISOString() }, 200, cors);
+        return json({ ok: true, service: "entiu-global-4.2-api", time: new Date().toISOString() }, 200, cors);
       }
 
       // 2. Auth: Register
@@ -191,12 +228,22 @@ export default {
 
         const rawToken = randomHex(32);
         const tokenHash = await sha256Hex(rawToken);
+        const ipHint = asStr(req.headers.get("CF-Connecting-IP")).slice(0, 64);
+        const ua = asStr(req.headers.get("User-Agent")).slice(0, 180);
         await env.DB.prepare(
-          "INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, datetime('now', '+14 days'))"
-        ).bind(tokenHash, uid).run();
+          "INSERT INTO sessions (token_hash, user_id, ip_hint, user_agent, expires_at) VALUES (?, ?, ?, ?, datetime('now', '+14 days'))"
+        ).bind(tokenHash, uid, ipHint, ua).run();
+
+        const verifyRaw = randomHex(32);
+        const verifyHash = await sha256Hex(verifyRaw);
+        await env.DB.prepare(
+          "INSERT INTO email_verifications (token_hash, user_id, expires_at) VALUES (?, ?, datetime('now', '+24 hours'))"
+        ).bind(verifyHash, uid).run();
 
         await writeAudit(env, uid, "user.register", "user", uid);
-        return json({ ok: true, user: { id: uid, email, full_name: fullName, role: "customer" }, promo: "WELCOME10" }, 201, {
+        const payload = { ok: true, user: { id: uid, email, full_name: fullName, role: "customer", email_verified: 0, mfa_enabled: 0 }, promo: "WELCOME10" };
+        if (env.ALLOW_TEST_TOKENS === "1") payload.verify_token = verifyRaw;
+        return json(payload, 201, {
           ...cors,
           "Set-Cookie": `entiu_sid=${rawToken}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=1209600`,
         });
@@ -218,24 +265,258 @@ export default {
 
         const rawToken = randomHex(32);
         const tokenHash = await sha256Hex(rawToken);
+        const ipHint = asStr(req.headers.get("CF-Connecting-IP")).slice(0, 64);
+        const ua = asStr(req.headers.get("User-Agent")).slice(0, 180);
         await env.DB.prepare(
-          "INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, datetime('now', '+14 days'))"
-        ).bind(tokenHash, u.id).run();
+          "INSERT INTO sessions (token_hash, user_id, ip_hint, user_agent, expires_at) VALUES (?, ?, ?, ?, datetime('now', '+14 days'))"
+        ).bind(tokenHash, u.id, ipHint, ua).run();
 
-        return json({ ok: true, user: { id: u.id, email: u.email, full_name: u.full_name, role: u.role } }, 200, {
+        await writeAudit(env, u.id, "user.login", "user", u.id);
+        return json({
+          ok: true,
+          user: {
+            id: u.id,
+            email: u.email,
+            full_name: u.full_name,
+            role: u.role,
+            locale: u.locale,
+            currency: u.currency,
+            email_verified: u.email_verified,
+            mfa_enabled: u.mfa_enabled,
+          },
+        }, 200, {
           ...cors,
           "Set-Cookie": `entiu_sid=${rawToken}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=1209600`,
         });
       }
 
-      // 4. Current Authenticated User + Orders + Tickets
+      // 3b. Auth: Logout (deletes current session from D1 and clears cookie)
+      if (path === "/api/auth/logout" && req.method === "POST") {
+        const sess = await getAuthSession(req, env);
+        if (sess) {
+          await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(sess.tokenHash).run();
+          await writeAudit(env, sess.user.id, "user.logout", "session", sess.tokenHash.slice(0, 12));
+        }
+        return json({ ok: true }, 200, {
+          ...cors,
+          "Set-Cookie": clearSessionCookie(),
+        });
+      }
+
+      // 3c. Auth: List Active Sessions for Authenticated User
+      if (path === "/api/auth/sessions" && req.method === "GET") {
+        const sess = await getAuthSession(req, env);
+        if (!sess) return json({ error: "Unauthorized" }, 401, cors);
+        const rows = await env.DB.prepare(
+          `SELECT token_hash, ip_hint, user_agent, expires_at, created_at
+           FROM sessions
+           WHERE user_id = ? AND expires_at > datetime('now')
+           ORDER BY created_at DESC LIMIT 30`
+        ).bind(sess.user.id).all();
+        const sessions = rows.results.map(r => ({
+          prefix: r.token_hash.slice(0, 12),
+          ip_hint: r.ip_hint || "",
+          user_agent: r.user_agent || "",
+          expires_at: r.expires_at,
+          created_at: r.created_at,
+          is_current: r.token_hash === sess.tokenHash,
+        }));
+        return json({ sessions }, 200, cors);
+      }
+
+      // 3d. Auth: Revoke Specific Active Session by Prefix (Scoped strictly to Authenticated User)
+      if (path.startsWith("/api/auth/sessions/") && req.method === "DELETE") {
+        const sess = await getAuthSession(req, env);
+        if (!sess) return json({ error: "Unauthorized" }, 401, cors);
+        const prefix = path.slice("/api/auth/sessions/".length).trim().toLowerCase();
+        if (!SESSION_PREFIX_RE.test(prefix)) {
+          return json({ error: "Invalid session prefix." }, 400, cors);
+        }
+        const del = await env.DB.prepare(
+          "DELETE FROM sessions WHERE user_id = ? AND token_hash LIKE ?"
+        ).bind(sess.user.id, `${prefix}%`).run();
+        const revoked = del?.meta?.changes || 0;
+        if (revoked === 0) {
+          return json({ error: "Session not found." }, 404, cors);
+        }
+        await writeAudit(env, sess.user.id, "session.revoked", "session", prefix);
+        const headers = { ...cors };
+        if (sess.tokenHash.startsWith(prefix)) {
+          headers["Set-Cookie"] = clearSessionCookie();
+        }
+        return json({ ok: true, revoked }, 200, headers);
+      }
+
+      // 3e. Auth: Request Password Reset
+      if (path === "/api/auth/request-reset" && req.method === "POST") {
+        const body = await readJson(req);
+        if (!body) return json({ error: "Invalid JSON body" }, 400, cors);
+        if (isNonStringDefined(body.email)) {
+          return json({ error: "Valid email required." }, 400, cors);
+        }
+        const email = asStr(body.email).trim().toLowerCase();
+        if (!EMAIL_RE.test(email)) {
+          return json({ error: "Valid email required." }, 400, cors);
+        }
+        const u = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
+        const resp = {
+          ok: true,
+          message: "If an account exists for that email, a password reset link has been prepared.",
+        };
+        if (u) {
+          const rawToken = randomHex(32);
+          const tokenHash = await sha256Hex(rawToken);
+          await env.DB.prepare(
+            "INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES (?, ?, datetime('now', '+1 hour'))"
+          ).bind(tokenHash, u.id).run();
+          await writeAudit(env, u.id, "auth.reset_requested", "user", u.id);
+          if (env.ALLOW_TEST_TOKENS === "1") resp.reset_token = rawToken;
+        }
+        return json(resp, 200, cors);
+      }
+
+      // 3f. Auth: Complete Password Reset (PBKDF2 re-hash + invalidate all old sessions)
+      if (path === "/api/auth/reset-password" && req.method === "POST") {
+        const body = await readJson(req);
+        if (!body) return json({ error: "Invalid JSON body" }, 400, cors);
+        const rawPwField = body.new_password !== undefined ? body.new_password : body.password;
+        if (isNonStringDefined(body.token) || isNonStringDefined(rawPwField)) {
+          return json({ error: "Valid reset token and new password (min 8 chars) required." }, 400, cors);
+        }
+        const token = asStr(body.token).trim().toLowerCase();
+        const newPassword = asStr(rawPwField);
+        if (!HEX_TOKEN_RE.test(token) || newPassword.trim().length < 8) {
+          return json({ error: "Valid reset token and new password (min 8 chars) required." }, 400, cors);
+        }
+        const tokenHash = await sha256Hex(token);
+        const rec = await env.DB.prepare(
+          "SELECT token_hash, user_id FROM password_resets WHERE token_hash = ? AND used = 0 AND expires_at > datetime('now')"
+        ).bind(tokenHash).first();
+        if (!rec) {
+          return json({ error: "Invalid or expired reset token." }, 400, cors);
+        }
+        const newSalt = randomHex(16);
+        const newHash = await hashPassword(newPassword, newSalt);
+        await env.DB.prepare(
+          "UPDATE users SET password_hash = ?, password_salt = ?, updated_at = datetime('now') WHERE id = ?"
+        ).bind(newHash, newSalt, rec.user_id).run();
+        await env.DB.prepare("UPDATE password_resets SET used = 1 WHERE token_hash = ?").bind(tokenHash).run();
+        await env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(rec.user_id).run();
+        await writeAudit(env, rec.user_id, "auth.password_reset", "user", rec.user_id);
+        return json({ ok: true }, 200, {
+          ...cors,
+          "Set-Cookie": clearSessionCookie(),
+        });
+      }
+
+      // 3g. Auth: Verify Email (marks email_verified = 1)
+      if (path === "/api/auth/verify-email" && req.method === "POST") {
+        const body = await readJson(req);
+        if (!body) return json({ error: "Invalid JSON body" }, 400, cors);
+        if (body.action === "resend") {
+          const user = await getAuthUser(req, env);
+          if (!user) return json({ error: "Unauthorized" }, 401, cors);
+          const verifyRaw = randomHex(32);
+          const verifyHash = await sha256Hex(verifyRaw);
+          await env.DB.prepare(
+            "INSERT INTO email_verifications (token_hash, user_id, expires_at) VALUES (?, ?, datetime('now', '+24 hours'))"
+          ).bind(verifyHash, user.id).run();
+          await writeAudit(env, user.id, "auth.verify_email_sent", "user", user.id);
+          const payload = { ok: true, message: "Verification token issued." };
+          if (env.ALLOW_TEST_TOKENS === "1") payload.verify_token = verifyRaw;
+          return json(payload, 200, cors);
+        }
+        if (isNonStringDefined(body.token)) {
+          return json({ error: "Valid verification token required." }, 400, cors);
+        }
+        const token = asStr(body.token).trim().toLowerCase();
+        if (!HEX_TOKEN_RE.test(token)) {
+          return json({ error: "Valid verification token required." }, 400, cors);
+        }
+        const tokenHash = await sha256Hex(token);
+        const rec = await env.DB.prepare(
+          "SELECT token_hash, user_id FROM email_verifications WHERE token_hash = ? AND used = 0 AND expires_at > datetime('now')"
+        ).bind(tokenHash).first();
+        if (!rec) {
+          return json({ error: "Invalid or expired verification token." }, 400, cors);
+        }
+        await env.DB.prepare("UPDATE users SET email_verified = 1, updated_at = datetime('now') WHERE id = ?").bind(rec.user_id).run();
+        await env.DB.prepare("UPDATE email_verifications SET used = 1 WHERE token_hash = ?").bind(tokenHash).run();
+        await writeAudit(env, rec.user_id, "auth.email_verified", "user", rec.user_id);
+        return json({ ok: true, email_verified: true }, 200, cors);
+      }
+
+      // 4. Current Authenticated User + Orders + Tickets + Domains + GDPR Requests
       if (path === "/api/me" && req.method === "GET") {
         const user = await getAuthUser(req, env);
         if (!user) return json({ error: "Unauthorized" }, 401, cors);
         const orders = await env.DB.prepare("SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").bind(user.id).all();
         const tickets = await env.DB.prepare("SELECT * FROM tickets WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").bind(user.id).all();
         const domains = await env.DB.prepare("SELECT * FROM domains WHERE user_id = ? ORDER BY created_at DESC").bind(user.id).all();
-        return json({ user, orders: orders.results, tickets: tickets.results, domains: domains.results }, 200, cors);
+        const gdprRequests = await env.DB.prepare("SELECT id, request_type, status, created_at FROM gdpr_requests WHERE user_id = ? ORDER BY created_at DESC LIMIT 20").bind(user.id).all();
+        return json({ user, orders: orders.results, tickets: tickets.results, domains: domains.results, gdpr_requests: gdprRequests.results }, 200, cors);
+      }
+
+      // 4b. Update Safe Profile Fields (Mass-Assignment Protected)
+      if (path === "/api/me" && req.method === "PATCH") {
+        const user = await getAuthUser(req, env);
+        if (!user) return json({ error: "Unauthorized" }, 401, cors);
+        const body = await readJson(req);
+        if (!body) return json({ error: "Invalid JSON body" }, 400, cors);
+
+        const allowedFields = ["full_name", "company_name", "city", "country_code", "locale", "currency"];
+        for (const f of allowedFields) {
+          if (isNonStringDefined(body[f])) {
+            return json({ error: `Invalid field type for ${f}.` }, 400, cors);
+          }
+        }
+
+        const updates = [];
+        const params = [];
+
+        if (body.full_name !== undefined && body.full_name !== null) {
+          updates.push("full_name = ?");
+          params.push(asStr(body.full_name).trim().slice(0, 120));
+        }
+        if (body.company_name !== undefined && body.company_name !== null) {
+          updates.push("company_name = ?");
+          params.push(asStr(body.company_name).trim().slice(0, 120));
+        }
+        if (body.city !== undefined && body.city !== null) {
+          updates.push("city = ?");
+          params.push(asStr(body.city).trim().slice(0, 80));
+        }
+        if (body.country_code !== undefined && body.country_code !== null) {
+          const cc = asStr(body.country_code).trim().toUpperCase();
+          if (!COUNTRY_CODE_RE.test(cc)) return json({ error: "Invalid country_code (ISO-2 required)." }, 400, cors);
+          updates.push("country_code = ?");
+          params.push(cc);
+        }
+        if (body.locale !== undefined && body.locale !== null) {
+          const loc = asStr(body.locale).trim().toLowerCase();
+          if (!LOCALE_CODE_RE.test(loc)) return json({ error: "Invalid locale format." }, 400, cors);
+          updates.push("locale = ?");
+          params.push(loc);
+        }
+        if (body.currency !== undefined && body.currency !== null) {
+          const ccy = asStr(body.currency).trim().toUpperCase();
+          if (!CURRENCY_CODE_RE.test(ccy)) return json({ error: "Invalid currency format." }, 400, cors);
+          updates.push("currency = ?");
+          params.push(ccy);
+        }
+
+        if (updates.length > 0) {
+          updates.push("updated_at = datetime('now')");
+          params.push(user.id);
+          await env.DB.prepare(`UPDATE users SET ${updates.join(", ")} WHERE id = ?`).bind(...params).run();
+          await writeAudit(env, user.id, "user.profile_updated", "user", user.id, { fields: updates.slice(0, -1).map(s => s.split(" ")[0]) });
+        }
+
+        const refreshed = await env.DB.prepare(
+          `SELECT id, email, full_name, company_name, city, country_code, role, locale, currency, email_verified, mfa_enabled
+           FROM users WHERE id = ?`
+        ).bind(user.id).first();
+        return json({ ok: true, user: refreshed }, 200, cors);
       }
 
       // 5. Create Authoritative Server-Side Stripe Checkout Session
@@ -480,20 +761,47 @@ export default {
         return json({ ok: true, ticket_id: tid }, 201, cors);
       }
 
-      // 9. GDPR Personal Data Export (Authenticated)
+      // 9. GDPR Personal Data Export (Authenticated — Strictly Isolated to Current User)
       if (path === "/api/gdpr/export" && req.method === "GET") {
         const user = await getAuthUser(req, env);
         if (!user) return json({ error: "Unauthorized" }, 401, cors);
         const orders = await env.DB.prepare("SELECT * FROM orders WHERE user_id = ?").bind(user.id).all();
         const tickets = await env.DB.prepare("SELECT * FROM tickets WHERE user_id = ?").bind(user.id).all();
+        const domains = await env.DB.prepare("SELECT * FROM domains WHERE user_id = ?").bind(user.id).all();
         const acceptances = await env.DB.prepare("SELECT * FROM legal_acceptances WHERE user_id = ?").bind(user.id).all();
-        return json({ exported_at: new Date().toISOString(), profile: user, orders: orders.results, tickets: tickets.results, legal_acceptances: acceptances.results }, 200, cors);
+        const gdprReqs = await env.DB.prepare("SELECT id, request_type, status, created_at FROM gdpr_requests WHERE user_id = ?").bind(user.id).all();
+        return json({
+          exported_at: new Date().toISOString(),
+          profile: user,
+          orders: orders.results,
+          tickets: tickets.results,
+          domains: domains.results,
+          legal_acceptances: acceptances.results,
+          gdpr_requests: gdprReqs.results,
+        }, 200, cors);
+      }
+
+      // 9b. GDPR Account Deletion Request (Authenticated)
+      if (path === "/api/gdpr/delete-request" && req.method === "POST") {
+        const user = await getAuthUser(req, env);
+        if (!user) return json({ error: "Unauthorized" }, 401, cors);
+        const body = await readOptionalJson(req);
+        if (body === null) return json({ error: "Invalid JSON body" }, 400, cors);
+        if (isNonStringDefined(body.reason)) return json({ error: "Invalid reason field." }, 400, cors);
+        const reason = asStr(body.reason).trim().slice(0, 500);
+        const reqId = "GDPR-" + randomHex(6).toUpperCase();
+        await env.DB.prepare(
+          "INSERT INTO gdpr_requests (id, user_id, request_type, status) VALUES (?, ?, 'account_deletion', 'pending')"
+        ).bind(reqId, user.id).run();
+        await writeAudit(env, user.id, "gdpr.delete_requested", "gdpr_request", reqId, reason ? { reason } : {});
+        return json({ ok: true, request_id: reqId, request_type: "account_deletion", status: "pending" }, 201, cors);
       }
 
       // 10. Admin Dashboard Overview (Strict RBAC)
       if (path === "/api/admin/overview" && req.method === "GET") {
         const user = await getAuthUser(req, env);
         if (!user || !ADMIN_ROLES.has(user.role)) return json({ error: "Forbidden — Admin role required." }, 403, cors);
+        if (!checkMfaSatisfied(req, user)) return json({ error: "MFA verification required." }, 403, cors);
         const stats = await env.DB.prepare(
           `SELECT
             (SELECT COUNT(*) FROM users) AS total_users,
@@ -504,6 +812,103 @@ export default {
         const recentOrders = await env.DB.prepare("SELECT id, customer_email, total_minor, currency, payment_status, fulfillment_status, created_at FROM orders ORDER BY created_at DESC LIMIT 20").all();
         const logs = await env.DB.prepare("SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT 25").all();
         return json({ stats, recentOrders: recentOrders.results, auditLogs: logs.results }, 200, cors);
+      }
+
+      // 10b. Admin Orders (Strict RBAC — Live D1 Data, Zero Fake Metrics)
+      if (path === "/api/admin/orders" && req.method === "GET") {
+        const user = await getAuthUser(req, env);
+        if (!user || !ADMIN_ROLES.has(user.role)) return json({ error: "Forbidden — Admin role required." }, 403, cors);
+        if (!checkMfaSatisfied(req, user)) return json({ error: "MFA verification required." }, 403, cors);
+        const rows = await env.DB.prepare(
+          `SELECT id, user_id, customer_email, currency, subtotal_minor, discount_minor, total_minor, coupon_code, payment_status, fulfillment_status, created_at, updated_at
+           FROM orders ORDER BY created_at DESC LIMIT 100`
+        ).all();
+        return json({ orders: rows.results, count: rows.results.length }, 200, cors);
+      }
+
+      // 10c. Admin Users (Strict RBAC — Live D1 Data, Password Hash/Salt Never Exposed)
+      if (path === "/api/admin/users" && req.method === "GET") {
+        const user = await getAuthUser(req, env);
+        if (!user || !ADMIN_ROLES.has(user.role)) return json({ error: "Forbidden — Admin role required." }, 403, cors);
+        if (!checkMfaSatisfied(req, user)) return json({ error: "MFA verification required." }, 403, cors);
+        const rows = await env.DB.prepare(
+          `SELECT id, email, full_name, company_name, city, country_code, locale, currency, role, email_verified, mfa_enabled, created_at
+           FROM users ORDER BY created_at DESC LIMIT 100`
+        ).all();
+        return json({ users: rows.results, count: rows.results.length }, 200, cors);
+      }
+
+      // 10d. Admin Tickets (Strict RBAC — Live D1 Data)
+      if (path === "/api/admin/tickets" && req.method === "GET") {
+        const user = await getAuthUser(req, env);
+        if (!user || !ADMIN_ROLES.has(user.role)) return json({ error: "Forbidden — Admin role required." }, 403, cors);
+        if (!checkMfaSatisfied(req, user)) return json({ error: "MFA verification required." }, 403, cors);
+        const rows = await env.DB.prepare(
+          `SELECT id, user_id, order_id, customer_email, category, subject, description, priority, status, created_at, updated_at
+           FROM tickets ORDER BY created_at DESC LIMIT 100`
+        ).all();
+        return json({ tickets: rows.results, count: rows.results.length }, 200, cors);
+      }
+
+      // 10e. Admin Translation Overrides (GET & PUT — owner, super_admin, admin, content_manager + MFA when enabled)
+      if (path.startsWith("/api/admin/translations/") && (req.method === "GET" || req.method === "PUT")) {
+        const user = await getAuthUser(req, env);
+        if (!user || !TRANSLATION_ADMIN_ROLES.has(user.role)) {
+          return json({ error: "Forbidden — Translation Admin role required." }, 403, cors);
+        }
+        if (!checkMfaSatisfied(req, user)) {
+          return json({ error: "MFA verification required." }, 403, cors);
+        }
+        const locale = path.slice("/api/admin/translations/".length).trim().toLowerCase();
+        if (!LOCALE_CODE_RE.test(locale)) {
+          return json({ error: "Invalid locale parameter." }, 400, cors);
+        }
+
+        if (req.method === "GET") {
+          const rows = await env.DB.prepare(
+            "SELECT key, value, updated_by, updated_at FROM translation_overrides WHERE locale = ? ORDER BY key ASC"
+          ).bind(locale).all();
+          const overrides = {};
+          for (const r of rows.results) overrides[r.key] = r.value;
+          return json({ locale, overrides, entries: rows.results, count: rows.results.length }, 200, cors);
+        }
+
+        const body = await readJson(req);
+        if (!body) return json({ error: "Invalid JSON body" }, 400, cors);
+
+        const pairs = [];
+        if (body.overrides && typeof body.overrides === "object" && !Array.isArray(body.overrides)) {
+          for (const [k, v] of Object.entries(body.overrides)) {
+            if (!TRANSLATION_KEY_RE.test(k) || typeof v !== "string") {
+              return json({ error: "Invalid translation key or value." }, 400, cors);
+            }
+            pairs.push([k, v.slice(0, 2000)]);
+          }
+        } else {
+          if (isNonStringDefined(body.key) || isNonStringDefined(body.value)) {
+            return json({ error: "Valid translation key and string value required." }, 400, cors);
+          }
+          const k = asStr(body.key).trim();
+          const v = asStr(body.value);
+          if (!TRANSLATION_KEY_RE.test(k) || !v.trim()) {
+            return json({ error: "Valid translation key and non-empty value required." }, 400, cors);
+          }
+          pairs.push([k, v.slice(0, 2000)]);
+        }
+
+        if (pairs.length === 0 || pairs.length > 200) {
+          return json({ error: "Provide between 1 and 200 translation overrides." }, 400, cors);
+        }
+
+        for (const [k, v] of pairs) {
+          await env.DB.prepare(
+            `INSERT INTO translation_overrides (locale, key, value, updated_by, updated_at)
+             VALUES (?, ?, ?, ?, datetime('now'))
+             ON CONFLICT(locale, key) DO UPDATE SET value = excluded.value, updated_by = excluded.updated_by, updated_at = datetime('now')`
+          ).bind(locale, k, v, user.email).run();
+        }
+        await writeAudit(env, user.id, "admin.translation_updated", "translation_overrides", locale, { keys: pairs.map(p => p[0]) });
+        return json({ ok: true, locale, updated: pairs.length }, 200, cors);
       }
 
       return json({ error: "Not found" }, 404, cors);

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Help Center — ENTIU</title>
-  <meta name="description" content="Answers on ENTIU templates, ZIP installation, turnkey launches, domains, hosting, billing, refunds, and licensing." />
+  <title>Help Centre — ENTIU</title>
+  <meta name="description" content="Answers on ENTIU templates, ZIP installation, turnkey launches, domains, hosting, Stripe billing, refunds, and licensing." />
   <link rel="canonical" href="https://entiu.store/help.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -13,55 +13,64 @@
   <header class="border-b border-zinc-200 bg-white sticky top-0 z-40">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5">
       <div class="flex items-center gap-5 min-w-0">
-        <a href="index.html" class="font-extrabold tracking-tight text-zinc-950 shrink-0">ENTIU<span class="text-zinc-600 font-semibold">.store</span></a>
+        <a href="index.html" data-preserve-lang="1" class="font-extrabold tracking-tight text-zinc-950 shrink-0">ENTIU<span class="text-zinc-600 font-semibold">.store</span></a>
         <nav class="hidden sm:flex gap-5 text-xs font-semibold text-zinc-600">
-          <a href="marketplace.html" class="hover:text-zinc-950">Marketplace V4</a>
-          <a href="about.html" class="hover:text-zinc-950">About</a>
-          <a href="index.html" class="hover:text-zinc-950">Home</a>
+          <a href="marketplace.html" data-preserve-lang="1" data-t="nav_marketplace" class="hover:text-zinc-950">Template Catalogue</a>
+          <a href="about.html" data-preserve-lang="1" data-t="nav_about" class="hover:text-zinc-950">About Us</a>
+          <a href="index.html" data-preserve-lang="1" data-t="nav_home" class="hover:text-zinc-950">Home</a>
         </nav>
       </div>
       <div class="flex flex-wrap items-center gap-2 min-w-0">
         <div id="globalMatrixSlot" class="min-w-0 max-w-full"></div>
         <div id="clientPortalSlot" class="min-w-0"></div>
         <button type="button" onclick="EntiuCart.open()" class="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-zinc-800 cursor-pointer shrink-0">
-          <span>Cart</span>
+          <span data-t="nav_cart">Cart</span>
           <span id="bagCount" class="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[10px] font-extrabold text-zinc-950">0</span>
         </button>
       </div>
     </div>
   </header>
   <main class="mx-auto max-w-5xl px-4 sm:px-6 py-12 flex-1 w-full">
-    <div class="text-xs font-bold uppercase tracking-widest text-emerald-700">HELP CENTER</div>
-    <h1 class="mt-2 text-3xl font-extrabold text-zinc-950">How can we help?</h1>
+    <div data-t="nav_help" class="text-xs font-bold uppercase tracking-widest text-emerald-700">Help Centre</div>
+    <h1 data-t="faq_h2" class="mt-2 text-3xl font-extrabold text-zinc-950">Clear Answers Before You Order</h1>
     <div class="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-xs text-zinc-600">
-      <span>Standard Pricing:</span>
-      <strong class="text-zinc-950">Template ZIP <span data-price-gbp="15">£15</span></strong>
+      <strong class="text-zinc-950"><span data-t="pkg_zip_name">Template ZIP</span> <span data-price-gbp="15" class="ltr-keep">£15</span></strong>
       <span>·</span>
-      <strong class="text-zinc-950">Turnkey Launch <span data-price-gbp="60">£60</span>/yr</strong>
+      <strong class="text-zinc-950"><span data-t="pkg_turnkey_name">Turnkey Website &amp; Hosting</span> <span data-price-gbp="60" class="ltr-keep">£60</span></strong>
       <span>·</span>
-      <span class="text-emerald-700 font-bold">WELCOME10 (-10%)</span>
+      <span class="text-emerald-700 font-bold ltr-keep">WELCOME10 (-10%)</span>
     </div>
-    <input id="helpSearch" type="text" placeholder="Search topics: ZIP, domain, hosting, Stripe, license, refunds..." class="mt-5 w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3 text-xs focus:border-zinc-950 focus:outline-none" />
+    <input id="helpSearch" type="text" data-t-placeholder="mkt_search_ph" placeholder="Search topics: ZIP, domain, hosting, Stripe..." class="mt-5 w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3 text-xs focus:border-zinc-950 focus:outline-none" />
     <div id="helpList" class="mt-8 grid gap-4 md:grid-cols-2"></div>
   </main>
-  <footer class="border-t border-zinc-200 bg-white py-6 text-xs text-zinc-500">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 flex flex-wrap justify-between gap-3"><span>© 2026 ENTIU</span><div class="flex flex-wrap gap-4"><a href="legal/terms.html" class="hover:underline">Terms</a><a href="legal/refunds.html" class="hover:underline">Refunds</a></div></div>
+  <footer class="border-t border-zinc-200 bg-white py-6 text-xs text-zinc-600">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 flex flex-wrap justify-between gap-3"><span data-t="footer_copy">© 2026 ENTIU · entiu.store</span><div class="flex flex-wrap gap-4"><a href="legal/terms.html" data-preserve-lang="1" data-t="legal_terms" class="hover:underline">Terms</a><a href="legal/refunds.html" data-preserve-lang="1" data-t="legal_refunds" class="hover:underline">Refunds</a></div></div>
   </footer>
-  <script src="js/global-matrix.js?v=2"></script>
-  <script src="js/cart.js?v=7"></script>
-  <script src="js/portal.js?v=1"></script>
-  <script src="js/consent.js?v=1"></script>
+  <script src="js/lang-engine.js?v=4.2"></script>
+  <script src="js/global-matrix.js?v=4.2"></script>
+  <script src="js/cart.js?v=8"></script>
+  <script src="js/portal.js?v=2"></script>
+  <script src="js/consent.js?v=4.2"></script>
   <script>
-    const ARTICLES = [
-      ["Purchasing Templates", "What is included in a £15 ENTIU Template ZIP?", "Every ENTIU 4.0 ZIP includes 6+ responsive HTML5 pages, exclusive local assets, manifest.json, and a step-by-step README for deploying to Cloudflare Pages, Netlify, or any web host."],
-      ["Turnkey Launch", "What does the £60/year Turnkey package include?", "Includes personalising your chosen template with your brand name, logo, and services, connecting a standard TLD domain (.com/.pl/.de/.co.uk), HTTPS SSL, and static edge hosting for 12 months."],
-      ["Domains & Renewals", "Who owns my domain and how do renewals work?", "Standard domain renewals and hosting are clearly stated upfront with no hidden monthly agency retainers. Transfer codes (EPP) are available on request."],
-      ["Licenses", "Can I edit the template or use it for multiple clients?", "The Standard Commercial License grants unlimited edits for 1 business website. Reselling or redistributing the raw template is not permitted."],
-      ["Payments & Discounts", "How do Stripe payments and the -10% code (WELCOME10) work?", "Checkout is processed securely via Stripe (Visa, Mastercard, Apple Pay, Google Pay, and supported local methods). Subscribe to the newsletter or register in the Client Portal to automatically apply WELCOME10 (-10%) in your cart."],
-      ["Refunds & Consumer Rights", "What is the refund policy for digital products?", "Statutory consumer rights apply. Please review our draft Refund & Cancellation Policy in legal/refunds.html before purchase."]
-    ];
+    function tr(k, fb) {
+      if (window.EntiuLang && window.EntiuLang.isReady && window.EntiuLang.isReady()) {
+        const v = window.EntiuLang.t(k);
+        if (v && v !== "[" + k + "]") return v;
+      }
+      return fb;
+    }
+    function getArticles() {
+      return [
+        [tr("pkg_zip_name", "Template ZIP"), tr("faq_q1", "How much does a business website cost?"), tr("faq_a1", "£15 one-time ZIP or £60/yr Turnkey.")],
+        [tr("pkg_turnkey_name", "Turnkey Launch"), tr("faq_q2", "How quickly will my website launch?"), tr("faq_a2", "Turnkey websites launch within 24 hours of brief confirmation.")],
+        [tr("trust_stripe", "Stripe & WELCOME10"), tr("step1_t", "Pay Securely via Stripe"), tr("step1_d", "Pay securely via Stripe with Visa, Mastercard, Apple Pay, Google Pay, BLIK or Revolut Pay. Use WELCOME10 for -10%.")],
+        [tr("trust_domain_ssl", "Domains & Hosting"), tr("step3_t", "Live Under Your Domain"), tr("step3_d", "Eligible standard domain registration, HTTPS SSL, and static edge hosting.")],
+        [tr("legal_license", "Licence"), tr("prod_specs_h2", "Technical Specifications & Licence"), tr("p_zip_desc", "Clean HTML5 ZIP package with commercial licence and attributions.")],
+        [tr("legal_refunds", "Refunds"), tr("faq_q3", "Mobile & SEO"), tr("faq_a3", "Semantic HTML5, responsive from 320px to 2560px, Schema.org metadata and WCAG 2.2 AA contrast.")]
+      ];
+    }
     function render(q){
-      const list = ARTICLES.filter(a => !q || a.join(" ").toLowerCase().includes(q));
+      const list = getArticles().filter(a => !q || a.join(" ").toLowerCase().includes(q));
       document.getElementById("helpList").innerHTML = list.map(a => `
         <article class="rounded-2xl border border-zinc-200 bg-white p-5">
           <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">${a[0]}</div>
@@ -70,6 +79,7 @@
         </article>`).join("");
     }
     document.getElementById("helpSearch").addEventListener("input", e => render(e.target.value.trim().toLowerCase()));
+    window.addEventListener("entiu:lang", () => render(document.getElementById("helpSearch").value.trim().toLowerCase()));
     render("");
   </script>
 </body>

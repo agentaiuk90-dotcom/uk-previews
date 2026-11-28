@@ -247,6 +247,8 @@ def collect_and_validate_template(tid: str, tdir: Path) -> TemplatePackagePlan:
     root_html_map: Dict[str, Path] = {}
     manifest_path: Optional[Path] = None
     readme_path: Optional[Path] = None
+    license_path: Optional[Path] = None
+    attributions_path: Optional[Path] = None
     assets_dir: Optional[Path] = None
 
     # Top-level traversal using os.scandir: prune excluded dirs BEFORE stat/descent.
@@ -297,6 +299,10 @@ def collect_and_validate_template(tid: str, tdir: Path) -> TemplatePackagePlan:
             manifest_path = fpath
         elif name == "README.md":
             readme_path = fpath
+        elif name == "LICENSE.txt":
+            license_path = fpath
+        elif name == "ATTRIBUTIONS.md":
+            attributions_path = fpath
         elif low.endswith(".html"):
             if low in EXCLUDED_PAGES:
                 plan.errors.append(f"{tid}: excluded page file present: {name}")
@@ -423,6 +429,12 @@ def collect_and_validate_template(tid: str, tdir: Path) -> TemplatePackagePlan:
     if not is_concept_001 and len(asset_files) < 8:
         plan.errors.append(f"{tid}: expected >= 8 local assets for -002/-003, found {len(asset_files)}")
 
+    # Validate LICENSE.txt and ATTRIBUTIONS.md
+    if license_path is None:
+        plan.errors.append(f"{tid}: missing LICENSE.txt")
+    if attributions_path is None:
+        plan.errors.append(f"{tid}: missing ATTRIBUTIONS.md")
+
     # Build deterministic sorted file list for archive
     packaged: List[Tuple[str, Path]] = []
     for html_name in sorted(root_html_map.keys()):
@@ -431,6 +443,10 @@ def collect_and_validate_template(tid: str, tdir: Path) -> TemplatePackagePlan:
         packaged.append(("manifest.json", manifest_path))
     if readme_path is not None:
         packaged.append(("README.md", readme_path))
+    if license_path is not None:
+        packaged.append(("LICENSE.txt", license_path))
+    if attributions_path is not None:
+        packaged.append(("ATTRIBUTIONS.md", attributions_path))
     packaged.extend(sorted(asset_files, key=lambda item: item[0]))
 
     # Final path sanity check before archiving
@@ -569,6 +585,8 @@ def verify_zip_archive(
             root_htmls: List[str] = []
             has_manifest = False
             has_readme = False
+            has_license = False
+            has_attributions = False
             manifest_pages: Optional[List[str]] = None
             zip_asset_sha256: Dict[str, str] = {}
 
@@ -605,6 +623,10 @@ def verify_zip_archive(
                     has_manifest = True
                 elif fn == "README.md":
                     has_readme = True
+                elif fn == "LICENSE.txt":
+                    has_license = True
+                elif fn == "ATTRIBUTIONS.md":
+                    has_attributions = True
                 elif fn.startswith("assets/"):
                     pass
                 else:
@@ -639,6 +661,10 @@ def verify_zip_archive(
                 res.errors.append(f"{tid}: missing root manifest.json in ZIP")
             if not has_readme:
                 res.errors.append(f"{tid}: missing root README.md in ZIP")
+            if not has_license:
+                res.errors.append(f"{tid}: missing root LICENSE.txt in ZIP")
+            if not has_attributions:
+                res.errors.append(f"{tid}: missing root ATTRIBUTIONS.md in ZIP")
             if "index.html" not in root_htmls:
                 res.errors.append(f"{tid}: missing root index.html in ZIP")
             if len(root_htmls) < 6:

@@ -1,37 +1,22 @@
-# ENTIU GLOBAL 4.0 — NEXT SESSION HANDOFF
+# ENTIU GLOBAL 4.2 — Next Session Handover
 
-**Last Updated:** 2026-11-27 (ENTIU Global 4.0 M1–M5 Complete — 60/60 APPROVED)  
-**Active Git Branch:** `entiu-global-4.0` (Production `main` untouched; backup tag `backup-pre-v4-main`)  
-**Repository:** `C:\Users\Agatka\.gemini\antigravity\scratch\uk-previews`
+- **Date:** 2026-11-28
+- **Active Release:** ENTIU Global 4.2 (`main` + `entiu-global-4.2`)
+- **Backup Tags:** `backup-pre-v4-main` (`9b5d938`), `backup-v4-0-main` (`a52d6cd`)
+- **Commercial Launch Status:** `YELLOW — OWNER ACTIONS REQUIRED` (see `docs/ENTIU_OWNER_ACTIONS.md`)
 
----
+## Completed in This Session
+1. Built central **ENTIU Global Language Engine** (`js/lang-engine.js` v4.2.0 + `locales/manifest.json` + 34 complete native JSON dictionaries with `246` keys each, `0` leaks, full RTL `css/rtl.css`).
+2. Fixed all Section 6 Polish translation defects and eliminated all legacy `js/i18n.js` / `mapToI18nCode` / hardcoded-hub-English root causes.
+3. Passed automated `34/34` language & `1,122/1,122` (`34 × 33`) switching + currency-independence Playwright gate with `68` live Desktop/Mobile screenshots (`docs/screenshots/i18n/`).
+4. Fixed **33-currency parity** (`GBP → PLN = 5.3497` → `80 zł / 321 zł`, `0` currencies `> ±3%` drift, base `£15` / `£60` untouched).
+5. Rebuilt `index.html` (full 35-way `hreflang`), `marketplace.html`, `60` `products/*.html` (Desktop/Tablet/Mobile + 34-language Delivery selector), `34` regional hubs (`/<locale>/index.html`), `sitemap.xml` (`104` URLs), `404.html`, `500.html`, and removed all `gmail` FormSubmit references from core JS (`cart.js`, `portal.js`, `chat-widget.js`).
+6. Cleaned `200/200` legacy `seo/*/index.html` pages (`noindex, follow`, `0` LocalWeb / `11,520` / `buy.stripe.com`), audited all `480` template images, generated `60/60` `LICENSE.txt` + `ATTRIBUTIONS.md`, repackaged `60/60` private ZIPs in `dist/zips/`, and built `tools/localize_template.py`.
+7. Upgraded & deployed live Cloudflare Worker `entiu-global-api` v4.2 + D1 `entiu-db` (17 tables) with full Auth, sessions, password reset, email verify, GDPR export/delete, RBAC, and live Admin Translations Manager; built `18` distinct legal `DRAFT` pages in `legal/`.
+8. Authored all Section 68 & 69 reports in `docs/` (47 markdown documents total).
 
-## 1. Completed & Verified (M1–M5)
-- [x] **Backup & Branching (`T-001`):** Immutable tag `backup-pre-v4-main`, working branch `entiu-global-4.0`.
-- [x] **P0 Brand, Legal & Global Hygiene (`T-002`, `T-003`, `T-004`, `T-005`, `T-006`, `T-012`):**
-  - `0` remaining `LocalWeb UK` leftovers across all core files (`audit_repo.py` verified).
-  - `0` fake `AggregateRating` snippets in JSON-LD.
-  - `200` legacy UK city doorway pages in `seo/` set to `<meta name="robots" content="noindex, follow" />` and excluded from `sitemap.xml` (clean `87`-URL sitemap covering storefront, `11` hreflang hubs, `60` `products/*.html`, `5` `guides/`, and `6` `blog/` pages).
-  - `6` draft legal pages in `legal/` + functional opt-in Cookie Consent Manager (`js/consent.js`) wired across storefront, marketplace, and product pages.
-  - Globalized domain placeholders (`tools/run_t005_globalize.py`) and generated PLN Currency Parity Report (`docs/ENTIU_CURRENCY_REPORT.md`).
-- [x] **M1 — Unified Storefront, `EntiuCart` V4 & `EntiuGlobalMatrix` (`T-014`, `T-015`):**
-  - Upgraded `index.html` storefront showcase + `marketplace.html`, `about.html`, `help.html`, and all `60` `products/*.html` pages wired to `js/global-matrix.js` (`34` locales × `33` currencies) and `EntiuCart` (`js/cart.js`) supporting V4 string TIDs + legacy numeric `idx`, base pricing (`£15` ZIP / `£60` Turnkey), and automatic `-10%` (`WELCOME10`) calculation.
-  - `11` regional hreflang hubs (`/en-us/`..`/ar/` incl. Arabic RTL) verified alongside `catalogue.html` & `js/engine.js` preserved safely.
-- [x] **M2 — Zero-Warning Polish on Original 30 Templates (`T-016`):**
-  - Eliminated all narrow-viewport (`320px`/`375px`/`768px`) overflow and WCAG AA contrast (`>=4.5:1`) warnings across all `-001`..`-003` templates.
-- [x] **M3A + M3B — Full 60-Template V4 Reference Collection (`T-007`..`T-009`, `T-017` — 60/60 APPROVED @ 100/100):**
-  - **60 completely distinct 6-page templates = 360 real business pages, 480 exclusive photos (`0` reused, `0` broken, `0` JS errors, `0` DOM collisions, `0` mobile/desktop overflow):**
-    - `80` unique Unsplash URLs across the `10` original `-001` baseline templates (`docs/asset_registry.json`).
-    - `400` unique commercial-licensed Wikimedia Commons JPEG assets (`CC0`/`Public domain`/`CC BY 4.0`/`CC BY-SA 4.0`) across the `50` local-asset templates (`20` original `-002`/`-003` + `30` new M3A/M3B templates across `-001`/`-002`/`-003`), tracked in `docs/asset_sources_v4.json` (`400` records) and `docs/asset_registry.json` (`480` entries).
-    - **20 Industries (3 concepts each):** `AUTO`, `GASTRO`, `BUILD`, `HOTEL`, `BEAUTY`, `ESTATE`, `PHOTO`, `LAW`, `CLINIC`, `AGENCY`, `PLUMB`, `SOLAR`, `BARBER`, `VET`, `FINANCE`, `LOGISTICS`, `FITNESS`, `ACADEMY`, `BAKERY`, `EVENTS`.
-- [x] **M4 — Original SEO Blog Hub & Backend Unit Tests (`T-018`):**
-  - Built `blog/index.html` + `5` original business guides with Schema.org `Article` JSON-LD (zero fake stats/claims), linked from `index.html` and `sitemap.xml`.
-  - Built and verified `backend/entiu-worker/tests/*.test.js` (`node --test`: **32/32 PASS** across 5 suites covering PBKDF2-SHA256, Stripe HMAC-SHA256 webhook verification & replay window, idempotency, 11-role RBAC, and server-side `WELCOME10` `-10%` math).
-- [x] **M5 — Full Rebuild, Packaging, Docs & E2E Alignment (`T-019`):**
-  - `tools/package_v4_zips.py` generated **60 verified ZIP packages** in `dist/zips/` (`dist/` excluded via `.gitignore`, `60/60 PASS`).
-  - Rebuilt `js/v4-catalog-data.js` (`60`), `marketplace.html` (`60`), `products/*.html` (`60`), `reference-gallery.html` (`60` cards, `20`-industry filter), `admin.html` (`60` rows, `noindex`), and `sitemap.xml` (`87` URLs).
-  - Updated `tools/test_storefront_e2e.py`, `tools/test_marketplace_v4_e2e.py`, `tools/test_p2_p3_full.py`, and `tools/test_v4_collection_e2e.py` (with zero `-001` warning exemptions); `docs/ENTIU_TEST_REPORT.md` passes **100% (`PASS`)**.
-
-## 2. Next Steps (Owner-Blocked Production Actions & Future Backlog)
-1. **Owner-Blocked Production Integrations (`T-010`, `T-011`, `T-013`):** Ready to deploy once the owner provides Stripe API secrets (Cloudflare Worker Checkout Sessions + Webhooks + R2 protected ZIPs), `@entiu.store` DNS/MX routing, Seller Legal Entity details to finalize `DRAFT` legal pages, and backend stack sign-off (`docs/ENTIU_OWNER_ACTIONS.md`).
-2. **Catalog Scaling Beyond 60 Templates:** Scale `templates/v4/` beyond the 60-template Reference Collection across the remaining industries in `docs/ENTIU_100_INDUSTRIES_TAXONOMY.md` after owner sign-off (`docs/ENTIU_OWNER_ACTIONS.md`).
+## Immediate Next Steps (When Owner Provides Blockers)
+1. Inject official Seller Legal Entity details into `tools/build_legal_drafts.py`, rebuild `legal/*.html`, and remove `DRAFT` banners after lawyer review.
+2. Bind Cloudflare R2 `entiu-private-zips` and upload `dist/zips/*.zip` (`60` files, `115.96 MB`).
+3. Wire approved outbound transactional SMTP/DKIM API key into `entiu-global-api` and run live email tests.
+4. Post-4.2 Performance Polish (v4.3): replace Tailwind Play CDN with precompiled minified CSS + convert heavy template images to WebP, then capture live PageSpeed / Core Web Vitals telemetry.

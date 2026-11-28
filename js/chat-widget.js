@@ -154,14 +154,15 @@
     }
 
     function forwardToOwner(text, email) {
-      fetch("https://formsubmit.co/ajax/agentaiuk90@gmail.com", {
+      if (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") return;
+      const apiBase = (window.EntiuGlobal && window.EntiuGlobal.API_BASE) || "https://entiu-global-api.agentaiuk90.workers.dev";
+      fetch(apiBase + "/api/tickets", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
-          _subject: `ENTIU.STORE CHAT — ${email || "Visitor"}`,
-          Visitor_Email: email || "(not provided)",
-          Message: text,
-          Page: window.location.href
+          email: email || "visitor@entiu.store",
+          subject: `ENTIU.STORE CHAT — ${email || "Visitor"}`,
+          message: `${text}\n\nPage: ${window.location.href}`
         })
       }).catch(() => {});
     }

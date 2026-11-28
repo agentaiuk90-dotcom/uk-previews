@@ -86,7 +86,7 @@
           return sourceListPromise;
         }
       } catch (_) {}
-      sourceListPromise = fetch(BASE + "locales/templates/_source.json?v=4.2")
+      sourceListPromise = fetch(BASE + "locales/templates/source.json?v=4.2")
         .then(r => (r.ok ? r.json() : []))
         .then(arr => {
           try { sessionStorage.setItem(cacheKey, JSON.stringify(arr)); } catch (_) {}

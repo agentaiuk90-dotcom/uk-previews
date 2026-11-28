@@ -19,7 +19,7 @@ from html.parser import HTMLParser
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TPL_DIR = ROOT / "templates" / "v4"
 OUT_DIR = ROOT / "locales" / "templates"
-OUT_FILE = OUT_DIR / "_source.json"
+OUT_FILE = OUT_DIR / "source.json"
 
 
 def norm(s: str) -> str:

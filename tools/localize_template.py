@@ -458,7 +458,7 @@ def load_locale_dictionary(locale_entry: dict) -> Tuple[Dict[str, str], Optional
         merged.setdefault(f"ind_{ind_code}", label)
 
     # Merge full ENTIU 4.2 template translation pack (locales/templates/_source.json + <code>.json)
-    tpl_src_path = LOCALES_DIR / "templates" / "_source.json"
+    tpl_src_path = LOCALES_DIR / "templates" / "source.json"
     tpl_tgt_path = LOCALES_DIR / "templates" / f"{code}.json"
     if tpl_src_path.is_file() and tpl_tgt_path.is_file():
         try:

@@ -14,7 +14,7 @@
   "sku": "ENTIU-FITNESS-002",
   "category": "Fitness & Gyms",
   "description": "6-page responsive HTML5 website template (Warm Oat Linen, Terracotta Clay & Espresso) with 8 verified photos (zero reuse within ENTIU catalog), documentation, and commercial license.",
-  "image": "https://entiu.store/templates/v4/ENTIU-FITNESS-002/screenshots/desktop_1440.png",
+  "image": "https://entiu.store/templates/v4/ENTIU-FITNESS-002/screenshots/desktop_1440.webp",
   "brand": {
     "@type": "Brand",
     "name": "ENTIU"
@@ -38,7 +38,7 @@
 }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/entiu-tw.min.css?v=4.2" />
   <style>body{background:#f6f6f7;color:#111113;font-family:'Inter',sans-serif;}.font-display{font-family:'Plus Jakarta Sans',sans-serif;}</style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -76,22 +76,28 @@
       <div class="lg:col-span-8 space-y-6 min-w-0">
         <div class="rounded-2xl border border-zinc-200 bg-white overflow-hidden shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 px-4 py-2.5 bg-zinc-50 text-xs">
-            <span class="font-mono font-bold text-zinc-700 min-w-0 truncate ltr-keep">ENTIU-FITNESS-002 · Warm Oat Linen, Terracotta Clay & Espresso</span>
+            <span class="font-mono font-bold text-zinc-700 min-w-0 truncate"><span class="ltr-keep">ENTIU-FITNESS-002</span> · <span data-tpl-str="Warm Oat Linen, Terracotta Clay & Espresso">Warm Oat Linen, Terracotta Clay & Espresso</span></span>
             <div class="flex flex-wrap gap-1.5 shrink-0">
               <button type="button" onclick="showView('desktop')" id="btnDesk" data-t="view_desktop" class="rounded-full bg-zinc-950 text-white px-3 py-1 text-[11px] font-bold cursor-pointer">Desktop</button>
               <button type="button" onclick="showView('tablet')" id="btnTab" data-t="view_tablet" class="rounded-full border border-zinc-200 bg-white text-zinc-700 px-3 py-1 text-[11px] font-bold cursor-pointer">Tablet 768px</button>
               <button type="button" onclick="showView('mobile')" id="btnMob" data-t="view_mobile" class="rounded-full border border-zinc-200 bg-white text-zinc-700 px-3 py-1 text-[11px] font-bold cursor-pointer">Mobile 375px</button>
             </div>
           </div>
-          <div id="viewDesk" class="bg-zinc-900"><img src="../templates/v4/ENTIU-FITNESS-002/screenshots/desktop_1440.png" alt="Solstice Reformer Pilates desktop preview" class="w-full h-auto block" /></div>
-          <div id="viewTab" class="hidden bg-zinc-100 py-6 px-4 flex justify-center"><iframe title="Solstice Reformer Pilates tablet preview" src="../templates/v4/ENTIU-FITNESS-002/index.html" loading="lazy" class="w-[768px] max-w-full h-[540px] rounded-2xl border border-zinc-300 bg-white shadow-lg"></iframe></div>
-          <div id="viewMob" class="hidden bg-zinc-100 py-8 px-4 flex justify-center"><img src="../templates/v4/ENTIU-FITNESS-002/screenshots/mobile_375.png" alt="Solstice Reformer Pilates mobile preview" class="w-[320px] max-w-full rounded-2xl border border-zinc-300 shadow-xl" /></div>
+          <div id="viewDesk" dir="ltr" class="bg-white relative overflow-hidden" style="height:640px;">
+            <iframe id="liveDeskFrame" title="Solstice Reformer Pilates desktop live preview" src="../templates/v4/ENTIU-FITNESS-002/index.html" style="position:absolute;top:0;left:0;width:1440px;height:1100px;border:0;transform-origin:top left;display:block;background:#fff;"></iframe>
+          </div>
+          <div id="viewTab" class="hidden bg-zinc-100 py-6 px-4 flex justify-center">
+            <iframe id="liveTabFrame" title="Solstice Reformer Pilates tablet live preview" data-src="../templates/v4/ENTIU-FITNESS-002/index.html" class="w-[768px] max-w-full h-[580px] rounded-2xl border border-zinc-300 bg-white shadow-lg"></iframe>
+          </div>
+          <div id="viewMob" class="hidden bg-zinc-100 py-8 px-4 flex justify-center">
+            <iframe id="liveMobFrame" title="Solstice Reformer Pilates mobile live preview" data-src="../templates/v4/ENTIU-FITNESS-002/index.html" class="w-[375px] max-w-full h-[640px] rounded-2xl border border-zinc-300 bg-white shadow-xl"></iframe>
+          </div>
         </div>
 
         <section class="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
           <h2 data-t="prod_subpages_h2" data-t-vars='{"count":6}' class="font-display text-lg font-extrabold text-zinc-950">Included Real Business Subpages (6)</h2>
           <p data-t="prod_delivery_note" class="mt-1 text-xs text-zinc-600">Live Demo matches the exact 6-page ZIP structure. Demo brand names and prices are illustrative placeholders ready for your business details.</p>
-          <div class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3"><a href="../templates/v4/ENTIU-FITNESS-002/book-session.html" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">book-session.html</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a><a href="../templates/v4/ENTIU-FITNESS-002/index.html" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">index.html</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a><a href="../templates/v4/ENTIU-FITNESS-002/instructors.html" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">instructors.html</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a><a href="../templates/v4/ENTIU-FITNESS-002/mat-mobility.html" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">mat-mobility.html</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a><a href="../templates/v4/ENTIU-FITNESS-002/reformer.html" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">reformer.html</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a><a href="../templates/v4/ENTIU-FITNESS-002/schedule.html" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">schedule.html</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a></div>
+          <div class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3"><a href="../templates/v4/ENTIU-FITNESS-002/book-session.html" data-tpl-link="../templates/v4/ENTIU-FITNESS-002/book-session.html" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">book-session.html</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a><a href="../templates/v4/ENTIU-FITNESS-002/index.html" data-tpl-link="../templates/v4/ENTIU-FITNESS-002/index.html" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">index.html</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a><a href="../templates/v4/ENTIU-FITNESS-002/instructors.html" data-tpl-link="../templates/v4/ENTIU-FITNESS-002/instructors.html" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">instructors.html</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a><a href="../templates/v4/ENTIU-FITNESS-002/mat-mobility.html" data-tpl-link="../templates/v4/ENTIU-FITNESS-002/mat-mobility.html" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">mat-mobility.html</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a><a href="../templates/v4/ENTIU-FITNESS-002/reformer.html" data-tpl-link="../templates/v4/ENTIU-FITNESS-002/reformer.html" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">reformer.html</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a><a href="../templates/v4/ENTIU-FITNESS-002/schedule.html" data-tpl-link="../templates/v4/ENTIU-FITNESS-002/schedule.html" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">schedule.html</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a></div>
         </section>
 
         <section class="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 grid gap-6 sm:grid-cols-2 text-xs text-zinc-600">
@@ -115,7 +121,7 @@
         <div class="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-sm">
           <span class="inline-flex rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-800 ltr-keep">ENTIU-FITNESS-002 · ENTIU 4.2</span>
           <h1 class="mt-3 font-display text-2xl font-extrabold text-zinc-950">Solstice Reformer Pilates</h1>
-          <p class="mt-1 text-xs text-zinc-600"><span data-t="ind_FITNESS">Fitness & Gyms</span> · Warm Oat Linen, Terracotta Clay & Espresso</p>
+          <p class="mt-1 text-xs text-zinc-600"><span data-t="ind_FITNESS">Fitness & Gyms</span> · <span data-tpl-str="Warm Oat Linen, Terracotta Clay & Espresso">Warm Oat Linen, Terracotta Clay & Espresso</span></p>
 
           <!-- Independent Website Delivery Language Selector (Section 12 & 13) -->
           <div class="mt-4 rounded-xl border border-zinc-200 bg-zinc-50 p-3">
@@ -140,7 +146,7 @@
               <button type="button" onclick="addProductToCart('zip')" class="rounded-full border border-zinc-950 bg-white py-2.5 px-3 text-xs font-extrabold text-zinc-950 hover:bg-zinc-950 hover:text-white transition cursor-pointer"><span data-t="btn_add_zip" data-t-price-gbp="15">+ ZIP £15</span></button>
               <button type="button" onclick="addProductToCart('turnkey')" class="rounded-full bg-emerald-400 py-2.5 px-3 text-xs font-extrabold text-zinc-950 hover:bg-emerald-300 transition cursor-pointer"><span data-t="btn_add_turnkey" data-t-price-gbp="60">+ Turnkey £60</span></button>
             </div>
-            <a href="../templates/v4/ENTIU-FITNESS-002/index.html" target="_blank" data-t="btn_open_demo" class="block w-full rounded-full bg-zinc-950 py-3 text-center text-xs font-extrabold text-white hover:bg-zinc-800 transition">Open 6-Page Demo</a>
+            <a id="openDemoBtn" href="../templates/v4/ENTIU-FITNESS-002/index.html" data-tpl-link="../templates/v4/ENTIU-FITNESS-002/index.html" target="_blank" data-t="btn_open_demo" class="block w-full rounded-full bg-zinc-950 py-3 text-center text-xs font-extrabold text-white hover:bg-zinc-800 transition">Open 6-Page Demo</a>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" onclick="toggleFav('ENTIU-FITNESS-002')" id="favBtn" class="rounded-full border border-zinc-300 bg-white py-2.5 text-xs font-bold text-zinc-800 hover:border-zinc-950 cursor-pointer">♡ <span data-t="btn_favorites">Saved</span></button>
               <button type="button" onclick="addToCompare('ENTIU-FITNESS-002')" id="cmpBtn" class="rounded-full border border-zinc-300 bg-white py-2.5 text-xs font-bold text-zinc-800 hover:border-zinc-950 cursor-pointer">⇄ <span data-t="btn_compare">Compare</span></button>
@@ -154,7 +160,7 @@
       <h2 data-t="prod_related_h2" class="font-display text-xl font-extrabold text-zinc-950 mb-6">Other Distinct Concepts in This Industry</h2>
       <div class="grid gap-6 sm:grid-cols-2">
         <a href="ENTIU-FITNESS-001.html" data-preserve-lang="1" class="group rounded-2xl border border-zinc-200 bg-white overflow-hidden hover:border-zinc-950 hover:shadow-lg transition block min-w-0">
-          <img src="../templates/v4/ENTIU-FITNESS-001/screenshots/desktop_1440.png" alt="Ironbark Strength Club preview" class="h-44 w-full object-cover border-b border-zinc-100" loading="lazy" />
+          <img src="../templates/v4/ENTIU-FITNESS-001/screenshots/desktop_1440.webp" alt="Ironbark Strength Club preview" class="h-44 w-full object-cover border-b border-zinc-100" loading="lazy" />
           <div class="p-4">
             <div class="font-mono text-[10px] font-bold text-emerald-700 ltr-keep">ENTIU-FITNESS-001 · 6P</div>
             <div class="mt-1 font-display text-sm font-extrabold text-zinc-950">Ironbark Strength Club</div>
@@ -162,7 +168,7 @@
           </div>
         </a>
         <a href="ENTIU-FITNESS-003.html" data-preserve-lang="1" class="group rounded-2xl border border-zinc-200 bg-white overflow-hidden hover:border-zinc-950 hover:shadow-lg transition block min-w-0">
-          <img src="../templates/v4/ENTIU-FITNESS-003/screenshots/desktop_1440.png" alt="Pulsewave Endurance Lab preview" class="h-44 w-full object-cover border-b border-zinc-100" loading="lazy" />
+          <img src="../templates/v4/ENTIU-FITNESS-003/screenshots/desktop_1440.webp" alt="Pulsewave Endurance Lab preview" class="h-44 w-full object-cover border-b border-zinc-100" loading="lazy" />
           <div class="p-4">
             <div class="font-mono text-[10px] font-bold text-emerald-700 ltr-keep">ENTIU-FITNESS-003 · 6P</div>
             <div class="mt-1 font-display text-sm font-extrabold text-zinc-950">Pulsewave Endurance Lab</div>
@@ -186,13 +192,77 @@
   <script src="../js/v4-catalog-data.js"></script>
   <script src="../js/lang-engine.js?v=4.2"></script>
   <script src="../js/global-matrix.js?v=4.2"></script>
+  <script src="../js/template-i18n.js?v=4.2"></script>
   <script src="../js/cart.js?v=8"></script>
   <script src="../js/consent.js?v=4.2"></script>
   <script>
+    let currentTplLang = 'en-gb';
+    function getEffectiveTplLang() {
+      const sel = document.getElementById('tplLangSelect');
+      if (sel && sel.value) return sel.value;
+      if (window.EntiuGlobalMatrix && window.EntiuGlobalMatrix.getPrefs) {
+        const p = window.EntiuGlobalMatrix.getPrefs();
+        if (p && p.templateLocale) return p.templateLocale;
+      }
+      if (window.EntiuLang && window.EntiuLang.getLocale) return window.EntiuLang.getLocale();
+      return 'en-gb';
+    }
+    function scaleDesktopFrame() {
+      const wrap = document.getElementById('viewDesk');
+      const frame = document.getElementById('liveDeskFrame');
+      if (!wrap || !frame || wrap.classList.contains('hidden')) return;
+      const w = wrap.clientWidth || 800;
+      const scale = Math.min(1, w / 1440);
+      frame.style.transform = `scale(${scale})`;
+      frame.style.width = '1440px';
+      frame.style.height = Math.round(640 / scale) + 'px';
+    }
+    function pushLangToFrame(frame, lang) {
+      if (!frame) return;
+      const baseSrc = frame.getAttribute('data-src') || frame.getAttribute('src') || '../templates/v4/ENTIU-FITNESS-002/index.html';
+      const cleanBase = baseSrc.split('?')[0];
+      const nextSrc = cleanBase + '?tpl_lang=' + encodeURIComponent(lang);
+      if (!frame.getAttribute('src')) {
+        frame.setAttribute('src', nextSrc);
+        return;
+      }
+      try {
+        if (frame.contentWindow) {
+          frame.contentWindow.postMessage({ type: 'entiu:tpl_lang', lang }, '*');
+        }
+      } catch (_) {}
+      if (frame.getAttribute('src') !== nextSrc && !frame.dataset.loadedOnce) {
+        frame.setAttribute('src', nextSrc);
+      }
+    }
+    function syncPreviewLang(lang) {
+      currentTplLang = lang || getEffectiveTplLang();
+      const desk = document.getElementById('liveDeskFrame');
+      const tab = document.getElementById('liveTabFrame');
+      const mob = document.getElementById('liveMobFrame');
+      pushLangToFrame(desk, currentTplLang);
+      if (tab && tab.getAttribute('src')) pushLangToFrame(tab, currentTplLang);
+      if (mob && mob.getAttribute('src')) pushLangToFrame(mob, currentTplLang);
+      document.querySelectorAll('a[data-tpl-link]').forEach(a => {
+        const base = a.getAttribute('data-tpl-link');
+        if (base) a.setAttribute('href', base + '?tpl_lang=' + encodeURIComponent(currentTplLang));
+      });
+    }
     function showView(v) {
       document.getElementById('viewDesk').classList.toggle('hidden', v !== 'desktop');
       document.getElementById('viewTab').classList.toggle('hidden', v !== 'tablet');
       document.getElementById('viewMob').classList.toggle('hidden', v !== 'mobile');
+      if (v === 'desktop') scaleDesktopFrame();
+      if (v === 'tablet') {
+        const f = document.getElementById('liveTabFrame');
+        if (f && !f.getAttribute('src')) f.setAttribute('src', (f.getAttribute('data-src') || '../templates/v4/ENTIU-FITNESS-002/index.html') + '?tpl_lang=' + encodeURIComponent(currentTplLang));
+        else pushLangToFrame(f, currentTplLang);
+      }
+      if (v === 'mobile') {
+        const f = document.getElementById('liveMobFrame');
+        if (f && !f.getAttribute('src')) f.setAttribute('src', (f.getAttribute('data-src') || '../templates/v4/ENTIU-FITNESS-002/index.html') + '?tpl_lang=' + encodeURIComponent(currentTplLang));
+        else pushLangToFrame(f, currentTplLang);
+      }
       ['btnDesk','btnTab','btnMob'].forEach((id, idx) => {
         const active = (idx===0 && v==='desktop') || (idx===1 && v==='tablet') || (idx===2 && v==='mobile');
         document.getElementById(id).className = active
@@ -200,12 +270,27 @@
           : 'rounded-full border border-zinc-200 bg-white text-zinc-700 px-3 py-1 text-[11px] font-bold cursor-pointer';
       });
     }
+    let userPickedTplLang = false;
     function initTplLang() {
       const sel = document.getElementById('tplLangSelect');
       if (!sel || !window.EntiuGlobalMatrix) return;
       const prefs = window.EntiuGlobalMatrix.getPrefs();
-      sel.innerHTML = window.EntiuGlobalMatrix.LOCALES.map(l => `<option value="${l.code}" ${l.code===prefs.templateLocale?'selected':''}>${l.name}</option>`).join('');
-      sel.addEventListener('change', () => window.EntiuGlobalMatrix.setPrefs({ templateLocale: sel.value }));
+      const storeLoc = (window.EntiuLang && window.EntiuLang.getLocale && window.EntiuLang.getLocale()) || prefs.locale || 'en-gb';
+      const initial = prefs.templateLocale || storeLoc;
+      sel.innerHTML = window.EntiuGlobalMatrix.LOCALES.map(l => `<option value="${l.code}" ${l.code===initial?'selected':''}>${l.name}</option>`).join('');
+      sel.addEventListener('change', () => {
+        userPickedTplLang = true;
+        window.EntiuGlobalMatrix.setPrefs({ templateLocale: sel.value });
+        syncPreviewLang(sel.value);
+      });
+      const desk = document.getElementById('liveDeskFrame');
+      if (desk) {
+        desk.addEventListener('load', () => {
+          desk.dataset.loadedOnce = '1';
+          pushLangToFrame(desk, currentTplLang);
+        });
+      }
+      syncPreviewLang(initial);
     }
     function addProductToCart(plan) {
       const sel = document.getElementById('tplLangSelect');
@@ -224,8 +309,23 @@
     }
     function toggleFav(id){ let l=getList('entiu_v4_favs'); l=l.includes(id)?l.filter(x=>x!==id):[id,...l]; setList('entiu_v4_favs',l); syncBtns(); }
     function addToCompare(id){ let l=getList('entiu_v4_compare'); l=l.includes(id)?l.filter(x=>x!==id):[...l,id].slice(-4); setList('entiu_v4_compare',l); syncBtns(); }
-    window.addEventListener('entiu:lang', syncBtns);
+    window.addEventListener('entiu:lang', (ev) => {
+      syncBtns();
+      const loc = ev && ev.detail && ev.detail.locale;
+      if (loc && !userPickedTplLang) {
+        const sel = document.getElementById('tplLangSelect');
+        if (sel) sel.value = loc;
+        if (window.EntiuGlobalMatrix) window.EntiuGlobalMatrix.setPrefs({ templateLocale: loc });
+        syncPreviewLang(loc);
+      }
+    });
+    window.addEventListener('resize', scaleDesktopFrame);
+    if (typeof ResizeObserver !== 'undefined') {
+      const wrap = document.getElementById('viewDesk');
+      if (wrap) new ResizeObserver(scaleDesktopFrame).observe(wrap);
+    }
     initTplLang();
+    scaleDesktopFrame();
     syncBtns();
   </script>
 </body>

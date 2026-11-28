@@ -14,6 +14,41 @@ const AUTHORITATIVE_GBP_PRICES_MINOR = {
   turnkey: 6000,  // £60.00 / yr
 };
 
+// Authoritative 33-Currency Reference FX Cross-Rates (2026-11-28, GBP = 1.0000, GBP->PLN = 5.3497)
+// Matches js/global-matrix.js & docs/ENTIU_CURRENCY_REPORT.md (< ±3% parity across all 33 currencies)
+const STRIPE_FX_RATES = {
+  GBP: 1.0000, PLN: 5.3497, USD: 1.2680, EUR: 1.2010, CHF: 1.1210,
+  CAD: 1.7780, AUD: 1.9480, NZD: 2.1420, JPY: 193.50, KRW: 1768.0,
+  CNY: 9.1850, INR: 107.20, BRL: 7.3600, MXN: 25.750, SEK: 13.850,
+  NOK: 14.080, DKK: 8.9580, CZK: 30.350, HUF: 493.00, RON: 5.9780,
+  TRY: 43.950, AED: 4.6580, SAR: 4.7560, ZAR: 22.950, SGD: 1.7020,
+  HKD: 9.8650, THB: 43.750, IDR: 20150.0, MYR: 5.6450, PHP: 74.350,
+  VND: 32220.0, ILS: 4.6950, UAH: 52.650,
+};
+// True zero-decimal currencies in Stripe Checkout API
+const STRIPE_ZERO_DECIMAL = new Set(["JPY", "KRW", "VND"]);
+// Official Stripe Checkout UI locale mapping from ENTIU's 34 locales (unsupported fallback to "auto")
+const STRIPE_LOCALE_MAP = {
+  "en-us": "en", "en-gb": "en-GB", "pl": "pl", "de": "de",
+  "fr-fr": "fr", "es-es": "es", "es-mx": "es-419", "it": "it",
+  "pt-pt": "pt", "pt-br": "pt-BR", "nl": "nl", "fr-ca": "fr-CA",
+  "cs": "cs", "sk": "sk", "ro": "ro", "hu": "hu",
+  "sv": "sv", "nb": "nb", "da": "da", "fi": "fi",
+  "el": "el", "tr": "tr", "ru": "ru",
+  "zh-cn": "zh", "zh-tw": "zh-TW", "ja": "ja", "ko": "ko",
+  "id": "id", "vi": "vi", "th": "th",
+};
+
+function convertGbpMinorToCurrencyMinor(gbpMinor, currencyCode) {
+  const ccy = String(currencyCode || "GBP").trim().toUpperCase();
+  const rate = STRIPE_FX_RATES[ccy];
+  if (!rate || ccy === "GBP") return { currency: "GBP", minor: gbpMinor };
+  const gbpWhole = gbpMinor / 100;
+  const convertedMajor = Math.round(gbpWhole * rate);
+  const minor = STRIPE_ZERO_DECIMAL.has(ccy) ? convertedMajor : convertedMajor * 100;
+  return { currency: ccy, minor: Math.max(50, minor) };
+}
+
 const ADMIN_ROLES = new Set(["owner", "super_admin", "admin", "support", "finance"]);
 const TRANSLATION_ADMIN_ROLES = new Set(["owner", "super_admin", "admin", "content_manager"]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -613,18 +648,38 @@ export default {
           discount = Math.round(subtotal * (cp.discount_percent / 100));
           appliedCoupon = cp.code;
         }
-        const total = Math.max(50, subtotal - discount);
+        const totalGbp = Math.max(50, subtotal - discount);
+        const rawReqCurrency = typeof body.currency === "string" ? body.currency.trim().toUpperCase() : "GBP";
+        const checkoutCurrency = STRIPE_FX_RATES[rawReqCurrency] ? rawReqCurrency : "GBP";
+        const convSubtotal = convertGbpMinorToCurrencyMinor(subtotal, checkoutCurrency).minor;
+        const convDiscount = discount > 0 ? convertGbpMinorToCurrencyMinor(discount, checkoutCurrency).minor : 0;
+        const convTotal = convertGbpMinorToCurrencyMinor(totalGbp, checkoutCurrency).minor;
+
+        const rawLocale = typeof body.locale === "string" ? body.locale.trim().toLowerCase() : "en-gb";
+        const safeLocale = LOCALE_CODE_RE.test(rawLocale) ? rawLocale : "en-gb";
+        const stripeLocale = STRIPE_LOCALE_MAP[safeLocale] || "auto";
+        const rawTplLocale = typeof body.template_locale === "string" ? body.template_locale.trim().toLowerCase() : safeLocale;
+        const safeTplLocale = LOCALE_CODE_RE.test(rawTplLocale) ? rawTplLocale : safeLocale;
+
         const orderId = `ENT-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${randomHex(3).toUpperCase()}`;
 
         const form = new URLSearchParams();
         form.set("mode", "payment");
         form.set("customer_email", email);
         form.set("client_reference_id", orderId);
-        form.set("success_url", `https://entiu.store/portal.html?order=${orderId}&status=paid`);
-        form.set("cancel_url", "https://entiu.store/marketplace.html?status=cancelled");
-        form.set("line_items[0][price_data][currency]", "gbp");
+        form.set("locale", stripeLocale);
+        form.set("billing_address_collection", "auto");
+        form.set("tax_id_collection[enabled]", "true");
+        form.set("invoice_creation[enabled]", "true");
+        form.set("invoice_creation[invoice_data][metadata][order_id]", orderId);
+        form.set("metadata[order_id]", orderId);
+        form.set("metadata[buyer_locale]", safeLocale);
+        form.set("metadata[template_locale]", safeTplLocale);
+        form.set("success_url", `https://entiu.store/portal.html?order=${orderId}&status=paid&lang=${encodeURIComponent(safeLocale)}`);
+        form.set("cancel_url", `https://entiu.store/marketplace.html?status=cancelled&lang=${encodeURIComponent(safeLocale)}`);
+        form.set("line_items[0][price_data][currency]", checkoutCurrency.toLowerCase());
         form.set("line_items[0][price_data][product_data][name]", `ENTIU Order ${orderId} (${normalized.map(i => i.template_id).join(", ")})`);
-        form.set("line_items[0][price_data][unit_amount]", String(total));
+        form.set("line_items[0][price_data][unit_amount]", String(convTotal));
         form.set("line_items[0][quantity]", "1");
 
         const stRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
@@ -635,10 +690,16 @@ export default {
         const session = await stRes.json();
         if (!stRes.ok || !session.url) return json({ error: session.error?.message || "Stripe session failed" }, 502, cors);
 
+        const enrichedBrief = Object.assign({}, body.brief || {}, {
+          buyer_locale: safeLocale,
+          template_locale: safeTplLocale,
+          checkout_currency: checkoutCurrency,
+        });
+
         await env.DB.prepare(
           `INSERT INTO orders (id, user_id, customer_email, currency, subtotal_minor, discount_minor, total_minor, coupon_code, stripe_session_id, business_brief_json)
-           VALUES (?, ?, ?, 'GBP', ?, ?, ?, ?, ?, ?)`
-        ).bind(orderId, user?.id || null, email, subtotal, discount, total, appliedCoupon, session.id, JSON.stringify(body.brief || {})).run();
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        ).bind(orderId, user?.id || null, email, checkoutCurrency, convSubtotal, convDiscount, convTotal, appliedCoupon, session.id, JSON.stringify(enrichedBrief)).run();
 
         for (const it of normalized) {
           await env.DB.prepare(
@@ -646,7 +707,7 @@ export default {
           ).bind("ITM-" + randomHex(6), orderId, it.template_id, it.pkg, it.unit, it.qty).run();
         }
 
-        return json({ ok: true, orderId, url: session.url }, 200, cors);
+        return json({ ok: true, orderId, url: session.url, currency: checkoutCurrency, locale: stripeLocale }, 200, cors);
       }
 
       // 6. Stripe Webhook (HMAC-SHA256 verified + Idempotent + Issues Private R2 Download Tokens)

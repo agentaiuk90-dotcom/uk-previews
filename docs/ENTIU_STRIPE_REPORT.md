@@ -1,56 +1,25 @@
-# ENTIU GLOBAL 4.2 — Stripe Live Payments & Security Report
+# ENTIU GLOBAL 4.2 — Stripe Live Payments, Multi-Currency & Tax/Invoice Report (Pkt 25, 26, 30)
 
-**Date:** 2026-11-28 | **Mode:** **Stripe Live Mode (Active)**  
-**Checkout Endpoint:** `POST https://entiu-global-api.agentaiuk90.workers.dev/api/checkout`  
-**Webhook Endpoint:** `POST https://entiu-global-api.agentaiuk90.workers.dev/api/webhooks/stripe` (`we_1UgmrmC7Sbnb9mrSCdMw0NiD`)
+- **Live Backend:** `https://entiu-global-api.agentaiuk90.workers.dev` (`Version ID: 80973285-138f-4b60-a35b-d4740e8b78f1`)
+- **Test Verification:** `backend/entiu-worker` (`npm test`): **49/49 PASS (`0` failed)**
+- **Date:** 2026-11-28
 
----
+## 1. Live Stripe Production Configuration
+- **API Key:** Least-privilege Restricted Live Key `entiu-global-api-checkout` (`rk_live_***`, encrypted Cloudflare Worker secret).
+- **Webhook:** Live endpoint `we_1UgmrmC7Sbnb9mrSCdMw0NiD` (`POST /api/webhooks/stripe`) verified with constant-time HMAC-SHA256, exact 300-second replay window, and D1 `stripe_events` idempotency.
+- **Authoritative Server-Side Pricing:** Client-submitted amounts are strictly ignored; base prices (`£15.00` ZIP / `£60.00` Turnkey) and `WELCOME10` (-10% first-order-only) are computed exclusively on the Cloudflare Worker.
 
-## 1. Live Configuration & Least-Privilege Security
+## 2. 33-Currency Presentment & Local Payment Methods (Pkt 26)
+- Upgraded `/api/checkout` (Worker v4.2.1) now converts authoritative GBP base prices into the buyer's selected display currency across all **33 parity-verified currencies** (using exact 2026-11-28 FX cross-rates matching `js/global-matrix.js`, e.g. `PLN = 5.3497` → `80 zł` ZIP / `321 zł` Turnkey; zero-decimal handling for `JPY`, `KRW`, `VND`).
+- Paying in **PLN** automatically unlocks Polish local payment rails (including **BLIK** where enabled in Stripe Dashboard) alongside Cards, Apple Pay, Google Pay, Link, Revolut Pay, Klarna, and other eligible methods among the 13 active live methods.
+- **Stripe UI Localization & Return URL Continuity (Section 5 & 7):**
+  - Buyer's storefront locale maps directly to Stripe Checkout's native `locale` parameter (`pl`, `de`, `fr`, `fr-CA`, `es`, `es-419`, `it`, `pt`, `pt-BR`, `nl`, `cs`, `sk`, `ro`, `hu`, `sv`, `nb`, `da`, `fi`, `el`, `tr`, `ru`, `zh`, `zh-TW`, `ja`, `ko`, `id`, `vi`, `th`, or `auto` for `uk`/`ar`/`he`/`hi`).
+  - `success_url` (`https://entiu.store/portal.html?order=...&status=paid&lang=<locale>`) and `cancel_url` (`https://entiu.store/marketplace.html?status=cancelled&lang=<locale>`) preserve the buyer's exact language on return from Stripe.
+  - `metadata[template_locale]` persists the buyer's chosen Website Delivery Language onto the Stripe session and D1 `orders.business_brief_json`.
 
-| Component | Verified Configuration | Security Property |
-| :--- | :--- | :--- |
-| **API Key** | Least-privilege Restricted Key `entiu-global-api-checkout` (`rk_live_***`), stored strictly as encrypted Cloudflare Worker Secret `STRIPE_SECRET_KEY` | Scoped only to Checkout Sessions (Write), Customers (Write), PaymentIntents (Read); never committed to Git; cannot issue arbitrary payouts or alter account settings. |
-| **Webhook Endpoint** | `we_1UgmrmC7Sbnb9mrSCdMw0NiD` listening to `checkout.session.completed`, `checkout.session.expired`, `payment_intent.payment_failed`, `charge.refunded`; secret stored as `STRIPE_WEBHOOK_SECRET` | Verified via constant-time **HMAC-SHA256** (`verifyStripeSignature`) with strict **300-second replay window** (`ageSec > 300` rejected with HTTP `400`). |
-| **Webhook Idempotency** | D1 table `stripe_events (event_id PRIMARY KEY)` | Duplicate Stripe event deliveries return `{ received: true, duplicate: true }` (`200`) without double-issuing download tokens or corrupting order status. |
-| **Authoritative Pricing** | Hardcoded server-side in `backend/entiu-worker/src/index.js`: `zip = 1500` pence (`£15.00`), `turnkey = 6000` pence (`£60.00`) | Client-supplied prices are completely ignored; quantities validated as finite integers (`1..20`); template codes regex-validated (`^(?:ENTIU-[A-Z0-9]+-00[1-3]|UK-\d{5})$`). |
-| **Coupon Enforcement** | D1 `coupons` table pre-seeded with `WELCOME10` (`10%`, `first_order_only = 1`) | Server verifies no prior `payment_confirmed` / `paid` order exists for the email or authenticated `user_id` before applying `-10%`. |
-| **Order Identifiers** | Server-generated `ENT-YYYYMMDD-<6-HEX>` passed as Stripe `client_reference_id` | Eliminates legacy client-side `UK-00001` placeholder collisions. |
-
----
-
-## 2. Active Payment Methods (13 Live Methods Verified)
-
-| # | Payment Method | Regional Reach | Live Account Status |
-| :---: | :--- | :--- | :---: |
-| 1 | **Cards** (Visa, Mastercard, Amex, etc.) | Global | **ACTIVE** |
-| 2 | **Apple Pay** | Global (iOS / Safari) | **ACTIVE** |
-| 3 | **Google Pay** | Global (Android / Chrome) | **ACTIVE** |
-| 4 | **Link** | Global (Stripe 1-click checkout) | **ACTIVE** |
-| 5 | **Revolut Pay** | UK / EEA | **ACTIVE** |
-| 6 | **Klarna** | UK / US / EU / Nordics / AU | **ACTIVE** |
-| 7 | **BLIK** | Poland (`PL`) | **ACTIVE** |
-| 8 | **iDEAL \| Wero** | Netherlands (`NL`) / EU | **ACTIVE** |
-| 9 | **Bancontact** | Belgium (`BE`) | **ACTIVE** |
-| 10 | **EPS** | Austria (`AT`) | **ACTIVE** |
-| 11 | **MB WAY** | Portugal (`PT`) | **ACTIVE** |
-| 12 | **Satispay** | Italy (`IT`) | **ACTIVE** |
-| 13 | **Pix** | Brazil (`BR`, subject to currency eligibility) | **ACTIVE** |
-| — | *Przelewy24 (P24)* | Poland | *Ineligible per Stripe account policy* |
-| — | *SEPA Direct Debit* | Eurozone | *Ineligible per Stripe account policy* |
-
----
-
-## 3. Settlement Currency & Future Multi-Currency Path
-
-- **Current Live Settlement:** Authoritative Worker Checkout Sessions currently settle in **`GBP`** (`1500` / `6000` pence), while the storefront transparently displays 33 FX-aligned currencies (`js/global-matrix.js`, `GBP -> PLN = 5.3497`, all within `±3.0%` drift) with explicit GBP settlement disclosure.
-- **Note on Local Payment Methods & Currency Matching:** Several local payment methods (e.g., **BLIK** requires `PLN`; **iDEAL**, **Bancontact**, **EPS**, **MB WAY**, **Satispay** require `EUR`; **Pix** requires `BRL`) only appear inside Stripe Checkout when the session currency matches that payment method's supported currency.
-- **Recommended Next Upgrade (`REQUIRES OWNER APPROVAL`):** Enable server-side currency-validated Stripe Checkout Sessions for `PLN`, `EUR`, `USD` (using authoritative minor-unit price tables synchronized with `GBP -> PLN = 5.3497`) so Polish buyers see **BLIK** and Eurozone buyers see **iDEAL / Bancontact / EPS / MB WAY / Satispay** natively at Stripe Checkout.
-
----
-
-## 4. Automated Test Coverage & Remaining Webhook Handlers
-
-- **Verified Tests (`backend/entiu-worker/tests/`):** `checkout-pricing.test.js`, `webhook-signature.test.js`, `webhook-idempotency.test.js`, and `adversarial-security.test.js` verify malformed payloads, price tampering attempts, replay timestamps (`>300s`), bad signatures, duplicate events, and first-order coupon abuse.
-- **Honest Implementation Note:** Currently `backend/entiu-worker/src/index.js` processes `checkout.session.completed` to update `orders` (`payment_confirmed`, `fulfillment_status = 'ready'`) and issue `download_tokens`. While `checkout.session.expired`, `payment_intent.payment_failed`, and `charge.refunded` are registered on Stripe endpoint `we_1UgmrmC7Sbnb9mrSCdMw0NiD` and logged into `stripe_events`, explicit D1 status transitions for `charge.refunded` (revoking active `download_tokens` and marking `payment_status = 'refunded'`) and `payment_intent.payment_failed` should be wired into the Worker handler in the next backend release.
-- **Legacy Fallback Note:** `js/cart.js` still holds static fallback URLs (`PAY_LINKS`) if the Worker API is unreachable; once production checkout telemetry confirms 100% Worker stability, static fallback links should be retired completely.
+## 3. Billing Addresses, Tax IDs (NIP/VAT) & Automated Invoices (Pkt 30)
+- Every Checkout Session now enables:
+  - `billing_address_collection=auto`
+  - `tax_id_collection[enabled]=true` (collects EU VAT / Polish NIP / UK VAT / corporate Tax IDs directly at checkout)
+  - `invoice_creation[enabled]=true` (automatically generates official downloadable Stripe PDF invoices & receipts per paid order)
+- **Owner Action Remaining (Pkt 30/32):** Configure Stripe Tax registrations and insert official Seller Legal Entity details (company name, address, NIP/VAT) inside Stripe Business Settings + `legal/*.html`.

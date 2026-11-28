@@ -457,6 +457,20 @@ def load_locale_dictionary(locale_entry: dict) -> Tuple[Dict[str, str], Optional
     for ind_code, label in ind_map.items():
         merged.setdefault(f"ind_{ind_code}", label)
 
+    # Merge full ENTIU 4.2 template translation pack (locales/templates/_source.json + <code>.json)
+    tpl_src_path = LOCALES_DIR / "templates" / "_source.json"
+    tpl_tgt_path = LOCALES_DIR / "templates" / f"{code}.json"
+    if tpl_src_path.is_file() and tpl_tgt_path.is_file():
+        try:
+            src_arr = json.loads(tpl_src_path.read_text(encoding="utf-8"))
+            tgt_arr = json.loads(tpl_tgt_path.read_text(encoding="utf-8"))
+            if isinstance(src_arr, list) and isinstance(tgt_arr, list):
+                for s_item, t_item in zip(src_arr, tgt_arr):
+                    if isinstance(s_item, str) and isinstance(t_item, str) and s_item.strip() and t_item.strip():
+                        merged[s_item] = t_item
+        except Exception:
+            pass
+
     return merged, loaded_json_path
 
 

@@ -4,7 +4,7 @@
 - **Live Backend API:** `https://entiu-global-api.agentaiuk90.workers.dev` (Cloudflare Workers v4.2 + D1 `entiu-db`, 17 tables)
 - **Date:** 2026-11-28
 - **Baseline Independent Audit (ChatGPT):** `6.5 / 10`
-- **Engineering & Localization Delivery Status:** **PASS (`96–99/100` across all 29 verifiable technical & localization areas)**
+- **Engineering & Localization Delivery Status:** **PASS (`96–99/100` across all 31 verifiable technical, live 60-layout localization, performance, payments & SEO areas)**
 - **Commercial Launch Readiness Verdict:** **`YELLOW — OWNER ACTIONS REQUIRED`**
 
 > **No Marketing Before Sign-Off:** Per Section 1 and Section 70, paid marketing campaigns MUST remain paused until the owner completes the 3 explicit commercial blockers listed in Section 10 below (Seller Legal Entity details on the 18 `DRAFT` legal pages, Cloudflare R2 Free Tier activation + ZIP upload, and outbound transactional SMTP/DKIM provider approval).
@@ -23,7 +23,10 @@
 | **Regional SEO Hubs & Hreflang** | 12 hubs with hardcoded English chrome | **34 indexable hubs** (`/<locale>/index.html`) + full **35-way reciprocal `hreflang`** across root & all 34 hubs + `104`-URL `sitemap.xml` | `tools/build_regional_hubs.py`, `tools/test_p2_p3_full.py` |
 | **Legacy Doorway SEO & Gmail** | 200 `seo/` pages with `LocalWeb UK`, `11,520`, `buy.stripe.com`; Gmail FormSubmit in cart/portal/chat | **200 / 200** `seo/` cleaned & `noindex, follow`; **0** Gmail refs in core storefront (routed to `/api/tickets` + `hello@entiu.store`) | `tools/clean_legacy_seo.py`, `tools/audit_repo.py` (`EXIT 0`) |
 | **Auth, Portal & Admin** | Client-side mock portal, limited admin | Real D1 Auth (PBKDF2, HttpOnly sessions, reset/verify tokens, session list/revoke, `PATCH /api/me` allow-list, GDPR export/delete, RBAC + live Translations Manager) | `48/48` Worker tests PASS, `7/7` P2/P3 tests PASS |
-| **60 Templates & 480 Licenses** | Missing per-template license & attribution files inside ZIPs | `60/60` `LICENSE.txt` + `60/60` `ATTRIBUTIONS.md` inside templates & repackaged `60/60` private ZIPs (`dist/zips/`) + `localize_template.py` CLI | `tools/package_v4_zips.py --verify-only` (`60/60` PASS) |
+| **60 Templates & 480 Licenses** | Missing per-template license & attribution files inside ZIPs; static English preview PNGs on product pages | `60/60` `LICENSE.txt` + `60/60` `ATTRIBUTIONS.md` inside templates & repackaged `60/60` private ZIPs (`dist/zips/`); **LIVE interactive Desktop/Tablet/Mobile iframes** on all 60 product pages wired to `js/template-i18n.js` + **32 native non-English template translation packs (`locales/templates/*.json`)** (total 34 languages, instant live switching incl. RTL `ar`/`he`, visually verified PL/DE/AR/JA) + `localize_template.py` batch-verified `120/120` | `tools/package_v4_zips.py --verify-only` (`60/60` PASS), live Playwright screenshots `v42_agency002_{pl,ar,ja}_live.png` |
+| **Performance & Core Web Vitals** | 300 KB Tailwind Play CDN runtime JS, 29.48 MB PNG thumbnails, unmeasured CWV | Precompiled static `css/entiu-tw.min.css` (**34.5 KB**) across 132 pages, **60 WebP thumbnails (`-90.0%`, 29.48 MB → 2.95 MB)**, `index.html` transfer `-87.8%` (`10.5 MB → 1.29 MB`), `marketplace.html` CLS `0.6769 → 0.0000` | `docs/ENTIU_PERFORMANCE_REPORT.md` (Playwright Lab verified) |
+| **Stripe Live & Tax/Invoices** | GBP-only checkout without Stripe locale/NIP/invoices | Live Worker v4.2.1 (`80973285`): **33-currency Stripe presentment** (`PLN` `8000` groszy unlocking BLIK, zero-decimal `JPY`/`KRW`/`VND`), native Stripe Checkout `locale`, `&lang=` return URLs, `billing_address_collection=auto`, `tax_id_collection[enabled]=true`, `invoice_creation[enabled]=true` | `backend/entiu-worker` (`npm test`): **49/49 PASS** |
+| **Google Search Console** | Unsubmitted updated sitemap | `https://entiu.store/sitemap.xml` submitted live in GSC: **Status `Sukces`**, **`104` Discovered URLs** | `docs/ENTIU_SEARCH_CONSOLE_REPORT.md` (host-verified) |
 | **Legal Coverage** | Minimal legal stubs | **18 distinct legal `DRAFT` pages** in `legal/` clearly badged pending Seller Legal Entity details | `tools/build_legal_drafts.py`, `docs/ENTIU_LEGAL_REQUIREMENTS.md` |
 
 ---
@@ -46,7 +49,7 @@ All automated gates were executed against the final codebase:
 |---|---|---|---|
 | **34-Language Gate & `34 × 33` Matrix** | `tools/entiu_translation_gate.py` | **PASS** | `34/34` languages `100%` (`246/246` keys), `0` English leaks, `1,122/1,122` transitions PASS, `1,122/1,122` currency-independence PASS, RTL `2/2` PASS, `68` Desktop/Mobile screenshots generated. |
 | **33-Currency Parity Audit** | `tools/currency_report.py` | **PASS** | `33/33` currencies within `±3%` of 2026-11-28 GBP cross-rates (`0` alerts). |
-| **Cloudflare Worker Auth/API/RBAC** | `npm.cmd test` (`backend/entiu-worker`) | **PASS** | `48/48` tests PASS across 10 suites (`0` failed). |
+| **Cloudflare Worker Auth/API/RBAC** | `npm.cmd test` (`backend/entiu-worker`) | **PASS** | `49/49` tests PASS across 10 suites (`0` failed), incl. 33-currency Stripe presentment, Stripe locale, `&lang=` return URLs, Tax ID & Invoice creation. |
 | **Storefront E2E (Playwright)** | `tools/test_storefront_e2e.py` | **PASS** | `13/13` PASS (`60/60` reference gallery previews, `0` JS/console/HTTP errors). |
 | **Marketplace V4 E2E (Playwright)** | `tools/test_marketplace_v4_e2e.py` | **PASS** | `10/10` PASS (filters, compare, favorites, cart, product pages, `0` errors). |
 | **Full-Stack P2/P3 Suite** | `tools/test_p2_p3_full.py` | **PASS** | `7/7` PASS (17 D1 tables, 35 hreflang + RTL, portal, admin 60/60 catalog, `0` errors). |

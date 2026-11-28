@@ -685,6 +685,9 @@
 
     if (payBtn) payBtn.textContent = `Opening Stripe Checkout (${formatMoney(total, true)})...`;
     try {
+      const activeLocale = (global.EntiuLang && typeof global.EntiuLang.getLocale === "function" && global.EntiuLang.getLocale())
+        || (global.EntiuGlobal && global.EntiuGlobal.getState && global.EntiuGlobal.getState().locale) || "en-gb";
+      const activeTplLocale = (global.EntiuGlobal && global.EntiuGlobal.getState && global.EntiuGlobal.getState().templateLocale) || activeLocale;
       const targetUrl = custEmail.includes("@") ? GLOBAL_API_CHECKOUT_URL : CHECKOUT_WORKER_URL;
       const res = await fetch(targetUrl, {
         method: "POST",
@@ -697,7 +700,9 @@
           reference: refStr,
           coupon: getPromoCode(),
           currency: getActiveCurrency(),
-          brief: { business, domain, reference: refStr }
+          locale: activeLocale,
+          template_locale: activeTplLocale,
+          brief: { business, domain, reference: refStr, template_locale: activeTplLocale }
         })
       });
       const data = await res.json();

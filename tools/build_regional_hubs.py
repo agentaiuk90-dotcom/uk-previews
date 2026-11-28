@@ -101,7 +101,7 @@ def main():
   <link rel="canonical" href="https://entiu.store/{canonical_slug}/" />
 {hreflang_block}
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-{font_tag}{rtl_tag}  <script src="https://cdn.tailwindcss.com"></script>
+{font_tag}{rtl_tag}  <link rel="stylesheet" href="../css/entiu-tw.min.css?v=4.2" />
 </head>
 <body class="bg-[#090b10] text-zinc-100 font-sans antialiased min-h-screen flex flex-col">
   <header class="border-b border-white/10 px-4 sm:px-6 py-4">

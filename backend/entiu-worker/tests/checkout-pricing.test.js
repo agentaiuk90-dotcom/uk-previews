@@ -390,4 +390,61 @@ describe('Server-side checkout pricing, quantity clamping, and WELCOME10 -10% ma
       }
     );
   });
+
+  it('supports 33-currency Stripe presentment (PLN/EUR/JPY), localized Stripe UI, lang return URLs, tax ID & invoice creation', async () => {
+    const env = createTestEnv();
+
+    // Polish buyer paying in PLN (£15 * 5.3497 = 80 PLN -> 8000 groszy)
+    await mockFetch(makeStripeOkHandler('cs_pln_1'), async (calls) => {
+      const res = await worker.fetch(
+        checkoutReq({
+          email: 'klient@firma.pl',
+          currency: 'PLN',
+          locale: 'pl',
+          template_locale: 'pl',
+          items: [{ code: 'ENTIU-AGENCY-002', plan: 'zip', qty: 1 }],
+        }),
+        env
+      );
+      assert.equal(res.status, 200);
+      const data = await res.json();
+      assert.equal(data.currency, 'PLN');
+      assert.equal(data.locale, 'pl');
+
+      const sent = new URLSearchParams(calls[0].init.body);
+      assert.equal(sent.get('line_items[0][price_data][currency]'), 'pln');
+      assert.equal(sent.get('line_items[0][price_data][unit_amount]'), '8000');
+      assert.equal(sent.get('locale'), 'pl');
+      assert.equal(sent.get('tax_id_collection[enabled]'), 'true');
+      assert.equal(sent.get('invoice_creation[enabled]'), 'true');
+      assert.equal(sent.get('billing_address_collection'), 'auto');
+      assert.match(sent.get('success_url'), /&lang=pl$/);
+      assert.match(sent.get('cancel_url'), /&lang=pl$/);
+      assert.equal(sent.get('metadata[template_locale]'), 'pl');
+
+      const order = env.DB.sqlite.prepare('SELECT currency, total_minor FROM orders WHERE id = ?').get(data.orderId);
+      assert.equal(order.currency, 'PLN');
+      assert.equal(order.total_minor, 8000);
+    });
+
+    // Japanese buyer paying in zero-decimal JPY (£15 * 193.50 = 2903 JPY)
+    await mockFetch(makeStripeOkHandler('cs_jpy_1'), async (calls) => {
+      const res = await worker.fetch(
+        checkoutReq({
+          email: 'buyer@tokyo.jp',
+          currency: 'JPY',
+          locale: 'ja',
+          template_locale: 'ja',
+          items: [{ code: 'ENTIU-AUTO-001', plan: 'zip', qty: 1 }],
+        }),
+        env
+      );
+      assert.equal(res.status, 200);
+      const sent = new URLSearchParams(calls[0].init.body);
+      assert.equal(sent.get('line_items[0][price_data][currency]'), 'jpy');
+      assert.equal(sent.get('line_items[0][price_data][unit_amount]'), '2903');
+      assert.equal(sent.get('locale'), 'ja');
+      assert.match(sent.get('success_url'), /&lang=ja$/);
+    });
+  });
 });

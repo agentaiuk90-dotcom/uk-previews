@@ -61,7 +61,7 @@ def load_all_templates():
             "pageCount": len(page_list),
             "uniqueImages": int(m.get("unique_images", 8)),
             "version": m.get("version", "1.0.0"),
-            "desktopImg": f"templates/v4/{tid}/screenshots/desktop_1440.png",
+            "desktopImg": f"templates/v4/{tid}/screenshots/desktop_1440.webp",
             "mobileImg": f"templates/v4/{tid}/screenshots/mobile_375.png",
             "demoUrl": f"templates/v4/{tid}/index.html",
             "productUrl": f"products/{tid}.html",
@@ -85,7 +85,7 @@ def build_product_pages(items):
         tid = it["id"]
         related = [x for x in by_ind[it["industryKey"]] if x["id"] != tid]
         pages_html = "".join(
-            f'<a href="../templates/v4/{tid}/{p}" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">{p}</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a>'
+            f'<a href="../templates/v4/{tid}/{p}" data-tpl-link="../templates/v4/{tid}/{p}" target="_blank" class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition min-w-0"><span class="truncate ltr-keep">{p}</span><span data-t="btn_live" class="text-emerald-700 shrink-0 ml-2">Live</span></a>'
             for p in it["pages"]
         )
         rel_html = "".join(f"""
@@ -125,7 +125,7 @@ def build_product_pages(items):
   <script type="application/ld+json">{schema}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/entiu-tw.min.css?v=4.2" />
   <style>body{{background:#f6f6f7;color:#111113;font-family:'Inter',sans-serif;}}.font-display{{font-family:'Plus Jakarta Sans',sans-serif;}}</style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -163,16 +163,22 @@ def build_product_pages(items):
       <div class="lg:col-span-8 space-y-6 min-w-0">
         <div class="rounded-2xl border border-zinc-200 bg-white overflow-hidden shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 px-4 py-2.5 bg-zinc-50 text-xs">
-            <span class="font-mono font-bold text-zinc-700 min-w-0 truncate ltr-keep">{tid} · {it['style']}</span>
+            <span class="font-mono font-bold text-zinc-700 min-w-0 truncate"><span class="ltr-keep">{tid}</span> · <span data-tpl-str="{it['style']}">{it['style']}</span></span>
             <div class="flex flex-wrap gap-1.5 shrink-0">
               <button type="button" onclick="showView('desktop')" id="btnDesk" data-t="view_desktop" class="rounded-full bg-zinc-950 text-white px-3 py-1 text-[11px] font-bold cursor-pointer">Desktop</button>
               <button type="button" onclick="showView('tablet')" id="btnTab" data-t="view_tablet" class="rounded-full border border-zinc-200 bg-white text-zinc-700 px-3 py-1 text-[11px] font-bold cursor-pointer">Tablet 768px</button>
               <button type="button" onclick="showView('mobile')" id="btnMob" data-t="view_mobile" class="rounded-full border border-zinc-200 bg-white text-zinc-700 px-3 py-1 text-[11px] font-bold cursor-pointer">Mobile 375px</button>
             </div>
           </div>
-          <div id="viewDesk" class="bg-zinc-900"><img src="../{it['desktopImg']}" alt="{it['brand']} desktop preview" class="w-full h-auto block" /></div>
-          <div id="viewTab" class="hidden bg-zinc-100 py-6 px-4 flex justify-center"><iframe title="{it['brand']} tablet preview" src="../{it['demoUrl']}" loading="lazy" class="w-[768px] max-w-full h-[540px] rounded-2xl border border-zinc-300 bg-white shadow-lg"></iframe></div>
-          <div id="viewMob" class="hidden bg-zinc-100 py-8 px-4 flex justify-center"><img src="../{it['mobileImg']}" alt="{it['brand']} mobile preview" class="w-[320px] max-w-full rounded-2xl border border-zinc-300 shadow-xl" /></div>
+          <div id="viewDesk" dir="ltr" class="bg-white relative overflow-hidden" style="height:640px;">
+            <iframe id="liveDeskFrame" title="{it['brand']} desktop live preview" src="../{it['demoUrl']}" style="position:absolute;top:0;left:0;width:1440px;height:1100px;border:0;transform-origin:top left;display:block;background:#fff;"></iframe>
+          </div>
+          <div id="viewTab" class="hidden bg-zinc-100 py-6 px-4 flex justify-center">
+            <iframe id="liveTabFrame" title="{it['brand']} tablet live preview" data-src="../{it['demoUrl']}" class="w-[768px] max-w-full h-[580px] rounded-2xl border border-zinc-300 bg-white shadow-lg"></iframe>
+          </div>
+          <div id="viewMob" class="hidden bg-zinc-100 py-8 px-4 flex justify-center">
+            <iframe id="liveMobFrame" title="{it['brand']} mobile live preview" data-src="../{it['demoUrl']}" class="w-[375px] max-w-full h-[640px] rounded-2xl border border-zinc-300 bg-white shadow-xl"></iframe>
+          </div>
         </div>
 
         <section class="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
@@ -202,7 +208,7 @@ def build_product_pages(items):
         <div class="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-sm">
           <span class="inline-flex rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-800 ltr-keep">{tid} · ENTIU 4.2</span>
           <h1 class="mt-3 font-display text-2xl font-extrabold text-zinc-950">{it['brand']}</h1>
-          <p class="mt-1 text-xs text-zinc-600"><span data-t="ind_{it['industryKey']}">{it['industry']}</span> · {it['style']}</p>
+          <p class="mt-1 text-xs text-zinc-600"><span data-t="ind_{it['industryKey']}">{it['industry']}</span> · <span data-tpl-str="{it['style']}">{it['style']}</span></p>
 
           <!-- Independent Website Delivery Language Selector (Section 12 & 13) -->
           <div class="mt-4 rounded-xl border border-zinc-200 bg-zinc-50 p-3">
@@ -227,7 +233,7 @@ def build_product_pages(items):
               <button type="button" onclick="addProductToCart('zip')" class="rounded-full border border-zinc-950 bg-white py-2.5 px-3 text-xs font-extrabold text-zinc-950 hover:bg-zinc-950 hover:text-white transition cursor-pointer"><span data-t="btn_add_zip" data-t-price-gbp="15">+ ZIP £15</span></button>
               <button type="button" onclick="addProductToCart('turnkey')" class="rounded-full bg-emerald-400 py-2.5 px-3 text-xs font-extrabold text-zinc-950 hover:bg-emerald-300 transition cursor-pointer"><span data-t="btn_add_turnkey" data-t-price-gbp="60">+ Turnkey £60</span></button>
             </div>
-            <a href="../{it['demoUrl']}" target="_blank" data-t="btn_open_demo" class="block w-full rounded-full bg-zinc-950 py-3 text-center text-xs font-extrabold text-white hover:bg-zinc-800 transition">Open 6-Page Demo</a>
+            <a id="openDemoBtn" href="../{it['demoUrl']}" data-tpl-link="../{it['demoUrl']}" target="_blank" data-t="btn_open_demo" class="block w-full rounded-full bg-zinc-950 py-3 text-center text-xs font-extrabold text-white hover:bg-zinc-800 transition">Open 6-Page Demo</a>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" onclick="toggleFav('{tid}')" id="favBtn" class="rounded-full border border-zinc-300 bg-white py-2.5 text-xs font-bold text-zinc-800 hover:border-zinc-950 cursor-pointer">♡ <span data-t="btn_favorites">Saved</span></button>
               <button type="button" onclick="addToCompare('{tid}')" id="cmpBtn" class="rounded-full border border-zinc-300 bg-white py-2.5 text-xs font-bold text-zinc-800 hover:border-zinc-950 cursor-pointer">⇄ <span data-t="btn_compare">Compare</span></button>
@@ -257,13 +263,77 @@ def build_product_pages(items):
   <script src="../js/v4-catalog-data.js"></script>
   <script src="../js/lang-engine.js?v=4.2"></script>
   <script src="../js/global-matrix.js?v=4.2"></script>
+  <script src="../js/template-i18n.js?v=4.2"></script>
   <script src="../js/cart.js?v=8"></script>
   <script src="../js/consent.js?v=4.2"></script>
   <script>
+    let currentTplLang = 'en-gb';
+    function getEffectiveTplLang() {{
+      const sel = document.getElementById('tplLangSelect');
+      if (sel && sel.value) return sel.value;
+      if (window.EntiuGlobalMatrix && window.EntiuGlobalMatrix.getPrefs) {{
+        const p = window.EntiuGlobalMatrix.getPrefs();
+        if (p && p.templateLocale) return p.templateLocale;
+      }}
+      if (window.EntiuLang && window.EntiuLang.getLocale) return window.EntiuLang.getLocale();
+      return 'en-gb';
+    }}
+    function scaleDesktopFrame() {{
+      const wrap = document.getElementById('viewDesk');
+      const frame = document.getElementById('liveDeskFrame');
+      if (!wrap || !frame || wrap.classList.contains('hidden')) return;
+      const w = wrap.clientWidth || 800;
+      const scale = Math.min(1, w / 1440);
+      frame.style.transform = `scale(${{scale}})`;
+      frame.style.width = '1440px';
+      frame.style.height = Math.round(640 / scale) + 'px';
+    }}
+    function pushLangToFrame(frame, lang) {{
+      if (!frame) return;
+      const baseSrc = frame.getAttribute('data-src') || frame.getAttribute('src') || '../{it['demoUrl']}';
+      const cleanBase = baseSrc.split('?')[0];
+      const nextSrc = cleanBase + '?tpl_lang=' + encodeURIComponent(lang);
+      if (!frame.getAttribute('src')) {{
+        frame.setAttribute('src', nextSrc);
+        return;
+      }}
+      try {{
+        if (frame.contentWindow) {{
+          frame.contentWindow.postMessage({{ type: 'entiu:tpl_lang', lang }}, '*');
+        }}
+      }} catch (_) {{}}
+      if (frame.getAttribute('src') !== nextSrc && !frame.dataset.loadedOnce) {{
+        frame.setAttribute('src', nextSrc);
+      }}
+    }}
+    function syncPreviewLang(lang) {{
+      currentTplLang = lang || getEffectiveTplLang();
+      const desk = document.getElementById('liveDeskFrame');
+      const tab = document.getElementById('liveTabFrame');
+      const mob = document.getElementById('liveMobFrame');
+      pushLangToFrame(desk, currentTplLang);
+      if (tab && tab.getAttribute('src')) pushLangToFrame(tab, currentTplLang);
+      if (mob && mob.getAttribute('src')) pushLangToFrame(mob, currentTplLang);
+      document.querySelectorAll('a[data-tpl-link]').forEach(a => {{
+        const base = a.getAttribute('data-tpl-link');
+        if (base) a.setAttribute('href', base + '?tpl_lang=' + encodeURIComponent(currentTplLang));
+      }});
+    }}
     function showView(v) {{
       document.getElementById('viewDesk').classList.toggle('hidden', v !== 'desktop');
       document.getElementById('viewTab').classList.toggle('hidden', v !== 'tablet');
       document.getElementById('viewMob').classList.toggle('hidden', v !== 'mobile');
+      if (v === 'desktop') scaleDesktopFrame();
+      if (v === 'tablet') {{
+        const f = document.getElementById('liveTabFrame');
+        if (f && !f.getAttribute('src')) f.setAttribute('src', (f.getAttribute('data-src') || '../{it['demoUrl']}') + '?tpl_lang=' + encodeURIComponent(currentTplLang));
+        else pushLangToFrame(f, currentTplLang);
+      }}
+      if (v === 'mobile') {{
+        const f = document.getElementById('liveMobFrame');
+        if (f && !f.getAttribute('src')) f.setAttribute('src', (f.getAttribute('data-src') || '../{it['demoUrl']}') + '?tpl_lang=' + encodeURIComponent(currentTplLang));
+        else pushLangToFrame(f, currentTplLang);
+      }}
       ['btnDesk','btnTab','btnMob'].forEach((id, idx) => {{
         const active = (idx===0 && v==='desktop') || (idx===1 && v==='tablet') || (idx===2 && v==='mobile');
         document.getElementById(id).className = active
@@ -271,12 +341,27 @@ def build_product_pages(items):
           : 'rounded-full border border-zinc-200 bg-white text-zinc-700 px-3 py-1 text-[11px] font-bold cursor-pointer';
       }});
     }}
+    let userPickedTplLang = false;
     function initTplLang() {{
       const sel = document.getElementById('tplLangSelect');
       if (!sel || !window.EntiuGlobalMatrix) return;
       const prefs = window.EntiuGlobalMatrix.getPrefs();
-      sel.innerHTML = window.EntiuGlobalMatrix.LOCALES.map(l => `<option value="${{l.code}}" ${{l.code===prefs.templateLocale?'selected':''}}>${{l.name}}</option>`).join('');
-      sel.addEventListener('change', () => window.EntiuGlobalMatrix.setPrefs({{ templateLocale: sel.value }}));
+      const storeLoc = (window.EntiuLang && window.EntiuLang.getLocale && window.EntiuLang.getLocale()) || prefs.locale || 'en-gb';
+      const initial = prefs.templateLocale || storeLoc;
+      sel.innerHTML = window.EntiuGlobalMatrix.LOCALES.map(l => `<option value="${{l.code}}" ${{l.code===initial?'selected':''}}>${{l.name}}</option>`).join('');
+      sel.addEventListener('change', () => {{
+        userPickedTplLang = true;
+        window.EntiuGlobalMatrix.setPrefs({{ templateLocale: sel.value }});
+        syncPreviewLang(sel.value);
+      }});
+      const desk = document.getElementById('liveDeskFrame');
+      if (desk) {{
+        desk.addEventListener('load', () => {{
+          desk.dataset.loadedOnce = '1';
+          pushLangToFrame(desk, currentTplLang);
+        }});
+      }}
+      syncPreviewLang(initial);
     }}
     function addProductToCart(plan) {{
       const sel = document.getElementById('tplLangSelect');
@@ -295,8 +380,23 @@ def build_product_pages(items):
     }}
     function toggleFav(id){{ let l=getList('entiu_v4_favs'); l=l.includes(id)?l.filter(x=>x!==id):[id,...l]; setList('entiu_v4_favs',l); syncBtns(); }}
     function addToCompare(id){{ let l=getList('entiu_v4_compare'); l=l.includes(id)?l.filter(x=>x!==id):[...l,id].slice(-4); setList('entiu_v4_compare',l); syncBtns(); }}
-    window.addEventListener('entiu:lang', syncBtns);
+    window.addEventListener('entiu:lang', (ev) => {{
+      syncBtns();
+      const loc = ev && ev.detail && ev.detail.locale;
+      if (loc && !userPickedTplLang) {{
+        const sel = document.getElementById('tplLangSelect');
+        if (sel) sel.value = loc;
+        if (window.EntiuGlobalMatrix) window.EntiuGlobalMatrix.setPrefs({{ templateLocale: loc }});
+        syncPreviewLang(loc);
+      }}
+    }});
+    window.addEventListener('resize', scaleDesktopFrame);
+    if (typeof ResizeObserver !== 'undefined') {{
+      const wrap = document.getElementById('viewDesk');
+      if (wrap) new ResizeObserver(scaleDesktopFrame).observe(wrap);
+    }}
     initTplLang();
+    scaleDesktopFrame();
     syncBtns();
   </script>
 </body>
@@ -322,7 +422,7 @@ def build_marketplace(items):
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/entiu-tw.min.css?v=4.2" />
   <style>body{{background:#f6f6f7;color:#111113;font-family:'Inter',sans-serif;}}.font-display{{font-family:'Plus Jakarta Sans',sans-serif;}}</style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -367,7 +467,7 @@ def build_marketplace(items):
 
   <section class="sticky top-[60px] z-30 border-b border-zinc-200 bg-[#f6f6f7]/95 backdrop-blur-md">
     <div class="mx-auto max-w-7xl px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div id="indPills" class="flex flex-wrap gap-1.5 min-w-0"></div>
+      <div id="indPills" class="flex flex-wrap gap-1.5 min-w-0 min-h-[76px]"></div>
       <div class="flex flex-wrap items-center gap-2 text-xs shrink-0">
         <label for="mpSort" data-t="mkt_sort_label" class="font-semibold text-zinc-600">Sort:</label>
         <select id="mpSort" class="rounded-full border border-zinc-300 bg-white px-3 py-1 text-xs font-bold text-zinc-800 cursor-pointer">
@@ -382,7 +482,7 @@ def build_marketplace(items):
   </section>
 
   <main class="mx-auto max-w-7xl px-4 sm:px-5 py-8 flex-1 w-full">
-    <div id="mpGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <div id="mpGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 min-h-[1400px]"></div>
     <div id="mpEmpty" class="hidden rounded-2xl border border-dashed border-zinc-300 bg-white p-12 text-center text-sm text-zinc-600">
       <div data-t="mkt_empty_title" class="font-bold text-zinc-900">No templates match your filter</div>
       <p data-t="mkt_empty_sub" class="mt-1 text-xs text-zinc-500">Try clearing your search term or switching back to all 20 industries.</p>
@@ -421,6 +521,7 @@ def build_marketplace(items):
   <script src="js/v4-catalog-data.js"></script>
   <script src="js/lang-engine.js?v=4.2"></script>
   <script src="js/global-matrix.js?v=4.2"></script>
+  <script src="js/template-i18n.js?v=4.2"></script>
   <script src="js/cart.js?v=8"></script>
   <script src="js/portal.js?v=2"></script>
   <script src="js/consent.js?v=4.2"></script>
@@ -502,7 +603,7 @@ def build_marketplace(items):
             <div>
               <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-600">${{indLabel(x.industryKey, x.industry)}}</div>
               <a href="${{x.productUrl}}${{locParam}}" class="mt-0.5 block font-display text-base font-extrabold text-zinc-950 hover:underline">${{x.brand}}</a>
-              <p class="mt-1 text-xs text-zinc-600">${{x.style}} · ${{tr("mkt_photos_meta", {{ count: x.uniqueImages }}, x.uniqueImages + " verified photos")}}</p>
+              <p class="mt-1 text-xs text-zinc-600"><span data-tpl-str="${{x.style}}">${{x.style}}</span> · ${{tr("mkt_photos_meta", {{ count: x.uniqueImages }}, x.uniqueImages + " verified photos")}}</p>
             </div>
             <div class="space-y-2.5 pt-3 border-t border-zinc-100">
               <div class="grid grid-cols-2 gap-1.5">
@@ -512,7 +613,7 @@ def build_marketplace(items):
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5">
                   <a href="${{x.productUrl}}${{locParam}}" class="rounded-full bg-zinc-950 px-3.5 py-1.5 text-[11px] font-bold text-white hover:bg-zinc-800">${{detLbl}}</a>
-                  <a href="${{x.demoUrl}}" target="_blank" class="rounded-full border border-zinc-200 px-3 py-1.5 text-[11px] font-bold text-zinc-800 hover:border-zinc-950">${{liveLbl}} ↗</a>
+                  <a href="${{x.demoUrl}}?tpl_lang=${{encodeURIComponent(window.EntiuLang && window.EntiuLang.getLocale ? window.EntiuLang.getLocale() : 'en-gb')}}" target="_blank" class="rounded-full border border-zinc-200 px-3 py-1.5 text-[11px] font-bold text-zinc-800 hover:border-zinc-950">${{liveLbl}} ↗</a>
                 </div>
                 <div class="flex gap-1 shrink-0">
                   <button type="button" data-action="fav" onclick="toggleFav('${{x.id}}')" title="${{favTitle}}" class="rounded-full border px-2.5 py-1 text-xs cursor-pointer ${{favs.includes(x.id)?'border-rose-500 text-rose-600 bg-rose-50':'border-zinc-200 text-zinc-500 hover:text-zinc-950'}}">${{favs.includes(x.id)?'♥':'♡'}}</button>
@@ -522,6 +623,10 @@ def build_marketplace(items):
             </div>
           </div>
         </article>`).join("");
+      if (window.EntiuTplI18n && typeof window.EntiuTplI18n.apply === "function") {{
+        const loc = (window.EntiuLang && window.EntiuLang.getLocale && window.EntiuLang.getLocale()) || "en-gb";
+        window.EntiuTplI18n.apply(loc);
+      }}
     }}
 
     function openCompareModal() {{
@@ -582,7 +687,7 @@ def build_about_and_help(items):
   <meta name="description" content="Learn how ENTIU builds structurally distinct 6-page business website templates across 20 industries, 34 languages and 33 currencies." />
   <link rel="canonical" href="https://entiu.store/about.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/entiu-tw.min.css?v=4.2" />
 </head>
 <body class="bg-[#f6f6f7] text-zinc-900 font-sans antialiased min-h-screen flex flex-col">
   <header class="border-b border-zinc-200 bg-white sticky top-0 z-40">
@@ -653,7 +758,7 @@ def build_about_and_help(items):
   <meta name="description" content="Answers on ENTIU templates, ZIP installation, turnkey launches, domains, hosting, Stripe billing, refunds, and licensing." />
   <link rel="canonical" href="https://entiu.store/help.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/entiu-tw.min.css?v=4.2" />
 </head>
 <body class="bg-[#f6f6f7] text-zinc-900 font-sans antialiased min-h-screen flex flex-col">
   <header class="border-b border-zinc-200 bg-white sticky top-0 z-40">

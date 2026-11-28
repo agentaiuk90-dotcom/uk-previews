@@ -3,34 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy (GDPR) — ENTIU (Draft)</title>
+  <title>Privacy Policy (GDPR / UK GDPR) — ENTIU (Draft)</title>
   <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#f6f6f7] text-zinc-900 font-sans antialiased">
+<body class="bg-[#f6f6f7] text-zinc-900 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
   <header class="border-b border-zinc-200 bg-white">
-    <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-      <a href="../index.html" class="font-extrabold tracking-tight text-zinc-950">ENTIU<span class="text-zinc-400 font-semibold">.store</span></a>
-      <a href="../index.html" class="text-xs font-semibold text-zinc-600 hover:text-zinc-950">← Back to ENTIU</a>
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../index.html" class="font-extrabold tracking-tight text-zinc-950">ENTIU<span class="text-zinc-700 font-semibold">.store</span></a>
+        <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-950">Legal Draft</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <div id="globalMatrixSlot"></div>
+        <a href="../index.html" data-t="nav_home" class="font-semibold text-zinc-700 hover:text-zinc-950">Home</a>
+        <a href="../marketplace.html" data-t="nav_marketplace" class="font-semibold text-zinc-700 hover:text-zinc-950">Template Catalogue</a>
+        <a href="../portal.html" data-t="nav_portal" class="rounded-full bg-zinc-950 px-3.5 py-1.5 font-bold text-white hover:bg-zinc-800 whitespace-nowrap">Client Portal</a>
+      </div>
     </div>
   </header>
-  <main class="mx-auto max-w-4xl px-6 py-12">
-    <div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs font-semibold text-amber-950 mb-8">
-      DRAFT DOCUMENT (v1.0) — Pending Seller Legal Entity Details &amp; Qualified Legal Review before final commercial activation.
-    </div>
-    <h1 class="text-3xl font-extrabold tracking-tight text-zinc-950">Privacy Policy (GDPR)</h1>
-    <p class="mt-4 text-sm leading-relaxed text-zinc-600">Explains what personal data ENTIU collects, legal basis for processing, retention periods, third-party processors (e.g. Stripe), and user rights (access, export, correction, erasure).</p>
-    <section class="mt-8 rounded-2xl border border-zinc-200 bg-white p-6 space-y-4 text-sm text-zinc-700 leading-relaxed">
-      <h2 class="text-base font-bold text-zinc-950">1. Seller Identification (To Be Completed by Owner)</h2>
-      <p>Legal Entity Name: <code>[PENDING OWNER INPUT]</code><br/>
-      Registered Address: <code>[PENDING OWNER INPUT]</code><br/>
-      Registration / VAT ID: <code>[PENDING OWNER INPUT]</code><br/>
-      Contact: <a href="mailto:legal@entiu.store" class="underline font-semibold">legal@entiu.store</a> · General: <a href="mailto:hello@entiu.store" class="underline font-semibold">hello@entiu.store</a></p>
-      <h2 class="text-base font-bold text-zinc-950">2. Scope &amp; Transparency</h2>
-      <p>ENTIU clearly distinguishes between static downloadable ZIP website templates and optional managed hosting/domain subscriptions. No hidden automatic renewals or unverified claims are permitted.</p>
-      <h2 class="text-base font-bold text-zinc-950">3. Consumer Rights &amp; Complaints</h2>
-      <p>Mandatory statutory consumer rights in the customer's jurisdiction apply. Customers may request data export, correction, deletion, or submit complaints directly through official support channels.</p>
-    </section>
+
+  <main class="mx-auto max-w-7xl w-full flex-1 px-4 sm:px-6 py-10 grid gap-8 lg:grid-cols-12 items-start">
+    <aside class="lg:col-span-3 rounded-2xl border border-zinc-200 bg-white p-4 space-y-1">
+      <div class="px-3 pb-2 text-[11px] font-extrabold uppercase tracking-wider text-zinc-700">Legal Drafts (18 Documents)</div>
+      <nav aria-label="Legal documents directory" class="space-y-1">
+            <a href="terms.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Terms and Conditions</a>
+            <a href="privacy.html" class="block rounded-lg bg-zinc-950 px-3 py-1.5 text-xs font-bold text-white">Privacy Policy (GDPR / UK GDPR)</a>
+            <a href="cookies.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Cookie &amp; Local Storage Policy</a>
+            <a href="refunds.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Refund Policy</a>
+            <a href="complaints.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Complaints &amp; Dispute Resolution Procedure</a>
+            <a href="license.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Digital Product Licence Agreement</a>
+            <a href="hosting-terms.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Managed Static Hosting Terms</a>
+            <a href="domain-terms.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Domain Registration &amp; Transfer Terms</a>
+            <a href="auto-renewal.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Subscription &amp; Auto-Renewal Disclosure</a>
+            <a href="customization-terms.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Turnkey Customisation &amp; Brief Terms</a>
+            <a href="acceptable-use.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Acceptable Use Policy (AUP)</a>
+            <a href="company.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Company Information &amp; Seller Identification</a>
+            <a href="consumer-rights.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Statutory Consumer Rights Notice (UK / EU / Global)</a>
+            <a href="cancellation.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Cancellation &amp; Withdrawal Instructions</a>
+            <a href="digital-delivery.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Digital Content &amp; ZIP Delivery Terms</a>
+            <a href="sla.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Service Availability &amp; Support Targets (Draft)</a>
+            <a href="dpa.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Data Processing Addendum (DPA — B2B / GDPR Art. 28)</a>
+            <a href="accessibility.html" class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Accessibility Statement (WCAG 2.2 AA Target)</a>
+      </nav>
+    </aside>
+
+    <article class="lg:col-span-9 space-y-6 min-w-0">
+      <div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs font-semibold text-amber-950 leading-relaxed">
+        <strong>DRAFT — PENDING OWNER LEGAL REVIEW (ENTIU-LEG-02, v1.1):</strong> This document is an operational draft prepared for ENTIU GLOBAL 4.2. Legal entity details and jurisdiction-specific clauses must be completed and reviewed by qualified legal counsel before live commercial activation.
+      </div>
+
+      <div class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-6">
+        <header class="border-b border-zinc-200 pb-5">
+          <div class="text-[11px] font-mono font-bold uppercase text-zinc-700">ENTIU-LEG-02 · ENTIU GLOBAL 4.2</div>
+          <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">Privacy Policy (GDPR / UK GDPR)</h1>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-700">Explains what personal data ENTIU collects, lawful bases under GDPR/UK GDPR, sub-processors (Stripe, Cloudflare), retention schedules, international transfers, and user data rights.</p>
+        </header>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-extrabold text-zinc-950">1. Data Controller &amp; Privacy Contact</h2>
+        <p class="text-sm leading-relaxed text-zinc-700">Data Controller legal entity details are pending owner legal entity input prior to commercial launch. Privacy enquiries and Data Subject Access Requests (DSAR) may be directed to legal@entiu.store or submitted inside the authenticated Client Portal.</p>
+      </section>
+      <section class="space-y-2">
+        <h2 class="text-base font-extrabold text-zinc-950">2. Categories of Personal Data Processed</h2>
+        <p class="text-sm leading-relaxed text-zinc-700">We process account credentials (email address and PBKDF2-SHA256 salted password hash — never plaintext passwords), profile preferences (language, currency, business name, city, country), order records, business briefs submitted for Turnkey setup, support ticket messages, and security audit logs.</p>
+      </section>
+      <section class="space-y-2">
+        <h2 class="text-base font-extrabold text-zinc-950">3. Lawful Bases for Processing</h2>
+        <p class="text-sm leading-relaxed text-zinc-700">Contract performance (Article 6(1)(b)) for order fulfillment, ZIP token issuance, and hosting; Legal obligation (Article 6(1)(c)) for tax and accounting retention; Legitimate interests (Article 6(1)(f)) for fraud prevention and security auditing; Consent (Article 6(1)(a)) for optional cookies and marketing communications.</p>
+      </section>
+      <section class="space-y-2">
+        <h2 class="text-base font-extrabold text-zinc-950">4. Sub-Processors &amp; Infrastructure</h2>
+        <p class="text-sm leading-relaxed text-zinc-700">Payments are processed exclusively by Stripe (ENTIU never stores full payment card numbers). Authentication, order state, and private ZIP archives are hosted on Cloudflare Workers, Cloudflare D1, and Cloudflare R2.</p>
+      </section>
+      <section class="space-y-2">
+        <h2 class="text-base font-extrabold text-zinc-950">5. Your GDPR Rights (Access, Portability, Erasure)</h2>
+        <p class="text-sm leading-relaxed text-zinc-700">Authenticated customers can export their full JSON account archive via /api/gdpr/export and submit an Article 17 account deletion request via /api/gdpr/delete-request at any time, subject to statutory financial record-keeping duties.</p>
+      </section>
+
+        <section class="border-t border-zinc-200 pt-5 text-xs text-zinc-700 space-y-1">
+          <div><strong>Legal &amp; Privacy Contact:</strong> <a href="mailto:legal@entiu.store" class="font-bold text-zinc-950 underline">legal@entiu.store</a> · <strong>Support:</strong> <a href="mailto:support@entiu.store" class="font-bold text-zinc-950 underline">support@entiu.store</a></div>
+          <div>Status: <code>DRAFT — PENDING OWNER LEGAL REVIEW</code></div>
+        </section>
+      </div>
+    </article>
   </main>
+
+  <footer class="border-t border-zinc-200 bg-white mt-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-700">
+      <div>
+        <span data-t="footer_copy">© 2026 ENTIU · entiu.store</span>
+        · <span data-t="footer_contact">Contact:</span> <a href="mailto:legal@entiu.store" class="font-bold text-zinc-950 underline">legal@entiu.store</a>
+      </div>
+      <nav class="flex flex-wrap gap-3 items-center">
+        <a href="terms.html" data-t="legal_terms" class="hover:text-zinc-950 underline">Terms</a>
+        <a href="privacy.html" data-t="legal_privacy" class="hover:text-zinc-950 underline">Privacy Policy</a>
+        <a href="cookies.html" data-t="legal_cookies" class="hover:text-zinc-950 underline">Cookies</a>
+        <a href="refunds.html" data-t="legal_refunds" class="hover:text-zinc-950 underline">Refunds</a>
+        <a href="license.html" data-t="legal_license" class="hover:text-zinc-950 underline">Licence</a>
+        <a href="company.html" data-t="legal_company" class="hover:text-zinc-950 underline">Company Info</a>
+        <button type="button" onclick="if(window.EntiuConsent)window.EntiuConsent.open()" data-t="legal_cookie_settings" class="font-bold text-zinc-950 underline cursor-pointer">Cookie Settings</button>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../js/lang-engine.js?v=4.2"></script>
+  <script src="../js/global-matrix.js?v=4.2"></script>
+  <script src="../js/consent.js?v=4.2"></script>
 </body>
 </html>

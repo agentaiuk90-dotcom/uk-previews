@@ -80,11 +80,11 @@ def main():
                 hasXDef: !!document.querySelector('link[hreflang="x-default"]'),
                 dir: document.documentElement.dir
             })""")
-            if info["hreflangs"] != 12 or not info["hasXDef"]:
+            if info["hreflangs"] < 35 or not info["hasXDef"]:
                 bad_hubs.append(f"{slug}:hreflang({info['hreflangs']})")
             if slug == "ar" and info["dir"] != "rtl":
                 bad_hubs.append("ar:not-rtl")
-        checks.append((f"All 11 international hreflang hubs HTTP 200 + 12 hreflang tags + RTL (/ar/)", not bad_hubs))
+        checks.append((f"All 11+ international hreflang hubs HTTP 200 + 35 hreflang tags + RTL (/ar/)", not bad_hubs))
 
         # 3. Portal 34 locales x 33 currencies independent selection
         page.goto(f"{base}/portal.html", wait_until="domcontentloaded")

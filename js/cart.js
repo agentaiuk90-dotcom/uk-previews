@@ -72,6 +72,14 @@
       .replace(/'/g, "&#39;");
   }
 
+  function tr(key, vars, fallback) {
+    if (global.EntiuLang && global.EntiuLang.isReady && global.EntiuLang.isReady()) {
+      const val = global.EntiuLang.t(key, vars);
+      if (val && val !== "[" + key + "]") return val;
+    }
+    return fallback;
+  }
+
   function isV4Id(v) {
     return typeof v === "string" && /^ENTIU-/i.test(v.trim());
   }
@@ -264,7 +272,8 @@
           qty: 1,
           brand: (cat && cat.brand) || (meta && meta.brand) || "",
           industry: (cat && cat.industry) || (meta && meta.industry) || "",
-          style: (cat && cat.style) || (meta && meta.style) || ""
+          style: (cat && cat.style) || (meta && meta.style) || "",
+          templateLocale: (meta && meta.templateLocale) || (global.EntiuGlobalMatrix && global.EntiuGlobalMatrix.getPrefs ? global.EntiuGlobalMatrix.getPrefs().templateLocale : "")
         });
       }
       code = tid;
@@ -287,8 +296,8 @@
     if (openNow) {
       open();
     } else {
-      const priceTxt = p === "zip" ? `${formatMoney(15, false)} ZIP` : `${formatMoney(60, false)} Turnkey`;
-      showToast(`✓ Added ${code} (${priceTxt}) to cart`);
+      const priceTxt = p === "zip" ? `${formatMoney(15, false)} ${tr("pkg_zip_name", null, "ZIP")}` : `${formatMoney(60, false)} ${tr("pkg_turnkey_name", null, "Turnkey")}`;
+      showToast(`✓ ${code} (${priceTxt})`);
     }
   }
 
@@ -530,15 +539,43 @@
 
     const badge = document.getElementById("bagCount");
     if (badge) badge.textContent = String(totalCount());
+    const floatBtn = document.getElementById("entiuFloatingCartBtn");
+    if (floatBtn) {
+      const lblSpan = floatBtn.querySelector("span:first-child");
+      if (lblSpan) lblSpan.textContent = tr("nav_cart", null, "Cart");
+    }
 
     const listEl = document.getElementById("cartItemsList");
     if (!listEl) return;
+
+    // Localize static drawer headings/inputs live on language switch
+    const dr = document.getElementById("orderDrawer");
+    if (dr) {
+      const hTitle = dr.querySelector(".font-display.text-lg");
+      if (hTitle) hTitle.textContent = tr("cart_title", null, "Your Cart");
+      const promoInpEl = document.getElementById("cartPromoInput");
+      if (promoInpEl) promoInpEl.placeholder = tr("cart_promo_ph", null, "WELCOME10");
+      const promoBtnEl = document.getElementById("cartPromoBtn");
+      if (promoBtnEl) promoBtnEl.textContent = tr("cart_promo_btn", null, "Apply");
+      const submitBtnEl = document.getElementById("submitBriefBtn");
+      if (submitBtnEl && !submitBtnEl.disabled) submitBtnEl.textContent = "✓ " + tr("cart_submit_brief", null, "Save Order Brief");
+      const bizInp = document.getElementById("drawerBiz");
+      if (bizInp) bizInp.placeholder = tr("cart_biz_ph", null, "Business Name *");
+      const emailInp = document.getElementById("drawerEmail");
+      if (emailInp) emailInp.placeholder = tr("cart_email_ph", null, "Email Address *");
+      const phoneInp = document.getElementById("drawerPhone");
+      if (phoneInp) phoneInp.placeholder = tr("cart_phone_ph", null, "Phone / WhatsApp");
+      const domInpPh = document.getElementById("drawerDomain");
+      if (domInpPh) domInpPh.placeholder = tr("cart_domain_ph", null, "yourbusiness.com");
+      const cityInp = document.getElementById("drawerCity");
+      if (cityInp) cityInp.placeholder = tr("cart_city_ph", null, "City & Country");
+    }
 
     const fmt = g => formatMoney(g, false);
     if (!cart.length) {
       listEl.innerHTML = `
         <div class="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 p-5 text-center text-xs text-zinc-500">
-          Your cart is empty.<br/>Click <strong>+ ZIP ${escHtml(fmt(15))}</strong> or <strong>+ Turnkey ${escHtml(fmt(60))}</strong> on any template to add it.
+          ${escHtml(tr("cart_empty", null, "Your cart is currently empty."))}
         </div>`;
     } else {
       listEl.innerHTML = cart.map((item, pos) => {
@@ -546,16 +583,17 @@
         const isZip = item.plan === "zip";
         const lineTotal = (isZip ? 15 : 60) * (item.qty || 1);
         const badgeText = l.isV4 ? "V4" : escHtml(l.code.slice(-3));
+        const tplLangBadge = item.templateLocale ? ` · ${escHtml(String(item.templateLocale).toUpperCase())}` : "";
         return `
           <div class="flex items-center justify-between gap-2.5 rounded-xl border border-zinc-200 bg-white p-3 shadow-2xs">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="h-9 w-9 shrink-0 rounded-lg border border-zinc-200 flex items-center justify-center text-[10px] font-extrabold" style="background:${escHtml(l.palette.bg)};color:${escHtml(l.palette.accent)};">${badgeText}</span>
               <div class="min-w-0">
                 <div class="truncate font-display text-xs font-extrabold text-zinc-950">${escHtml(l.code)} — ${escHtml(l.bizName)}</div>
-                <div class="truncate text-[11px] text-zinc-500">${escHtml(l.industry.name)} · ${escHtml(l.arch.name)}</div>
+                <div class="truncate text-[11px] text-zinc-500">${escHtml(l.industry.name)} · ${escHtml(l.arch.name)}${tplLangBadge}</div>
                 <div class="mt-1 flex flex-wrap items-center gap-1.5">
                   <button type="button" onclick="EntiuCart.setPlan(${pos}, 'zip')" class="rounded px-1.5 py-0.5 text-[10px] font-bold cursor-pointer ${isZip ? 'bg-zinc-950 text-white' : 'bg-zinc-100 text-zinc-600'}">ZIP ${escHtml(fmt(15))}</button>
-                  <button type="button" onclick="EntiuCart.setPlan(${pos}, 'turnkey')" class="rounded px-1.5 py-0.5 text-[10px] font-bold cursor-pointer ${!isZip ? 'bg-zinc-950 text-white' : 'bg-zinc-100 text-zinc-600'}">Full ${escHtml(fmt(60))}</button>
+                  <button type="button" onclick="EntiuCart.setPlan(${pos}, 'turnkey')" class="rounded px-1.5 py-0.5 text-[10px] font-bold cursor-pointer ${!isZip ? 'bg-zinc-950 text-white' : 'bg-zinc-100 text-zinc-600'}">${escHtml(tr("pkg_turnkey_name", null, "Turnkey"))} ${escHtml(fmt(60))}</button>
                 </div>
               </div>
             </div>
@@ -565,7 +603,7 @@
                 <button type="button" onclick="EntiuCart.changeQty(${pos}, -1)" class="h-5 w-5 rounded border border-zinc-200 text-xs leading-none text-zinc-600 hover:bg-zinc-100 cursor-pointer">−</button>
                 <span class="w-4 text-center text-[11px] font-bold">${item.qty || 1}</span>
                 <button type="button" onclick="EntiuCart.changeQty(${pos}, 1)" class="h-5 w-5 rounded border border-zinc-200 text-xs leading-none text-zinc-600 hover:bg-zinc-100 cursor-pointer">+</button>
-                <button type="button" onclick="EntiuCart.removeItem(${pos})" class="ml-1 text-xs text-zinc-600 hover:text-rose-600 cursor-pointer" title="Remove">✕</button>
+                <button type="button" onclick="EntiuCart.removeItem(${pos})" class="ml-1 text-xs text-zinc-600 hover:text-rose-600 cursor-pointer" title="${escHtml(tr("cart_remove", null, "Remove"))}">✕</button>
               </div>
             </div>
           </div>`;
@@ -600,14 +638,18 @@
     const promoInp = document.getElementById("cartPromoInput");
 
     if (promoStatus && promoPct > 0 && promoCode) {
-      promoStatus.innerHTML = `<span class="font-bold text-emerald-700">✓ ${escHtml(promoCode)} (-${promoPct}%) active</span>`;
+      promoStatus.innerHTML = `<span class="font-bold text-emerald-700">✓ ${escHtml(tr("cart_promo_ok", { code: promoCode, pct: promoPct }, `${promoCode} (-${promoPct}%) active`))}</span>`;
       if (promoInp && !promoInp.value) promoInp.value = promoCode;
     }
 
-    if (sumLabel) sumLabel.textContent = promoPct > 0 ? `${totalCount()} item(s) · ${promoCode} (-${promoPct}%)` : `${totalCount()} item(s) in cart`;
+    if (sumLabel) {
+      sumLabel.textContent = promoPct > 0
+        ? tr("cart_items_promo", { count: totalCount(), code: promoCode, pct: promoPct }, `${totalCount()} item(s) · ${promoCode} (-${promoPct}%)`)
+        : tr("cart_items_count", { count: totalCount() }, `${totalCount()} item(s) in cart`);
+    }
     const gbpTotalText = formatGbpNumber(total, true);
     const priceStr = promoPct > 0
-      ? (isNonGbp ? `${fmtTotal} (-${promoPct}% · ${gbpTotalText})` : `${gbpTotalText} (was ${fmtSub})`)
+      ? (isNonGbp ? `${fmtTotal} (-${promoPct}% · ${gbpTotalText})` : `${gbpTotalText} (-${promoPct}%)`)
       : (isNonGbp ? `${fmtTotal} (${gbpTotalText})` : gbpTotalText);
     if (priceLabel) priceLabel.textContent = priceStr;
     if (drawerTotalEl) drawerTotalEl.textContent = priceStr;
@@ -619,8 +661,8 @@
       payBtn.href = "#";
       payBtn.onclick = startSingleStripeCheckout;
       payBtn.textContent = total > 0
-        ? `Pay ${fmtTotal} in One Payment (Stripe · Card / Apple Pay) →`
-        : `Add a layout to pay via Stripe →`;
+        ? tr("btn_checkout", { total: fmtTotal }, `Proceed to Checkout (${fmtTotal})`)
+        : tr("btn_checkout_empty", null, "Add a template to checkout");
     }
   }
 
@@ -719,15 +761,20 @@
     if (statusEl) statusEl.innerHTML = `<span class="text-zinc-600">Submitting your website brief...</span>`;
 
     try {
-      const res = await fetch("https://formsubmit.co/ajax/agentaiuk90@gmail.com", {
+      const apiBase = (global.EntiuGlobal && global.EntiuGlobal.API_BASE) || "https://entiu-global-api.agentaiuk90.workers.dev";
+      const res = await fetch(apiBase + "/api/tickets", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          email: email,
+          subject: payload._subject,
+          message: Object.entries(payload).filter(([k]) => !k.startsWith("_")).map(([k, v]) => `${k}: ${v}`).join("\n")
+        })
       });
       if (res.ok) {
         if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold">✓ Order brief received! Now click the Payment button above (${escHtml(formatGbpNumber(total, true))}) to activate launch.</span>`;
       } else {
-        throw new Error("FormSubmit returned " + res.status);
+        throw new Error("Ticket API returned " + res.status);
       }
     } catch {
       const subj = encodeURIComponent(payload._subject);
@@ -761,6 +808,7 @@
   };
 
   global.addEventListener("entiu:prefs", render);
+  global.addEventListener("entiu:lang", render);
   document.addEventListener("DOMContentLoaded", function () {
     ensureFloatingBag();
     render();

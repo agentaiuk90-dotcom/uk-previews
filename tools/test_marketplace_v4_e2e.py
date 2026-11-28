@@ -83,9 +83,9 @@ def main():
         # Favorites & Side-by-side comparison
         page.evaluate("() => { localStorage.removeItem('entiu_v4_favs'); localStorage.removeItem('entiu_v4_compare'); }")
         page.reload(wait_until="networkidle")
-        page.locator("#mpGrid article").nth(0).locator("button[title='Save favorite']").click()
-        page.locator("#mpGrid article").nth(0).locator("button[title='Compare']").click()
-        page.locator("#mpGrid article").nth(1).locator("button[title='Compare']").click()
+        page.locator("#mpGrid article").nth(0).locator("button[data-action='fav']").click()
+        page.locator("#mpGrid article").nth(0).locator("button[data-action='compare']").click()
+        page.locator("#mpGrid article").nth(1).locator("button[data-action='compare']").click()
         fav_c = page.locator("#favCount").inner_text()
         cmp_c = page.locator("#cmpCount").inner_text()
         page.locator("#cmpOpenBtn").click()

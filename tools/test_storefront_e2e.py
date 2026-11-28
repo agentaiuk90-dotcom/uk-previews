@@ -30,6 +30,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 class ThreadedHTTPServer(socketserver.ThreadingTCPServer):
     allow_reuse_address = True
     daemon_threads = True
+    request_queue_size = 128
 
 def start_server():
     httpd = ThreadedHTTPServer(("127.0.0.1", 0), QuietHandler)

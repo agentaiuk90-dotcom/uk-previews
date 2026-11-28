@@ -1,59 +1,411 @@
 import os
-import json
+import html
 
 ROOT = r"C:\Users\Agatka\.gemini\antigravity\scratch\uk-previews"
 LEGAL_DIR = os.path.join(ROOT, "legal")
 os.makedirs(LEGAL_DIR, exist_ok=True)
 
 DOCS = [
-    ("terms.html", "Terms and Conditions", "Governs purchases of ENTIU website templates (ZIP packages), customisation services, hosting, and domain registration. Includes clear renewal terms, delivery scope, and consumer rights."),
-    ("privacy.html", "Privacy Policy (GDPR)", "Explains what personal data ENTIU collects, legal basis for processing, retention periods, third-party processors (e.g. Stripe), and user rights (access, export, correction, erasure)."),
-    ("cookies.html", "Cookie Policy", "Details strictly necessary storage (cart, language, consent record) and optional categories (functional, analytics, marketing) which remain blocked without explicit user consent."),
-    ("refunds.html", "Refund & Cancellation Policy", "Explains statutory EU/UK consumer withdrawal rights for digital content, explicit consent before immediate ZIP download, complaint/non-conformity handling, and subscription cancellation."),
-    ("license.html", "Digital Product License", "Defines Standard Single-Site Commercial License vs Extended/Exclusive licenses. Clarifies permitted modifications, prohibition of template resale/redistribution, and third-party asset terms."),
-    ("company.html", "Company Information & Seller Details", "Legal entity name, registered address, registration number, Tax/VAT ID, and complaint contact details — pending owner input before live global launch.")
+    {
+        "file": "terms.html",
+        "title": "Terms and Conditions",
+        "code": "ENTIU-LEG-01",
+        "summary": "Core commercial agreement governing the purchase of ENTIU 6-page HTML5 template ZIP packages and optional Turnkey website setup, domain registration, and managed static hosting.",
+        "sections": [
+            ("1. Seller Identification & Contract Formation",
+             "These Terms govern orders placed on entiu.store. Seller legal entity name, registered office address, company registration number, and VAT/Tax ID remain pending owner legal entity input prior to full commercial launch. A binding contract forms only once Stripe confirms payment and ENTIU issues an order reference."),
+            ("2. Distinct Product & Service Offerings",
+             "ENTIU offers two clearly separated options: (a) Template ZIP (£15 GBP baseline, one-time) — a static 6-page HTML5/CSS/JS archive delivered for self-hosting; and (b) Turnkey Website & Hosting (£60/year GBP baseline) — template customisation based on your submitted brief, eligible standard domain registration for 1 year, HTTPS SSL, and managed static hosting."),
+            ("3. Authoritative Pricing, Display Currencies & Taxes",
+             "Storefront prices may be previewed in 33 currencies for transparency using reference cross-rates against the GBP baseline. Final settlement currency, exchange rate, and any applicable VAT or sales tax are confirmed on the Stripe Checkout page prior to payment."),
+            ("4. Customer Responsibilities & Lawful Content",
+             "Customers warrant that all logos, text, trademarks, and contact details supplied for customisation are accurate, lawful, and free of third-party intellectual property infringement."),
+            ("5. Limitation of Liability & Statutory Rights",
+             "Nothing in these Terms limits liability for fraud, death or personal injury caused by negligence, or mandatory statutory consumer protections in the customer's country of residence."),
+        ],
+    },
+    {
+        "file": "privacy.html",
+        "title": "Privacy Policy (GDPR / UK GDPR)",
+        "code": "ENTIU-LEG-02",
+        "summary": "Explains what personal data ENTIU collects, lawful bases under GDPR/UK GDPR, sub-processors (Stripe, Cloudflare), retention schedules, international transfers, and user data rights.",
+        "sections": [
+            ("1. Data Controller & Privacy Contact",
+             "Data Controller legal entity details are pending owner legal entity input prior to commercial launch. Privacy enquiries and Data Subject Access Requests (DSAR) may be directed to legal@entiu.store or submitted inside the authenticated Client Portal."),
+            ("2. Categories of Personal Data Processed",
+             "We process account credentials (email address and PBKDF2-SHA256 salted password hash — never plaintext passwords), profile preferences (language, currency, business name, city, country), order records, business briefs submitted for Turnkey setup, support ticket messages, and security audit logs."),
+            ("3. Lawful Bases for Processing",
+             "Contract performance (Article 6(1)(b)) for order fulfillment, ZIP token issuance, and hosting; Legal obligation (Article 6(1)(c)) for tax and accounting retention; Legitimate interests (Article 6(1)(f)) for fraud prevention and security auditing; Consent (Article 6(1)(a)) for optional cookies and marketing communications."),
+            ("4. Sub-Processors & Infrastructure",
+             "Payments are processed exclusively by Stripe (ENTIU never stores full payment card numbers). Authentication, order state, and private ZIP archives are hosted on Cloudflare Workers, Cloudflare D1, and Cloudflare R2."),
+            ("5. Your GDPR Rights (Access, Portability, Erasure)",
+             "Authenticated customers can export their full JSON account archive via /api/gdpr/export and submit an Article 17 account deletion request via /api/gdpr/delete-request at any time, subject to statutory financial record-keeping duties."),
+        ],
+    },
+    {
+        "file": "cookies.html",
+        "title": "Cookie & Local Storage Policy",
+        "code": "ENTIU-LEG-03",
+        "summary": "Details strictly necessary cookies and browser storage used for authentication, shopping cart, and 34-language preferences, alongside opt-in controls for optional categories.",
+        "sections": [
+            ("1. Strictly Necessary Cookies & Storage",
+             "ENTIU uses an HttpOnly, Secure, SameSite=Lax session cookie (entiu_sid) strictly for authenticated Client Portal and Admin sessions, alongside local browser storage for shopping cart contents (entiu_cart_v4), independent locale/currency preferences (entiu_global_prefs_v4), and consent records (entiu_consent_v1)."),
+            ("2. Default Blocking of Optional Categories",
+             "Optional functional, analytics, and marketing scripts remain blocked by default until you actively opt in via the ENTIU Cookie Consent Manager. Rejecting optional categories never impairs core browsing, previewing, or checkout."),
+            ("3. Managing or Withdrawing Consent",
+             "You may review or change your cookie preferences at any time by clicking 'Cookie Settings' in the footer or inside the Client Portal Settings tab. Consent changes take effect immediately."),
+            ("4. Third-Party Payment Cookies",
+             "When you proceed to Stripe Checkout, Stripe may set strictly necessary fraud-prevention cookies under Stripe's own privacy and cookie disclosures."),
+        ],
+    },
+    {
+        "file": "refunds.html",
+        "title": "Refund Policy",
+        "code": "ENTIU-LEG-04",
+        "summary": "Clarifies refund eligibility for digital ZIP downloads, Turnkey customisation orders, domain registration fees, and defective or non-conforming deliverables.",
+        "sections": [
+            ("1. Digital Template ZIP Packages",
+             "Because static HTML5 template ZIP archives are intangible digital content supplied via immediate download tokens, statutory cooling-off rights cease once you explicitly consent to immediate digital performance and download begins. If an archive is corrupt or materially fails to match its live demo, we will repair, replace, or refund it in full."),
+            ("2. Turnkey Website Customisation Orders",
+             "If you cancel before customisation work or domain registration begins, a full refund is issued. Once bespoke customisation has started, refunds are prorated fairly to reflect completed work unless the deliverable fails to conform to the agreed specification."),
+            ("3. Third-Party Domain Registration Costs",
+             "Domain names registered specifically to your request with an ICANN or national registry are non-refundable once registered, as registries do not reverse completed registrations; however, you retain full ownership and transfer rights to the domain."),
+            ("4. Refund Processing Timelines",
+             "Approved refunds are returned strictly to the original Stripe payment method within 5–10 business days depending on the issuing bank or payment network."),
+        ],
+    },
+    {
+        "file": "complaints.html",
+        "title": "Complaints & Dispute Resolution Procedure",
+        "code": "ENTIU-LEG-05",
+        "summary": "Step-by-step formal procedure for submitting service, billing, technical, or legal complaints, expected response timelines, and escalation channels.",
+        "sections": [
+            ("1. How to Submit a Complaint",
+             "Submit complaints via the Client Portal Support Tickets tab or by emailing support@entiu.store (commercial/technical) or legal@entiu.store (regulatory/data protection), citing your order reference (ENT-...) where applicable."),
+            ("2. Acknowledgement & Investigation Timelines",
+             "Target acknowledgement is within 2 business days, with a substantive written resolution target within 14 calendar days (or sooner where statutory consumer law prescribes a shorter deadline)."),
+            ("3. Escalation & Alternative Dispute Resolution (ADR)",
+             "If an issue remains unresolved after initial support review, you may request escalation to senior operations management. Consumers in the UK and EU retain full rights to access local trading standards, consumer protection bodies, or statutory courts."),
+            ("4. Evidence Preservation",
+             "ENTIU maintains immutable server-side audit logs of Stripe payment confirmations, download token issuance, and ticket timestamps to resolve disputes fairly and transparently."),
+        ],
+    },
+    {
+        "file": "license.html",
+        "title": "Digital Product Licence Agreement",
+        "code": "ENTIU-LEG-06",
+        "summary": "Defines Standard Commercial Single-Site Licence rights, permitted modifications, prohibited resale/redistribution, and third-party open-licence media attribution.",
+        "sections": [
+            ("1. Grant of Standard Commercial Licence",
+             "Upon confirmed payment, ENTIU grants a non-exclusive, worldwide, perpetual licence to use, modify, and publish the purchased 6-page template for one (1) business website or client project per purchased licence."),
+            ("2. Permitted Uses",
+             "You may edit all HTML5, CSS, JavaScript, copy, colours, logos, and layout sections, translate pages into additional languages, and self-host the resulting website on Cloudflare Pages, Netlify, GitHub Pages, or any private server."),
+            ("3. Prohibited Uses (No Resale or Template Redistribution)",
+             "You may not resell, sublicense, redistribute, or bundle the unmodified or lightly modified template source ZIP in competing template marketplaces, website builders, or public template repositories."),
+            ("4. Bundled Photography & Third-Party Assets",
+             "Each template ZIP includes a verified asset attribution manifest documenting open-licence photography (CC0 / Public Domain / CC BY / CC BY-SA or verified demo stock). Customers must preserve required attribution notices where applicable or replace demo photography with their own licensed images."),
+        ],
+    },
+    {
+        "file": "hosting-terms.html",
+        "title": "Managed Static Hosting Terms",
+        "code": "ENTIU-LEG-07",
+        "summary": "Terms covering optional annual managed static hosting included with Turnkey packages, HTTPS TLS provisioning, bandwidth fairness, and off-boarding.",
+        "sections": [
+            ("1. Scope of Managed Static Hosting",
+             "Turnkey annual plans include global CDN static website hosting with automated HTTPS TLS certificates for static HTML5, CSS, JS, and media assets. Dynamic server-side runtimes (PHP, SQL databases, email mailboxes) are outside static hosting scope unless separately contracted."),
+            ("2. Fair-Use Traffic & Security Protections",
+             "Managed hosting covers normal commercial business website traffic. ENTIU reserves the right to rate-limit or mitigate abusive bot floods, DDoS attacks, or malware payloads to protect platform stability."),
+            ("3. Full Portability & Zero Lock-In",
+             "You receive the full static source ZIP of your website and may migrate your site and domain to any external hosting provider at any time without exit penalties."),
+            ("4. Suspension & Grace Period",
+             "If an annual hosting renewal is not paid, ENTIU provides advance renewal reminders and a post-expiry grace period before suspending or decommissioning hosted files."),
+        ],
+    },
+    {
+        "file": "domain-terms.html",
+        "title": "Domain Registration & Transfer Terms",
+        "code": "ENTIU-LEG-08",
+        "summary": "Explains eligible standard TLDs included in Turnkey packages, registrant accuracy duties, DNS configuration, renewal transparency, and EPP transfer-out rights.",
+        "sections": [
+            ("1. Eligible Standard TLDs",
+             "Turnkey packages include registration of one available, non-premium standard domain for 1 year from eligible extensions such as .com, .co.uk, .pl, .de, .fr, .es, .it, and .eu. Registry-classified premium or aftermarket domains are excluded and quoted separately."),
+            ("2. Registrant Accuracy & ICANN / Registry Rules",
+             "Customers must provide accurate registrant contact information as required by ICANN and relevant country-code registry policies (e.g., Nominet for .uk, NASK for .pl, DENIC for .de)."),
+            ("3. Domain Ownership & Transfer Out",
+             "Customers remain the beneficial owner of their custom domain name. Upon request and subject to standard 60-day ICANN transfer locks after initial registration, ENTIU supplies the EPP authorisation code to transfer the domain to another registrar."),
+            ("4. Expiry & Redemption Fees",
+             "Failure to renew before domain expiry may place a domain into registry redemption, where external registry restoration fees apply. ENTIU sends clear reminders before expiry."),
+        ],
+    },
+    {
+        "file": "auto-renewal.html",
+        "title": "Subscription & Auto-Renewal Disclosure",
+        "code": "ENTIU-LEG-09",
+        "summary": "Transparent disclosure of annual Turnkey renewals vs one-time ZIP purchases, advance reminder schedules, and one-click cancellation before renewal.",
+        "sections": [
+            ("1. One-Time ZIP vs Annual Turnkey Distinction",
+             "Template ZIP purchases (£15 GBP baseline) are strictly one-time payments with zero recurring charges. Only Turnkey packages (£60/year GBP baseline) involve optional annual domain and managed hosting renewal."),
+            ("2. Explicit Pre-Purchase Disclosure",
+             "Where recurring annual billing is enabled via Stripe, the renewal frequency, amount, and cancellation instructions are disclosed clearly before checkout confirmation — never hidden in fine print."),
+            ("3. Advance Renewal Reminders",
+             "ENTIU targets sending renewal notifications at least 30 days and 7 days prior to any annual Turnkey renewal date, giving you ample time to renew, switch to self-hosting, or cancel."),
+            ("4. No Hidden Exit Penalties",
+             "Cancelling an annual Turnkey renewal stops future billing while allowing your site to remain live through the end of the already-paid annual period."),
+        ],
+    },
+    {
+        "file": "customization-terms.html",
+        "title": "Turnkey Customisation & Brief Terms",
+        "code": "ENTIU-LEG-10",
+        "summary": "Defines what is included in the 24-hour Turnkey customisation package, customer brief requirements, revision limits, and out-of-scope custom engineering.",
+        "sections": [
+            ("1. Included Turnkey Customisation Scope",
+             "Standard Turnkey setup inserts your supplied business name, logo, contact details, opening hours, service descriptions, city/address, Google Maps embed, and email enquiry form into your selected 6-page ENTIU template."),
+            ("2. 24-Hour Turnaround Clock",
+             "The 24-hour launch target begins once both (a) Stripe confirms payment and (b) ENTIU receives a complete, usable business brief and logo. Incomplete or delayed briefs pause the delivery clock."),
+            ("3. Included Revision Round",
+             "Each Turnkey order includes one post-preview text/image adjustment round within 7 days of delivery to correct factual details or minor layout tweaks."),
+            ("4. Out-of-Scope Custom Engineering",
+             "Bespoke web applications, custom e-commerce backends, third-party ERP integrations, or multi-brand redesigns are outside the £60/yr Turnkey scope and require a separate written quote."),
+        ],
+    },
+    {
+        "file": "acceptable-use.html",
+        "title": "Acceptable Use Policy (AUP)",
+        "code": "ENTIU-LEG-11",
+        "summary": "Prohibits unlawful, fraudulent, phishing, malware, spam, and abusive use of ENTIU managed hosting, domains, templates, and support channels.",
+        "sections": [
+            ("1. Strictly Prohibited Activities",
+             "Sites hosted or provisioned by ENTIU must not engage in phishing, credential harvesting, malware distribution, unlicensed financial scams, illegal goods trafficking, hate speech, CSAM, or intellectual property piracy."),
+            ("2. Abuse & Security Reporting",
+             "Security researchers and third parties may report abuse or vulnerabilities to security@entiu.store. Verified phishing or malware sites are suspended immediately."),
+            ("3. Platform & API Integrity",
+             "Automated scraping, brute-force authentication attacks, or attempting to bypass Cloudflare Worker rate limits, RBAC controls, or download token limits is strictly prohibited."),
+            ("4. Enforcement Actions",
+             "Violations may result in immediate hosting suspension, termination of managed services, and preservation of evidence for lawful authorities where required."),
+        ],
+    },
+    {
+        "file": "company.html",
+        "title": "Company Information & Seller Identification",
+        "code": "ENTIU-LEG-12",
+        "summary": "Mandatory statutory seller imprint and official contact directory — legal entity registration fields are explicitly marked pending owner completion prior to live commercial launch.",
+        "sections": [
+            ("1. Statutory Seller Details (Pending Owner Completion)",
+             "Brand & Storefront: ENTIU (entiu.store). Legal Entity Name: Pending owner legal entity input. Registered Address: Pending owner legal entity input. Company Registration Number: Pending owner legal entity input. Tax / VAT ID: Pending owner legal entity input."),
+            ("2. Official ENTIU Contact Channels",
+             "General Enquiries: hello@entiu.store · Technical & Order Support: support@entiu.store · Sales: sales@entiu.store · Billing: billing@entiu.store · Legal & Privacy: legal@entiu.store · Security: security@entiu.store."),
+            ("3. Pre-Launch Compliance Gate",
+             "Commercial advertising and live public tax invoicing remain gated until the owner populates verified legal entity details and obtains qualified legal sign-off on all 18 draft policies."),
+        ],
+    },
+    {
+        "file": "consumer-rights.html",
+        "title": "Statutory Consumer Rights Notice (UK / EU / Global)",
+        "code": "ENTIU-LEG-13",
+        "summary": "Plain-language summary of mandatory consumer rights under the UK Consumer Rights Act 2015, EU Consumer Rights Directive (2011/83/EU), and Digital Content Directive (2019/770).",
+        "sections": [
+            ("1. Digital Content Conformity",
+             "Digital templates must match their published live demos, include all advertised 6 real subpages, and be free from broken local assets or undisclosed technical defects."),
+            ("2. 14-Day Statutory Withdrawal Right & Digital Content Exception",
+             "UK and EU consumers normally hold a 14-day right to withdraw from distance contracts. For immediate digital ZIP downloads, consumers are informed clearly prior to download that consenting to immediate performance waives the 14-day withdrawal right once delivery begins."),
+            ("3. Remedies for Non-Conformity",
+             "If a delivered ZIP package or Turnkey site fails to conform to the contract, consumers are entitled to prompt repair/correction, price reduction, or refund in accordance with mandatory statutory remedies."),
+            ("4. Non-Excludable Local Laws",
+             "Where mandatory consumer laws in a customer's jurisdiction provide stronger protections than these draft summaries, those mandatory local laws prevail."),
+        ],
+    },
+    {
+        "file": "cancellation.html",
+        "title": "Cancellation & Withdrawal Instructions",
+        "code": "ENTIU-LEG-14",
+        "summary": "Model withdrawal instructions and practical self-service steps for cancelling Turnkey subscriptions, pending customisation orders, or client portal accounts.",
+        "sections": [
+            ("1. Cancelling a Pending Turnkey Order",
+             "To cancel a Turnkey order prior to customisation or domain registration, contact support@entiu.store or submit a Support Ticket inside the Client Portal citing your order reference (ENT-...)."),
+            ("2. Cancelling Annual Turnkey Renewal",
+             "Annual Turnkey renewals may be cancelled before the renewal billing date via Billing / Support. Cancellation prevents future charges without deleting your right to download your static source ZIP."),
+            ("3. Model Withdrawal Statement (UK / EU Consumers)",
+             "To exercise a statutory withdrawal right where applicable, send an unambiguous statement to legal@entiu.store containing: your full name, email address, order reference, order date, and clear declaration of withdrawal."),
+            ("4. Account Closure vs Order Cancellation",
+             "Closing or requesting GDPR erasure of your Client Portal account does not automatically transfer an active third-party domain; please request your domain transfer code first if you wish to keep the domain."),
+        ],
+    },
+    {
+        "file": "digital-delivery.html",
+        "title": "Digital Content & ZIP Delivery Terms",
+        "code": "ENTIU-LEG-15",
+        "summary": "Technical delivery mechanics for paid template ZIPs via server-verified Stripe webhooks and time-limited Cloudflare R2 signed download tokens.",
+        "sections": [
+            ("1. Server-Side Payment Verification",
+             "Download access is never granted solely by client-side redirects. Private download tokens are generated strictly after ENTIU's Cloudflare Worker verifies a signed Stripe checkout.session.completed webhook."),
+            ("2. Expiring Signed Download Tokens",
+             "Each paid template ZIP is issued a cryptographically random download token stored in Cloudflare D1 with a 7-day validity window and a maximum download cap (default 10 downloads) to prevent unauthorised link sharing."),
+            ("3. ZIP Package Contents & Integrity",
+             "Every V4 template ZIP contains 6 semantic HTML5 subpages, local CSS/JS, verified local imagery, asset attribution notes, and a README setup guide, tested clean-room before packaging."),
+            ("4. Re-Issuing Expired Download Links",
+             "Authenticated customers whose 7-day download link has expired may request a fresh token via the Client Portal or support@entiu.store after order ownership verification."),
+        ],
+    },
+    {
+        "file": "sla.html",
+        "title": "Service Availability & Support Targets (Draft)",
+        "code": "ENTIU-LEG-16",
+        "summary": "Honest, non-exaggerated operational availability goals and support response targets — explicitly distinguishing best-effort targets from contractual uptime guarantees.",
+        "sections": [
+            ("1. Zero Unverified Uptime Claims",
+             "In accordance with ENTIU's honesty policy, we do not advertise fabricated uptime statistics or unbacked financial SLA credits on standard £60/yr Turnkey hosting plans."),
+            ("2. Infrastructure Resilience",
+             "Static websites hosted on Cloudflare edge infrastructure benefit from global CDN caching and automated TLS. Scheduled maintenance or upstream Cloudflare/registrar incidents are communicated transparently."),
+            ("3. Support Response Targets",
+             "Standard support enquiries via support@entiu.store or the Client Portal are targeted for response within 1–2 business days (Monday–Friday, excluding UK public holidays). Critical site-down or security issues are prioritised."),
+            ("4. Customer Backup Responsibility",
+             "Because every customer receives their complete static website ZIP archive, customers are encouraged to retain a local copy for independent disaster recovery."),
+        ],
+    },
+    {
+        "file": "dpa.html",
+        "title": "Data Processing Addendum (DPA — B2B / GDPR Art. 28)",
+        "code": "ENTIU-LEG-17",
+        "summary": "Draft GDPR Article 28 Data Processing Addendum for business clients where ENTIU processes limited personal data on their behalf during Turnkey website setup or hosting.",
+        "sections": [
+            ("1. Roles of the Parties",
+             "Where a business customer submits personal data of staff or clients for publication on a Turnkey website, the business customer acts as Data Controller and ENTIU acts as Data Processor solely to perform the contracted website setup and static hosting."),
+            ("2. Documented Instructions & Confidentiality",
+             "ENTIU processes customer-supplied content only according to documented order briefs and support tickets, and ensures personnel with admin access operate under strict role-based access control (RBAC) and audit logging."),
+            ("3. Technical & Organisational Security Measures",
+             "Controls include HTTPS/TLS encryption in transit, PBKDF2-SHA256 credential hashing, HttpOnly Secure cookies, optional admin MFA, Stripe HMAC-SHA256 webhook verification, and strict cross-account database isolation."),
+            ("4. Sub-Processors & Breach Notification",
+             "Authorised infrastructure sub-processors are Cloudflare (hosting, Workers, D1, R2) and Stripe (payment processing). Confirmed personal data breaches affecting processor data are notified to affected business clients without undue delay."),
+        ],
+    },
+    {
+        "file": "accessibility.html",
+        "title": "Accessibility Statement (WCAG 2.2 AA Target)",
+        "code": "ENTIU-LEG-18",
+        "summary": "Documents ENTIU's accessibility engineering standards, automated WCAG AA contrast and keyboard checks, RTL support, known limitations, and accessibility feedback channel.",
+        "sections": [
+            ("1. Accessibility Commitment",
+             "ENTIU is engineered toward WCAG 2.2 Level AA accessibility across our storefront, 60 multipage business templates, Client Portal, and 34-language interface (including full right-to-left layout support for Arabic and Hebrew)."),
+            ("2. Implemented Accessibility Measures",
+             "Measures include semantic HTML5 landmarks (header, nav, main, footer), meaningful heading hierarchies, verified image alt text, automated colour contrast testing (>= 4.5:1 normal text, >= 3.0:1 large text), responsive reflow down to 320px without horizontal overflow, and keyboard-accessible modals and controls."),
+            ("3. Known Limitations & Ongoing Reviews",
+             "Third-party embedded tools such as Stripe Checkout pages or external Google Maps iframes are governed by their respective providers' accessibility compliance. All newly added templates undergo automated quality-gate audits before publication."),
+            ("4. Accessibility Feedback",
+             "If you encounter any accessibility barrier on entiu.store or in a template package, please email support@entiu.store with the page URL and description so we can remediate it promptly."),
+        ],
+    },
 ]
 
-TEMPLATE = """<!DOCTYPE html>
+def build_nav_list(current_file):
+    items = []
+    for d in DOCS:
+        active = d["file"] == current_file
+        cls = (
+            "block rounded-lg bg-zinc-950 px-3 py-1.5 text-xs font-bold text-white"
+            if active
+            else "block rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950"
+        )
+        items.append(f'<a href="{d["file"]}" class="{cls}">{html.escape(d["title"])}</a>')
+    return "\n            ".join(items)
+
+def render_doc(doc):
+    sections_html = []
+    for heading, body in doc["sections"]:
+        sections_html.append(
+            f'      <section class="space-y-2">\n'
+            f'        <h2 class="text-base font-extrabold text-zinc-950">{html.escape(heading)}</h2>\n'
+            f'        <p class="text-sm leading-relaxed text-zinc-700">{html.escape(body)}</p>\n'
+            f'      </section>'
+        )
+    sec_block = "\n".join(sections_html)
+    sidebar_links = build_nav_list(doc["file"])
+
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title} — ENTIU (Draft)</title>
+  <title>{html.escape(doc["title"])} — ENTIU (Draft)</title>
   <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#f6f6f7] text-zinc-900 font-sans antialiased">
+<body class="bg-[#f6f6f7] text-zinc-900 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
   <header class="border-b border-zinc-200 bg-white">
-    <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-      <a href="../index.html" class="font-extrabold tracking-tight text-zinc-950">ENTIU<span class="text-zinc-400 font-semibold">.store</span></a>
-      <a href="../index.html" class="text-xs font-semibold text-zinc-600 hover:text-zinc-950">← Back to ENTIU</a>
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../index.html" class="font-extrabold tracking-tight text-zinc-950">ENTIU<span class="text-zinc-700 font-semibold">.store</span></a>
+        <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-950">Legal Draft</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <div id="globalMatrixSlot"></div>
+        <a href="../index.html" data-t="nav_home" class="font-semibold text-zinc-700 hover:text-zinc-950">Home</a>
+        <a href="../marketplace.html" data-t="nav_marketplace" class="font-semibold text-zinc-700 hover:text-zinc-950">Template Catalogue</a>
+        <a href="../portal.html" data-t="nav_portal" class="rounded-full bg-zinc-950 px-3.5 py-1.5 font-bold text-white hover:bg-zinc-800 whitespace-nowrap">Client Portal</a>
+      </div>
     </div>
   </header>
-  <main class="mx-auto max-w-4xl px-6 py-12">
-    <div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs font-semibold text-amber-950 mb-8">
-      DRAFT DOCUMENT (v1.0) — Pending Seller Legal Entity Details &amp; Qualified Legal Review before final commercial activation.
-    </div>
-    <h1 class="text-3xl font-extrabold tracking-tight text-zinc-950">{title}</h1>
-    <p class="mt-4 text-sm leading-relaxed text-zinc-600">{summary}</p>
-    <section class="mt-8 rounded-2xl border border-zinc-200 bg-white p-6 space-y-4 text-sm text-zinc-700 leading-relaxed">
-      <h2 class="text-base font-bold text-zinc-950">1. Seller Identification (To Be Completed by Owner)</h2>
-      <p>Legal Entity Name: <code>[PENDING OWNER INPUT]</code><br/>
-      Registered Address: <code>[PENDING OWNER INPUT]</code><br/>
-      Registration / VAT ID: <code>[PENDING OWNER INPUT]</code><br/>
-      Contact: <a href="mailto:legal@entiu.store" class="underline font-semibold">legal@entiu.store</a> · General: <a href="mailto:hello@entiu.store" class="underline font-semibold">hello@entiu.store</a></p>
-      <h2 class="text-base font-bold text-zinc-950">2. Scope &amp; Transparency</h2>
-      <p>ENTIU clearly distinguishes between static downloadable ZIP website templates and optional managed hosting/domain subscriptions. No hidden automatic renewals or unverified claims are permitted.</p>
-      <h2 class="text-base font-bold text-zinc-950">3. Consumer Rights &amp; Complaints</h2>
-      <p>Mandatory statutory consumer rights in the customer's jurisdiction apply. Customers may request data export, correction, deletion, or submit complaints directly through official support channels.</p>
-    </section>
+
+  <main class="mx-auto max-w-7xl w-full flex-1 px-4 sm:px-6 py-10 grid gap-8 lg:grid-cols-12 items-start">
+    <aside class="lg:col-span-3 rounded-2xl border border-zinc-200 bg-white p-4 space-y-1">
+      <div class="px-3 pb-2 text-[11px] font-extrabold uppercase tracking-wider text-zinc-700">Legal Drafts (18 Documents)</div>
+      <nav aria-label="Legal documents directory" class="space-y-1">
+            {sidebar_links}
+      </nav>
+    </aside>
+
+    <article class="lg:col-span-9 space-y-6 min-w-0">
+      <div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs font-semibold text-amber-950 leading-relaxed">
+        <strong>DRAFT — PENDING OWNER LEGAL REVIEW ({html.escape(doc["code"])}, v1.1):</strong> This document is an operational draft prepared for ENTIU GLOBAL 4.2. Legal entity details and jurisdiction-specific clauses must be completed and reviewed by qualified legal counsel before live commercial activation.
+      </div>
+
+      <div class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-6">
+        <header class="border-b border-zinc-200 pb-5">
+          <div class="text-[11px] font-mono font-bold uppercase text-zinc-700">{html.escape(doc["code"])} · ENTIU GLOBAL 4.2</div>
+          <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">{html.escape(doc["title"])}</h1>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-700">{html.escape(doc["summary"])}</p>
+        </header>
+
+{sec_block}
+
+        <section class="border-t border-zinc-200 pt-5 text-xs text-zinc-700 space-y-1">
+          <div><strong>Legal &amp; Privacy Contact:</strong> <a href="mailto:legal@entiu.store" class="font-bold text-zinc-950 underline">legal@entiu.store</a> · <strong>Support:</strong> <a href="mailto:support@entiu.store" class="font-bold text-zinc-950 underline">support@entiu.store</a></div>
+          <div>Status: <code>DRAFT — PENDING OWNER LEGAL REVIEW</code></div>
+        </section>
+      </div>
+    </article>
   </main>
+
+  <footer class="border-t border-zinc-200 bg-white mt-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-700">
+      <div>
+        <span data-t="footer_copy">© 2026 ENTIU · entiu.store</span>
+        · <span data-t="footer_contact">Contact:</span> <a href="mailto:legal@entiu.store" class="font-bold text-zinc-950 underline">legal@entiu.store</a>
+      </div>
+      <nav class="flex flex-wrap gap-3 items-center">
+        <a href="terms.html" data-t="legal_terms" class="hover:text-zinc-950 underline">Terms</a>
+        <a href="privacy.html" data-t="legal_privacy" class="hover:text-zinc-950 underline">Privacy Policy</a>
+        <a href="cookies.html" data-t="legal_cookies" class="hover:text-zinc-950 underline">Cookies</a>
+        <a href="refunds.html" data-t="legal_refunds" class="hover:text-zinc-950 underline">Refunds</a>
+        <a href="license.html" data-t="legal_license" class="hover:text-zinc-950 underline">Licence</a>
+        <a href="company.html" data-t="legal_company" class="hover:text-zinc-950 underline">Company Info</a>
+        <button type="button" onclick="if(window.EntiuConsent)window.EntiuConsent.open()" data-t="legal_cookie_settings" class="font-bold text-zinc-950 underline cursor-pointer">Cookie Settings</button>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../js/lang-engine.js?v=4.2"></script>
+  <script src="../js/global-matrix.js?v=4.2"></script>
+  <script src="../js/consent.js?v=4.2"></script>
 </body>
 </html>
 """
 
-for fname, title, summary in DOCS:
-    with open(os.path.join(LEGAL_DIR, fname), "w", encoding="utf-8") as f:
-        f.write(TEMPLATE.format(title=title, summary=summary))
+for doc in DOCS:
+    out_path = os.path.join(LEGAL_DIR, doc["file"])
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(render_doc(doc))
 
-print(f"Created {len(DOCS)} draft legal documents in legal/.")
+print(f"Created {len(DOCS)} distinct draft legal documents in legal/.")

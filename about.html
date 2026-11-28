@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About ENTIU — Global Multipage Business Websites</title>
-  <meta name="description" content="Learn how ENTIU builds structurally distinct multipage website templates with exclusive photography, transparent pricing, and zero agency retainers." />
+  <meta name="description" content="Learn how ENTIU builds structurally distinct 6-page business website templates across 20 industries, 34 languages and 33 currencies." />
   <link rel="canonical" href="https://entiu.store/about.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -13,18 +13,18 @@
   <header class="border-b border-zinc-200 bg-white sticky top-0 z-40">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5">
       <div class="flex items-center gap-5 min-w-0">
-        <a href="index.html" class="font-extrabold tracking-tight text-zinc-950 shrink-0">ENTIU<span class="text-zinc-600 font-semibold">.store</span></a>
+        <a href="index.html" data-preserve-lang="1" class="font-extrabold tracking-tight text-zinc-950 shrink-0">ENTIU<span class="text-zinc-600 font-semibold">.store</span></a>
         <nav class="hidden sm:flex gap-5 text-xs font-semibold text-zinc-600">
-          <a href="marketplace.html" class="hover:text-zinc-950">Marketplace V4</a>
-          <a href="help.html" class="hover:text-zinc-950">Help Center</a>
-          <a href="index.html" class="hover:text-zinc-950">Home</a>
+          <a href="marketplace.html" data-preserve-lang="1" data-t="nav_marketplace" class="hover:text-zinc-950">Template Catalogue</a>
+          <a href="help.html" data-preserve-lang="1" data-t="nav_help" class="hover:text-zinc-950">Help Centre</a>
+          <a href="index.html" data-preserve-lang="1" data-t="nav_home" class="hover:text-zinc-950">Home</a>
         </nav>
       </div>
       <div class="flex flex-wrap items-center gap-2 min-w-0">
         <div id="globalMatrixSlot" class="min-w-0 max-w-full"></div>
         <div id="clientPortalSlot" class="min-w-0"></div>
         <button type="button" onclick="EntiuCart.open()" class="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-zinc-800 cursor-pointer shrink-0">
-          <span>Cart</span>
+          <span data-t="nav_cart">Cart</span>
           <span id="bagCount" class="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[10px] font-extrabold text-zinc-950">0</span>
         </button>
       </div>
@@ -32,42 +32,39 @@
   </header>
   <main class="mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-14 flex-1 space-y-10 w-full">
     <div>
-      <div class="text-xs font-bold uppercase tracking-widest text-emerald-700">ABOUT ENTIU</div>
-      <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950">Your business. Your website. Anywhere.</h1>
-      <p class="mt-4 max-w-2xl text-sm text-zinc-600 leading-relaxed">ENTIU is a global digital business platform built to make agency-grade, multipage websites accessible to independent companies worldwide — without £2,000 agency retainers or generic recycled one-page templates.</p>
+      <div data-t="nav_about" class="text-xs font-bold uppercase tracking-widest text-emerald-700">About Us</div>
+      <h1 data-t="hero_h1_top" class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950">Your business website,</h1>
+      <p data-t="hero_sub" class="mt-4 max-w-2xl text-sm text-zinc-600 leading-relaxed">Explore 60 architecturally distinct 6-page websites across 20 global industries.</p>
     </div>
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="rounded-2xl border border-zinc-200 bg-white p-6 flex items-center justify-between gap-4">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-zinc-600">Source ZIP Package</div>
-          <div class="mt-1 text-2xl font-extrabold text-zinc-950"><span data-price-gbp="15">£15</span> <span class="text-xs font-medium text-zinc-500">one-time</span></div>
+          <div data-t="pkg_zip_name" class="text-xs font-bold uppercase tracking-wider text-zinc-600">Template ZIP</div>
+          <div class="mt-1 text-2xl font-extrabold text-zinc-950 ltr-keep"><span data-price-gbp="15">£15</span> <span data-t="pkg_zip_sub" class="text-xs font-medium text-zinc-600">one-time</span></div>
         </div>
-        <a href="marketplace.html" class="rounded-full border border-zinc-950 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-zinc-950 hover:text-white transition shrink-0">Browse ZIPs</a>
+        <a href="marketplace.html" data-preserve-lang="1" data-t="cta_explore_marketplace" class="rounded-full border border-zinc-950 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-zinc-950 hover:text-white transition shrink-0">Explore Template Catalogue</a>
       </div>
       <div class="rounded-2xl border border-zinc-950 bg-zinc-950 text-white p-6 flex items-center justify-between gap-4">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Turnkey Website Launch</div>
-          <div class="mt-1 text-2xl font-extrabold"><span data-price-gbp="60">£60</span> <span class="text-xs font-medium text-zinc-400">/ year all-in</span></div>
+          <div data-t="pkg_turnkey_name" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Turnkey Website &amp; Hosting</div>
+          <div class="mt-1 text-2xl font-extrabold ltr-keep"><span data-price-gbp="60">£60</span> <span data-t="pkg_turnkey_sub" class="text-xs font-medium text-zinc-400">/ year all-in</span></div>
         </div>
-        <a href="marketplace.html" class="rounded-full bg-emerald-400 px-4 py-2 text-xs font-extrabold text-zinc-950 hover:bg-emerald-300 transition shrink-0">Order Turnkey</a>
+        <a href="marketplace.html" data-preserve-lang="1" data-t="cta_explore_marketplace" class="rounded-full bg-emerald-400 px-4 py-2 text-xs font-extrabold text-zinc-950 hover:bg-emerald-300 transition shrink-0">Explore Template Catalogue</a>
       </div>
     </div>
     <div class="grid gap-6 md:grid-cols-3">
-      <div class="rounded-2xl border border-zinc-200 bg-white p-6"><h2 class="font-bold text-zinc-950">6+ Real Pages Per Template</h2><p class="mt-2 text-xs text-zinc-600 leading-relaxed">Every ENTIU 4.0 template includes a complete homepage plus at least 5 dedicated business subpages tailored to its industry.</p></div>
-      <div class="rounded-2xl border border-zinc-200 bg-white p-6"><h2 class="font-bold text-zinc-950">Zero Duplicate Layouts</h2><p class="mt-2 text-xs text-zinc-600 leading-relaxed">Every approved template passes automated structural DOM uniqueness and exclusive photography checks before publication.</p></div>
-      <div class="rounded-2xl border border-zinc-200 bg-white p-6"><h2 class="font-bold text-zinc-950">Honest Transparency</h2><p class="mt-2 text-xs text-zinc-600 leading-relaxed">Illustrative demo brands are always clearly labeled. Pricing, renewal terms, and license scope are stated upfront.</p></div>
-    </div>
-    <div class="rounded-2xl border border-zinc-200 bg-zinc-950 text-white p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
-      <div><h2 class="text-xl font-extrabold">Explore the ENTIU 4.0 Reference Collection</h2><p class="text-xs text-zinc-400 mt-1">60 distinct 6-page websites across 20 industries, verified 100/100 in Playwright Quality Gate.</p></div>
-      <a href="marketplace.html" class="rounded-full bg-emerald-400 px-6 py-3 text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Marketplace →</a>
+      <div class="rounded-2xl border border-zinc-200 bg-white p-6"><h2 data-t="p_zip_l1" class="font-bold text-zinc-950">6 real business subpages</h2><p data-t="prod_delivery_note" class="mt-2 text-xs text-zinc-600 leading-relaxed">Live Demo matches the exact 6-page ZIP structure.</p></div>
+      <div class="rounded-2xl border border-zinc-200 bg-white p-6"><h2 data-t="p_zip_l2" class="font-bold text-zinc-950">Verified photography</h2><p data-t="p_zip_desc" class="mt-2 text-xs text-zinc-600 leading-relaxed">Commercial documentation &amp; attribution included.</p></div>
+      <div class="rounded-2xl border border-zinc-200 bg-white p-6"><h2 data-t="trust_global" class="font-bold text-zinc-950">34 Languages × 33 Currencies</h2><p data-t="hubs_sub" class="mt-2 text-xs text-zinc-600 leading-relaxed">Independent language and currency preferences worldwide.</p></div>
     </div>
   </main>
-  <footer class="border-t border-zinc-200 bg-white py-6 text-xs text-zinc-500">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 flex flex-wrap justify-between gap-3"><span>© 2026 ENTIU</span><a href="legal/company.html" class="hover:underline">Company Info</a></div>
+  <footer class="border-t border-zinc-200 bg-white py-6 text-xs text-zinc-600">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 flex flex-wrap justify-between gap-3"><span data-t="footer_copy">© 2026 ENTIU · entiu.store</span><a href="legal/company.html" data-preserve-lang="1" data-t="legal_company" class="hover:underline">Company Info</a></div>
   </footer>
-  <script src="js/global-matrix.js?v=2"></script>
-  <script src="js/cart.js?v=7"></script>
-  <script src="js/portal.js?v=1"></script>
-  <script src="js/consent.js?v=1"></script>
+  <script src="js/lang-engine.js?v=4.2"></script>
+  <script src="js/global-matrix.js?v=4.2"></script>
+  <script src="js/cart.js?v=8"></script>
+  <script src="js/portal.js?v=2"></script>
+  <script src="js/consent.js?v=4.2"></script>
 </body>
 </html>

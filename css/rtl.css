@@ -1,0 +1,43 @@
+/* ENTIU GLOBAL 4.2 — Full RTL Layout & Directional Mirroring for Arabic (ar) & Hebrew (he) */
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Inter', system-ui, sans-serif;
+}
+
+/* Keep prices, SKUs, emails, URLs, and code tokens naturally LTR inside RTL prose */
+html[dir="rtl"] [data-price-gbp],
+html[dir="rtl"] code,
+html[dir="rtl"] .font-mono,
+html[dir="rtl"] a[href^="mailto:"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] .ltr-keep {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Flip directional arrows and icons cleanly */
+html[dir="rtl"] .rtl-flip,
+html[dir="rtl"] svg[data-directional="true"] {
+  transform: scaleX(-1);
+}
+
+/* Ensure tables, lists, and form labels align cleanly right-to-left */
+html[dir="rtl"] table th,
+html[dir="rtl"] table td,
+html[dir="rtl"] .text-left {
+  text-align: right !important;
+}
+
+/* Mirror fixed cookie banner & floating cart positions safely */
+html[dir="rtl"] #entiuConsentBar {
+  left: auto !important;
+  right: 16px !important;
+}
+
+html[dir="rtl"] #entiuCartDrawerPanel {
+  margin-left: 0;
+  margin-right: auto;
+}

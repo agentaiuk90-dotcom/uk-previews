@@ -1,0 +1,40 @@
+# ENTIU GLOBAL 4.2 — Independent Audit Fixes Register (6.5/10 → 4.2 Remediation)
+
+**Reference Audit:** Independent External Review (Score: **6.5/10** prior to 4.2 remediation)  
+**Audit Closure Date:** 2026-11-28 | **Verification Method:** Direct codebase inspection, automated Worker tests, repository audits, and E2E checks.
+
+---
+
+## 1. Executive Summary
+
+An independent review scored the pre-4.2 ENTIU storefront **6.5/10**, identifying critical credibility, technical, localization, SEO, and operational gaps that prevented a trustworthy global commercial launch. ENTIU GLOBAL 4.2 systematically resolved every engineering-controllable defect and transparently isolated the four remaining owner-action blockers.
+
+---
+
+## 2. Finding-by-Finding Root Cause & Remediation Matrix
+
+| # | Independent Audit Finding (6.5/10 Review) | Exact Root Cause in Pre-4.2 Codebase | ENTIU 4.2 Concrete Fix | Verification Evidence | Status |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| **1** | **Inflated "11,520 templates" claim vs thin single-page generator** | `js/engine.js` combined 6 Hero code branches with 38 Unsplash URLs (reused ~303× each) on 1-page layouts while marketing claimed 11,520 unique websites. | Replaced core offer with **60 architecturally distinct 6-page V4 templates** across **20 industries** (**360** real pages, **480** catalog-unique images, `0` duplicates). Removed all `11,520` claims across storefront and `seo/`. | `templates/v4/ENTIU-*`, `docs/ENTIU_TEMPLATE_INVENTORY.md`, `docs/ENTIU_DESIGN_QUALITY_REPORT.md` (60/60 APPROVED) | **FIXED** |
+| **2** | **Residual `LocalWeb UK` branding & `.co.uk` UK-only lock-in** | Incomplete rebrand left `LocalWeb UK` in `<title>`, JSON-LD, OG tags, and 200 `seo/` pages; 45+ hardcoded `.co.uk` domain/city placeholders. | Global rebrand to **ENTIU (`entiu.store`)**; `0` `LocalWeb` references across storefront and all 200 `seo/` files; internationalized forms/TLDs via `tools/run_t005_globalize.py`. | `index.html`, `marketplace.html`, `seo/*/index.html` | **FIXED** |
+| **3** | **Fake `AggregateRating` (4.9 / 142 reviews) in Schema.org JSON-LD** | Hardcoded review counts without any verified customer review backend created Google rich-result spam and legal risk. | Removed all fabricated `AggregateRating` JSON-LD blocks; added explicit `(Sample)` markers and demo disclaimer banners across all 60 templates. | `index.html` JSON-LD (`WebSite` + `Organization` only) | **FIXED** |
+| **4** | **200 UK city doorway pages in `seo/` risking spam penalties** | 200 near-duplicate ~10 KB city-swap pages indexed in `sitemap.xml` containing legacy `LocalWeb UK`, `11,520`, and static `buy.stripe.com` links. | Cleaned all **200** `seo/*/index.html` files (0 `LocalWeb`, 0 `11,520`, 0 `buy.stripe.com`), applied `<meta name="robots" content="noindex, follow" />`, and excluded all 200 from `sitemap.xml`. | `sitemap.xml` (104 clean URLs), `seo/*/index.html` | **FIXED** |
+| **5** | **Broken/partial localization & silent English fallback** | Legacy `js/i18n.js` / `js/i18n-full.js` loaded bulky inline maps with partial translations, missing RTL mirroring, and silent English fallbacks. | Built central **ENTIU Language Engine** (`js/lang-engine.js`) with **34** lazy-loaded `locales/*.json` files (246 keys + `_meta` each), `locales/manifest.json`, `css/rtl.css` for `ar`/`he`, dynamic Noto script fonts, and zero silent English fallback (`__ENTIU_MISSING_KEYS__`). | `js/lang-engine.js`, `locales/*.json` (34 files), `css/rtl.css` | **FIXED** |
+| **6** | **Currency/PLN pricing parity anomaly (`75 PLN / 299 PLN` = -6.5% drift)** | Hardcoded rounded PLN prices drifted `-6.5%` below the GBP baseline (`£15` / `£60`), creating arbitrage and inconsistent international pricing. | Built `js/global-matrix.js` single pricing engine anchored to `GBP -> PLN = 5.3497` (**33** currencies, `80 zł / 321 zł`, `0/33` currencies > `±3.0%` drift) with explicit display-vs-GBP-settlement disclosure. | `js/global-matrix.js`, `docs/ENTIU_CURRENCY_REPORT.md` | **FIXED** |
+| **7** | **Coupled language & currency switching** | Selecting a language overwrote the user's chosen currency (and vice versa), breaking expat/cross-border checkout UX. | Enforced 4-way independence in `js/global-matrix.js`: UI language (`locale`), display currency (`currency` with `explicitCurrency` guard), country (`country`), and website delivery language (`templateLocale`). | `js/global-matrix.js` lines 108–266 | **FIXED** |
+| **8** | **Client-side checkout tampering & static Stripe payment links** | Static `buy.stripe.com` links and client-side order IDs (`UK-00001`) lacked server-side price validation, coupon enforcement, or webhook fulfillment. | Deployed live Cloudflare Worker (`entiu-global-api.agentaiuk90.workers.dev`) + D1 (`entiu-db`) enforcing authoritative GBP pricing (`1500` / `6000` pence), first-order-only `WELCOME10`, Stripe Live Checkout Sessions, and HMAC-SHA256 idempotent webhooks (`we_1UgmrmC7Sbnb9mrSCdMw0NiD`). | `backend/entiu-worker/src/index.js`, `backend/entiu-worker/tests/*.test.js` | **FIXED** |
+| **9** | **No real auth, RBAC, or GDPR backend for Client Portal & Admin** | Client Portal was localStorage-only; admin had no authentication or audit trail. | Implemented PBKDF2-SHA256 (100k iterations) auth, `HttpOnly; Secure; SameSite=Lax` sessions, 11-role RBAC + MFA header enforcement, mass-assignment-safe `PATCH /api/me`, `/api/gdpr/export`, `/api/gdpr/delete-request`, and D1 `audit_logs`. | `backend/entiu-worker/src/index.js`, `schema.sql` (17 tables) | **FIXED** |
+| **10** | **Unverified image rights & missing attribution for CC BY / CC BY-SA** | Stock photography lacked provenance tracking or attribution files for buyers. | Audited all **480** assets (SHA-256 registry, 0 duplicates); generated `LICENSE.txt` and `ATTRIBUTIONS.md` inside all **60** ZIPs with explicit CC BY-SA ShareAlike disclosures and honest non-exclusivity statement. | `docs/ENTIU_IMAGE_LICENSE_REPORT.md`, `dist/zips/*.zip` | **FIXED** |
+| **11** | **Unprofessional Gmail (`agentaiuk90@gmail.com`) in public UI** | Storefront exposed personal Gmail address instead of branded domain mailboxes. | Replaced public contact points with `@entiu.store` aliases (`hello@`, `support@`, `sales@`, `billing@`, `legal@`, `security@`); Spaceship MX + SPF + DMARC verified. | `docs/ENTIU_OWNER_ACTIONS.md`, `index.html`, `pl/index.html` | **FIXED (Inbound)** / **SMTP PENDING OWNER** |
+| **12** | **Missing legal documents & cookie consent compliance** | No Terms, Privacy, Cookies, Refunds, License, or DPA pages; no opt-in consent bar. | Created **18** legal pages in `legal/*.html` (honestly marked `DRAFT` pending owner entity) + working opt-in Cookie Consent Manager (`js/consent.js`). | `legal/*.html`, `js/consent.js` | **PARTIAL — SELLER ENTITY REQUIRES OWNER APPROVAL** |
+| **13** | **Unprotected ZIP delivery (R2 not activated)** | Paid ZIPs live locally in `dist/zips/` (115.96 MB); Worker `/api/downloads/:token` returns `503` until `ZIPS_BUCKET` is bound. | Worker token issuance + R2 streaming code is complete and tested; activation awaits owner payment card on Cloudflare for Free Tier R2 (10 GB free). | `backend/entiu-worker/wrangler.toml`, `docs/ENTIU_R2_REPORT.md` | **REQUIRES OWNER APPROVAL** |
+
+---
+
+## 3. Residual Launch Blockers (Owner-Controlled Only)
+
+No engineering blocker remains. Exactly **four** operational actions require owner credentials/approval before full global commercial scale:
+1. **Seller Legal Entity Data** — Company/sole-trader name, address, registration & VAT/NIP numbers to remove `DRAFT` flags from `legal/*.html`.
+2. **Cloudflare R2 Free Tier Activation** — Add card on Cloudflare, uncomment `ZIPS_BUCKET` in `wrangler.toml`, upload 60 ZIPs from `dist/zips/`.
+3. **Transactional Outbound SMTP/DKIM Provider** — Approve provider (e.g. Resend or Postmark) and add DKIM DNS records so automated verification/reset/order emails dispatch from `@entiu.store`.
+4. **Live Search Console & Analytics Verification** — Verify live index coverage in GSC/Bing Webmaster Tools and run post-deploy Lighthouse/CrUX audits.

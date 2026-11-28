@@ -1,0 +1,70 @@
+ENTIU COMMERCIAL TEMPLATE LICENSE & ASSET NOTICES
+========================================================================
+Template ID:        ENTIU-BARBER-001
+Demo Brand:         Barrow & Blade Barbers (Sample)
+Industry:           Heritage Barbershop & Wet Shave
+Creative Direction: Heritage Mahogany, Cream & Brass
+Package Standard:   ENTIU GLOBAL 4.2 (6-Page Multipage Edition)
+
+1. COMMERCIAL TEMPLATE CODE LICENSE (HTML5 / CSS / JS)
+------------------------------------------------------------------------
+Upon lawful purchase from ENTIU (https://entiu.store/), you are granted a
+non-exclusive, perpetual, worldwide, royalty-free commercial license to:
+  - Install, customize, translate, and publish this 6-page template for
+    your own business website or one client project per license purchased.
+  - Host the files on any static or dynamic hosting provider (Cloudflare
+    Pages, Netlify, GitHub Pages, Vercel, VPS, or shared hosting) with
+    zero recurring fees owed to ENTIU.
+  - Modify all HTML, CSS, JavaScript, copy, colors, and layouts freely.
+
+Restrictions:
+  - You may NOT resell, sublicense, or redistribute the unmodified or
+    minimally modified template archive as a competing website template,
+    theme pack, or marketplace product.
+  - Sample business names, addresses, phone numbers, and guide prices in
+    this package are illustrative placeholders ("(Sample)") and must be
+    replaced with your real business information before going live.
+
+2. TYPOGRAPHY & GOOGLE FONTS (SIL OFL 1.1 / APACHE 2.0)
+------------------------------------------------------------------------
+Webfonts referenced via Google Fonts (<link href="https://fonts.googleapis.com/...">)
+remain governed by their respective upstream open-source font licenses
+(typically the SIL Open Font License 1.1 or Apache License 2.0). No
+proprietary font files are redistributed inside this archive.
+
+3. PHOTOGRAPHY LICENSING & HONEST UNIQUENESS SCOPE
+------------------------------------------------------------------------
+Catalog Uniqueness Policy:
+  ENTIU enforces zero reuse within the ENTIU catalog across all 60 V4
+  templates (480 distinct SHA-256 verified image entries; 8 per template).
+
+Honest Scope Disclosure (No Global Exclusivity Claim):
+  Stock photographs included or referenced in this template originate from
+  publicly accessible open-licensed archives (Wikimedia Commons or Unsplash).
+  ENTIU does NOT claim global copyright exclusivity over these open-licensed
+  photographs; third parties outside ENTIU may independently obtain and use
+  the same open-licensed photographs under their upstream licenses.
+
+License Breakdown for ENTIU-BARBER-001 (8 Assets):
+  CC BY 2.0: 1, CC BY 4.0: 1, CC BY-SA 4.0: 3, CC0 1.0: 3
+
+Applicable Asset Obligations:
+- CC BY-SA (ShareAlike) Assets: Attribution to the original author, source URL, and
+  license is required (provided in ATTRIBUTIONS.md). If you crop, remix, transform, or
+  create derivative edits of a CC BY-SA image, you must distribute the adapted image
+  under the same or a compatible ShareAlike license. Simply displaying an unmodified
+  CC BY-SA photo on your website does NOT force your HTML/CSS code or business text
+  to become ShareAlike, provided ATTRIBUTIONS.md / photo credits are preserved.
+- CC BY Assets: Attribution to the original author, source URL, and Creative Commons
+  license is required (provided in ATTRIBUTIONS.md). Commercial use and modification
+  are permitted.
+
+Full asset-by-asset attribution records, source URLs, authors, licenses,
+and SHA-256 verification hashes are documented in ATTRIBUTIONS.md in this
+same directory. Keep ATTRIBUTIONS.md with your project records or replace
+demo photography with your own original business photos upon launch.
+
+4. WARRANTY DISCLAIMER
+------------------------------------------------------------------------
+This template package is provided "as is" without warranty of any kind.
+For licensing questions or support, contact: legal@entiu.store

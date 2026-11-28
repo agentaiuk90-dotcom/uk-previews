@@ -192,6 +192,40 @@
   };
 
   function t() {
+    if (global.EntiuLang && global.EntiuLang.isReady && global.EntiuLang.isReady()) {
+      const L = global.EntiuLang.t;
+      const loc = global.EntiuLang.getLocale();
+      const baseCode = loc.split("-")[0];
+      const base = I18N[baseCode] || I18N.en;
+      return Object.assign({}, base, {
+        btn_login: L("auth_sign_in"),
+        btn_portal: L("nav_portal"),
+        tab_login: L("auth_sign_in"),
+        tab_register: L("auth_register") + " (-10%)",
+        f_name: L("auth_full_name"),
+        f_email: L("auth_email"),
+        f_pass: L("auth_password"),
+        btn_submit_login: L("auth_sign_in"),
+        btn_submit_reg: L("auth_register") + " (-10%)",
+        logout: L("auth_sign_out"),
+        sec_orders: L("portal_orders"),
+        sec_saved: L("btn_favorites"),
+        news_kicker: L("news_kicker"),
+        news_h2: L("news_h2"),
+        news_sub: L("news_sub"),
+        news_ph: L("news_ph"),
+        news_btn: L("news_btn"),
+        news_ok: L("news_ok"),
+        news_err: L("news_err"),
+        cart_promo_lbl: L("cart_promo_lbl"),
+        cart_promo_ph: L("cart_promo_ph"),
+        cart_promo_btn: L("cart_promo_btn"),
+        cart_promo_ok: L("cart_promo_ok", { code: "WELCOME10", pct: 10 }),
+        cart_promo_bad: L("cart_promo_bad"),
+        save_design: L("btn_favorites"),
+        saved_design: L("btn_favorites")
+      });
+    }
     const code = global.EntiuI18n ? global.EntiuI18n.get() : "en";
     if (I18N[code]) return I18N[code];
     if (EXTRA[code]) {
@@ -277,10 +311,17 @@
   }
 
   function notifyOwner(subject, payload) {
-    fetch("https://formsubmit.co/ajax/agentaiuk90@gmail.com", {
+    if (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") return;
+    const apiBase = (global.EntiuGlobal && global.EntiuGlobal.API_BASE) || "https://entiu-global-api.agentaiuk90.workers.dev";
+    const email = (payload && (payload.Email || payload.email)) || "hello@entiu.store";
+    fetch(apiBase + "/api/tickets", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(Object.assign({ _subject: subject, Page: window.location.href }, payload))
+      body: JSON.stringify({
+        email: email,
+        subject: subject,
+        message: JSON.stringify(Object.assign({ Page: window.location.href }, payload || {}))
+      })
     }).catch(() => {});
   }
 
@@ -537,13 +578,15 @@
     renderHeaderBtn();
     applyNewsletterStrings();
     syncCartProfile(getSession());
+    const refresh = () => {
+      renderHeaderBtn();
+      applyNewsletterStrings();
+      const m = document.getElementById("entiuPortalModal");
+      if (m && !m.classList.contains("hidden")) renderModal();
+    };
+    global.addEventListener("entiu:lang", refresh);
     if (global.EntiuI18n) {
-      global.EntiuI18n.onChange(() => {
-        renderHeaderBtn();
-        applyNewsletterStrings();
-        const m = document.getElementById("entiuPortalModal");
-        if (m && !m.classList.contains("hidden")) renderModal();
-      });
+      global.EntiuI18n.onChange(refresh);
     }
   }
 

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summits — Stagecraft Live Production (Sample)</title>
+  <meta name="description" content="Keynote plenary, multi-track breakout, and hybrid broadcast tiers" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #111019;
+      --surf: #1B1928;
+      --surf2: #252236;
+      --ink: #F3F2FA;
+      --muted: #C5C2DC;
+      --accent: #C084FC;
+      --accent-ink: #111019;
+      --foot: #0A090F;
+      --foot-ink: #F3F2FA;
+      --foot-muted: #C5C2DC;
+      --border: #35314D;
+    }
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: clip;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Unbounded', system-ui, sans-serif;
+    }
+    .f-mono { font-family: 'JetBrains Mono', monospace; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#111019] border-b border-[#35314D]">
+    <div class="bg-[#C084FC] text-[#111019] text-[11px] font-semibold py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-EVENTS-002) — Stagecraft Live Production (Sample). Illustrative corporate summit, AV rigging &amp; technical production house.
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#35314D]">
+      <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#F3F2FA] min-w-0">
+        Stagecraft Live <span class="text-xs font-sans font-semibold text-[#C084FC]">(Sample)</span>
+      </a>
+      <div class="flex items-center gap-3 text-xs">
+        <span class="hidden sm:inline text-[#C5C2DC]">+1 555-0189</span>
+        <a href="rfp.html" class="px-4 py-2 rounded bg-[#C084FC] text-[#111019] font-semibold">Submit RFP</a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden px-3 py-1.5 rounded border border-[#F3F2FA] bg-[#1B1928] font-semibold text-[#F3F2FA]">Menu</button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2">
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex flex-col md:flex-row md:items-center gap-1.5 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Control</a>
+          <a href="summits.html" aria-current="page" class="px-3 py-1.5 rounded font-semibold bg-[#C084FC] text-[#111019]">Summits</a>
+          <a href="av-rigging.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">AV &amp; Rigging</a>
+          <a href="exhibitions.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Exhibitions</a>
+          <a href="case-logs.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Case Logs</a>
+          <a href="rfp.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Submit RFP</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#35314D] space-y-4">
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#C084FC]">Enterprise Summits &amp; Plenaries</span>
+      <h1 class="text-[clamp(1.9rem,4.5vw,3.3rem)] leading-[1.08] text-[#F3F2FA]">Multi-track conferences &amp; keynote production tiers</h1>
+      <p class="text-base text-[#C5C2DC] max-w-2xl">Filter our core summit architectures by delegate capacity, broadcast redundancy, and concurrent breakout count.</p>
+      <div class="flex flex-wrap gap-2 pt-2" data-filter-group="sub1Grid" role="group" aria-label="Category filter">
+        <button type="button" data-filter="all" aria-pressed="true" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#C084FC] text-[#111019]">All Tiers (3)</button>
+        <button type="button" data-filter="plenary" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#1B1928] border border-[#35314D] text-[#F3F2FA]">Main Plenary</button>
+        <button type="button" data-filter="hybrid" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#1B1928] border border-[#35314D] text-[#F3F2FA]">Hybrid &amp; Breakout</button>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-8 lg:grid-cols-12 items-start">
+      <div id="sub1Grid" class="lg:col-span-8 space-y-6 min-w-0">
+        <h2 class="text-2xl sm:text-3xl text-[#F3F2FA]">Standard summit production packages</h2>
+        <article data-cat="plenary" class="bg-[#1B1928] border border-[#35314D] rounded-xl overflow-hidden grid md:grid-cols-12 items-center min-w-0">
+          <img src="assets/img_01.jpg" alt="Andrew Leung presenting at WCNA 2024" class="md:col-span-5 w-full aspect-[3/2] object-cover" />
+          <div class="md:col-span-7 p-6 space-y-2 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#C084FC]">1,500–4,000 Pax · 24m LED Wall</span>
+            <h3 class="text-2xl font-semibold text-[#F3F2FA]">Flagship Keynote Plenary Rig</h3>
+            <p class="text-sm text-[#C5C2DC] leading-relaxed">Curved fine-pitch LED backdrop, dual-console line array, stage confidence monitors, and dedicated showcaller.</p>
+          </div>
+        </article>
+        <article data-cat="hybrid" class="bg-[#1B1928] border border-[#35314D] rounded-xl overflow-hidden grid md:grid-cols-12 items-center min-w-0">
+          <img src="assets/img_05.jpg" alt="Keynote presenter on an illuminated conference arena stage filmed by a foreground broadcast camera" class="md:col-span-5 w-full aspect-[3/2] object-cover" />
+          <div class="md:col-span-7 p-6 space-y-2 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#C084FC]">400–1,200 Pax · 4 Breakout Rooms</span>
+            <h3 class="text-2xl font-semibold text-[#F3F2FA]">Multi-Track Panel &amp; Stream Suite</h3>
+            <p class="text-sm text-[#C5C2DC] leading-relaxed">Synchronized lectern kits, ISO camera switching, and low-latency remote speaker injection across four halls.</p>
+          </div>
+        </article>
+        <article data-cat="plenary" class="bg-[#1B1928] border border-[#35314D] rounded-xl overflow-hidden grid md:grid-cols-12 items-center min-w-0">
+          <img src="assets/img_07.jpg" alt="DZ6 0468 Spacious elegantly lit banquet hall set up with rows of white-covered chairs facing a stage ready for a large conference or..." class="md:col-span-5 w-full aspect-[3/2] object-cover" />
+          <div class="md:col-span-7 p-6 space-y-2 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#C084FC]">800–1,500 Pax · Quick Flip</span>
+            <h3 class="text-2xl font-semibold text-[#F3F2FA]">Townhall-to-Banquet Turnaround</h3>
+            <p class="text-sm text-[#C5C2DC] leading-relaxed">Modular stage risers and flown lighting plots engineered to flip from daytime conference to evening gala in 90 minutes.</p>
+          </div>
+        </article>
+      </div>
+      <aside class="lg:col-span-4 bg-[#252236] border border-[#35314D] rounded-xl p-6 space-y-4 min-w-0">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#C084FC]">Signal Architecture</span>
+        <h3 class="text-xl font-semibold text-[#F3F2FA]">Broadcast Redundancy Baseline</h3>
+        <ul class="divide-y divide-[#35314D] text-sm text-[#C5C2DC]">
+          <li class="py-2.5 flex justify-between gap-2"><span class="text-[#F3F2FA] font-medium">Audio Transport</span><span>Primary/Sec Dante</span></li><li class="py-2.5 flex justify-between gap-2"><span class="text-[#F3F2FA] font-medium">Video Switching</span><span>Dual 4K M/E</span></li><li class="py-2.5 flex justify-between gap-2"><span class="text-[#F3F2FA] font-medium">RF Coordination</span><span>Wisycom / Axient</span></li><li class="py-2.5 flex justify-between gap-2"><span class="text-[#F3F2FA] font-medium">Power Backup</span><span>Online Double-Conv</span></li>
+        </ul>
+        <a href="rfp.html" class="inline-block w-full text-center px-4 py-2.5 rounded bg-[#C084FC] text-[#111019] text-xs font-semibold">Submit RFP →</a>
+      </aside>
+    </section>
+  </main>
+  <footer class="bg-[#0A090F] text-[#F3F2FA] py-10 border-t border-[#35314D] mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-xs pb-6 border-b border-[#35314D]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl text-[#F3F2FA]">Stagecraft Live Production (Sample)</p>
+        <p class="mt-2 text-[#C5C2DC] leading-relaxed">Illustrative technical conference production, truss rigging, multi-camera broadcast, and exhibition engineering. All SLA windows and capacities are sample figures.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 min-w-0">
+          <a href="index.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Control</a>
+          <a href="summits.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Summits</a>
+          <a href="av-rigging.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">AV &amp; Rigging</a>
+          <a href="exhibitions.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Exhibitions</a>
+          <a href="case-logs.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Case Logs</a>
+          <a href="rfp.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Submit RFP</a>
+      </div>
+      <div class="space-y-1 text-[#C5C2DC] min-w-0">
+        <p class="font-semibold uppercase tracking-wider text-[#F3F2FA]">Booking Desk (Illustrative)</p>
+        <p>410 Dockside Technical Yard, Chicago &amp; London</p>
+        <p>Tel: +1 555-0189</p>
+        <p>Email: prod@stagecraft-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-2 text-xs text-[#C5C2DC]">
+      <span>Stagecraft Live Production (Sample) · Template ENTIU-EVENTS-002</span>
+      <span>Backstage Obsidian, Laser Violet &amp; Cool Silver (Technical Dark) · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navBtn = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navBtn && mainNav) {
+        navBtn.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      document.querySelectorAll('form').forEach(function (form) {
+        var reqTexts = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        reqTexts.forEach(function (el) {
+          el.addEventListener('input', function () {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-empty details.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          reqTexts.forEach(function (el) {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-empty details.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var out = form.querySelector('[aria-live="polite"]');
+          if (out) {
+            var nameEl = form.querySelector('input[type="text"]');
+            var nm = nameEl && nameEl.value.trim() ? nameEl.value.trim() : 'Client';
+            var ref = 'EVT-' + Math.floor(1000 + Math.random() * 9000);
+            out.classList.remove('hidden');
+            out.textContent = 'Demo request logged for ' + nm + ' — Reference ' + ref + '. Illustrative preview only; no network submission sent.';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-filter-group]').forEach(function (group) {
+        var btns = group.querySelectorAll('button[data-filter]');
+        var targetId = group.getAttribute('data-filter-group');
+        var container = document.getElementById(targetId);
+        if (!container) return;
+        var items = container.querySelectorAll('[data-cat]');
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var val = b.getAttribute('data-filter');
+            btns.forEach(function (x) {
+              var active = x === b;
+              x.setAttribute('aria-pressed', String(active));
+              x.classList.toggle('is-active-filter', active);
+            });
+            items.forEach(function (it) {
+              var cats = (it.getAttribute('data-cat') || '').split(',');
+              it.style.display = (val === 'all' || cats.indexOf(val) !== -1) ? '' : 'none';
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

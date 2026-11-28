@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-BAKERY-003",
+  "version": "4.0.0",
+  "industry": "Nordic Rye Bakery & Fika Patisserie",
+  "creative_direction": "Birch Paper, Nordic Blueberry & Ochre Minimalist Scandi Bakery",
+  "pages": [
+    "index.html",
+    "rye-loaves.html",
+    "fika-buns.html",
+    "coffee-bar.html",
+    "wholesale.html",
+    "catering.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Korn & Rye Nordisk Bageri (Sample)"
+}

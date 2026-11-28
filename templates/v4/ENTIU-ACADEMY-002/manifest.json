@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-ACADEMY-002",
+  "version": "4.0.0",
+  "industry": "Corporate Leadership & Executive Training Academy",
+  "creative_direction": "Deep Prussian Blue, Warm Gold & Ivory",
+  "pages": [
+    "index.html",
+    "tracks.html",
+    "workshops.html",
+    "mentors.html",
+    "outcomes.html",
+    "admissions.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Aethelgard Executive Academy (Sample)"
+}

@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-FINANCE-002",
+  "version": "4.0.0",
+  "industry": "Fractional CFO & SaaS Accounting",
+  "creative_direction": "Modern Fintech Chalk, Deep Slate & Indigo",
+  "pages": [
+    "index.html",
+    "fractional-cfo.html",
+    "saas-bookkeeping.html",
+    "runway-planner.html",
+    "retainer-tiers.html",
+    "book-discovery.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "LedgerPulse Advisory (Sample)"
+}

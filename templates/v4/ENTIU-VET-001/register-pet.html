@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register Pet — Cloverfield Veterinary Practice (Sample)</title>
+  <meta name="description" content="New client and pet registration intake form at Cloverfield Veterinary Practice (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --vet-bg: #F5F8F5;
+      --vet-surface: #FFFFFF;
+      --vet-alt: #E5EEE6;
+      --vet-border: #C5D6C7;
+      --vet-text: #16261C;
+      --vet-muted: #44594B;
+      --vet-accent: #236B43;
+    }
+    body {
+      background-color: var(--vet-bg);
+      color: var(--vet-text);
+      font-family: 'Nunito Sans', system-ui, sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#C5D6C7] bg-[#FFFFFF]">
+    <div class="bg-[#16261C] text-[#F5F8F5] text-xs font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-VET-001) — Cloverfield Veterinary Practice (Sample). Illustrative community veterinary clinic.
+    </div>
+    <div class="bg-[#FFFFFF]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#16261C] min-w-0">
+          Cloverfield Veterinary <span class="text-[#236B43] text-xs font-sans font-bold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#16261C] bg-[#FFFFFF] text-xs font-bold text-[#16261C]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-bold">
+          <a href="index.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#16261C] hover:bg-[#E5EEE6]">Practice</a>
+          <a href="clinical-services.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#16261C] hover:bg-[#E5EEE6]">Services</a>
+          <a href="preventive-care.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#16261C] hover:bg-[#E5EEE6]">Preventive</a>
+          <a href="our-vets.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#16261C] hover:bg-[#E5EEE6]">Our Vets</a>
+          <a href="pet-plans.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#16261C] hover:bg-[#E5EEE6]">Pet Plans</a>
+          <a href="register-pet.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#236B43] text-[#FFFFFF]">Register Pet</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#C5D6C7] bg-[#E5EEE6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-8 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 min-w-0 space-y-4">
+          <span class="inline-block px-3 py-1 rounded bg-[#FFFFFF] border border-[#C5D6C7] text-xs font-bold uppercase tracking-wider text-[#236B43]">New Patient Intake</span>
+          <h1 class="text-[clamp(1.75rem,3.8vw,2.9rem)] font-bold leading-tight text-[#16261C]">Register your pet with <span class="text-[#236B43]">Cloverfield</span></h1>
+          <p class="text-base text-[#44594B]">Share your contact details and your pet’s species and age so our reception team can request prior clinical history.</p>
+        </div>
+        <div class="lg:col-span-5 min-w-0">
+          <img src="assets/img_02.jpg" alt="Calm dog sitting beside a veterinarian in blue clinical scrubs holding a stethoscope" class="w-full aspect-[3/2] object-cover rounded-xl border border-[#C5D6C7]" />
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 space-y-6 min-w-0">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#16261C]">New Client &amp; Pet <span class="text-[#236B43]">Submission</span></h2>
+        <form id="intakeForm" class="bg-[#FFFFFF] border border-[#C5D6C7] rounded-xl p-6 space-y-4">
+          <div class="min-w-0">
+            <label for="inName" class="block text-xs font-bold text-[#16261C] mb-1">Contact Name *</label>
+            <input id="inName" name="name" type="text" required placeholder="Full name" class="w-full rounded-lg border border-[#C5D6C7] bg-[#F5F8F5] px-3 py-2 text-sm text-[#16261C]" />
+          </div>
+          <div class="min-w-0">
+            <label for="inEmail" class="block text-xs font-bold text-[#16261C] mb-1">Email Address *</label>
+            <input id="inEmail" name="email" type="email" required placeholder="name@example.com" class="w-full rounded-lg border border-[#C5D6C7] bg-[#F5F8F5] px-3 py-2 text-sm text-[#16261C]" />
+          </div>
+          <div class="min-w-0">
+            <label for="inPhone" class="block text-xs font-bold text-[#16261C] mb-1">Telephone *</label>
+            <input id="inPhone" name="phone" type="tel" required placeholder="+44 20 7946 0711" class="w-full rounded-lg border border-[#C5D6C7] bg-[#F5F8F5] px-3 py-2 text-sm text-[#16261C]" />
+          </div>
+          <div class="min-w-0">
+            <label for="inTopic" class="block text-xs font-bold text-[#16261C] mb-1">Primary Reason for Registering *</label>
+            <select id="inTopic" name="topic" required class="w-full rounded-lg border border-[#C5D6C7] bg-[#F5F8F5] px-3 py-2 text-sm text-[#16261C]">
+              <option value="">Choose an option...</option>
+              <option value="checkup">Routine checkup &amp; vaccinations</option>
+            <option value="dental">Dental assessment</option>
+            <option value="transfer">Moving to area / record transfer</option>
+            </select>
+          </div>
+          <div class="min-w-0">
+            <label for="inNotes" class="block text-xs font-bold text-[#16261C] mb-1">Patient Species &amp; Clinical Notes *</label>
+            <textarea id="inNotes" name="notes" rows="3" required placeholder="Species, age, and reason for visit..." class="w-full rounded-lg border border-[#C5D6C7] bg-[#F5F8F5] px-3 py-2 text-sm text-[#16261C]"></textarea>
+          </div>
+          <div class="space-y-2">
+            <button type="submit" class="px-5 py-3 rounded-lg bg-[#236B43] text-[#FFFFFF] text-sm font-bold">Submit Sample Registration</button>
+            <div id="intakeStatus" aria-live="polite" class="text-xs font-bold text-[#236B43]"></div>
+          </div>
+        </form>
+      </div>
+      <aside class="lg:col-span-5 bg-[#E5EEE6] border border-[#C5D6C7] rounded-xl p-6 space-y-4 min-w-0">
+        <h3 class="text-lg font-bold text-[#16261C]">Direct Clinic Desk</h3>
+        <div class="text-sm text-[#44594B] space-y-2">
+          <p><strong>Address:</strong> 24 Meadowbrook Road, Guildford</p>
+          <p><strong>Phone:</strong> +44 20 7946 0711</p>
+          <p><strong>Email:</strong> reception@cloverfieldvet-sample.example</p>
+          <p><strong>Hours:</strong> Mon–Fri 08:00–19:30 · Sat 08:30–16:00 · Sun Urgent Care Rota</p>
+        </div>
+        <img src="assets/img_03.jpg" alt="Pet owner comforting a large dog during a calm post-vaccination consultation" class="w-full aspect-[3/2] object-cover rounded-lg border border-[#C5D6C7]" />
+      </aside>
+    </section>
+  </main>
+  <footer class="bg-[#16261C] text-[#F5F8F5] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#44594B]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl font-bold text-[#F5F8F5]">Cloverfield Veterinary Practice (Sample)</p>
+        <p class="mt-2 text-xs text-[#C2D4C6] leading-relaxed">Illustrative neighbourhood veterinary clinic supporting dogs, cats, and small mammals with calm daytime consultations and preventive care.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-bold text-xs uppercase tracking-widest text-[#C2D4C6] mb-3">Clinic Pages</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#F5F8F5] hover:underline">Practice</a></li>
+          <li><a href="clinical-services.html" class="text-[#F5F8F5] hover:underline">Services</a></li>
+          <li><a href="preventive-care.html" class="text-[#F5F8F5] hover:underline">Preventive</a></li>
+          <li><a href="our-vets.html" class="text-[#F5F8F5] hover:underline">Our Vets</a></li>
+          <li><a href="pet-plans.html" class="text-[#F5F8F5] hover:underline">Pet Plans</a></li>
+          <li><a href="register-pet.html" class="text-[#F5F8F5] hover:underline">Register Pet</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#C2D4C6] min-w-0">
+        <p class="font-bold uppercase tracking-widest text-[#F5F8F5] mb-2">Clinic Desk (Illustrative)</p>
+        <p>24 Meadowbrook Road, Guildford</p>
+        <p>Tel: <a href="tel:+442079460711" class="text-[#F5F8F5] underline">+44 20 7946 0711</a></p>
+        <p>Email: reception@cloverfieldvet-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#44594B] flex flex-wrap justify-between gap-3 text-xs text-[#C2D4C6]">
+      <span>Mon–Fri 08:00–19:30 · Sat 08:30–16:00 · Sun Urgent Care Rota</span>
+      <span>Illustrative sample schedule — no live medical booking</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-3 text-xs text-[#C2D4C6]">
+      <span>Cloverfield Veterinary Practice (Sample) · Template ENTIU-VET-001</span>
+      <span>Warm Meadow Sage, Linen &amp; Slate · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('intakeForm');
+      var status = document.getElementById('intakeStatus');
+      if (form && status) {
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          status.textContent = 'Sample intake logged for Cloverfield Veterinary Practice (Sample) (Reference Demo — no external network request transmitted).';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

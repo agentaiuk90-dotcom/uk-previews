@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Quote — Northport Freight Lines (Sample)</title>
+  <meta name="description" content="Request an ocean container, air charter, customs clearance, or road haulage quote." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ENTIU-LOGISTICS-001 :: quote */
+    :root {
+      --bg-manifest: #F8FAFC;
+      --surf-card: #FFFFFF;
+      --surf-band: #EDF2F7;
+      --border-line: #CBD5E1;
+      --ink-navy: #0F172A;
+      --muted-slate: #475569;
+      --accent-signal: #C2410C;
+      --accent-deep: #9A3412;
+      --foot-harbor: #0F2942;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg-manifest);
+      color: var(--ink-navy);
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, .f-disp { font-family: 'Space Grotesk', sans-serif; }
+    .f-mono { font-family: 'JetBrains Mono', monospace; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head><body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#CBD5E1]">
+    <div class="bg-[#0F2942] text-[#F8FAFC] text-[11px] font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-LOGISTICS-001) — Northport Freight Lines (Sample). Illustrative freight forwarding template.
+    </div>
+    <div class="bg-[#FFFFFF]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#0F172A] min-w-0">
+          Northport Freight <span class="text-[#9A3412] text-xs font-semibold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden inline-flex items-center px-3 py-1.5 rounded border border-[#0F172A] bg-[#FFFFFF] text-xs font-semibold text-[#0F172A]">
+          Menu
+        </button>
+        <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Overview</a><a href="ocean-freight.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Ocean Freight</a><a href="air-charter.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Air Charter</a><a href="customs.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Customs</a><a href="fleet.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Fleet</a><a href="quote.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#C2410C] text-[#FFFFFF] whitespace-nowrap">Quote</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-b border-[#CBD5E1] grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 bg-[#FFFFFF] border border-[#CBD5E1] rounded-xl p-6 sm:p-8 min-w-0">
+        <p class="f-mono text-xs font-semibold uppercase tracking-widest text-[#9A3412]">COMMERCIAL DESK</p>
+        <h1 class="text-[clamp(1.75rem,3.8vw,2.75rem)] font-bold text-[#0F172A] mt-1 break-words">Request a Freight Forwarding Quote</h1>
+        <p class="text-sm text-[#475569] mt-2">Provide origin, destination, incoterms, and target cargo readiness date.</p>
+        <form id="quoteForm001" class="mt-6 space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="min-w-0">
+              <label for="q1Name" class="block text-xs font-semibold text-[#0F172A] mb-1">Shipper / Contact Name *</label>
+              <input id="q1Name" name="name" type="text" required pattern=".*\S.*" placeholder="Hannah Gallagher" class="w-full rounded border border-[#CBD5E1] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A]" />
+            </div>
+            <div class="min-w-0">
+              <label for="q1Email" class="block text-xs font-semibold text-[#0F172A] mb-1">Corporate Email *</label>
+              <input id="q1Email" name="email" type="email" required placeholder="logistics@shipper-example.com" class="w-full rounded border border-[#CBD5E1] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A]" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div class="min-w-0">
+              <label for="q1Tel" class="block text-xs font-semibold text-[#0F172A] mb-1">Phone *</label>
+              <input id="q1Tel" name="tel" type="tel" required placeholder="+44 20 7946 0211" class="w-full rounded border border-[#CBD5E1] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A]" />
+            </div>
+            <div class="min-w-0">
+              <label for="q1Mode" class="block text-xs font-semibold text-[#0F172A] mb-1">Service Mode *</label>
+              <select id="q1Mode" name="mode" required class="w-full rounded border border-[#CBD5E1] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A]">
+                <option value="">Select mode...</option>
+                <option value="fcl">Ocean FCL Container</option>
+                <option value="lcl">Ocean LCL Groupage</option>
+                <option value="road">Road Linehaul / Haulage</option>
+                <option value="air">Priority Air Charter</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label for="q1Date" class="block text-xs font-semibold text-[#0F172A] mb-1">Ready Date *</label>
+              <input id="q1Date" name="ready_date" type="date" required class="w-full rounded border border-[#CBD5E1] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A]" />
+            </div>
+          </div>
+          <div>
+            <label for="q1Cargo" class="block text-xs font-semibold text-[#0F172A] mb-1">Route, Commodity &amp; Weight *</label>
+            <textarea id="q1Cargo" name="cargo" rows="3" required placeholder="e.g. 2x 40ft HC Felixstowe to Birmingham, industrial machinery, 18,400 kg, Incoterm DDP" class="w-full rounded border border-[#CBD5E1] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A]"></textarea>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded bg-[#C2410C] hover:bg-[#9A3412] text-[#FFFFFF] text-sm font-semibold">Submit Quote Request →</button>
+          <div data-form-status role="status" aria-live="polite" class="text-xs font-semibold text-[#0F172A]"></div>
+        </form>
+      </div>
+      <aside class="lg:col-span-5 bg-[#EDF2F7] border border-[#CBD5E1] rounded-xl p-6 space-y-4 min-w-0">
+        <span class="f-mono text-xs font-semibold uppercase tracking-widest text-[#9A3412]">DISPATCH CHECKLIST</span>
+        <h2 class="text-xl font-bold text-[#0F172A]">Information That Speeds Quotation</h2>
+        <ul class="space-y-2 text-xs text-[#475569] list-disc pl-4">
+          <li>Origin postcode/UNLOCODE and destination delivery dock</li>
+          <li>Incoterm 2020 rule (EXW, FOB, CIF, DAP, or DDP)</li>
+          <li>Gross weight, pallet count, or container size (20ft / 40ft HC)</li>
+          <li>Hazardous UN number or temperature-control requirement if applicable</li>
+        </ul>
+        <img src="assets/img_05.jpg" alt="20221014 Delivery van of Zhengzhou Taikoo Coca-Cola Beverage Co. ltd" class="w-full aspect-[16/10] object-cover rounded-lg border border-[#CBD5E1]" />
+        <div class="text-xs text-[#0F172A] space-y-1 pt-2 border-t border-[#CBD5E1]">
+          <p class="font-semibold">Direct Freight Desk (Sample)</p>
+          <p>Tel: +44 20 7946 0211 · Email: desk@northport-demo.example</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <h2 class="text-2xl font-bold text-[#0F172A] mb-5">Response &amp; Booking SLAs</h2>
+      <div class="w-full overflow-x-auto bg-[#FFFFFF] border border-[#CBD5E1] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[480px]">
+          <thead class="bg-[#EDF2F7] text-[#0F172A]">
+            <tr><th class="py-3 px-4 border-b border-[#CBD5E1]">Inquiry Type</th><th class="py-3 px-4 border-b border-[#CBD5E1]">Target Quote Window</th><th class="py-3 px-4 border-b border-[#CBD5E1]">Desk Coverage</th></tr>
+          </thead>
+          <tbody class="divide-y divide-[#EDF2F7] text-[#475569]">
+            <tr><td class="py-3 px-4 font-semibold text-[#0F172A]">Air Charter / AOG</td><td class="py-3 px-4">30 Minutes</td><td class="py-3 px-4">24/7 Duty Officer</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#0F172A]">UK/EU Road Haulage</td><td class="py-3 px-4">2 Hours</td><td class="py-3 px-4">Mon–Sat 06:00–20:00</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#0F172A]">Ocean FCL / Contract Lane</td><td class="py-3 px-4">Same Business Day</td><td class="py-3 px-4">Mon–Fri 08:00–18:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#0F2942] text-[#F8FAFC] py-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#24466B]">
+      <div class="min-w-0">
+        <p class="f-disp text-lg font-bold text-[#F8FAFC]">Northport Freight Lines (Sample)</p>
+        <p class="mt-2 text-xs text-[#CBD5E1] leading-relaxed">Illustrative maritime, intermodal road haulage, and bonded customs forwarding template. Schedules and tariff figures are sample reference copy.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#CBD5E1] mb-3">Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs text-[#F8FAFC]">
+          <li><a href="index.html" class="hover:underline">Overview</a></li>
+          <li><a href="ocean-freight.html" class="hover:underline">Ocean Freight</a></li>
+          <li><a href="air-charter.html" class="hover:underline">Air Charter</a></li>
+          <li><a href="customs.html" class="hover:underline">Customs</a></li>
+          <li><a href="fleet.html" class="hover:underline">Fleet</a></li>
+          <li><a href="quote.html" class="hover:underline">Request Quote</a></li>
+        </ul>
+      </div>
+      <div class="min-w-0 text-xs space-y-1.5 text-[#CBD5E1]">
+        <p class="font-semibold uppercase tracking-widest text-[#F8FAFC] mb-2">Operations Desk (Sample)</p>
+        <p>Berth 14, Portway House, Felixstowe &amp; London EC3N</p>
+        <p>Tel: +44 20 7946 0211</p>
+        <p>Email: desk@northport-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#CBD5E1]">
+      <span>Northport Freight Lines (Sample) · Template ENTIU-LOGISTICS-001</span>
+      <span>Harbor Navy, Signal Orange &amp; Manifest White · 6 Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isHidden = mainNav.classList.contains('hidden');
+          if (isHidden) {
+            mainNav.classList.remove('hidden');
+            mainNav.classList.add('flex');
+            navToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mainNav.classList.add('hidden');
+            mainNav.classList.remove('flex');
+            navToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      var f = document.getElementById('quoteForm001');
+      if (f) {
+        f.querySelectorAll('input[type="text"], textarea').forEach(function (el) {
+          el.addEventListener('input', function () {
+            if (el.hasAttribute('required') && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-empty value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        });
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          f.querySelectorAll('input[type="text"], textarea').forEach(function (el) {
+            if (el.hasAttribute('required') && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-empty value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+          if (!f.checkValidity()) {
+            f.reportValidity();
+            return;
+          }
+          var st = f.querySelector('[data-form-status]');
+          if (st) {
+            st.textContent = "Demo freight quote validated locally (sample preview \u2014 connect Formspree or your TMS API before production launch).";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

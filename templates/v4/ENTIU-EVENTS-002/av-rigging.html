@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AV &amp; Rigging — Stagecraft Live Production (Sample)</title>
+  <meta name="description" content="Truss load specs, mixing consoles, and 5-step show-call workflow" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #111019;
+      --surf: #1B1928;
+      --surf2: #252236;
+      --ink: #F3F2FA;
+      --muted: #C5C2DC;
+      --accent: #C084FC;
+      --accent-ink: #111019;
+      --foot: #0A090F;
+      --foot-ink: #F3F2FA;
+      --foot-muted: #C5C2DC;
+      --border: #35314D;
+    }
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: clip;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Unbounded', system-ui, sans-serif;
+    }
+    .f-mono { font-family: 'JetBrains Mono', monospace; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#111019] border-b border-[#35314D]">
+    <div class="bg-[#C084FC] text-[#111019] text-[11px] font-semibold py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-EVENTS-002) — Stagecraft Live Production (Sample). Illustrative corporate summit, AV rigging &amp; technical production house.
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#35314D]">
+      <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#F3F2FA] min-w-0">
+        Stagecraft Live <span class="text-xs font-sans font-semibold text-[#C084FC]">(Sample)</span>
+      </a>
+      <div class="flex items-center gap-3 text-xs">
+        <span class="hidden sm:inline text-[#C5C2DC]">+1 555-0189</span>
+        <a href="rfp.html" class="px-4 py-2 rounded bg-[#C084FC] text-[#111019] font-semibold">Submit RFP</a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden px-3 py-1.5 rounded border border-[#F3F2FA] bg-[#1B1928] font-semibold text-[#F3F2FA]">Menu</button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2">
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex flex-col md:flex-row md:items-center gap-1.5 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Control</a>
+          <a href="summits.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Summits</a>
+          <a href="av-rigging.html" aria-current="page" class="px-3 py-1.5 rounded font-semibold bg-[#C084FC] text-[#111019]">AV &amp; Rigging</a>
+          <a href="exhibitions.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Exhibitions</a>
+          <a href="case-logs.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Case Logs</a>
+          <a href="rfp.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Submit RFP</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#35314D] grid gap-8 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7 space-y-4 min-w-0">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#C084FC]">Rigging, Consoles &amp; Acoustic Control</span>
+        <h1 class="text-[clamp(1.9rem,4.5vw,3.3rem)] leading-[1.08] text-[#F3F2FA]">Truss engineering, FOH mixing &amp; timecode lighting</h1>
+        <p class="text-base text-[#C5C2DC] leading-relaxed">Every rig leaves our warehouse pre-patched, labeled by loom, and verified against venue ceiling point loads.</p>
+        <img src="assets/img_04.jpg" alt="ADT Mixing Console" class="w-full aspect-[16/9] object-cover rounded-xl border border-[#35314D]" />
+      </div>
+      <aside class="lg:col-span-5 bg-[#252236] border border-[#35314D] rounded-xl p-6 space-y-4 min-w-0">
+        <h2 class="text-2xl text-[#F3F2FA]">Pre-patched fiber &amp; loom racks</h2>
+        <p class="text-sm text-[#C5C2DC] leading-relaxed">Stage racks arrive pre-tested on dual optical snakes to compress venue load-in hours and eliminate patch errors.</p>
+        <img src="assets/img_08.jpg" alt="Jason Ruch behind the board at 0x1 Sound Studio." class="w-full aspect-[4/3] object-cover rounded-lg border border-[#35314D]" />
+      </aside>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#35314D]">
+      <h2 class="text-2xl sm:text-3xl text-[#F3F2FA] mb-6">Audio &amp; rigging engineering specs</h2>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div class="bg-[#1B1928] border border-[#35314D] rounded-xl p-6 space-y-2">
+          <h3 class="text-lg font-semibold text-[#F3F2FA]">Flown Line-Array &amp; Sub Arcs</h3>
+          <p class="text-sm text-[#C5C2DC]">Cardioid sub-bass steering and acoustic prediction modeling ensure speech intelligibility to the back row.</p>
+        </div>
+        <div class="bg-[#1B1928] border border-[#35314D] rounded-xl p-6 space-y-2">
+          <h3 class="text-lg font-semibold text-[#F3F2FA]">Certified Box-Truss &amp; Hoist Plots</h3>
+          <p class="text-sm text-[#C5C2DC]">Stamped load calculations for 500kg/1t chain hoists, ground-support towers, and LED wall ballast.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <h2 class="text-2xl sm:text-3xl text-[#F3F2FA] mb-6">Five-step show-call &amp; load-in workflow</h2>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <article class="bg-[#1B1928] border border-[#35314D] rounded-xl p-5 space-y-2 min-w-0">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#C084FC]">Phase 01</span>
+          <h3 class="text-lg font-semibold text-[#F3F2FA]">CAD Plot</h3>
+          <p class="text-sm text-[#C5C2DC] leading-relaxed">3D Vectorworks rigging, sightline, and power phase drawings issued 21 days out.</p>
+        </article>
+        <article class="bg-[#1B1928] border border-[#35314D] rounded-xl p-5 space-y-2 min-w-0">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#C084FC]">Phase 02</span>
+          <h3 class="text-lg font-semibold text-[#F3F2FA]">Rack Prep</h3>
+          <p class="text-sm text-[#C5C2DC] leading-relaxed">Consoles, RF racks, and media servers pre-programmed in our warehouse.</p>
+        </article>
+        <article class="bg-[#1B1928] border border-[#35314D] rounded-xl p-5 space-y-2 min-w-0">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#C084FC]">Phase 03</span>
+          <h3 class="text-lg font-semibold text-[#F3F2FA]">Fly &amp; Trim</h3>
+          <p class="text-sm text-[#C5C2DC] leading-relaxed">Hoists, truss spans, and LED tiles flown and leveled prior to floor seating.</p>
+        </article>
+        <article class="bg-[#1B1928] border border-[#35314D] rounded-xl p-5 space-y-2 min-w-0">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#C084FC]">Phase 04</span>
+          <h3 class="text-lg font-semibold text-[#F3F2FA]">Tech Rehearsal</h3>
+          <p class="text-sm text-[#C5C2DC] leading-relaxed">Speaker mic checks, slide deck ingest, and cue-to-cue showcaller run-through.</p>
+        </article>
+        <article class="bg-[#1B1928] border border-[#35314D] rounded-xl p-5 space-y-2 min-w-0">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#C084FC]">Phase 05</span>
+          <h3 class="text-lg font-semibold text-[#F3F2FA]">Live Show</h3>
+          <p class="text-sm text-[#C5C2DC] leading-relaxed">Redundant FOH, monitor, lighting, and broadcast engineers on clearcom.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#0A090F] text-[#F3F2FA] py-10 border-t border-[#35314D] mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-xs pb-6 border-b border-[#35314D]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl text-[#F3F2FA]">Stagecraft Live Production (Sample)</p>
+        <p class="mt-2 text-[#C5C2DC] leading-relaxed">Illustrative technical conference production, truss rigging, multi-camera broadcast, and exhibition engineering. All SLA windows and capacities are sample figures.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 min-w-0">
+          <a href="index.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Control</a>
+          <a href="summits.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Summits</a>
+          <a href="av-rigging.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">AV &amp; Rigging</a>
+          <a href="exhibitions.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Exhibitions</a>
+          <a href="case-logs.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Case Logs</a>
+          <a href="rfp.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Submit RFP</a>
+      </div>
+      <div class="space-y-1 text-[#C5C2DC] min-w-0">
+        <p class="font-semibold uppercase tracking-wider text-[#F3F2FA]">Booking Desk (Illustrative)</p>
+        <p>410 Dockside Technical Yard, Chicago &amp; London</p>
+        <p>Tel: +1 555-0189</p>
+        <p>Email: prod@stagecraft-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-2 text-xs text-[#C5C2DC]">
+      <span>Stagecraft Live Production (Sample) · Template ENTIU-EVENTS-002</span>
+      <span>Backstage Obsidian, Laser Violet &amp; Cool Silver (Technical Dark) · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navBtn = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navBtn && mainNav) {
+        navBtn.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      document.querySelectorAll('form').forEach(function (form) {
+        var reqTexts = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        reqTexts.forEach(function (el) {
+          el.addEventListener('input', function () {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-empty details.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          reqTexts.forEach(function (el) {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-empty details.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var out = form.querySelector('[aria-live="polite"]');
+          if (out) {
+            var nameEl = form.querySelector('input[type="text"]');
+            var nm = nameEl && nameEl.value.trim() ? nameEl.value.trim() : 'Client';
+            var ref = 'EVT-' + Math.floor(1000 + Math.random() * 9000);
+            out.classList.remove('hidden');
+            out.textContent = 'Demo request logged for ' + nm + ' — Reference ' + ref + '. Illustrative preview only; no network submission sent.';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-filter-group]').forEach(function (group) {
+        var btns = group.querySelectorAll('button[data-filter]');
+        var targetId = group.getAttribute('data-filter-group');
+        var container = document.getElementById(targetId);
+        if (!container) return;
+        var items = container.querySelectorAll('[data-cat]');
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var val = b.getAttribute('data-filter');
+            btns.forEach(function (x) {
+              var active = x === b;
+              x.setAttribute('aria-pressed', String(active));
+              x.classList.toggle('is-active-filter', active);
+            });
+            items.forEach(function (it) {
+              var cats = (it.getAttribute('data-cat') || '').split(',');
+              it.style.display = (val === 'all' || cats.indexOf(val) !== -1) ? '' : 'none';
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

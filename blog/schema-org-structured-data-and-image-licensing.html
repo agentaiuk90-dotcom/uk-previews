@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Structured Data (Schema.org) and Exclusive Image Licensing for Commercial Websites — ENTIU Guides</title>
+  <meta name="description" content="How to match Schema.org JSON-LD types to page roles honestly without fabricated ratings, and verify commercial image provenance under CC0, Public Domain, and CC BY." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://entiu.store/blog/schema-org-structured-data-and-image-licensing.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ENTIU" />
+  <meta property="og:title" content="Structured Data (Schema.org) and Exclusive Image Licensing for Commercial Websites" />
+  <meta property="og:description" content="How to match Schema.org JSON-LD types to page roles honestly without fabricated ratings, and verify commercial image provenance under CC0, Public Domain, and CC BY." />
+  <meta property="og:url" content="https://entiu.store/blog/schema-org-structured-data-and-image-licensing.html" />
+  <meta property="og:image" content="https://entiu.store/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Structured Data (Schema.org) and Exclusive Image Licensing for Commercial Websites",
+    "description": "How to match Schema.org JSON-LD types to page roles honestly without fabricated ratings, and verify commercial image provenance under CC0, Public Domain, and CC BY.",
+    "image": "https://entiu.store/og-cover.png",
+    "datePublished": "2026-11-27",
+    "dateModified": "2026-11-27",
+    "author": {
+      "@type": "Organization",
+      "name": "ENTIU Editorial Team",
+      "url": "https://entiu.store/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ENTIU",
+      "url": "https://entiu.store/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://entiu.store/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://entiu.store/blog/schema-org-structured-data-and-image-licensing.html"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #f6f6f7; color: #111113; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f6f6f7] text-[#111113]">
+  <header class="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5">
+      <div class="flex items-center gap-6 min-w-0">
+        <a href="../index.html" class="flex items-center gap-2 shrink-0">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 font-display text-xs font-extrabold text-white">ES</span>
+          <span class="font-display text-[15px] font-extrabold text-zinc-950">ENTIU<span class="text-zinc-600 font-semibold">.store</span></span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-5 text-xs font-semibold text-zinc-700">
+          <a href="../index.html" class="hover:text-zinc-950">Home</a>
+          <a href="../marketplace.html" class="hover:text-zinc-950">Marketplace V4</a>
+          <a href="index.html" class="font-bold text-zinc-950">Guides</a>
+          <a href="../about.html" class="hover:text-zinc-950">About</a>
+          <a href="../help.html" class="hover:text-zinc-950">Help Center</a>
+          <a href="../portal.html" class="hover:text-zinc-950">Client Portal</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-2 min-w-0">
+        <label class="sr-only" for="blogCurrencySelect">Currency</label>
+        <select id="blogCurrencySelect" aria-label="Currency" class="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-900 focus:border-zinc-950 focus:outline-none">
+          <option value="GBP">GBP</option>
+        </select>
+        <a href="index.html" class="rounded-full bg-zinc-950 px-3.5 sm:px-4 py-1.5 text-xs font-bold text-white hover:bg-zinc-800 whitespace-nowrap">← All Guides</a>
+      </div>
+    </div>
+    <nav aria-label="Mobile navigation" class="flex md:hidden flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700">
+      <a href="../index.html" class="hover:text-zinc-950">Home</a>
+      <a href="../marketplace.html" class="hover:text-zinc-950">Marketplace V4</a>
+      <a href="index.html" class="font-bold text-zinc-950">Guides</a>
+      <a href="../about.html" class="hover:text-zinc-950">About</a>
+      <a href="../help.html" class="hover:text-zinc-950">Help</a>
+      <a href="../portal.html" class="hover:text-zinc-950">Portal</a>
+    </nav>
+  </header>
+
+  <section class="border-b border-zinc-800 bg-[#090b10] text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-5 py-10 sm:py-14">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
+        <a href="index.html" class="font-semibold text-emerald-300 hover:underline">Guides</a>
+        <span aria-hidden="true">/</span>
+        <span>Technical SEO &amp; Compliance</span>
+        <span aria-hidden="true">·</span>
+        <span>7 min read</span>
+        <span aria-hidden="true">·</span>
+        <time datetime="2026-11-27">2026-11-27</time>
+      </div>
+      <h1 class="mt-4 max-w-4xl font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white break-words">
+        Structured Data (Schema.org) and Exclusive Image Licensing for Commercial Websites
+      </h1>
+      <p class="mt-4 max-w-3xl text-sm sm:text-base text-zinc-300 leading-relaxed">
+        Two technical disciplines protect a commercial website long after launch: honest machine-readable Schema.org JSON-LD that reflects visible page content, and locally bundled photography with verifiable open commercial licensing.
+      </p>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-5 py-10 flex-1 w-full">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <article class="lg:col-span-8 space-y-8 min-w-0">
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:p-6">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Compliance Principle</div>
+          <p class="mt-2 text-sm text-zinc-800 leading-relaxed">
+            Structured data must describe what is genuinely visible on the page—never invented review scores or ratings—and every photograph shipped in your repository should carry a verifiable license, author credit, and local file hash rather than an unverified third-party image URL.
+          </p>
+        </div>
+
+        <section id="sec-schema" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">1. Choosing the Right Schema.org Types Honestly</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Different pages play different roles in your domain graph. Rather than pasting the same markup onto every HTML file, align each JSON-LD block to the specific page purpose:
+          </p>
+          <div class="overflow-x-auto rounded-2xl border border-zinc-200 bg-white">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[520px]">
+              <thead class="bg-zinc-50 border-b border-zinc-200">
+                <tr>
+                  <th class="p-3.5 font-extrabold text-zinc-950">Page Role</th>
+                  <th class="p-3.5 font-extrabold text-zinc-950">Recommended Schema.org Type</th>
+                  <th class="p-3.5 font-extrabold text-zinc-950">Required Honest Fields</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200 text-zinc-700">
+                <tr>
+                  <td class="p-3.5 font-bold text-zinc-950">Storefront / Company Home</td>
+                  <td class="p-3.5 font-mono text-xs">WebSite + Organization / LocalBusiness</td>
+                  <td class="p-3.5">Legal/brand name, canonical URL, real contact email, factual description.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-zinc-950">Catalog / Product Detail</td>
+                  <td class="p-3.5 font-mono text-xs">Product + Offer</td>
+                  <td class="p-3.5">Product name, SKU/ID, exact price &amp; currency, real availability URL.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-zinc-950">Guides / Playbooks</td>
+                  <td class="p-3.5 font-mono text-xs">Blog / Article</td>
+                  <td class="p-3.5">Exact H1 headline, meta description, publication date, author, publisher.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Never attach fabricated review counts or star ratings to <code class="font-mono text-xs text-zinc-900">Product</code> or <code class="font-mono text-xs text-zinc-900">LocalBusiness</code> JSON-LD. Search engines enforce strict structured-data spam policies against self-serving or unverified rating snippets.
+          </p>
+        </section>
+
+        <section id="sec-validate" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">2. Validating JSON-LD Before Deployment</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            A single trailing comma or unescaped quotation mark inside a <code class="font-mono text-xs text-zinc-900">&lt;script type="application/ld+json"&gt;</code> block causes parsers to discard the entire graph silently. Always parse your JSON-LD programmatically during pre-release checks:
+          </p>
+          <div class="overflow-x-auto rounded-xl border border-zinc-200 bg-zinc-950 p-4 text-zinc-200">
+            <pre class="text-xs font-mono leading-relaxed">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Exact visible H1 headline",
+  "description": "Exact meta description matching page topic",
+  "datePublished": "2026-11-27",
+  "author": { "@type": "Organization", "name": "ENTIU Editorial Team" },
+  "publisher": { "@type": "Organization", "name": "ENTIU", "url": "https://entiu.store/" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://entiu.store/blog/..." }
+}</pre>
+          </div>
+        </section>
+
+        <section id="sec-licensing" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">3. Image Provenance and Commercial Licensing</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Hotlinking remote stock URLs exposes a business website to broken images, unexpected third-party tracking, and licensing disputes if an image is deleted or reclassified upstream. Bundling images locally inside <code class="font-mono text-xs text-zinc-900">assets/</code> with recorded provenance solves all three risks.
+          </p>
+          <ul class="space-y-2 text-sm text-zinc-700 list-disc pl-5">
+            <li><strong class="text-zinc-950">Permissive commercial licenses:</strong> Verify each file carries <code class="font-mono text-xs">CC0</code>, <code class="font-mono text-xs">Public Domain</code>, <code class="font-mono text-xs">CC BY 4.0</code>, or <code class="font-mono text-xs">CC BY-SA 4.0</code>—and avoid non-commercial (<code class="font-mono text-xs">-NC</code>) or no-derivatives (<code class="font-mono text-xs">-ND</code>) restrictions on business sites.</li>
+            <li><strong class="text-zinc-950">Attribution ledger:</strong> Record source URL, author, and license in your package <code class="font-mono text-xs">README.md</code> so attribution stays intact when publishing.</li>
+            <li><strong class="text-zinc-950">Zero-reuse SHA-256 uniqueness:</strong> Hashing every local JPEG ensures photography from one template—such as <a href="../products/ENTIU-PHOTO-002.html" class="font-bold text-emerald-800 underline">Silvergrain Documentary</a>, <a href="../products/ENTIU-GASTRO-002.html" class="font-bold text-emerald-800 underline">Krog Solvik</a>, or <a href="../products/ENTIU-LAW-002.html" class="font-bold text-emerald-800 underline">Halcyon Legal Partners</a>—is never silently recycled into another layout.</li>
+          </ul>
+        </section>
+
+        <section id="sec-license-scope" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">4. Single-Site Commercial License Clarity</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Clear template licensing protects both the business owner and template authors. Under the <a href="../legal/license.html" class="font-bold text-emerald-800 underline">ENTIU Standard Commercial License</a>, each <span data-price-gbp="15">£15</span> Template ZIP or <span data-price-gbp="60">£60</span>/yr Turnkey purchase grants unlimited customisation for one commercial business website, while forbidding redistribution or resale of the raw template files.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="../marketplace.html" class="rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white hover:bg-zinc-800">Browse Licensed Templates →</a>
+            <a href="../legal/license.html" class="rounded-full border border-zinc-300 bg-white px-5 py-2.5 text-xs font-bold text-zinc-900 hover:border-zinc-950">Read Full License Terms</a>
+          </div>
+        </section>
+      </article>
+
+      <aside class="lg:col-span-4 space-y-6 min-w-0">
+        <div class="lg:sticky lg:top-24 space-y-6">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-5 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-zinc-950">On This Page</div>
+            <ul class="space-y-2 text-xs font-semibold text-zinc-700">
+              <li><a href="#sec-schema" class="hover:text-zinc-950 hover:underline">1. Choosing Schema.org Types</a></li>
+              <li><a href="#sec-validate" class="hover:text-zinc-950 hover:underline">2. Validating JSON-LD</a></li>
+              <li><a href="#sec-licensing" class="hover:text-zinc-950 hover:underline">3. Image Provenance &amp; Licensing</a></li>
+              <li><a href="#sec-license-scope" class="hover:text-zinc-950 hover:underline">4. Single-Site Commercial License</a></li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-zinc-800 bg-[#090b10] p-5 text-white space-y-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">ENTIU 4.0 PRICING</div>
+            <div class="flex items-baseline justify-between border-b border-white/15 pb-2 text-xs">
+              <span class="text-zinc-300">Template ZIP</span>
+              <strong class="text-base font-extrabold text-white" data-price-gbp="15">£15</strong>
+            </div>
+            <div class="flex items-baseline justify-between border-b border-white/15 pb-2 text-xs">
+              <span class="text-zinc-300">Turnkey Launch</span>
+              <strong class="text-base font-extrabold text-white"><span data-price-gbp="60">£60</span>/yr</strong>
+            </div>
+            <div class="text-xs text-emerald-300 font-semibold">
+              WELCOME10 (-10%): <span data-price-gbp="13.5">£13.50</span> / <span data-price-gbp="54">£54</span>
+            </div>
+            <a href="../marketplace.html" class="block w-full rounded-full bg-emerald-400 py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Explore V4 Marketplace →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white py-8 text-xs text-zinc-700">
+    <div class="mx-auto max-w-7xl px-4 sm:px-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <span class="font-medium text-zinc-700">© 2026 ENTIU · entiu.store</span>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-medium text-zinc-700">
+        <a href="../index.html" class="hover:text-zinc-950 hover:underline">Home</a>
+        <a href="../marketplace.html" class="hover:text-zinc-950 hover:underline">Marketplace V4</a>
+        <a href="index.html" class="hover:text-zinc-950 hover:underline">Guides</a>
+        <a href="../about.html" class="hover:text-zinc-950 hover:underline">About</a>
+        <a href="../help.html" class="hover:text-zinc-950 hover:underline">Help Center</a>
+        <a href="../portal.html" class="hover:text-zinc-950 hover:underline">Client Portal</a>
+        <a href="../legal/terms.html" class="hover:text-zinc-950 hover:underline">Terms</a>
+        <a href="../legal/privacy.html" class="hover:text-zinc-950 hover:underline">Privacy</a>
+        <a href="../legal/cookies.html" class="hover:text-zinc-950 hover:underline">Cookies</a>
+        <a href="../legal/refunds.html" class="hover:text-zinc-950 hover:underline">Refunds</a>
+        <a href="../legal/license.html" class="hover:text-zinc-950 hover:underline">License</a>
+        <a href="../legal/company.html" class="hover:text-zinc-950 hover:underline">Company Info</a>
+        <button type="button" onclick="if(window.EntiuConsent)window.EntiuConsent.open()" class="font-medium text-zinc-700 hover:text-zinc-950 hover:underline cursor-pointer">Cookie Settings</button>
+      </div>
+      <span>Contact: <a href="mailto:hello@entiu.store" class="font-semibold text-zinc-950 hover:underline">hello@entiu.store</a></span>
+    </div>
+  </footer>
+
+  <script src="../js/global-matrix.js?v=1"></script>
+  <script src="../js/consent.js?v=1"></script>
+  <script>
+    (function () {
+      "use strict";
+      const GM = window.EntiuGlobalMatrix;
+      const sel = document.getElementById("blogCurrencySelect");
+      function updatePrices(ccy) {
+        if (!GM) return;
+        document.querySelectorAll("[data-price-gbp]").forEach((el) => {
+          const gbp = Number(el.dataset.priceGbp);
+          const conv = GM.convertFromGbp(gbp, ccy);
+          el.textContent = (ccy === "GBP" && !Number.isInteger(gbp)) ? `£${gbp.toFixed(2)}` : conv.formatted;
+        });
+      }
+      if (GM && sel) {
+        const prefs = GM.getPrefs();
+        sel.innerHTML = Object.keys(GM.CURRENCIES).map((c) => `<option value="${c}" ${c === prefs.currency ? "selected" : ""}>${c}</option>`).join("");
+        updatePrices(prefs.currency || "GBP");
+        sel.addEventListener("change", () => {
+          GM.setPrefs({ currency: sel.value });
+          updatePrices(sel.value);
+        });
+        window.addEventListener("entiu:prefs", (ev) => {
+          const next = ev.detail && ev.detail.currency;
+          if (next && GM.CURRENCIES[next]) {
+            sel.value = next;
+            updatePrices(next);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

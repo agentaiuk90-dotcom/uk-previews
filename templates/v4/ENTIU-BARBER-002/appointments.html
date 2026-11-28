@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments — Book a Chair Slot at Mercer Alley, Brooklyn — Fade District Studio (Sample)</title>
+  <meta name="description" content="Fade District Studio (Sample) Appointments: Book a Chair Slot at Mercer Alley, Brooklyn." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--fd-bg:#121214;--fd-surface:#1B1B1F;--fd-alt:#25252B;--fd-border:#383842;--fd-text:#F4F4F5;--fd-muted:#B4B4BE;--fd-accent:#F59E0B;} body{background-color:var(--fd-bg);color:var(--fd-text);font-family:'Manrope', system-ui, sans-serif;} h1,h2,.font-brutal{font-family:'Bebas Neue', sans-serif;letter-spacing:0.03em;} .font-mono-tech{font-family:'Space Mono', monospace;} .is-active-filter{background-color:#F59E0B!important;color:#121214!important;border-color:#F59E0B!important;}
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#1B1B1F] border-b border-[#383842]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 space-y-2">
+      <p class="text-[11px] font-semibold tracking-wide text-[#B4B4BE] text-center border-b border-[#383842] pb-2">ENTIU 4.0 Reference Demo (ENTIU-BARBER-002) — Fade District Studio (Sample) · Illustrative Brooklyn Fade Studio</p>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="text-2xl tracking-wider uppercase text-[#F4F4F5] min-w-0 font-bold" style="font-family:'Bebas Neue', sans-serif">Fade District <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#25252B] text-[#F4F4F5] border border-[#383842]">(Sample)</span></a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center px-3 py-1.5 rounded border border-[#383842] bg-[#1B1B1F] text-xs font-semibold text-[#F4F4F5]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-semibold"><a href="index.html" class="px-3 py-1.5 rounded text-[#F4F4F5] hover:bg-[#25252B]">Studio</a><a href="fade-menu.html" class="px-3 py-1.5 rounded text-[#F4F4F5] hover:bg-[#25252B]">Fade Menu</a><a href="lookbook.html" class="px-3 py-1.5 rounded text-[#F4F4F5] hover:bg-[#25252B]">Lookbook</a><a href="barber-crew.html" class="px-3 py-1.5 rounded text-[#F4F4F5] hover:bg-[#25252B]">Barber Crew</a><a href="membership.html" class="px-3 py-1.5 rounded text-[#F4F4F5] hover:bg-[#25252B]">Membership</a><a href="appointments.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#F59E0B] text-[#121214] font-semibold">Appointments</a></nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#383842] space-y-4">
+      <div class="space-y-2 max-w-3xl"><p class="text-xs font-bold uppercase tracking-widest text-[#F59E0B]">Fade District · Appointments</p><h1 class="text-[clamp(1.9rem,4vw,3.2rem)] leading-tight font-bold text-[#F4F4F5]">Appointments &amp; <span class="text-[#F59E0B]">Desk Request</span></h1></div>
+      <p class="text-base text-[#B4B4BE] max-w-2xl">Book a Chair Slot at Mercer Alley, Brooklyn — 88 Mercer Alley, Brooklyn, NY.</p>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-6">
+      <div><h2 class="text-2xl sm:text-3xl font-bold text-[#F4F4F5]">Submit a <span class="text-[#F59E0B]">Chair Request</span></h2></div>
+      <div class="grid gap-8 lg:grid-cols-12 items-start">
+        <form id="bookingForm" data-demo-form="1" data-status-id="bookingStatus" data-confirm-msg="Demo booking logged for Fade District Studio (Sample) — No external request transmitted." class="lg:col-span-7 min-w-0 bg-[#1B1B1F] border border-[#383842] rounded-xl p-6 space-y-4" novalidate>
+          <div class="grid gap-4 sm:grid-cols-2"><div class="min-w-0"><label for="bkName" class="block text-xs font-semibold text-[#F4F4F5] mb-1">Full Name *</label><input id="bkName" name="name" type="text" required class="w-full rounded border border-[#383842] bg-[#121214] px-3 py-2 text-sm text-[#F4F4F5]" placeholder="Full name" /></div><div class="min-w-0"><label for="bkEmail" class="block text-xs font-semibold text-[#F4F4F5] mb-1">Email Address *</label><input id="bkEmail" name="email" type="email" required class="w-full rounded border border-[#383842] bg-[#121214] px-3 py-2 text-sm text-[#F4F4F5]" placeholder="guest@example.com" /></div></div>
+          <div class="grid gap-4 sm:grid-cols-2"><div class="min-w-0"><label for="bkPhone" class="block text-xs font-semibold text-[#F4F4F5] mb-1">Phone (Optional)</label><input id="bkPhone" name="phone" type="tel" class="w-full rounded border border-[#383842] bg-[#121214] px-3 py-2 text-sm text-[#F4F4F5]" placeholder="+1 555-0162" /></div><div class="min-w-0"><label for="bkTreatment" class="block text-xs font-semibold text-[#F4F4F5] mb-1">Treatment *</label><select id="bkTreatment" name="treatment" required class="w-full rounded border border-[#383842] bg-[#121214] px-3 py-2 text-sm text-[#F4F4F5]"><option value="">Choose a service...</option><option value="cut">Signature Cut</option><option value="shave">Hot-Towel Wet Shave</option><option value="beard">Beard Architecture</option></select></div></div>
+          <div class="grid gap-4 sm:grid-cols-2"><div class="min-w-0"><label for="bkDate" class="block text-xs font-semibold text-[#F4F4F5] mb-1">Preferred Date *</label><input id="bkDate" name="date" type="date" required class="w-full rounded border border-[#383842] bg-[#121214] px-3 py-2 text-sm text-[#F4F4F5]" /></div><div class="min-w-0"><label for="bkTime" class="block text-xs font-semibold text-[#F4F4F5] mb-1">Preferred Time</label><input id="bkTime" name="time" type="time" value="10:30" class="w-full rounded border border-[#383842] bg-[#121214] px-3 py-2 text-sm text-[#F4F4F5]" /></div></div>
+          <div class="min-w-0"><label for="bkNotes" class="block text-xs font-semibold text-[#F4F4F5] mb-1">Styling Notes</label><textarea id="bkNotes" name="notes" rows="3" class="w-full rounded border border-[#383842] bg-[#121214] px-3 py-2 text-sm text-[#F4F4F5]" placeholder="Hair length, blade sensitivity, or preferred barber"></textarea></div>
+          <div class="flex items-start gap-2"><input id="bkAck" type="checkbox" required class="mt-1" /><label for="bkAck" class="text-xs text-[#B4B4BE]">I understand this is an illustrative reference demo form and sends no external booking. *</label></div>
+          <div class="space-y-3"><button type="submit" class="px-6 py-3 rounded bg-[#F59E0B] text-[#121214] text-sm font-bold">Confirm Demo Request</button><div id="bookingStatus" aria-live="polite" class="hidden p-3.5 rounded bg-[#25252B] border border-[#383842] text-sm font-semibold text-[#F4F4F5]"></div></div>
+        </form>
+        <aside class="lg:col-span-5 min-w-0 bg-[#1B1B1F] border border-[#383842] rounded-xl p-6 space-y-4">
+          <div><p class="text-xs font-bold uppercase tracking-widest text-[#F59E0B]">Location &amp; Hours</p><h3 class="text-lg font-bold text-[#F4F4F5] mt-1">Fade District Studio (Sample)</h3><p class="text-xs text-[#B4B4BE] mt-1">88 Mercer Alley, Brooklyn, NY</p></div>
+          <ul class="divide-y divide-[#383842]"><li class='py-2 flex justify-between gap-2 text-xs'><span class='font-semibold text-[#F4F4F5]'>UV &amp; Barbicide</span><span class='text-[#B4B4BE]'>Between Every Chair</span></li><li class='py-2 flex justify-between gap-2 text-xs'><span class='font-semibold text-[#F4F4F5]'>Clipper Calibration</span><span class='text-[#B4B4BE]'>Daily 0.0mm Check</span></li><li class='py-2 flex justify-between gap-2 text-xs'><span class='font-semibold text-[#F4F4F5]'>Late Night Thu-Fri</span><span class='text-[#B4B4BE]'>Open Until 21:00</span></li><li class='py-2 flex justify-between gap-2 text-xs'><span class='font-semibold text-[#F4F4F5]'>Studio Line</span><span class='text-[#B4B4BE]'>+1 555-0162</span></li></ul>
+          <div><img src="assets/img_06.jpg" alt="Hand-forged Japanese steel thinning and texturising barber shears" class="w-full aspect-[4/3] object-cover rounded-lg border border-[#383842]" /></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#09090B] text-[#F4F4F5] py-12 mt-12 border-t border-[#383842]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#383842]">
+      <div class="min-w-0"><p class="text-2xl uppercase tracking-wider font-bold" style="font-family:'Bebas Neue', sans-serif">Fade District Studio (Sample)</p><p class="mt-2 text-xs text-[#B4B4BE] leading-relaxed">Illustrative reference demo (ENTIU-BARBER-002). All studio tariffs, shifts, and booking forms are sample content.</p></div>
+      <div class="min-w-0"><p class="font-semibold text-xs uppercase tracking-widest text-[#B4B4BE] mb-3">Navigation</p><ul class="grid grid-cols-2 gap-2 text-xs"><li><a href="index.html" class="hover:underline text-[#F4F4F5]">Studio</a></li><li><a href="fade-menu.html" class="hover:underline text-[#F4F4F5]">Fade Menu</a></li><li><a href="lookbook.html" class="hover:underline text-[#F4F4F5]">Lookbook</a></li><li><a href="barber-crew.html" class="hover:underline text-[#F4F4F5]">Barber Crew</a></li><li><a href="membership.html" class="hover:underline text-[#F4F4F5]">Membership</a></li><li><a href="appointments.html" class="hover:underline text-[#F4F4F5]">Appointments</a></li></ul></div>
+      <div class="text-xs space-y-1.5 text-[#B4B4BE] min-w-0"><p class="font-semibold uppercase tracking-widest text-[#F4F4F5] mb-2">Studio Desk (Sample)</p><p>88 Mercer Alley, Brooklyn, NY</p><p>Tel: +1 555-0162</p><p>Email: cuts@fadedistrict-sample.example</p></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#B4B4BE]"><span>Fade District Studio (Sample) · Template ENTIU-BARBER-002</span><span>Brutalist Monochrome, Asphalt &amp; Signal Amber · 6 Business Pages</span></div>
+  </footer>
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isHidden = mainNav.classList.toggle('hidden');
+          navToggle.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+      var forms = document.querySelectorAll('form[data-demo-form]');
+      forms.forEach(function (form) {
+        var statusId = form.getAttribute('data-status-id');
+        var statusEl = statusId ? document.getElementById(statusId) : null;
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          if (statusEl) {
+            statusEl.classList.remove('hidden');
+            statusEl.textContent = form.getAttribute('data-confirm-msg') || 'Demo request logged. No external submission was sent.';
+          }
+        });
+      });
+      var filterWrap = document.querySelector('[data-filter-group]');
+      if (filterWrap) {
+        var btns = filterWrap.querySelectorAll('button[data-filter]');
+        var cards = document.querySelectorAll('[data-category]');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var cat = btn.getAttribute('data-filter');
+            btns.forEach(function (b) {
+              b.setAttribute('aria-pressed', String(b === btn));
+              if (b === btn) { b.classList.add('is-active-filter'); }
+              else { b.classList.remove('is-active-filter'); }
+            });
+            cards.forEach(function (card) {
+              var c = card.getAttribute('data-category');
+              if (cat === 'all' || c === cat) { card.classList.remove('hidden'); }
+              else { card.classList.add('hidden'); }
+            });
+          });
+        });
+      }
+      var calcBtn = document.getElementById('ritualCalcBtn');
+      if (calcBtn) {
+        calcBtn.addEventListener('click', function () {
+          var sel = document.getElementById('ritualSelect');
+          var freq = document.getElementById('ritualFreq');
+          var out = document.getElementById('ritualOutput');
+          if (sel && freq && out) {
+            var opt = sel.options[sel.selectedIndex];
+            var mins = parseInt(opt.getAttribute('data-mins') || '45', 10);
+            var price = parseInt(opt.getAttribute('data-price') || '55', 10);
+            var visits = parseInt(freq.value || '2', 10);
+            out.textContent = 'Illustrative plan: ' + opt.text + ' (' + mins + ' min) x ' + visits + ' visits/month = ' + (mins * visits) + ' chair minutes/mo · Est. ' + (price * visits) + ' GBP/mo.';
+          }
+        });
+      }
+    })();
+
+  </script>
+</body>
+</html>

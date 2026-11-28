@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-SOLAR-001",
+  "version": "4.0.0",
+  "industry": "Solar PV & Residential Energy Storage",
+  "creative_direction": "Crisp Daylight Ivory, Deep Cobalt & Amber",
+  "pages": [
+    "index.html",
+    "rooftop-pv.html",
+    "home-batteries.html",
+    "ev-chargers.html",
+    "yield-calculator.html",
+    "book-survey.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Helios Roof & Storage (Sample)"
+}

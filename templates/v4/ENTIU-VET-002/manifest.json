@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-VET-002",
+  "version": "4.0.0",
+  "industry": "Veterinary Rehabilitation & Diagnostic Imaging",
+  "creative_direction": "Clean Nordic Sky, Soft Slate & Cobalt",
+  "pages": [
+    "index.html",
+    "hydrotherapy.html",
+    "imaging-lab.html",
+    "mobility-programs.html",
+    "patient-stories.html",
+    "referral-form.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Pawsitive Motion Rehab & Diagnostics (Sample)"
+}

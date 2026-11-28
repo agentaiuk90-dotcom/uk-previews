@@ -189,6 +189,27 @@ def audit_all(update_screenshots=False):
                                 blockers.append(f"HTTP error loading {hf}")
                                 continue
 
+                            # Force eager loading on any loading="lazy" images, scroll to trigger decode,
+                            # reset scroll to top for screenshots, and wait for all <img> elements to complete.
+                            page.evaluate("""() => {
+                                const imgs = Array.from(document.querySelectorAll("img"));
+                                for (const img of imgs) {
+                                    if (img.getAttribute("loading") === "lazy" || img.loading === "lazy") {
+                                        img.loading = "eager";
+                                    }
+                                    img.scrollIntoView({ behavior: "instant", block: "center" });
+                                }
+                                window.scrollTo({ top: document.body ? document.body.scrollHeight : 0, left: 0, behavior: "instant" });
+                                window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+                            }""")
+                            try:
+                                page.wait_for_function(
+                                    "() => Array.from(document.querySelectorAll('img')).every(i => i.complete)",
+                                    timeout=8000,
+                                )
+                            except Exception:
+                                pass
+
                             info = page.evaluate("""() => {
                                 const text = document.body.innerText || "";
                                 const hasLorem = /lorem ipsum|dolor sit amet/i.test(text);
@@ -265,7 +286,6 @@ def audit_all(update_screenshots=False):
                                 ss_dir = os.path.join(tdir, "screenshots")
                                 os.makedirs(ss_dir, exist_ok=True)
                                 desktop_ss = os.path.join(ss_dir, "desktop_1440.png")
-                                mobile_ss = os.path.join(ss_dir, "mobile_375.png")
 
                                 desktop_buf = page.screenshot(full_page=False, animations="disabled")
                                 if not desktop_buf:
@@ -273,18 +293,27 @@ def audit_all(update_screenshots=False):
                                 elif update_screenshots or not (os.path.isfile(desktop_ss) and os.path.getsize(desktop_ss) > 0):
                                     write_bytes_atomic(desktop_ss, desktop_buf)
 
-                                # Mobile 375px check + screenshot
-                                page.set_viewport_size({"width": 375, "height": 812})
-                                page.wait_for_timeout(150)
-                                ov_mob = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 2")
-                                if ov_mob:
-                                    overflow_issues.append(f"{hf}@375px")
+                            # Mobile 375px & 320px responsive check across ALL 6 pages
+                            page.set_viewport_size({"width": 375, "height": 812})
+                            page.wait_for_timeout(150 if hf == "index.html" else 60)
+                            ov_mob = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 2")
+                            if ov_mob:
+                                overflow_issues.append(f"{hf}@375px")
+                            if hf == "index.html":
+                                mobile_ss = os.path.join(tdir, "screenshots", "mobile_375.png")
                                 mobile_buf = page.screenshot(full_page=False, animations="disabled")
                                 if not mobile_buf:
                                     blockers.append("Empty mobile screenshot buffer")
                                 elif update_screenshots or not (os.path.isfile(mobile_ss) and os.path.getsize(mobile_ss) > 0):
                                     write_bytes_atomic(mobile_ss, mobile_buf)
-                                page.set_viewport_size({"width": 1440, "height": 900})
+
+                            page.set_viewport_size({"width": 320, "height": 700})
+                            page.wait_for_timeout(60)
+                            ov_320 = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 2")
+                            if ov_320:
+                                overflow_issues.append(f"{hf}@320px")
+
+                            page.set_viewport_size({"width": 1440, "height": 900})
 
                         for src_hf, raw_lk, target_hf, frag in pending_frag_checks:
                             if frag not in page_ids.get(target_hf, set()):

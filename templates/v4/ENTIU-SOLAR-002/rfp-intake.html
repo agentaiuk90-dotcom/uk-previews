@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RFP Intake — Gridline Array Systems (Sample)</title>
+  <meta name="description" content="Validated engineering RFP submission form for commercial roofs, brownfield sites, and fleets" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --solar-bg: #0B1114;
+      --solar-surface: #131D22;
+      --solar-alt: #1B282F;
+      --solar-border: #2C3F49;
+      --solar-text: #ECF4F0;
+      --solar-muted: #A8BDC4;
+      --solar-accent: #2DD4BF;
+      --solar-accent-fg: #062420;
+      --solar-footer-bg: #070B0D;
+      --solar-footer-fg: #ECF4F0;
+      --solar-footer-muted: #A8BDC4;
+    }
+    body {
+      background-color: var(--solar-bg);
+      color: var(--solar-text);
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Syne', sans-serif;
+    }
+    .f-mono { font-family: 'IBM Plex Mono', monospace; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40">
+    <div class="bg-[#070B0D] text-[#ECF4F0] text-xs font-medium py-2 px-4 text-center border-b border-[#2C3F49]">ENTIU 4.0 Reference Demo (ENTIU-SOLAR-002) — Gridline Array Systems (Sample). Illustrative commercial solar EPC &amp; industrial BESS engineering.</div>
+    <div class="bg-[#131D22] border-b border-[#2C3F49]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#ECF4F0] min-w-0">
+          Gridline Array <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#1B282F] text-[#ECF4F0] border border-[#2C3F49]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#2C3F49] text-xs font-semibold text-[#ECF4F0] bg-[#131D22]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#ECF4F0] hover:bg-[#1B282F] font-medium">Control</a>
+            <a href="commercial-arrays.html" class="px-3 py-1.5 rounded text-[#ECF4F0] hover:bg-[#1B282F] font-medium">Commercial PV</a>
+            <a href="bess-microgrids.html" class="px-3 py-1.5 rounded text-[#ECF4F0] hover:bg-[#1B282F] font-medium">BESS Microgrids</a>
+            <a href="om-monitoring.html" class="px-3 py-1.5 rounded text-[#ECF4F0] hover:bg-[#1B282F] font-medium">O&amp;M Telemetry</a>
+            <a href="fleet-electrification.html" class="px-3 py-1.5 rounded text-[#ECF4F0] hover:bg-[#1B282F] font-medium">Fleet &amp; PPA</a>
+            <a href="rfp-intake.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#2DD4BF] text-[#062420] font-semibold">RFP Intake</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#2C3F49] bg-[#1B282F]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#2DD4BF]">Commercial RFP Intake</span>
+        <h1 class="mt-2 text-[clamp(1.9rem,4vw,3.1rem)] font-bold text-[#ECF4F0]">Submit a commercial <span class="text-[#2DD4BF]">engineering RFP</span></h1>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+        <p class="text-base text-[#A8BDC4] max-w-2xl">Log your facility roof area, annual MWh load, and interconnection voltage for an illustrative Gridline Array Systems (Sample) review.</p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 min-w-0 bg-[#131D22] border border-[#2C3F49] rounded-xl p-6 sm:p-8">
+        <h2 class="text-2xl font-bold text-[#ECF4F0] mb-5">EPC &amp; BESS <span class="text-[#2DD4BF]">intake dossier</span></h2>
+        <form id="bookingForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="bName" class="block text-xs font-semibold text-[#ECF4F0] mb-1">Full Name *</label>
+              <input id="bName" name="name" type="text" required placeholder="e.g. Jordan Ellis" class="w-full rounded border border-[#2C3F49] bg-[#0B1114] px-3 py-2 text-sm text-[#ECF4F0]" />
+            </div>
+            <div>
+              <label for="bEmail" class="block text-xs font-semibold text-[#ECF4F0] mb-1">Email Address *</label>
+              <input id="bEmail" name="email" type="email" required placeholder="name@example.com" class="w-full rounded border border-[#2C3F49] bg-[#0B1114] px-3 py-2 text-sm text-[#ECF4F0]" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="bPhone" class="block text-xs font-semibold text-[#ECF4F0] mb-1">Telephone *</label>
+              <input id="bPhone" name="phone" type="tel" required placeholder="+1 555-0142" class="w-full rounded border border-[#2C3F49] bg-[#0B1114] px-3 py-2 text-sm text-[#ECF4F0]" />
+            </div>
+            <div>
+              <label for="bDate" class="block text-xs font-semibold text-[#ECF4F0] mb-1">Preferred Survey Date *</label>
+              <input id="bDate" name="date" type="date" required class="w-full rounded border border-[#2C3F49] bg-[#0B1114] px-3 py-2 text-sm text-[#ECF4F0]" />
+            </div>
+          </div>
+          <div>
+            <label for="bScope" class="block text-xs font-semibold text-[#ECF4F0] mb-1">System Scope *</label>
+            <select id="bScope" name="scope" required class="w-full rounded border border-[#2C3F49] bg-[#0B1114] px-3 py-2 text-sm text-[#ECF4F0]">
+              <option value="">Select scope...</option>
+              <option value="commercial-pv">Commercial Rooftop / Carport PV</option>
+                <option value="bess-microgrid">Containerized BESS Microgrid</option>
+                <option value="fleet-depot">PV + BESS + Fleet DC Charging</option>
+            </select>
+          </div>
+          <div>
+            <label for="bNotes" class="block text-xs font-semibold text-[#ECF4F0] mb-1">Site Notes &amp; Roof / Grid Context *</label>
+            <textarea id="bNotes" name="notes" rows="4" required placeholder="Share roof orientation, meter location, or target kWh demand..." class="w-full rounded border border-[#2C3F49] bg-[#0B1114] px-3 py-2 text-sm text-[#ECF4F0]"></textarea>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded bg-[#2DD4BF] text-[#062420] text-sm font-semibold hover:opacity-95">
+            Transmit RFP Dossier
+          </button>
+          <div id="bookingStatus" aria-live="polite" class="text-sm font-medium text-[#ECF4F0]"></div>
+        </form>
+      </div>
+
+      <aside class="lg:col-span-5 min-w-0 bg-[#1B282F] border border-[#2C3F49] rounded-xl p-6 space-y-4">
+        <img src="assets/img_07.jpg" alt="Commercial solar power installation rows" class="w-full aspect-[3/2] object-cover rounded-lg border border-[#2C3F49]" />
+        <div class="space-y-2">
+          <h3 class="text-lg font-bold text-[#ECF4F0]">Pre-Survey Checklist</h3>
+          <ul class="space-y-1.5 text-sm text-[#A8BDC4]">
+            <li>• Recent annual kWh electricity bill or MPAN / meter reference</li>
+            <li>• Main fuse rating photo (60A / 80A / 100A or 3-phase)</li>
+            <li>• Preferred inverter &amp; battery wall mounting location</li>
+          </ul>
+        </div>
+        <div class="pt-3 border-t border-[#2C3F49] text-xs text-[#A8BDC4] space-y-1">
+          <p class="font-semibold text-[#ECF4F0]">Illustrative Engineering Desk</p>
+          <p>210 Industrial Parkway, Austin, TX</p>
+          <p>Tel: +1 555-0142 · engineering@gridlinearray-sample.example</p>
+          <p>Demo Notice: Form submits locally with HTML5 validation; connect FormSubmit or Formspree for live emails.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <footer class="bg-[#070B0D] text-[#ECF4F0] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#2C3F49]">
+      <div class="min-w-0">
+        <p class="f-disp text-lg font-bold text-[#ECF4F0]">Gridline Array Systems (Sample)</p>
+        <p class="mt-2 text-xs text-[#A8BDC4] leading-relaxed">Reference Demo template for commercial rooftop solar PV, utility-scale arrays, and industrial BESS microgrids. All kWp outputs, tariff yields, and project schedules are illustrative sample figures.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#A8BDC4] mb-3">Site Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#ECF4F0] hover:underline">Control</a></li>
+            <li><a href="commercial-arrays.html" class="text-[#ECF4F0] hover:underline">Commercial PV</a></li>
+            <li><a href="bess-microgrids.html" class="text-[#ECF4F0] hover:underline">BESS Microgrids</a></li>
+            <li><a href="om-monitoring.html" class="text-[#ECF4F0] hover:underline">O&amp;M Telemetry</a></li>
+            <li><a href="fleet-electrification.html" class="text-[#ECF4F0] hover:underline">Fleet &amp; PPA</a></li>
+            <li><a href="rfp-intake.html" class="text-[#ECF4F0] hover:underline">RFP Intake</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#A8BDC4] min-w-0">
+        <p class="font-semibold uppercase tracking-widest text-[#ECF4F0] mb-2">Engineering Desk (Sample)</p>
+        <p>210 Industrial Parkway, Austin, TX</p>
+        <p>Tel: +1 555-0142</p>
+        <p>Email: engineering@gridlinearray-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#2C3F49] text-xs text-[#A8BDC4] flex flex-wrap justify-between gap-2">
+      <span>ENTIU 4.0 Reference Demo Notice: Illustrative business showcase — no live commercial services offered.</span>
+      <span>Standards: MCS / IEC 61215 / IEEE 1547 (Illustrative)</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-3 text-xs text-[#A8BDC4]">
+      <span>Gridline Array Systems (Sample) · Template ENTIU-SOLAR-002</span>
+      <span>Industrial Obsidian, Graphite &amp; Emerald Telemetry · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isHidden = nav.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('bookingForm');
+      var status = document.getElementById('bookingStatus');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var name = document.getElementById('bName').value.trim();
+          var scope = document.getElementById('bScope').value;
+          status.className = 'mt-3 p-3.5 rounded bg-[#1B282F] border border-[#2DD4BF] text-sm font-medium text-[#ECF4F0]';
+          status.textContent = 'Demo request logged for ' + name + ' (' + scope + ') — Reference ENTIU-SOLAR-002-DEMO. No external transmission occurred.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

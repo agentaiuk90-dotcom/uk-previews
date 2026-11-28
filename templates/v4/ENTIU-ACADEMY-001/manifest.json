@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-ACADEMY-001",
+  "version": "4.0.0",
+  "industry": "Modern Language School & Exam Academy",
+  "creative_direction": "Academic Parchment, Oxford Crimson & Ink",
+  "pages": [
+    "index.html",
+    "languages.html",
+    "exam-prep.html",
+    "faculty.html",
+    "immersion.html",
+    "enrol.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Clarendon Language Institute (Sample)"
+}

@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-PLUMB-002",
+  "version": "4.0.0",
+  "industry": "Hydronic Underfloor Heating & Heat Pumps",
+  "creative_direction": "Nordic Warm Limestone, Copper & Pine",
+  "pages": [
+    "index.html",
+    "underfloor-heating.html",
+    "heat-pumps.html",
+    "case-studies.html",
+    "manifolds-controls.html",
+    "survey-quote.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Kaldor Hydronics (Sample)"
+}

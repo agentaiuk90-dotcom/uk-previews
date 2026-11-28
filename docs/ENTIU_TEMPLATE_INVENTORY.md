@@ -6,19 +6,19 @@
 ## 1. Legacy Catalog Reality Check
 | Metric | Claimed (Legacy) | Verified Reality | V4.0 Target |
 | :--- | :---: | :---: | :---: |
-| Total Templates | 11,520 | 6 structural Hero branches × palettes/fonts/trades | 30 Reference → 500 → 11,520+ truly distinct |
+| Total Templates | 11,520 | 6 structural Hero branches × palettes/fonts/trades | 60 Reference → 500 → 11,520+ truly distinct |
 | Pages per Template | "Complete website" | **1 page (One-Page)** | **≥ 6 real HTML pages** (Home + ≥ 5 business subpages) |
 | Unique Photographs | Exclusive | **38 Unsplash URLs** (reused **303.2×** each) | **≥ 8–12 exclusive images per template** (0% reuse) |
 | Verified Commercial ZIP License | Assumed | Unverified external Unsplash hotlinks | Tracked in `docs/asset_registry.json` & `docs/asset_sources_v4.json` |
 | Status | Live on `main` | **`REBUILD REQUIRED` / `LEGACY ARCHIVE`** | Replaced progressively after Owner approval |
 
 ## 2. V4.0 Reference Collection Summary
-- **Total Templates:** **30** independent templates (`ENTIU-<INDUSTRY>-001`, `-002`, `-003` across **10 core industries**)
-- **Total Real Business Pages:** **180** HTML pages (`6` verified business pages per template; `0` utility/404 padding)
-- **Total Unique Images:** **240** unique image assets (`8` per template, `0` cross-template duplicates):
-  - `80` unique Unsplash URLs across the `10` `-001` templates (`docs/asset_registry.json`)
-  - `160` unique commercial-licensed local assets (`CC0` / `Public domain` / `CC BY 4.0` / `CC BY-SA 4.0`) from Wikimedia Commons across the `20` `-002`/`-003` templates (`docs/asset_sources_v4.json` + `docs/asset_registry.json`)
-- **Quality Gate Status (`tools/entiu_quality_gate.py`):** **30/30 APPROVED** (`100/100` across all 30 templates; `0` blockers, `0` JS errors, `0` DOM collisions, `0` overflow; see `docs/ENTIU_DESIGN_QUALITY_REPORT.md`)
+- **Total Templates:** **60** independent templates (`ENTIU-<INDUSTRY>-001`, `-002`, `-003` across **20 industries**)
+- **Total Real Business Pages:** **360** HTML pages (`6` verified business pages per template; `0` utility/404 padding)
+- **Total Unique Images:** **480** unique image assets (`8` per template, `0` cross-template duplicates):
+  - `80` unique Unsplash URLs across the `10` original `-001` baseline templates (`docs/asset_registry.json`)
+  - `400` unique commercial-licensed local JPEG assets (`CC0` / `Public domain` / `CC BY 4.0` / `CC BY-SA 4.0`) from Wikimedia Commons across the `50` local-asset templates (`20` original `-002`/`-003` + `30` M3A/M3B templates across `-001`/`-002`/`-003`, tracked in `docs/asset_sources_v4.json` + `docs/asset_registry.json`)
+- **Quality Gate Status (`tools/entiu_quality_gate.py`):** **60/60 APPROVED** (`100/100` across all 60 templates; `0` blockers, `0` JS errors, `0` DOM collisions, `0` overflow; see `docs/ENTIU_DESIGN_QUALITY_REPORT.md`)
 
 ## 3. V4.0 Catalog Inventory (`templates/v4/`)
 *(Verified by `tools/entiu_quality_gate.py` — see `docs/ENTIU_DESIGN_QUALITY_REPORT.md` and `docs/asset_registry.json`)*
@@ -55,3 +55,33 @@
 | `ENTIU-AGENCY-001` | KINETIK STUDIO (Sample) | Creative & Digital Agency | Contemporary Brutalist Obsidian & Lime | 6 (`index`, `studio`, `capabilities`, `work`, `case-study`, `contact`) | 8 | **100/100** | **APPROVED** |
 | `ENTIU-AGENCY-002` | Monolith Design Co. (Sample) | Creative & Digital Agency | Swiss Minimalist Brand & Product Studio | 6 (`brief`, `index`, `monograph`, `practice`, `sprint-systems`, `work`) | 8 | **100/100** | **APPROVED** |
 | `ENTIU-AGENCY-003` | Parallax Interactive Lab (Sample) | Creative & Digital Agency | Digital Art & Interactive Lab (Deep Indigo, Neon Violet & Mint) | 6 (`experiments`, `index`, `installation`, `lab-collective`, `rfp`, `spatial-web`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-PLUMB-001` | Thames & Iron Heating (Sample) | Emergency Plumbing & Boiler Heating | Emergency Brass, Slate & Steel Utility | 6 (`index`, `emergency-callouts`, `boiler-repairs`, `pipework-diagnostics`, `service-plans`, `dispatch`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-PLUMB-002` | Kaldor Hydronics (Sample) | Hydronic Underfloor Heating & Heat Pumps | Nordic Warm Limestone, Copper & Pine | 6 (`index`, `underfloor-heating`, `heat-pumps`, `case-studies`, `manifolds-controls`, `survey-quote`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-PLUMB-003` | Mercer & Brass Bathworks (Sample) | Architectural Bathrooms & Brassware Plumbing | Architectural Charcoal, Porcelain & Brushed Bronze | 6 (`index`, `wetrooms`, `brassware-catalogue`, `portfolio`, `tiling-stonework`, `consultation`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-SOLAR-001` | Helios Roof & Storage (Sample) | Solar PV & Residential Energy Storage | Crisp Daylight Ivory, Deep Cobalt & Amber | 6 (`index`, `rooftop-pv`, `home-batteries`, `ev-chargers`, `yield-calculator`, `book-survey`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-SOLAR-002` | Gridline Array Systems (Sample) | Commercial Solar PV & Microgrid Engineering | Industrial Obsidian, Graphite & Emerald Telemetry | 6 (`index`, `commercial-arrays`, `bess-microgrids`, `om-monitoring`, `fleet-electrification`, `rfp-intake`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-SOLAR-003` | Solstice Off-Grid Engineering (Sample) | Off-Grid Solar, Thermal & Rural Energy Systems | Sunlit Terracotta, Sage & Sand | 6 (`index`, `off-grid-kits`, `heat-pump-pairing`, `rural-installations`, `sizing-guide`, `site-assessment`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-BARBER-001` | Barrow & Blade Barbers (Sample) | Heritage Barbershop & Wet Shave | Heritage Mahogany, Cream & Brass | 6 (`index`, `cuts-shaves`, `master-barbers`, `grooming-apothecary`, `gallery`, `book-chair`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-BARBER-002` | Fade District Studio (Sample) | Modern Fade Studio & Urban Barbering | Brutalist Monochrome, Asphalt & Signal Amber | 6 (`index`, `fade-menu`, `lookbook`, `barber-crew`, `membership`, `appointments`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-BARBER-003` | Sovereign Shave Lounge (Sample) | Luxury Shave Lounge & Private Grooming | Deep Espresso, Champagne Linen & Forest | 6 (`index`, `rituals`, `private-suites`, `tonics-blades`, `etiquette`, `reserve`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-VET-001` | Cloverfield Veterinary Practice (Sample) | Veterinary Clinics & Companion Animal Care | Warm Meadow Sage, Linen & Slate | 6 (`index`, `clinical-services`, `preventive-care`, `our-vets`, `pet-plans`, `register-pet`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-VET-002` | Pawsitive Motion Rehab & Diagnostics (Sample) | Veterinary Rehabilitation & Diagnostic Imaging | Clean Nordic Sky, Soft Slate & Cobalt | 6 (`index`, `hydrotherapy`, `imaging-lab`, `mobility-programs`, `patient-stories`, `referral-form`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-VET-003` | Beacon 24/7 Animal Hospital (Sample) | 24/7 Emergency Veterinary Hospital & Critical Care | High-Contrast Triage Teal, Crisp White & Crimson | 6 (`index`, `emergency-triage`, `exotic-medicine`, `icu-surgery`, `visiting-hours`, `triage-intake`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-FINANCE-001` | Whitmore & Sterling LLP (Sample) | Accounting, Audit & Corporate Tax Advisory | Institutional Navy, Alabaster & Heritage Slate | 6 (`index`, `audit-assurance`, `corporate-tax`, `partners`, `insights-briefs`, `engagement`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-FINANCE-002` | LedgerPulse Advisory (Sample) | Fractional CFO & SaaS Accounting | Modern Fintech Chalk, Deep Slate & Indigo | 6 (`index`, `fractional-cfo`, `saas-bookkeeping`, `runway-planner`, `retainer-tiers`, `book-discovery`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-FINANCE-003` | Vistula & Crown Cross-Border Tax (Sample) | International Tax & Cross-Border Structuring | Continental Obsidian-Emerald, Warm Ivory & Brass | 6 (`index`, `cross-border-tax`, `eu-uk-payroll`, `wealth-structuring`, `jurisdictions`, `advisory-intake`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-LOGISTICS-001` | Northport Freight Lines (Sample) | Maritime & Container Freight Forwarding | Harbor Navy, Signal Orange & Manifest White | 6 (`index`, `ocean-freight`, `air-charter`, `customs`, `fleet`, `quote`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-LOGISTICS-002` | Vektor Cold-Chain Logistics (Sample) | Cold-Chain Pharma & Telemetry Logistics | Cryo Slate, Ice Mint & Telemetry Charcoal | 6 (`index`, `cold-corridors`, `gdp-compliance`, `warehousing`, `fleet-telemetry`, `dispatch`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-LOGISTICS-003` | Albion Express Haulage (Sample) | European Road Haulage & Pallet Logistics | Warm Kraft Stone, Racing Green & Brass | 6 (`index`, `pallet-network`, `dedicated-vans`, `depots`, `sustainability`, `book-collection`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-FITNESS-001` | Ironbark Strength Club (Sample) | Strength Training & Barbell Fitness Gym | Chalk Charcoal, Volt Amber & Obsidian Steel | 6 (`coaches`, `facility`, `index`, `membership`, `programs`, `timetable`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-FITNESS-002` | Solstice Reformer Pilates (Sample) | Reformer Pilates & Movement Fitness Studio | Warm Oat Linen, Terracotta Clay & Espresso | 6 (`book-session`, `index`, `instructors`, `mat-mobility`, `reformer`, `schedule`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-FITNESS-003` | Pulsewave Endurance Lab (Sample) | HIIT Conditioning & Endurance Fitness Lab | Pure Chalk White, Cobalt Electric & Deep Ink | 6 (`classes`, `index`, `packs`, `recovery`, `trial-pass`, `vo2-testing`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-ACADEMY-001` | Clarendon Language Institute (Sample) | Modern Language School & Exam Academy | Academic Parchment, Oxford Crimson & Ink | 6 (`index`, `languages`, `exam-prep`, `faculty`, `immersion`, `enrol`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-ACADEMY-002` | Aethelgard Executive Academy (Sample) | Corporate Leadership & Executive Training Academy | Deep Prussian Blue, Warm Gold & Ivory | 6 (`index`, `tracks`, `workshops`, `mentors`, `outcomes`, `admissions`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-ACADEMY-003` | LinguaBridge Studio (Sample) | Conversational Fluency & Business Language Academy | Studio Alabaster, Emerald Teal & Charcoal | 6 (`index`, `bootcamps`, `corporate-training`, `methodology`, `calendar`, `placement-test`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-BAKERY-001` | Hearth & Crumb Bakehouse (Sample) | Stone-Milled Sourdough & Artisan Bakery | Flour Cream, Crust Sienna & Espresso Warm Rustic Bakehouse | 6 (`index`, `sourdough`, `viennoiserie`, `flour-mill`, `bake-schedule`, `pre-order`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-BAKERY-002` | Maison Éclair Patisserie (Sample) | French Patisserie, Entremets & Fine Bakery | Velvet Plum, Champagne Ivory & Gold Leaf Nocturnal Luxury Patisserie | 6 (`index`, `patisserie`, `bespoke-cakes`, `macarons`, `atelier`, `commissions`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-BAKERY-003` | Korn & Rye Nordisk Bageri (Sample) | Nordic Rye Bakery & Fika Patisserie | Birch Paper, Nordic Blueberry & Ochre Minimalist Scandi Bakery | 6 (`index`, `rye-loaves`, `fika-buns`, `coffee-bar`, `wholesale`, `catering`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-EVENTS-001` | Marquee & Co. Weddings (Sample) | Architectural Weddings & Private Events | Silk Ivory, Sage Moss & Deep Charcoal (Romantic Editorial Light) | 6 (`index`, `weddings`, `florals-tablescape`, `venues`, `portfolio`, `consultation`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-EVENTS-002` | Stagecraft Live Production (Sample) | Corporate Summits, AV & Event Management | Backstage Obsidian, Laser Violet & Cool Silver (Technical Dark) | 6 (`index`, `summits`, `av-rigging`, `exhibitions`, `case-logs`, `rfp`) | 8 | **100/100** | **APPROVED** |
+| `ENTIU-EVENTS-003` | Atelier Gala & Cultural Events (Sample) | Cultural Galas, Launches & Event Production | Gallery Limestone, Deep Bordeaux & Matte Ink (Editorial Gallery Light) | 6 (`index`, `galas`, `brand-launches`, `scenography`, `partners`, `brief`) | 8 | **100/100** | **APPROVED** |

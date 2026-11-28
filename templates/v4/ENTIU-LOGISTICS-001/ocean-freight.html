@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ocean Freight — Northport Freight Lines (Sample)</title>
+  <meta name="description" content="FCL, LCL consolidation, and reefer ocean forwarding schedules across UK, EU, and Atlantic ports." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ENTIU-LOGISTICS-001 :: ocean */
+    :root {
+      --bg-manifest: #F8FAFC;
+      --surf-card: #FFFFFF;
+      --surf-band: #EDF2F7;
+      --border-line: #CBD5E1;
+      --ink-navy: #0F172A;
+      --muted-slate: #475569;
+      --accent-signal: #C2410C;
+      --accent-deep: #9A3412;
+      --foot-harbor: #0F2942;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg-manifest);
+      color: var(--ink-navy);
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, .f-disp { font-family: 'Space Grotesk', sans-serif; }
+    .f-mono { font-family: 'JetBrains Mono', monospace; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head><body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#CBD5E1]">
+    <div class="bg-[#0F2942] text-[#F8FAFC] text-[11px] font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-LOGISTICS-001) — Northport Freight Lines (Sample). Illustrative freight forwarding template.
+    </div>
+    <div class="bg-[#FFFFFF]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#0F172A] min-w-0">
+          Northport Freight <span class="text-[#9A3412] text-xs font-semibold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden inline-flex items-center px-3 py-1.5 rounded border border-[#0F172A] bg-[#FFFFFF] text-xs font-semibold text-[#0F172A]">
+          Menu
+        </button>
+        <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Overview</a><a href="ocean-freight.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#C2410C] text-[#FFFFFF] whitespace-nowrap">Ocean Freight</a><a href="air-charter.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Air Charter</a><a href="customs.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Customs</a><a href="fleet.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Fleet</a><a href="quote.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Quote</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="bg-[#FFFFFF] border-b border-[#CBD5E1]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid gap-8 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 min-w-0 space-y-3">
+          <p class="f-mono text-xs font-semibold uppercase tracking-widest text-[#9A3412]">MARITIME FORWARDING</p>
+          <h1 class="text-[clamp(1.75rem,4vw,3rem)] font-bold leading-tight text-[#0F172A] break-words">FCL &amp; LCL Ocean Freight Corridors</h1>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">Fixed weekly vessel allocations linking Rotterdam, Hamburg, Antwerp, and Port Newark to UK deep-water and short-sea terminals.</p>
+        </div>
+        <figure class="lg:col-span-5 min-w-0">
+          <img src="assets/img_05.jpg" alt="20221014 Delivery van of Zhengzhou Taikoo Coca-Cola Beverage Co. ltd" class="w-full aspect-[16/10] object-cover rounded-xl border border-[#CBD5E1]" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-b border-[#CBD5E1]">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <h2 class="text-2xl font-bold text-[#0F172A]">Filter equipment &amp; service tiers</h2>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Container type filter">
+          <button type="button" data-filter="all" class="px-3.5 py-1.5 rounded bg-[#C2410C] text-[#FFFFFF] text-xs font-semibold">All Units</button>
+          <button type="button" data-filter="fcl" class="px-3.5 py-1.5 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] text-xs font-semibold">Full Container (FCL)</button>
+          <button type="button" data-filter="lcl" class="px-3.5 py-1.5 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] text-xs font-semibold">Groupage (LCL)</button>
+        </div>
+      </div>
+      <div id="oceanGrid" class="grid gap-6 md:grid-cols-2">
+        <article data-tier="fcl" class="bg-[#FFFFFF] border border-[#CBD5E1] rounded-xl p-5 grid sm:grid-cols-5 gap-4 items-center min-w-0">
+          <img src="assets/img_01.jpg" alt="Airline Highway with freight train, Metaire Louisiana June 2026" class="sm:col-span-2 w-full aspect-[4/3] object-cover rounded-lg" />
+          <div class="sm:col-span-3 space-y-1.5 min-w-0">
+            <span class="f-mono text-xs font-semibold text-[#9A3412]">20FT DRY VAN</span>
+            <h3 class="text-lg font-bold text-[#0F172A]">20ft Standard Box</h3>
+            <p class="text-xs text-[#475569] leading-relaxed">Max payload 28,200 kg · 33.2 m³ internal volume · Ideal for dense machinery, metals, and palletized raw goods.</p>
+          </div>
+        </article>
+        <article data-tier="fcl" class="bg-[#FFFFFF] border border-[#CBD5E1] rounded-xl p-5 grid sm:grid-cols-5 gap-4 items-center min-w-0">
+          <img src="assets/img_02.jpg" alt="Freight transportation by road on open truck" class="sm:col-span-2 w-full aspect-[4/3] object-cover rounded-lg" />
+          <div class="sm:col-span-3 space-y-1.5 min-w-0">
+            <span class="f-mono text-xs font-semibold text-[#9A3412]">40FT HIGH CUBE</span>
+            <h3 class="text-lg font-bold text-[#0F172A]">40ft HC Container</h3>
+            <p class="text-xs text-[#475569] leading-relaxed">Max payload 26,580 kg · 76.3 m³ volume · Tall 2.70m internal clearance for volumetric retail and e-commerce stock.</p>
+          </div>
+        </article>
+        <article data-tier="lcl" class="bg-[#FFFFFF] border border-[#CBD5E1] rounded-xl p-5 grid sm:grid-cols-5 gap-4 items-center min-w-0">
+          <img src="assets/img_06.jpg" alt="Mitsubishi Delica of Kerry TJ Logistics 558-9A right side in front of Sunrise Zhongxiao Building in Taipei, Taiwan 20160422" class="sm:col-span-2 w-full aspect-[4/3] object-cover rounded-lg" />
+          <div class="sm:col-span-3 space-y-1.5 min-w-0">
+            <span class="f-mono text-xs font-semibold text-[#9A3412]">WEEKLY LCL</span>
+            <h3 class="text-lg font-bold text-[#0F172A]">Shared Groupage Consolidation</h3>
+            <p class="text-xs text-[#475569] leading-relaxed">Pay strictly per CBM or pallet footprint with bonded deconsolidation inside our Felixstowe and London sheds.</p>
+          </div>
+        </article>
+        <article data-tier="fcl" class="bg-[#FFFFFF] border border-[#CBD5E1] rounded-xl p-5 grid sm:grid-cols-5 gap-4 items-center min-w-0">
+          <img src="assets/img_07.jpg" alt="UPS delivery van on gravel road" class="sm:col-span-2 w-full aspect-[4/3] object-cover rounded-lg" />
+          <div class="sm:col-span-3 space-y-1.5 min-w-0">
+            <span class="f-mono text-xs font-semibold text-[#9A3412]">OPEN TOP / OOG</span>
+            <h3 class="text-lg font-bold text-[#0F172A]">Flat-Rack &amp; Project Cargo</h3>
+            <p class="text-xs text-[#475569] leading-relaxed">Out-of-gauge crane-loaded engineering assemblies with certified lashing surveys and port escort permits.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <aside class="bg-[#EDF2F7] border border-[#CBD5E1] rounded-xl p-6 grid gap-6 md:grid-cols-3 items-center">
+        <div class="md:col-span-2 min-w-0 space-y-2">
+          <h2 class="text-xl font-bold text-[#0F172A]">Demurrage &amp; Quay Rent Protection</h2>
+          <p class="text-sm text-[#475569]">Every FCL booking includes pre-arrival CDS clearance 48 hours prior to ETA and reserved VBS haulage collection windows.</p>
+        </div>
+        <div class="md:text-right min-w-0">
+          <a href="quote.html" class="inline-block px-5 py-3 rounded bg-[#C2410C] hover:bg-[#9A3412] text-[#FFFFFF] text-xs font-semibold">Book Ocean Slot →</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <footer class="bg-[#0F2942] text-[#F8FAFC] py-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#24466B]">
+      <div class="min-w-0">
+        <p class="f-disp text-lg font-bold text-[#F8FAFC]">Northport Freight Lines (Sample)</p>
+        <p class="mt-2 text-xs text-[#CBD5E1] leading-relaxed">Illustrative maritime, intermodal road haulage, and bonded customs forwarding template. Schedules and tariff figures are sample reference copy.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#CBD5E1] mb-3">Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs text-[#F8FAFC]">
+          <li><a href="index.html" class="hover:underline">Overview</a></li>
+          <li><a href="ocean-freight.html" class="hover:underline">Ocean Freight</a></li>
+          <li><a href="air-charter.html" class="hover:underline">Air Charter</a></li>
+          <li><a href="customs.html" class="hover:underline">Customs</a></li>
+          <li><a href="fleet.html" class="hover:underline">Fleet</a></li>
+          <li><a href="quote.html" class="hover:underline">Request Quote</a></li>
+        </ul>
+      </div>
+      <div class="min-w-0 text-xs space-y-1.5 text-[#CBD5E1]">
+        <p class="font-semibold uppercase tracking-widest text-[#F8FAFC] mb-2">Operations Desk (Sample)</p>
+        <p>Berth 14, Portway House, Felixstowe &amp; London EC3N</p>
+        <p>Tel: +44 20 7946 0211</p>
+        <p>Email: desk@northport-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#CBD5E1]">
+      <span>Northport Freight Lines (Sample) · Template ENTIU-LOGISTICS-001</span>
+      <span>Harbor Navy, Signal Orange &amp; Manifest White · 6 Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isHidden = mainNav.classList.contains('hidden');
+          if (isHidden) {
+            mainNav.classList.remove('hidden');
+            mainNav.classList.add('flex');
+            navToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mainNav.classList.add('hidden');
+            mainNav.classList.remove('flex');
+            navToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      var btns = document.querySelectorAll('[data-filter]');
+      var cards = document.querySelectorAll('#oceanGrid article');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = b.getAttribute('data-filter');
+          btns.forEach(function (x) {
+            x.className = 'px-3.5 py-1.5 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] text-xs font-semibold';
+          });
+          b.className = 'px-3.5 py-1.5 rounded bg-[#C2410C] text-[#FFFFFF] text-xs font-semibold';
+          cards.forEach(function (c) {
+            c.style.display = (f === 'all' || c.getAttribute('data-tier') === f) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

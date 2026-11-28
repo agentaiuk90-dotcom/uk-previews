@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-FINANCE-003",
+  "version": "4.0.0",
+  "industry": "International Tax & Cross-Border Structuring",
+  "creative_direction": "Continental Obsidian-Emerald, Warm Ivory & Brass",
+  "pages": [
+    "index.html",
+    "cross-border-tax.html",
+    "eu-uk-payroll.html",
+    "wealth-structuring.html",
+    "jurisdictions.html",
+    "advisory-intake.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Vistula & Crown Cross-Border Tax (Sample)"
+}

@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-LOGISTICS-002",
+  "version": "4.0.0",
+  "industry": "Cold-Chain Pharma & Telemetry Logistics",
+  "creative_direction": "Cryo Slate, Ice Mint & Telemetry Charcoal",
+  "pages": [
+    "index.html",
+    "cold-corridors.html",
+    "gdp-compliance.html",
+    "warehousing.html",
+    "fleet-telemetry.html",
+    "dispatch.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Vektor Cold-Chain Logistics (Sample)"
+}

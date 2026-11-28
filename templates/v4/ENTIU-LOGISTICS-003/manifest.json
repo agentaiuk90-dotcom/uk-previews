@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-LOGISTICS-003",
+  "version": "4.0.0",
+  "industry": "European Road Haulage & Pallet Logistics",
+  "creative_direction": "Warm Kraft Stone, Racing Green & Brass",
+  "pages": [
+    "index.html",
+    "pallet-network.html",
+    "dedicated-vans.html",
+    "depots.html",
+    "sustainability.html",
+    "book-collection.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Albion Express Haulage (Sample)"
+}

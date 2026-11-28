@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-BARBER-001",
+  "version": "4.0.0",
+  "industry": "Heritage Barbershop & Wet Shave",
+  "creative_direction": "Heritage Mahogany, Cream & Brass",
+  "pages": [
+    "index.html",
+    "cuts-shaves.html",
+    "master-barbers.html",
+    "grooming-apothecary.html",
+    "gallery.html",
+    "book-chair.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Barrow & Blade Barbers (Sample)"
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cold Warehousing — Vektor Cold-Chain Logistics (Sample)</title>
+  <meta name="description" content="Portside temperature-controlled chambers, reefer cross-docks, and cryo-packing stations." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ENTIU-LOGISTICS-002 :: warehousing */
+    :root {
+      --cryo-bg: #0D1520;
+      --cryo-surf: #152233;
+      --cryo-surf2: #1C2D42;
+      --cryo-border: #2B415E;
+      --cryo-ink: #F1F5F9;
+      --cryo-muted: #B4C6D9;
+      --cryo-mint: #2DD4BF;
+      --cryo-mint-ink: #07201E;
+      --cryo-foot: #080E16;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--cryo-bg);
+      color: var(--cryo-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, .f-disp { font-family: 'Syne', sans-serif; }
+    .f-mono { font-family: 'IBM Plex Mono', monospace; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head><body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#0D1520] border-b border-[#2B415E]">
+    <div class="bg-[#080E16] text-[#F1F5F9] text-[11px] font-medium py-1.5 px-4 text-center border-b border-[#1C2D42]">
+      ENTIU 4.0 Reference Demo (ENTIU-LOGISTICS-002) — Vektor Cold-Chain Logistics (Sample). Illustrative maritime &amp; cold-chain telemetry template.
+    </div>
+    <div class="bg-[#152233] border-b border-[#2B415E] px-4 py-1.5 text-[11px] text-[#B4C6D9] f-mono">
+      <div class="max-w-7xl mx-auto flex flex-wrap justify-between gap-2">
+        <span>CRYO MONITORING · -70°C / 2–8°C / 15–25°C</span>
+        <span>CRYO DESK: +1 555-0142 · cryo@vektor-demo.example</span>
+      </div>
+    </div>
+    <div class="bg-[#0D1520]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-extrabold tracking-tight text-[#F1F5F9] min-w-0">
+          VEKTOR <span class="text-[#2DD4BF] text-xs font-sans font-semibold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden inline-flex items-center px-3 py-1.5 rounded border border-[#2DD4BF] bg-[#152233] text-xs font-semibold text-[#F1F5F9]">
+          Menu
+        </button>
+        <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#F1F5F9] hover:bg-[#1C2D42] whitespace-nowrap">Console</a><a href="cold-corridors.html" class="px-3 py-1.5 rounded text-[#F1F5F9] hover:bg-[#1C2D42] whitespace-nowrap">Cold Corridors</a><a href="gdp-compliance.html" class="px-3 py-1.5 rounded text-[#F1F5F9] hover:bg-[#1C2D42] whitespace-nowrap">GDP Compliance</a><a href="warehousing.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#2DD4BF] text-[#07201E] font-bold whitespace-nowrap">Warehousing</a><a href="fleet-telemetry.html" class="px-3 py-1.5 rounded text-[#F1F5F9] hover:bg-[#1C2D42] whitespace-nowrap">Telemetry</a><a href="dispatch.html" class="px-3 py-1.5 rounded text-[#F1F5F9] hover:bg-[#1C2D42] whitespace-nowrap">Dispatch</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-b border-[#2B415E]">
+      <div class="max-w-3xl mb-8">
+        <p class="f-mono text-xs font-semibold uppercase tracking-widest text-[#2DD4BF]">PORTSIDE COLD STORAGE</p>
+        <h1 class="text-[clamp(1.75rem,4vw,3rem)] font-extrabold leading-tight text-[#F1F5F9] mt-2 break-words">Multi-Zone Reefer Cross-Docks &amp; Chambers</h1>
+        <p class="text-sm sm:text-base text-[#B4C6D9] mt-3 leading-relaxed">Dock-level sealed chambers positioned adjacent to deep-water berths to prevent ambient exposure during container devanning.</p>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="bg-[#152233] border border-[#2B415E] rounded-xl overflow-hidden min-w-0">
+          <img src="assets/img_02.jpg" alt="Container ship in Kronstadt" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-4"><h2 class="text-base font-bold text-[#F1F5F9]">Dock-Sealed Airlocks</h2><p class="text-xs text-[#B4C6D9] mt-1">Inflatable dock shelters keep unloading bays stabilized at +4°C.</p></div>
+        </article>
+        <article class="bg-[#152233] border border-[#2B415E] rounded-xl overflow-hidden min-w-0">
+          <img src="assets/img_04.jpg" alt="View of Port of Los Angeles with container ships" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-4"><h2 class="text-base font-bold text-[#F1F5F9]">2–8°C Biologics Vault</h2><p class="text-xs text-[#B4C6D9] mt-1">Dual-redundant chillers with automated backup diesel generation.</p></div>
+        </article>
+        <article class="bg-[#152233] border border-[#2B415E] rounded-xl overflow-hidden min-w-0">
+          <img src="assets/img_05.jpg" alt="Aerial photograph of the Port of Miami Container Port" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-4"><h2 class="text-base font-bold text-[#F1F5F9]">-25°C Deep-Freeze Bay</h2><p class="text-xs text-[#B4C6D9] mt-1">High-density racking for frozen bulk biologics and plasma shipments.</p></div>
+        </article>
+        <article class="bg-[#152233] border border-[#2B415E] rounded-xl overflow-hidden min-w-0">
+          <img src="assets/img_06.jpg" alt="UASC container ship at Genoa - SECH" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-4"><h2 class="text-base font-bold text-[#F1F5F9]">15–25°C CRT Annex</h2><p class="text-xs text-[#B4C6D9] mt-1">Humidity-controlled storage for clinical trial kits and tablets.</p></div>
+        </article>
+        <article class="bg-[#152233] border border-[#2B415E] rounded-xl overflow-hidden min-w-0">
+          <img src="assets/img_07.jpg" alt="Durres harbor container ship" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-4"><h2 class="text-base font-bold text-[#F1F5F9]">Dry-Ice Replenishment</h2><p class="text-xs text-[#B4C6D9] mt-1">On-site pelletizer station for mid-transit ultra-low shipper top-ups.</p></div>
+        </article>
+        <article class="bg-[#152233] border border-[#2B415E] rounded-xl overflow-hidden min-w-0">
+          <img src="assets/img_08.jpg" alt="Port of Algeciras 2023 and BF CARODA ship" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-4"><h2 class="text-base font-bold text-[#F1F5F9]">Bonded Quarantine Zone</h2><p class="text-xs text-[#B4C6D9] mt-1">Segregated cage storage awaiting QP inspection or customs clearance.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <h2 class="text-2xl font-bold text-[#F1F5F9] mb-5">Chamber Capacities &amp; Backup Power</h2>
+      <div class="w-full overflow-x-auto bg-[#152233] border border-[#2B415E] rounded-xl">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[500px]">
+          <thead class="bg-[#1C2D42] text-[#F1F5F9]">
+            <tr><th class="py-3 px-4 border-b border-[#2B415E]">Chamber</th><th class="py-3 px-4 border-b border-[#2B415E]">Setpoint</th><th class="py-3 px-4 border-b border-[#2B415E]">Pallet Positions</th><th class="py-3 px-4 border-b border-[#2B415E]">Backup</th></tr>
+          </thead>
+          <tbody class="divide-y divide-[#2B415E] text-[#B4C6D9]">
+            <tr><td class="py-3 px-4 font-semibold text-[#F1F5F9]">Zone A — Cryo</td><td class="py-3 px-4 f-mono text-[#2DD4BF]">-70°C</td><td class="py-3 px-4">420</td><td class="py-3 px-4">LN2 + Dual Gen</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#F1F5F9]">Zone B — Chilled</td><td class="py-3 px-4 f-mono text-[#2DD4BF]">2°C to 8°C</td><td class="py-3 px-4">2,800</td><td class="py-3 px-4">N+1 Chiller</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#F1F5F9]">Zone C — Ambient CRT</td><td class="py-3 px-4 f-mono text-[#2DD4BF]">15°C to 25°C</td><td class="py-3 px-4">4,100</td><td class="py-3 px-4">HVAC + UPS</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#080E16] text-[#F1F5F9] py-10 mt-auto border-t border-[#2B415E]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-4 mb-6 border-b border-[#1C2D42] flex flex-wrap justify-between gap-2 f-mono text-[11px] text-[#2DD4BF]">
+      <span>EU GDP 2013/C 343/01 · 21 CFR PART 11 TELEMETRY</span>
+      <span>24/7 CRYO WATCHTOWER ACTIVE</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-2 pb-8 border-b border-[#1C2D42]">
+      <div class="min-w-0 space-y-2">
+        <p class="f-disp text-lg font-extrabold text-[#F1F5F9]">Vektor Cold-Chain Logistics (Sample)</p>
+        <p class="text-xs text-[#B4C6D9] leading-relaxed">Illustrative maritime reefer, GDP pharmaceutical cold-chain, and intermodal telemetry template. Lane specs and thermal windows are sample copy.</p>
+        <p class="f-mono text-xs text-[#2DD4BF]">+1 555-0142 · cryo@vektor-demo.example · Pier 9 Logistics Park</p>
+      </div>
+      <div class="min-w-0">
+        <p class="f-mono text-xs uppercase tracking-widest text-[#B4C6D9] mb-3">Cold-Chain Sections</p>
+        <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-[#F1F5F9]">
+          <li><a href="index.html" class="hover:text-[#2DD4BF]">Console</a></li>
+          <li><a href="cold-corridors.html" class="hover:text-[#2DD4BF]">Cold Corridors</a></li>
+          <li><a href="gdp-compliance.html" class="hover:text-[#2DD4BF]">GDP Compliance</a></li>
+          <li><a href="warehousing.html" class="hover:text-[#2DD4BF]">Warehousing</a></li>
+          <li><a href="fleet-telemetry.html" class="hover:text-[#2DD4BF]">Telemetry</a></li>
+          <li><a href="dispatch.html" class="hover:text-[#2DD4BF]">Dispatch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#B4C6D9]">
+      <span>Vektor Cold-Chain Logistics (Sample) · Template ENTIU-LOGISTICS-002</span>
+      <span>Cryo Slate, Ice Mint &amp; Telemetry Charcoal · 6 Pages</span>
+    </div>
+  </footer>
+  <script>(function(){
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isHidden = mainNav.classList.contains('hidden');
+          if (isHidden) {
+            mainNav.classList.remove('hidden');
+            mainNav.classList.add('flex');
+            navToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mainNav.classList.add('hidden');
+            mainNav.classList.remove('flex');
+            navToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }})();</script>
+</body>
+</html>

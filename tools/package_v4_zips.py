@@ -2,7 +2,7 @@
 """
 ENTIU GLOBAL 4.0 — V4 Reference Collection ZIP Packager & Self-Verifier.
 
-Packages all 30 standalone templates in ``templates/v4/ENTIU-<IND>-00{1,2,3}``
+Packages all 60 standalone templates in ``templates/v4/ENTIU-<IND>-00{1,2,3}``
 into deterministic, atomic ZIP archives under ``dist/zips/<TID>.zip`` and
 performs comprehensive structural, integrity, SHA-256, local-link, secret/hygiene,
 and git-ignore safety verification.
@@ -39,6 +39,8 @@ DIST_ZIPS_DIR: Path = ROOT / "dist" / "zips"
 INDUSTRIES: Tuple[str, ...] = (
     "AUTO", "GASTRO", "BUILD", "HOTEL", "BEAUTY",
     "ESTATE", "PHOTO", "LAW", "CLINIC", "AGENCY",
+    "PLUMB", "SOLAR", "BARBER", "VET", "FINANCE",
+    "LOGISTICS", "FITNESS", "ACADEMY", "BAKERY", "EVENTS",
 )
 CONCEPTS: Tuple[str, ...] = ("001", "002", "003")
 EXPECTED_TIDS: Tuple[str, ...] = tuple(
@@ -787,7 +789,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         "--tid",
         action="append",
         dest="tids",
-        help="Optional template ID(s) to package/verify (default: all 30 templates)",
+        help="Optional template ID(s) to package/verify (default: all 60 templates)",
     )
     parser.add_argument(
         "--verify-only",

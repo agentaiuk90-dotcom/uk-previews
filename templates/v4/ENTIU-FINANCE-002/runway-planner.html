@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runway &amp; Growth Scenarios — LedgerPulse Advisory (Sample)</title>
+  <meta name="description" content="Filter our illustrative CFO scenario templates by capital strategy." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --lp-bg: #F8FAFC;
+      --lp-surface: #FFFFFF;
+      --lp-alt: #EEF2FF;
+      --lp-border: #D1D9EC;
+      --lp-text: #111827;
+      --lp-muted: #4B5563;
+      --lp-accent: #4338CA;
+    }
+    body { background-color: var(--lp-bg); color: var(--lp-text); font-family: 'Instrument Sans', sans-serif; }
+    h1, h2, .f-disp { font-family: 'Sora', sans-serif; }
+    .f-mono { font-family: 'Fira Code', monospace; }
+    .lp-panel { background-color: var(--lp-surface); border: 1px solid var(--lp-border); border-radius: 0.75rem; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#D1D9EC] bg-[#FFFFFF]">
+    <div class="bg-[#111827] text-[#F8FAFC] text-[11px] font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-FINANCE-002) — LedgerPulse Advisory (Sample). Illustrative fractional CFO &amp; SaaS finance practice.
+    </div>
+    <div class="bg-[#FFFFFF]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#111827] min-w-0">
+          LedgerPulse <span class="text-[#4338CA] text-xs font-sans font-semibold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#111827] text-xs font-semibold text-[#111827] bg-[#FFFFFF]">
+          Menu
+        </button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#111827] hover:bg-[#EEF2FF]">Overview</a>
+          <a href="fractional-cfo.html" class="px-3 py-1.5 rounded text-[#111827] hover:bg-[#EEF2FF]">Fractional CFO</a>
+          <a href="saas-bookkeeping.html" class="px-3 py-1.5 rounded text-[#111827] hover:bg-[#EEF2FF]">SaaS Close</a>
+          <a href="runway-planner.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#4338CA] text-[#FFFFFF]">Scenarios</a>
+          <a href="retainer-tiers.html" class="px-3 py-1.5 rounded text-[#111827] hover:bg-[#EEF2FF]">Retainers</a>
+          <a href="book-discovery.html" class="px-3 py-1.5 rounded text-[#111827] hover:bg-[#EEF2FF]">Discovery</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#D1D9EC] space-y-5">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#4338CA]">Illustrative Operating Models</span>
+        <h1 class="text-[clamp(2rem,4vw,3.1rem)] leading-[1.08] text-[#111827]">Scenario playbooks across every <span class="text-[#4338CA]">funding stage</span></h1>
+        <p class="text-base text-[#4B5563]">Filter our illustrative CFO scenario templates by capital strategy.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Category filter">
+                <button type="button" data-filter="all" aria-pressed="true" class="f-btn px-4 py-2 rounded text-xs font-semibold bg-[#4338CA] text-[#FFFFFF]">All Scenarios (3)</button>
+        <button type="button" data-filter="seed" aria-pressed="false" class="f-btn px-4 py-2 rounded text-xs font-semibold bg-[#FFFFFF] border border-[#D1D9EC] text-[#111827]">Seed Extension</button>
+        <button type="button" data-filter="seriesa" aria-pressed="false" class="f-btn px-4 py-2 rounded text-xs font-semibold bg-[#FFFFFF] border border-[#D1D9EC] text-[#111827]">Series A Scale</button>
+        <button type="button" data-filter="profit" aria-pressed="false" class="f-btn px-4 py-2 rounded text-xs font-semibold bg-[#FFFFFF] border border-[#D1D9EC] text-[#111827]">Path to Profitability</button>
+      </div>
+      <p id="filterStatus" aria-live="polite" class="text-xs font-medium text-[#4B5563]">Showing all 3 illustrative profiles.</p>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#D1D9EC] space-y-6">
+      <h2 class="text-3xl text-[#111827]"><span class="block text-xs font-sans font-bold uppercase tracking-widest text-[#4338CA] mb-1">Curated Profiles</span>Selected showcase</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article data-cat="seed" class="f-card bg-[#FFFFFF] border border-[#D1D9EC] rounded-xl overflow-hidden flex flex-col min-w-0">
+          <img src="assets/img_04.jpg" alt="Shared coworking space located at Common Desk in Dallas,TX." class="w-full aspect-[4/3] object-cover" />
+          <div class="p-5 space-y-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#4338CA]">Seed · 18-Month Bridge</span>
+            <h3 class="text-lg font-semibold text-[#111827]">Lean R&amp;D &amp; Founder-Led Sales</h3>
+          </div>
+          <div class="px-5 pb-5 text-sm text-[#4B5563] leading-relaxed">
+            Models conservative ARR ramp with deferred non-critical hiring to preserve 18+ months of cash.
+          </div>
+        </article>
+        <article data-cat="seriesa" class="f-card bg-[#FFFFFF] border border-[#D1D9EC] rounded-xl overflow-hidden flex flex-col min-w-0">
+          <img src="assets/img_07.jpg" alt="Coworking Space Garage Bilk Duesseldorf" class="w-full aspect-[4/3] object-cover" />
+          <div class="p-5 space-y-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#4338CA]">Series A · Quota Expansion</span>
+            <h3 class="text-lg font-semibold text-[#111827]">GTM Scaling &amp; Gross Margin Focus</h3>
+          </div>
+          <div class="px-5 pb-5 text-sm text-[#4B5563] leading-relaxed">
+            Links AE ramp schedules and onboarding cohorts to CAC payback under 14 months.
+          </div>
+        </article>
+        <article data-cat="profit" class="f-card bg-[#FFFFFF] border border-[#D1D9EC] rounded-xl overflow-hidden flex flex-col min-w-0">
+          <img src="assets/img_08.jpg" alt="A man adjusts his jacket while standing near a table in a modern office setting. He looks focused as he stands next to his..." class="w-full aspect-[4/3] object-cover" />
+          <div class="p-5 space-y-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#4338CA]">Series B · Cash Breakeven</span>
+            <h3 class="text-lg font-semibold text-[#111827]">Rule-of-40 Margin Rebalance</h3>
+          </div>
+          <div class="px-5 pb-5 text-sm text-[#4B5563] leading-relaxed">
+            Targets EBITDA-neutral operations via cloud spend optimization and annual upfront billing.
+          </div>
+        </article>
+      </div>
+      <div class="pt-2">
+        <a href="book-discovery.html" class="inline-block px-5 py-3 rounded bg-[#4338CA] text-[#FFFFFF] text-sm font-semibold">Proceed to Intake Form</a>
+      </div>
+      <p class="text-xs text-[#4B5563]">Illustrative directory and structure examples for demo preview only.</p>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="bg-[#EEF2FF] border border-[#D1D9EC] rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm font-medium text-[#111827]">Need a tailored mandate brief across these specialist areas?</p>
+        <a href="retainer-tiers.html" class="px-4 py-2 rounded border border-[#111827] bg-[#FFFFFF] text-xs font-semibold text-[#111827]">Review Fee &amp; Coverage Tiers</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#111827] text-[#F8FAFC] py-12 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#D1D9EC]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl text-[#F8FAFC]">LedgerPulse Advisory (Sample)</p>
+        <p class="mt-2 text-xs text-[#C5CBD6] leading-relaxed">Illustrative fractional CFO, ASC 606 SaaS revenue recognition, and 10-day monthly close operations for venture-backed teams.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#C5CBD6] mb-3">Practice Pages</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="hover:underline text-[#F8FAFC]">Overview</a></li>
+          <li><a href="fractional-cfo.html" class="hover:underline text-[#F8FAFC]">Fractional CFO</a></li>
+          <li><a href="saas-bookkeeping.html" class="hover:underline text-[#F8FAFC]">SaaS Close</a></li>
+          <li><a href="runway-planner.html" class="hover:underline text-[#F8FAFC]">Scenarios</a></li>
+          <li><a href="retainer-tiers.html" class="hover:underline text-[#F8FAFC]">Retainers</a></li>
+          <li><a href="book-discovery.html" class="hover:underline text-[#F8FAFC]">Discovery</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#C5CBD6] min-w-0">
+        <p class="font-semibold uppercase tracking-widest mb-2 text-[#F8FAFC]">Illustrative Office</p>
+        <p>350 Howard Street, Suite 400, San Francisco, CA</p>
+        <p>Tel: <a href="tel:+1555-0182" class="underline text-[#F8FAFC]">+1 555-0182</a></p>
+        <p class="break-words">Email: cfo@ledgerpulse-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#D1D9EC] text-xs text-[#C5CBD6]">
+      <span>Reference Demo Notice: Runway simulations, close benchmarks, and retainer pricing are illustrative sample data.</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#C5CBD6]">
+      <span>LedgerPulse Advisory (Sample) · Template ENTIU-FINANCE-002</span>
+      <span>Modern Fintech Chalk, Deep Slate &amp; Indigo · 6 Business Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const navToggle = document.getElementById('navToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          const open = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+      const fBtns = document.querySelectorAll('.f-btn');
+      const fCards = document.querySelectorAll('.f-card');
+      const fStatus = document.getElementById('filterStatus');
+      fBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          const key = b.getAttribute('data-filter');
+          let visible = 0;
+          fBtns.forEach(function (x) {
+            const on = x === b;
+            x.setAttribute('aria-pressed', String(on));
+            x.className = on
+              ? 'f-btn px-4 py-2 rounded text-xs font-semibold bg-[#4338CA] text-[#FFFFFF]'
+              : 'f-btn px-4 py-2 rounded text-xs font-semibold bg-[#FFFFFF] border border-[#D1D9EC] text-[#111827]';
+          });
+          fCards.forEach(function (card) {
+            const show = (key === 'all' || card.getAttribute('data-cat') === key);
+            card.style.display = show ? 'flex' : 'none';
+            if (show) visible++;
+          });
+          if (fStatus) fStatus.textContent = 'Showing ' + visible + ' illustrative profile(s) for filter: ' + b.textContent.trim() + '.';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

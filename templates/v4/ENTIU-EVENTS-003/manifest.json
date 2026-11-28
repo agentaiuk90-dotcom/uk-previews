@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-EVENTS-003",
+  "version": "4.0.0",
+  "industry": "Cultural Galas, Launches & Event Production",
+  "creative_direction": "Gallery Limestone, Deep Bordeaux & Matte Ink (Editorial Gallery Light)",
+  "pages": [
+    "index.html",
+    "galas.html",
+    "brand-launches.html",
+    "scenography.html",
+    "partners.html",
+    "brief.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Atelier Gala & Cultural Events (Sample)"
+}

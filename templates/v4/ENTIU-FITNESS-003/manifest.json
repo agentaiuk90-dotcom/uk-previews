@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-FITNESS-003",
+  "version": "4.0.0",
+  "industry": "HIIT Conditioning & Endurance Fitness Lab",
+  "creative_direction": "Pure Chalk White, Cobalt Electric & Deep Ink",
+  "pages": [
+    "classes.html",
+    "index.html",
+    "packs.html",
+    "recovery.html",
+    "trial-pass.html",
+    "vo2-testing.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Pulsewave Endurance Lab (Sample)"
+}

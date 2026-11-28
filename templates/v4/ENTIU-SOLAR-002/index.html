@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gridline Array Systems (Sample) — Commercial Solar EPC &amp; BESS Microgrids</title>
+  <meta name="description" content="Industrial solar PV arrays, containerized BESS microgrids, and fleet electrification engineering by Gridline Array Systems (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --solar-bg: #0B1114;
+      --solar-surface: #131D22;
+      --solar-alt: #1B282F;
+      --solar-border: #2C3F49;
+      --solar-text: #ECF4F0;
+      --solar-muted: #A8BDC4;
+      --solar-accent: #2DD4BF;
+      --solar-accent-fg: #062420;
+      --solar-footer-bg: #070B0D;
+      --solar-footer-fg: #ECF4F0;
+      --solar-footer-muted: #A8BDC4;
+    }
+    body {
+      background-color: var(--solar-bg);
+      color: var(--solar-text);
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Syne', sans-serif;
+    }
+    .f-mono { font-family: 'IBM Plex Mono', monospace; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40">
+    <div class="bg-[#070B0D] text-[#ECF4F0] text-xs font-medium py-2 px-4 text-center border-b border-[#2C3F49]">ENTIU 4.0 Reference Demo (ENTIU-SOLAR-002) — Gridline Array Systems (Sample). Illustrative commercial solar EPC &amp; industrial BESS engineering.</div>
+    <div class="bg-[#131D22] border-b border-[#2C3F49]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#ECF4F0] min-w-0">
+          Gridline Array <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#1B282F] text-[#ECF4F0] border border-[#2C3F49]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#2C3F49] text-xs font-semibold text-[#ECF4F0] bg-[#131D22]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs">
+          <a href="index.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#2DD4BF] text-[#062420] font-semibold">Control</a>
+            <a href="commercial-arrays.html" class="px-3 py-1.5 rounded text-[#ECF4F0] hover:bg-[#1B282F] font-medium">Commercial PV</a>
+            <a href="bess-microgrids.html" class="px-3 py-1.5 rounded text-[#ECF4F0] hover:bg-[#1B282F] font-medium">BESS Microgrids</a>
+            <a href="om-monitoring.html" class="px-3 py-1.5 rounded text-[#ECF4F0] hover:bg-[#1B282F] font-medium">O&amp;M Telemetry</a>
+            <a href="fleet-electrification.html" class="px-3 py-1.5 rounded text-[#ECF4F0] hover:bg-[#1B282F] font-medium">Fleet &amp; PPA</a>
+            <a href="rfp-intake.html" class="px-3 py-1.5 rounded text-[#ECF4F0] hover:bg-[#1B282F] font-medium">RFP Intake</a>
+        </nav>
+      </div>
+    </div>
+    <div class="bg-[#1B282F] text-[#A8BDC4] border-b border-[#2C3F49] text-xs py-1.5 px-4">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 f-mono">
+        <span>TELEMETRY: 49.99 Hz NOMINAL · COMMERCIAL EPC &amp; BESS</span>
+        <span>DISPATCH: +1 555-0142 · AUSTIN, TX</span>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#2C3F49] bg-[#0B1114]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid gap-8 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-5 min-w-0 space-y-5">
+          <p class="f-mono text-xs uppercase tracking-widest text-[#2DD4BF]">MW-SCALE EPC · IEEE 1547 TELEMETRY</p>
+          <h1 class="text-[clamp(2rem,4vw,3.3rem)] font-bold leading-[1.08] text-[#ECF4F0]">
+            Industrial solar &amp; <span class="text-[#2DD4BF]">BESS microgrids.</span>
+          </h1>
+          <p class="text-sm sm:text-base text-[#A8BDC4] leading-relaxed">
+            Gridline Array Systems (Sample) delivers high-voltage commercial rooftop arrays, containerized LFP battery banks, and fleet depot charging across industrial estates.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="rfp-intake.html" class="px-5 py-3 rounded bg-[#2DD4BF] text-[#062420] text-sm font-bold hover:opacity-90">Submit Engineering RFP</a>
+            <a href="commercial-arrays.html" class="px-5 py-3 rounded border border-[#2C3F49] bg-[#131D22] text-[#ECF4F0] text-sm font-semibold hover:bg-[#1B282F]">Array Specifications</a>
+          </div>
+        </div>
+        <figure class="lg:col-span-4 min-w-0 bg-[#131D22] border border-[#2C3F49] rounded-xl p-2.5">
+          <img src="assets/img_01.jpg" alt="Utility-scale commercial photovoltaic ground-mounted solar array rows" class="w-full aspect-[4/3] object-cover rounded-lg" />
+          <figcaption class="mt-2 px-1 text-xs f-mono text-[#A8BDC4]">2.4 MWp Industrial Array · 1500V DC Architecture</figcaption>
+        </figure>
+        <aside class="lg:col-span-3 min-w-0 bg-[#131D22] border border-[#2C3F49] rounded-xl p-5 space-y-4">
+          <div class="pb-3 border-b border-[#2C3F49]">
+            <p class="f-mono text-xs text-[#A8BDC4]">ILLUSTRATIVE FLEET YIELD</p>
+            <p class="text-2xl font-bold text-[#2DD4BF] f-mono mt-1">18.4 GWh/yr</p>
+          </div>
+          <div class="pb-3 border-b border-[#2C3F49]">
+            <p class="f-mono text-xs text-[#A8BDC4]">BESS RESPONSE LATENCY</p>
+            <p class="text-2xl font-bold text-[#ECF4F0] f-mono mt-1">&lt; 18 ms</p>
+          </div>
+          <div>
+            <p class="f-mono text-xs text-[#A8BDC4]">SCADA AVAILABILITY</p>
+            <p class="text-2xl font-bold text-[#ECF4F0] f-mono mt-1">99.6% SLA</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#2C3F49] space-y-8">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-bold text-[#ECF4F0]">PPA economics &amp; <span class="text-[#2DD4BF]">BESS subsystems</span></h2>
+        <p class="mt-2 text-sm text-[#A8BDC4]">Illustrative commercial CapEx, Power Purchase Agreement, and peak-shaving comparisons.</p>
+      </div>
+      <div class="overflow-x-auto max-w-full bg-[#131D22] border border-[#2C3F49] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[580px]">
+          <thead class="bg-[#1B282F] text-[#ECF4F0]">
+            <tr>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#2C3F49]">Deployment Tier</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#2C3F49]">PV + BESS Envelope</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#2C3F49]">Indicative Payback</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#2C3F49]">Grid Interconnection</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#2C3F49] text-[#A8BDC4]">
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#ECF4F0]">Logistics Roof (250 kWp)</td>
+              <td class="py-3 px-4 f-mono">250 kWp + 215 kWh BESS</td>
+              <td class="py-3 px-4">4.2 – 5.1 yrs (CapEx)</td>
+              <td class="py-3 px-4">480V 3-Phase Export Limit</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#ECF4F0]">Cold Storage (800 kWp)</td>
+              <td class="py-3 px-4 f-mono">800 kWp + 1.0 MWh BESS</td>
+              <td class="py-3 px-4">15-Yr Fixed PPA Option</td>
+              <td class="py-3 px-4">11kV / 13.8kV Transformer</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#ECF4F0]">Industrial Park (2.5 MWp)</td>
+              <td class="py-3 px-4 f-mono">2.5 MWp + 4.0 MWh BESS</td>
+              <td class="py-3 px-4">Peak Demand Shaving</td>
+              <td class="py-3 px-4">IEEE 1547 Microgrid Island</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="bg-[#131D22] border border-[#2C3F49] rounded-xl overflow-hidden min-w-0">
+          <div class="p-6 space-y-2">
+            <span class="f-mono text-xs text-[#2DD4BF]">SUBSYSTEM 01 · BESS</span>
+            <h3 class="text-xl font-bold text-[#ECF4F0]">Liquid-Cooled LFP Containers</h3>
+            <p class="text-sm text-[#A8BDC4]">UL 9540A thermal-runaway tested racks with bidirectional grid-forming inverters for sub-cycle outage ride-through.</p>
+          </div>
+          <div class="px-6 pb-6">
+            <img src="assets/img_02.jpg" alt="Heavy-duty photovoltaic solar panel field installation with combiner cabling" class="w-full aspect-[3/2] object-cover rounded-lg border border-[#2C3F49]" />
+          </div>
+        </article>
+        <article class="bg-[#131D22] border border-[#2C3F49] rounded-xl overflow-hidden min-w-0">
+          <div class="p-6 space-y-2">
+            <span class="f-mono text-xs text-[#2DD4BF]">SUBSYSTEM 02 · HYBRID MICROGRID</span>
+            <h3 class="text-xl font-bold text-[#ECF4F0]">Solar + Wind + Fleet DC Depots</h3>
+            <p class="text-sm text-[#A8BDC4]">Co-located solar arrays, wind generation, and smart 150 kW depot chargers orchestrated through a unified EMS controller.</p>
+          </div>
+          <div class="px-6 pb-6">
+            <img src="assets/img_03.jpg" alt="Integrated renewable energy site combining photovoltaic arrays and wind generation" class="w-full aspect-[3/2] object-cover rounded-lg border border-[#2C3F49]" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#2C3F49] grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-5 min-w-0 space-y-4">
+        <h2 class="text-3xl font-bold text-[#ECF4F0]">Request an EPC <span class="text-[#2DD4BF]">feasibility dossier</span></h2>
+        <p class="text-sm text-[#A8BDC4] leading-relaxed">Provide facility location, peak kVA demand, and engineering email to log an illustrative PVsyst &amp; transformer capacity check.</p>
+        <img src="assets/img_04.jpg" alt="Large-scale ground-mounted photovoltaic power station rows" class="w-full aspect-[3/2] object-cover rounded-xl border border-[#2C3F49]" />
+      </div>
+      <div class="lg:col-span-7 min-w-0 bg-[#131D22] border border-[#2C3F49] rounded-xl p-6 sm:p-8">
+        <form id="rfpQuickForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="rfpOrg" class="block text-xs font-semibold text-[#ECF4F0] mb-1">Facility / Company *</label>
+              <input id="rfpOrg" name="org" type="text" required placeholder="e.g. Lone Star Cold Chain" class="w-full rounded border border-[#2C3F49] bg-[#0B1114] px-3 py-2 text-sm text-[#ECF4F0]" />
+            </div>
+            <div>
+              <label for="rfpEmail" class="block text-xs font-semibold text-[#ECF4F0] mb-1">Engineering Email *</label>
+              <input id="rfpEmail" name="email" type="email" required placeholder="ops@facility-example.com" class="w-full rounded border border-[#2C3F49] bg-[#0B1114] px-3 py-2 text-sm text-[#ECF4F0]" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="rfpScale" class="block text-xs font-semibold text-[#ECF4F0] mb-1">Target Array Scale *</label>
+              <select id="rfpScale" name="scale" required class="w-full rounded border border-[#2C3F49] bg-[#0B1114] px-3 py-2 text-sm text-[#ECF4F0]">
+                <option value="">Select scale...</option>
+                <option value="250kWp">150 – 500 kWp Rooftop</option>
+                <option value="1MWp">500 kWp – 2 MWp Industrial</option>
+                <option value="5MWp">2+ MWp Utility / BESS</option>
+              </select>
+            </div>
+            <div>
+              <label for="rfpInterconnect" class="block text-xs font-semibold text-[#ECF4F0] mb-1">Voltage Tier *</label>
+              <select id="rfpInterconnect" name="voltage" required class="w-full rounded border border-[#2C3F49] bg-[#0B1114] px-3 py-2 text-sm text-[#ECF4F0]">
+                <option value="">Select voltage...</option>
+                <option value="480V">480V 3-Phase LV</option>
+                <option value="13.8kV">13.8kV / 34.5kV MV</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded bg-[#2DD4BF] text-[#062420] text-sm font-bold hover:opacity-90">
+            Log Preliminary RFP Check
+          </button>
+          <div id="rfpQuickStatus" aria-live="polite" class="text-xs f-mono text-[#ECF4F0]"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 flex flex-wrap items-center justify-between gap-6">
+      <div class="max-w-xl min-w-0">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#ECF4F0]">Inspect full O&amp;M telemetry &amp; <span class="text-[#2DD4BF]">fleet electrification</span></h2>
+        <p class="mt-2 text-sm text-[#A8BDC4]">Explore SCADA diagnostics and depot DC charging packages built for 24/7 commercial operations.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="om-monitoring.html" class="px-5 py-3 rounded border border-[#2C3F49] bg-[#131D22] text-sm font-semibold text-[#ECF4F0] hover:bg-[#1B282F]">O&amp;M Gallery</a>
+        <a href="fleet-electrification.html" class="px-5 py-3 rounded bg-[#2DD4BF] text-[#062420] text-sm font-bold hover:opacity-90">Fleet &amp; PPA Tiers →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#070B0D] text-[#ECF4F0] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#2C3F49]">
+      <div class="min-w-0">
+        <p class="f-disp text-lg font-bold text-[#ECF4F0]">Gridline Array Systems (Sample)</p>
+        <p class="mt-2 text-xs text-[#A8BDC4] leading-relaxed">Reference Demo template for commercial rooftop solar PV, utility-scale arrays, and industrial BESS microgrids. All kWp outputs, tariff yields, and project schedules are illustrative sample figures.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#A8BDC4] mb-3">Site Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#ECF4F0] hover:underline">Control</a></li>
+            <li><a href="commercial-arrays.html" class="text-[#ECF4F0] hover:underline">Commercial PV</a></li>
+            <li><a href="bess-microgrids.html" class="text-[#ECF4F0] hover:underline">BESS Microgrids</a></li>
+            <li><a href="om-monitoring.html" class="text-[#ECF4F0] hover:underline">O&amp;M Telemetry</a></li>
+            <li><a href="fleet-electrification.html" class="text-[#ECF4F0] hover:underline">Fleet &amp; PPA</a></li>
+            <li><a href="rfp-intake.html" class="text-[#ECF4F0] hover:underline">RFP Intake</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#A8BDC4] min-w-0">
+        <p class="font-semibold uppercase tracking-widest text-[#ECF4F0] mb-2">Engineering Desk (Sample)</p>
+        <p>210 Industrial Parkway, Austin, TX</p>
+        <p>Tel: +1 555-0142</p>
+        <p>Email: engineering@gridlinearray-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-3 text-xs text-[#A8BDC4]">
+      <span>Gridline Array Systems (Sample) · Template ENTIU-SOLAR-002</span>
+      <span>Industrial Obsidian, Graphite &amp; Emerald Telemetry · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isHidden = nav.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var f = document.getElementById('rfpQuickForm');
+      var st = document.getElementById('rfpQuickStatus');
+      if (f && st) {
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!f.checkValidity()) { f.reportValidity(); return; }
+          var org = document.getElementById('rfpOrg').value.trim();
+          var sc = document.getElementById('rfpScale').value;
+          st.className = 'mt-2 p-3 rounded bg-[#1B282F] border border-[#2DD4BF] text-xs f-mono text-[#ECF4F0]';
+          st.textContent = 'RFP-DEMO logged for ' + org + ' (' + sc + '). Illustrative telemetry preview — no external dispatch sent.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

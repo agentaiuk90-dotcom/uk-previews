@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Logs — Stagecraft Live Production (Sample)</title>
+  <meta name="description" content="Filterable production run-sheets and technical FAQ matrix" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #111019;
+      --surf: #1B1928;
+      --surf2: #252236;
+      --ink: #F3F2FA;
+      --muted: #C5C2DC;
+      --accent: #C084FC;
+      --accent-ink: #111019;
+      --foot: #0A090F;
+      --foot-ink: #F3F2FA;
+      --foot-muted: #C5C2DC;
+      --border: #35314D;
+    }
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: clip;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Unbounded', system-ui, sans-serif;
+    }
+    .f-mono { font-family: 'JetBrains Mono', monospace; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#111019] border-b border-[#35314D]">
+    <div class="bg-[#C084FC] text-[#111019] text-[11px] font-semibold py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-EVENTS-002) — Stagecraft Live Production (Sample). Illustrative corporate summit, AV rigging &amp; technical production house.
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#35314D]">
+      <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#F3F2FA] min-w-0">
+        Stagecraft Live <span class="text-xs font-sans font-semibold text-[#C084FC]">(Sample)</span>
+      </a>
+      <div class="flex items-center gap-3 text-xs">
+        <span class="hidden sm:inline text-[#C5C2DC]">+1 555-0189</span>
+        <a href="rfp.html" class="px-4 py-2 rounded bg-[#C084FC] text-[#111019] font-semibold">Submit RFP</a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden px-3 py-1.5 rounded border border-[#F3F2FA] bg-[#1B1928] font-semibold text-[#F3F2FA]">Menu</button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2">
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex flex-col md:flex-row md:items-center gap-1.5 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Control</a>
+          <a href="summits.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Summits</a>
+          <a href="av-rigging.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">AV &amp; Rigging</a>
+          <a href="exhibitions.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Exhibitions</a>
+          <a href="case-logs.html" aria-current="page" class="px-3 py-1.5 rounded font-semibold bg-[#C084FC] text-[#111019]">Case Logs</a>
+          <a href="rfp.html" class="px-3 py-1.5 rounded font-medium text-[#F3F2FA] hover:bg-[#252236]">Submit RFP</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#35314D] grid gap-8 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7 space-y-3 min-w-0">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#C084FC]">Production Case Logs &amp; Technical FAQ</span>
+        <h1 class="text-[clamp(1.9rem,4.5vw,3.3rem)] leading-[1.08] text-[#F3F2FA]">Deployment logs &amp; technical readiness Q&amp;A</h1>
+        <p class="text-base text-[#C5C2DC]">Filter completed corporate deployments by event scale and review standard venue compliance requirements.</p>
+      </div>
+      <div class="lg:col-span-5 min-w-0">
+        <img src="assets/img_03.jpg" alt="Architectural conference auditorium featuring dual flown truss lighting rigs and stage spotlights" class="w-full aspect-[16/10] object-cover rounded-xl border border-[#35314D]" />
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#35314D] space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <h2 class="text-2xl sm:text-3xl text-[#F3F2FA]">Filterable technical deployment log</h2>
+        <div class="flex flex-wrap gap-2" data-filter-group="sub4Table" role="group" aria-label="Filter schedule">
+          <button type="button" data-filter="all" aria-pressed="true" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C084FC] text-[#111019]">All Logs</button>
+        <button type="button" data-filter="global" aria-pressed="false" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1B1928] border border-[#35314D] text-[#F3F2FA]">1,500+ Pax</button>
+        <button type="button" data-filter="regional" aria-pressed="false" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1B1928] border border-[#35314D] text-[#F3F2FA]">Under 1,500 Pax</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto bg-[#1B1928] border border-[#35314D] rounded-xl min-w-0">
+        <table id="sub4Table" class="w-full text-left text-sm border-collapse min-w-[540px]">
+          <thead class="bg-[#252236] text-[#F3F2FA]">
+            <tr>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#35314D]">Production</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#35314D]">Scale</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#35314D]">Delegates</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#35314D]">Technical Highlight</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#35314D] text-[#C5C2DC]">
+            <tr data-cat="global"><td class="py-3 px-4 font-semibold text-[#F3F2FA]">FinTech Cloud Forum</td><td class="py-3 px-4">1,500+ Pax</td><td class="py-3 px-4">1,850</td><td class="py-3 px-4">24m ROE LED + 4 simultaneous translation booths</td></tr>
+            <tr data-cat="global"><td class="py-3 px-4 font-semibold text-[#F3F2FA]">International Trade Expo</td><td class="py-3 px-4">1,500+ Pax</td><td class="py-3 px-4">3,200</td><td class="py-3 px-4">42 sponsor booth drops + dual expo theatres</td></tr>
+            <tr data-cat="regional"><td class="py-3 px-4 font-semibold text-[#F3F2FA]">Logistics Leadership Summit</td><td class="py-3 px-4">Under 1,500</td><td class="py-3 px-4">950</td><td class="py-3 px-4">90-minute plenary-to-gala room turnaround</td></tr>
+            <tr data-cat="regional"><td class="py-3 px-4 font-semibold text-[#F3F2FA]">Developer Engineering Day</td><td class="py-3 px-4">Under 1,500</td><td class="py-3 px-4">620</td><td class="py-3 px-4">Low-latency live code capture + ISO streams</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-8 space-y-4 min-w-0">
+        <h2 class="text-2xl sm:text-3xl text-[#F3F2FA]">Technical production FAQ</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <article class="bg-[#1B1928] border border-[#35314D] rounded-xl p-5 space-y-2 min-w-0">
+            <h3 class="text-base font-semibold text-[#F3F2FA]">What is your minimum load-in window for a 1,500-pax plenary?</h3>
+            <p class="text-sm text-[#C5C2DC] leading-relaxed">We schedule 14 hours from dock doors opening to technical rehearsal readiness, including rigging sign-off.</p>
+          </article>
+          <article class="bg-[#1B1928] border border-[#35314D] rounded-xl p-5 space-y-2 min-w-0">
+            <h3 class="text-base font-semibold text-[#F3F2FA]">Do you support client-provided presentation laptops?</h3>
+            <p class="text-sm text-[#C5C2DC] leading-relaxed">Yes—we run dual primary/backup Mac &amp; Windows presentation switchers via Barco/Analog Way scalers.</p>
+          </article>
+          <article class="bg-[#1B1928] border border-[#35314D] rounded-xl p-5 space-y-2 min-w-0">
+            <h3 class="text-base font-semibold text-[#F3F2FA]">How do you handle RF interference in dense convention halls?</h3>
+            <p class="text-sm text-[#C5C2DC] leading-relaxed">Our RF lead performs pre-doors spectrum sweeps and coordinates frequencies via Wireless Workbench.</p>
+          </article>
+          <article class="bg-[#1B1928] border border-[#35314D] rounded-xl p-5 space-y-2 min-w-0">
+            <h3 class="text-base font-semibold text-[#F3F2FA]">Are CAD rigging plots stamped for union/convention halls?</h3>
+            <p class="text-sm text-[#C5C2DC] leading-relaxed">Yes. Vectorworks weight-load plots and electrical schematics are delivered 21 days prior to load-in.</p>
+          </article>
+        </div>
+      </div>
+      <aside class="lg:col-span-4 bg-[#252236] border border-[#35314D] rounded-xl p-6 space-y-3 min-w-0">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#C084FC]">Direct Desk</span>
+        <h3 class="text-xl font-semibold text-[#F3F2FA]">Lock Crew &amp; Equipment Hold</h3>
+        <p class="text-sm text-[#C5C2DC]">Submit your venue dates and rough room count to receive an itemized AV equipment &amp; crew schedule.</p>
+        <a href="rfp.html" class="inline-block px-4 py-2.5 rounded bg-[#C084FC] text-[#111019] text-xs font-semibold">Submit RFP →</a>
+      </aside>
+    </section>
+  </main>
+  <footer class="bg-[#0A090F] text-[#F3F2FA] py-10 border-t border-[#35314D] mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-xs pb-6 border-b border-[#35314D]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl text-[#F3F2FA]">Stagecraft Live Production (Sample)</p>
+        <p class="mt-2 text-[#C5C2DC] leading-relaxed">Illustrative technical conference production, truss rigging, multi-camera broadcast, and exhibition engineering. All SLA windows and capacities are sample figures.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 min-w-0">
+          <a href="index.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Control</a>
+          <a href="summits.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Summits</a>
+          <a href="av-rigging.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">AV &amp; Rigging</a>
+          <a href="exhibitions.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Exhibitions</a>
+          <a href="case-logs.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Case Logs</a>
+          <a href="rfp.html" class="text-[#C5C2DC] hover:text-[#F3F2FA] underline-offset-4 hover:underline">Submit RFP</a>
+      </div>
+      <div class="space-y-1 text-[#C5C2DC] min-w-0">
+        <p class="font-semibold uppercase tracking-wider text-[#F3F2FA]">Booking Desk (Illustrative)</p>
+        <p>410 Dockside Technical Yard, Chicago &amp; London</p>
+        <p>Tel: +1 555-0189</p>
+        <p>Email: prod@stagecraft-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-2 text-xs text-[#C5C2DC]">
+      <span>Stagecraft Live Production (Sample) · Template ENTIU-EVENTS-002</span>
+      <span>Backstage Obsidian, Laser Violet &amp; Cool Silver (Technical Dark) · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navBtn = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navBtn && mainNav) {
+        navBtn.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      document.querySelectorAll('form').forEach(function (form) {
+        var reqTexts = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        reqTexts.forEach(function (el) {
+          el.addEventListener('input', function () {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-empty details.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          reqTexts.forEach(function (el) {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-empty details.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var out = form.querySelector('[aria-live="polite"]');
+          if (out) {
+            var nameEl = form.querySelector('input[type="text"]');
+            var nm = nameEl && nameEl.value.trim() ? nameEl.value.trim() : 'Client';
+            var ref = 'EVT-' + Math.floor(1000 + Math.random() * 9000);
+            out.classList.remove('hidden');
+            out.textContent = 'Demo request logged for ' + nm + ' — Reference ' + ref + '. Illustrative preview only; no network submission sent.';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-filter-group]').forEach(function (group) {
+        var btns = group.querySelectorAll('button[data-filter]');
+        var targetId = group.getAttribute('data-filter-group');
+        var container = document.getElementById(targetId);
+        if (!container) return;
+        var items = container.querySelectorAll('[data-cat]');
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var val = b.getAttribute('data-filter');
+            btns.forEach(function (x) {
+              var active = x === b;
+              x.setAttribute('aria-pressed', String(active));
+              x.classList.toggle('is-active-filter', active);
+            });
+            items.forEach(function (it) {
+              var cats = (it.getAttribute('data-cat') || '').split(',');
+              it.style.display = (val === 'all' || cats.indexOf(val) !== -1) ? '' : 'none';
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

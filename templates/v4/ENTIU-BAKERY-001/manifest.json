@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-BAKERY-001",
+  "version": "4.0.0",
+  "industry": "Stone-Milled Sourdough & Artisan Bakery",
+  "creative_direction": "Flour Cream, Crust Sienna & Espresso Warm Rustic Bakehouse",
+  "pages": [
+    "index.html",
+    "sourdough.html",
+    "viennoiserie.html",
+    "flour-mill.html",
+    "bake-schedule.html",
+    "pre-order.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Hearth & Crumb Bakehouse (Sample)"
+}

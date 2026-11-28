@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yield &amp; Plans — Helios Roof &amp; Storage (Sample)</title>
+  <meta name="description" content="System sizing packages, annual generation table, and tariff export guidance" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --solar-bg: #F8FAFC;
+      --solar-surface: #FFFFFF;
+      --solar-alt: #E8EFF7;
+      --solar-border: #CBD8E6;
+      --solar-text: #0C1D36;
+      --solar-muted: #3F5470;
+      --solar-accent: #1250B5;
+      --solar-accent-fg: #FFFFFF;
+      --solar-footer-bg: #0C1D36;
+      --solar-footer-fg: #F8FAFC;
+      --solar-footer-muted: #B8CBE0;
+    }
+    body {
+      background-color: var(--solar-bg);
+      color: var(--solar-text);
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40">
+    <div class="bg-[#0C1D36] text-[#F8FAFC] text-xs font-medium py-2 px-4 text-center border-b border-[#CBD8E6]">ENTIU 4.0 Reference Demo (ENTIU-SOLAR-001) — Helios Roof &amp; Storage (Sample). Illustrative residential solar PV &amp; home battery installer.</div>
+    <div class="bg-[#FFFFFF] border-b border-[#CBD8E6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#0C1D36] min-w-0">
+          Helios Roof &amp; Storage <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#E8EFF7] text-[#0C1D36] border border-[#CBD8E6]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#CBD8E6] text-xs font-semibold text-[#0C1D36] bg-[#FFFFFF]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">Overview</a>
+            <a href="rooftop-pv.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">Rooftop PV</a>
+            <a href="home-batteries.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">Batteries</a>
+            <a href="ev-chargers.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">EV Chargers</a>
+            <a href="yield-calculator.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#1250B5] text-[#FFFFFF] font-semibold">Yield &amp; Plans</a>
+            <a href="book-survey.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">Book Survey</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#CBD8E6] bg-[#E8EFF7]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#1250B5]">Sizing &amp; Tariff Planning</span>
+        <h1 class="mt-2 text-[clamp(1.9rem,4vw,3.1rem)] font-bold text-[#0C1D36]">System sizing tiers &amp; <span class="text-[#1250B5]">yield comparisons</span></h1>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+        <p class="text-base text-[#3F5470] max-w-2xl">Illustrative hardware bundles showing expected annual generation, self-consumption ratios, and Smart Export compatibility.</p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#CBD8E6] space-y-6">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#1250B5]">Illustrative Package Tiers</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-[#0C1D36]">Three residential <span class="text-[#1250B5]">energy packages</span></h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="bg-[#FFFFFF] border border-[#CBD8E6] rounded-xl p-6 flex flex-col justify-between space-y-4 min-w-0">
+          <span class="inline-block self-start px-2.5 py-1 rounded bg-[#E8EFF7] text-xs font-bold text-[#1250B5]">STARTER PV</span>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-[#0C1D36]">4.3 kWp Daylight</h3>
+            <p class="text-2xl font-bold text-[#0C1D36]">~4,120 kWh/yr</p>
+            <p class="text-sm text-[#3F5470] leading-relaxed">10 x 430 Wp N-type panels, 3.68 kW G98 inverter, bird mesh, and monitoring app.</p>
+          </div>
+          <a href="book-survey.html" class="inline-block text-center px-4 py-2.5 rounded bg-[#1250B5] text-[#FFFFFF] text-xs font-semibold hover:opacity-95">Select Tier Inquiry</a>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#CBD8E6] rounded-xl p-6 flex flex-col justify-between space-y-4 min-w-0">
+          <span class="inline-block self-start px-2.5 py-1 rounded bg-[#E8EFF7] text-xs font-bold text-[#1250B5]">MOST POPULAR</span>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-[#0C1D36]">6.02 kWp + 10 kWh LFP</h3>
+            <p class="text-2xl font-bold text-[#0C1D36]">~5,780 kWh/yr</p>
+            <p class="text-sm text-[#3F5470] leading-relaxed">14 panels, 5.0 kW hybrid inverter, 10.24 kWh LFP storage, and DNO G99 filing.</p>
+          </div>
+          <a href="book-survey.html" class="inline-block text-center px-4 py-2.5 rounded bg-[#1250B5] text-[#FFFFFF] text-xs font-semibold hover:opacity-95">Select Tier Inquiry</a>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#CBD8E6] rounded-xl p-6 flex flex-col justify-between space-y-4 min-w-0">
+          <span class="inline-block self-start px-2.5 py-1 rounded bg-[#E8EFF7] text-xs font-bold text-[#1250B5]">EV &amp; HEAT READY</span>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-[#0C1D36]">8.6 kWp + 15 kWh + EV</h3>
+            <p class="text-2xl font-bold text-[#0C1D36]">~8,250 kWh/yr</p>
+            <p class="text-sm text-[#3F5470] leading-relaxed">20 panels, 15.36 kWh battery, 7.4 kW solar-divert EV charger, and EPS backup.</p>
+          </div>
+          <a href="book-survey.html" class="inline-block text-center px-4 py-2.5 rounded bg-[#1250B5] text-[#FFFFFF] text-xs font-semibold hover:opacity-95">Select Tier Inquiry</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#CBD8E6] space-y-6">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-bold text-[#0C1D36]">Tariff &amp; self-consumption <span class="text-[#1250B5]">estimates</span></h2>
+        <p class="mt-1 text-sm text-[#3F5470]">Illustrative annual energy split with and without LFP home battery storage.</p>
+      </div>
+      <div class="overflow-x-auto max-w-full bg-[#FFFFFF] border border-[#CBD8E6] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[580px]">
+          <thead class="bg-[#E8EFF7] text-[#0C1D36]">
+            <tr>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#CBD8E6]">Configuration</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#CBD8E6]">Direct Self-Use</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#CBD8E6]">Battery Night Shift</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#CBD8E6]">Grid Export</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#CBD8E6] text-[#3F5470]">
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0C1D36]">PV Only (4.3 kWp)</td>
+              <td class="py-3 px-4">~34% (~1,400 kWh)</td>
+              <td class="py-3 px-4">0%</td>
+              <td class="py-3 px-4">~66% (~2,720 kWh)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0C1D36]">PV + 5 kWh Battery</td>
+              <td class="py-3 px-4">~34% (~1,400 kWh)</td>
+              <td class="py-3 px-4">+36% (~1,480 kWh)</td>
+              <td class="py-3 px-4">~30% (~1,240 kWh)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0C1D36]">PV + 10 kWh Battery (6.02 kWp)</td>
+              <td class="py-3 px-4">~32% (~1,850 kWh)</td>
+              <td class="py-3 px-4">+44% (~2,540 kWh)</td>
+              <td class="py-3 px-4">~24% (~1,390 kWh)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 flex flex-wrap items-center justify-between gap-6">
+      <div class="max-w-xl min-w-0">
+        <h2 class="text-2xl font-bold text-[#0C1D36]">Zero-export vs. <span class="text-[#1250B5]">G99 export approval</span></h2>
+        <p class="mt-2 text-sm text-[#3F5470]">Arrays above 3.68 kW AC per phase require DNO G99 approval; our engineering desk models export limits before scaffolding goes up.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="book-survey.html" class="px-5 py-3 rounded bg-[#1250B5] text-[#FFFFFF] text-sm font-semibold hover:opacity-95">Book Survey / Assessment →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#0C1D36] text-[#F8FAFC] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#CBD8E6]">
+      <div class="min-w-0">
+        <p class="f-disp text-lg font-bold text-[#F8FAFC]">Helios Roof &amp; Storage (Sample)</p>
+        <p class="mt-2 text-xs text-[#B8CBE0] leading-relaxed">Reference Demo template for residential rooftop solar PV, home battery storage, and EV smart charging. All kWp outputs, tariff yields, and project schedules are illustrative sample figures.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#B8CBE0] mb-3">Site Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#F8FAFC] hover:underline">Overview</a></li>
+            <li><a href="rooftop-pv.html" class="text-[#F8FAFC] hover:underline">Rooftop PV</a></li>
+            <li><a href="home-batteries.html" class="text-[#F8FAFC] hover:underline">Batteries</a></li>
+            <li><a href="ev-chargers.html" class="text-[#F8FAFC] hover:underline">EV Chargers</a></li>
+            <li><a href="yield-calculator.html" class="text-[#F8FAFC] hover:underline">Yield &amp; Plans</a></li>
+            <li><a href="book-survey.html" class="text-[#F8FAFC] hover:underline">Book Survey</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#B8CBE0] min-w-0">
+        <p class="font-semibold uppercase tracking-widest text-[#F8FAFC] mb-2">Engineering Desk (Sample)</p>
+        <p>74 Meridian Way, Bristol</p>
+        <p>Tel: +44 20 7946 0511</p>
+        <p>Email: surveys@heliosroof-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#CBD8E6] text-xs text-[#B8CBE0] flex flex-wrap justify-between gap-2">
+      <span>ENTIU 4.0 Reference Demo Notice: Illustrative business showcase — no live commercial services offered.</span>
+      <span>Standards: MCS / IEC 61215 / IEEE 1547 (Illustrative)</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-3 text-xs text-[#B8CBE0]">
+      <span>Helios Roof &amp; Storage (Sample) · Template ENTIU-SOLAR-001</span>
+      <span>Crisp Daylight Ivory, Deep Cobalt &amp; Amber · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isHidden = nav.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

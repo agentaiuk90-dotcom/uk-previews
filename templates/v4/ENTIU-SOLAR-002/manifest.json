@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-SOLAR-002",
+  "version": "4.0.0",
+  "industry": "Commercial Solar PV & Microgrid Engineering",
+  "creative_direction": "Industrial Obsidian, Graphite & Emerald Telemetry",
+  "pages": [
+    "index.html",
+    "commercial-arrays.html",
+    "bess-microgrids.html",
+    "om-monitoring.html",
+    "fleet-electrification.html",
+    "rfp-intake.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Gridline Array Systems (Sample)"
+}

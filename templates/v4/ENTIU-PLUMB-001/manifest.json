@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-PLUMB-001",
+  "version": "4.0.0",
+  "industry": "Emergency Plumbing & Boiler Heating",
+  "creative_direction": "Emergency Brass, Slate & Steel Utility",
+  "pages": [
+    "index.html",
+    "emergency-callouts.html",
+    "boiler-repairs.html",
+    "pipework-diagnostics.html",
+    "service-plans.html",
+    "dispatch.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Thames & Iron Heating (Sample)"
+}

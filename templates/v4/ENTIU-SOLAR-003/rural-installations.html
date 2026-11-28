@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rural Projects — Solstice Off-Grid Engineering (Sample)</title>
+  <meta name="description" content="Filterable farmstead, eco-cabin, and remote barn off-grid case archive" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --solar-bg: #FAF6EE;
+      --solar-surface: #FFFFFF;
+      --solar-alt: #EFE7D8;
+      --solar-border: #D8CCB8;
+      --solar-text: #23201A;
+      --solar-muted: #575044;
+      --solar-accent: #255E44;
+      --solar-accent-fg: #FFFFFF;
+      --solar-footer-bg: #23201A;
+      --solar-footer-fg: #FAF6EE;
+      --solar-footer-muted: #D4CBB9;
+    }
+    body {
+      background-color: var(--solar-bg);
+      color: var(--solar-text);
+      font-family: 'Work Sans', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Bitter', serif;
+    }
+    
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40">
+    <div class="bg-[#23201A] text-[#FAF6EE] text-xs font-medium py-2 px-4 text-center border-b border-[#D8CCB8]">ENTIU 4.0 Reference Demo (ENTIU-SOLAR-003) — Solstice Off-Grid Engineering (Sample). Illustrative rural off-grid solar &amp; heat pump engineering.</div>
+    <div class="bg-[#FFFFFF] border-b border-[#D8CCB8]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#23201A] min-w-0">
+          Solstice Off-Grid <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#EFE7D8] text-[#23201A] border border-[#D8CCB8]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#D8CCB8] text-xs font-semibold text-[#23201A] bg-[#FFFFFF]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Homestead</a>
+            <a href="off-grid-kits.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Off-Grid Kits</a>
+            <a href="heat-pump-pairing.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Heat Pumps</a>
+            <a href="rural-installations.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#255E44] text-[#FFFFFF] font-semibold">Rural Projects</a>
+            <a href="sizing-guide.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Sizing Guide</a>
+            <a href="site-assessment.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Site Assessment</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#D8CCB8] bg-[#EFE7D8]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-4 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#255E44]">Rural Case Archive</span>
+        <h1 class="text-[clamp(1.9rem,4vw,3.1rem)] font-bold text-[#23201A]">Homesteads, barns &amp; <span class="text-[#255E44]">remote installations</span></h1>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-6">
+        <p class="text-base text-[#575044] max-w-2xl">Filterable portfolio of off-grid residences, snow-tested mountain arrays, and solar thermal installations.</p>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-10 flex flex-wrap gap-2">
+        <button type="button" data-filter="all" class="gal-filter px-4 py-2 rounded border border-[#D8CCB8] bg-[#FFFFFF] text-xs font-semibold text-[#23201A] hover:bg-[#EFE7D8]">All Projects</button>
+        <button type="button" data-filter="homestead" class="gal-filter px-4 py-2 rounded border border-[#D8CCB8] bg-[#FFFFFF] text-xs font-semibold text-[#23201A] hover:bg-[#EFE7D8]">Off-Grid Homes</button>
+        <button type="button" data-filter="thermal" class="gal-filter px-4 py-2 rounded border border-[#D8CCB8] bg-[#FFFFFF] text-xs font-semibold text-[#23201A] hover:bg-[#EFE7D8]">Solar Thermal &amp; PVT</button>
+        <button type="button" data-filter="winter" class="gal-filter px-4 py-2 rounded border border-[#D8CCB8] bg-[#FFFFFF] text-xs font-semibold text-[#23201A] hover:bg-[#EFE7D8]">Winter / Cold-Climate</button>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-[#23201A]">Field-proven rural <span class="text-[#255E44]">deployments</span></h2>
+      <p id="filterCount" aria-live="polite" class="text-xs font-semibold text-[#575044]">Showing all 6 illustrative installations.</p>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article data-cat="homestead" class="gal-card bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl overflow-hidden flex flex-col min-w-0">
+          <img src="assets/img_04.jpg" alt="Front view of standalone solar-powered residential home" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-5 space-y-2 flex-1">
+            <h3 class="text-lg font-bold text-[#23201A]">Malvern Orchard Homestead</h3>
+            <p class="text-sm text-[#575044] leading-relaxed">Complete grid-independent 9.6 kWp rooftop array with 30 kWh LFP storage and borehole supply.</p>
+          </div>
+          <div class="px-5 py-3 bg-[#EFE7D8] border-t border-[#D8CCB8] text-xs font-semibold text-[#23201A]">9.6 kWp · Off-Grid</div>
+        </article>
+        <article data-cat="thermal" class="gal-card bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl overflow-hidden flex flex-col min-w-0">
+          <img src="assets/img_06.jpg" alt="Rooftop solar hot water collector panels in bright sunlight" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-5 space-y-2 flex-1">
+            <h3 class="text-lg font-bold text-[#23201A]">Wye Valley Eco-Lodge Thermal</h3>
+            <p class="text-sm text-[#575044] leading-relaxed">Dual-bank solar hot water array serving guest showers and laundry pre-heat tank.</p>
+          </div>
+          <div class="px-5 py-3 bg-[#EFE7D8] border-t border-[#D8CCB8] text-xs font-semibold text-[#23201A]">Solar Thermal · 600L</div>
+        </article>
+        <article data-cat="winter" class="gal-card bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl overflow-hidden flex flex-col min-w-0">
+          <img src="assets/img_05.jpg" alt="Photovoltaic roof array shedding snow in winter" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-5 space-y-2 flex-1">
+            <h3 class="text-lg font-bold text-[#23201A]">Black Mountains Barn 6.8 kWp</h3>
+            <p class="text-sm text-[#575044] leading-relaxed">High-pitch snow-shedding panels with automatic 2-wire biodiesel generator backup.</p>
+          </div>
+          <div class="px-5 py-3 bg-[#EFE7D8] border-t border-[#D8CCB8] text-xs font-semibold text-[#23201A]">6.8 kWp · 25 kWh LFP</div>
+        </article>
+        <article data-cat="thermal" class="gal-card bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl overflow-hidden flex flex-col min-w-0">
+          <img src="assets/img_07.jpg" alt="PVT hybrid solar panels coupled to heat pump" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-5 space-y-2 flex-1">
+            <h3 class="text-lg font-bold text-[#23201A]">Hereford Farmhouse PVT</h3>
+            <p class="text-sm text-[#575044] leading-relaxed">Hybrid photovoltaic-thermal array feeding underfloor heating loop and domestic water.</p>
+          </div>
+          <div class="px-5 py-3 bg-[#EFE7D8] border-t border-[#D8CCB8] text-xs font-semibold text-[#23201A]">12 x PVT + ASHP</div>
+        </article>
+        <article data-cat="homestead" class="gal-card bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl overflow-hidden flex flex-col min-w-0">
+          <img src="assets/img_01.jpg" alt="Mobile off-grid solar power trailer on rural plot" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-5 space-y-2 flex-1">
+            <h3 class="text-lg font-bold text-[#23201A]">Forestry Workshop Trailer</h3>
+            <p class="text-sm text-[#575044] leading-relaxed">Relocatable 48V solar generator powering saws, compressors, and site welfare cabin.</p>
+          </div>
+          <div class="px-5 py-3 bg-[#EFE7D8] border-t border-[#D8CCB8] text-xs font-semibold text-[#23201A]">5 kVA Mobile Off-Grid</div>
+        </article>
+        <article data-cat="winter" class="gal-card bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl overflow-hidden flex flex-col min-w-0">
+          <img src="assets/img_08.jpg" alt="Winter photovoltaic rooftop installation under snow conditions" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-5 space-y-2 flex-1">
+            <h3 class="text-lg font-bold text-[#23201A]">Brecon Uplands Cottage</h3>
+            <p class="text-sm text-[#575044] leading-relaxed">Insulated battery outbuilding with surge-bonded MPPT arrays rated for exposed ridge winds.</p>
+          </div>
+          <div class="px-5 py-3 bg-[#EFE7D8] border-t border-[#D8CCB8] text-xs font-semibold text-[#23201A]">5.4 kWp · Heated LFP</div>
+        </article>
+      </div>
+      <div class="pt-4 flex flex-wrap justify-between items-center gap-4 border-t border-[#D8CCB8]">
+        <span class="text-sm text-[#575044]">Every project photograph is locally bundled under commercial Wikimedia Commons licensing.</span>
+        <a href="site-assessment.html" class="px-5 py-2.5 rounded bg-[#255E44] text-[#FFFFFF] text-sm font-semibold hover:opacity-95">Discuss Your Site →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#23201A] text-[#FAF6EE] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#D8CCB8]">
+      <div class="min-w-0">
+        <p class="f-disp text-lg font-bold text-[#FAF6EE]">Solstice Off-Grid Engineering (Sample)</p>
+        <p class="mt-2 text-xs text-[#D4CBB9] leading-relaxed">Reference Demo template for rural off-grid solar-plus-storage, solar thermal collectors, and heat pump integration. All kWp outputs, tariff yields, and project schedules are illustrative sample figures.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#D4CBB9] mb-3">Site Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#FAF6EE] hover:underline">Homestead</a></li>
+            <li><a href="off-grid-kits.html" class="text-[#FAF6EE] hover:underline">Off-Grid Kits</a></li>
+            <li><a href="heat-pump-pairing.html" class="text-[#FAF6EE] hover:underline">Heat Pumps</a></li>
+            <li><a href="rural-installations.html" class="text-[#FAF6EE] hover:underline">Rural Projects</a></li>
+            <li><a href="sizing-guide.html" class="text-[#FAF6EE] hover:underline">Sizing Guide</a></li>
+            <li><a href="site-assessment.html" class="text-[#FAF6EE] hover:underline">Site Assessment</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#D4CBB9] min-w-0">
+        <p class="font-semibold uppercase tracking-widest text-[#FAF6EE] mb-2">Engineering Desk (Sample)</p>
+        <p>5 Orchard Barn, Hereford</p>
+        <p>Tel: +44 20 7946 0533</p>
+        <p>Email: offgrid@solsticeeng-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#D8CCB8] text-xs text-[#D4CBB9] flex flex-wrap justify-between gap-2">
+      <span>ENTIU 4.0 Reference Demo Notice: Illustrative business showcase — no live commercial services offered.</span>
+      <span>Standards: MCS / IEC 61215 / IEEE 1547 (Illustrative)</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-3 text-xs text-[#D4CBB9]">
+      <span>Solstice Off-Grid Engineering (Sample) · Template ENTIU-SOLAR-003</span>
+      <span>Sunlit Terracotta, Sage &amp; Sand · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isHidden = nav.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.gal-filter');
+      var cards = document.querySelectorAll('.gal-card');
+      var countEl = document.getElementById('filterCount');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-filter');
+          var visible = 0;
+          cards.forEach(function (card) {
+            var match = cat === 'all' || card.getAttribute('data-cat') === cat;
+            card.classList.toggle('hidden', !match);
+            if (match) visible += 1;
+          });
+          if (countEl) {
+            countEl.textContent = 'Showing ' + visible + ' illustrative installation(s)' + (cat === 'all' ? '.' : ' in category: ' + cat + '.');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

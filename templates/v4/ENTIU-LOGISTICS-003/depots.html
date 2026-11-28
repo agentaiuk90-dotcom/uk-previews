@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warehouses &amp; Depots — Albion Express Haulage (Sample)</title>
+  <meta name="description" content="Fulfillment storage, AS/RS pallet retrieval, and regional cross-docking hubs." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ENTIU-LOGISTICS-003 :: depots */
+    :root {
+      --kraft-bg: #F5F1EA;
+      --kraft-surf: #FFFFFF;
+      --kraft-band: #EAE3D5;
+      --kraft-border: #D2C8B6;
+      --kraft-ink: #1C241E;
+      --kraft-muted: #455248;
+      --racing-green: #1B4332;
+      --racing-deep: #143326;
+      --kraft-foot: #1C241E;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--kraft-bg);
+      color: var(--kraft-ink);
+      font-family: 'Work Sans', sans-serif;
+    }
+    h1, h2, .f-disp { font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.01em; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head><body class="min-h-screen flex flex-col antialiased">
+  <div class="bg-[#1C241E] text-[#F5F1EA] text-[11px] font-medium py-1.5 px-4 text-center">
+    ENTIU 4.0 Reference Demo (ENTIU-LOGISTICS-003) — Albion Express Haulage (Sample). Illustrative pallet haulage &amp; fulfillment warehouse template.
+  </div>
+  <header class="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#D2C8B6]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="f-disp text-2xl font-bold uppercase tracking-wide text-[#1C241E] min-w-0">
+        Albion Express <span class="text-[#1B4332] text-xs font-sans font-semibold normal-case">(Sample)</span>
+      </a>
+      <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden inline-flex items-center px-3 py-1.5 rounded border border-[#1C241E] bg-[#F5F1EA] text-xs font-semibold text-[#1C241E]">
+        Menu
+      </button>
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs font-semibold">
+        <a href="index.html" class="px-3 py-1.5 rounded text-[#1C241E] hover:bg-[#EAE3D5] whitespace-nowrap">Hub</a><a href="pallet-network.html" class="px-3 py-1.5 rounded text-[#1C241E] hover:bg-[#EAE3D5] whitespace-nowrap">Pallet Network</a><a href="dedicated-vans.html" class="px-3 py-1.5 rounded text-[#1C241E] hover:bg-[#EAE3D5] whitespace-nowrap">Dedicated Vans</a><a href="depots.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#1B4332] text-[#F5F1EA] whitespace-nowrap">Depots</a><a href="sustainability.html" class="px-3 py-1.5 rounded text-[#1C241E] hover:bg-[#EAE3D5] whitespace-nowrap">Sustainability</a><a href="book-collection.html" class="px-3 py-1.5 rounded text-[#1C241E] hover:bg-[#EAE3D5] whitespace-nowrap">Book Collection</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-b border-[#D2C8B6]">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#1B4332]">FULFILLMENT INFRASTRUCTURE</p>
+        <h1 class="text-[clamp(1.85rem,4.5vw,3.15rem)] font-bold uppercase text-[#1C241E] mt-2 break-words">Regional Depots &amp; Automated Fulfillment</h1>
+        <p class="text-sm sm:text-base text-[#455248] mt-3 leading-relaxed">Bonded and general-merchandise warehouses equipped with high-bay racking, electric forklifts, and direct motorway access.</p>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="bg-[#FFFFFF] border border-[#D2C8B6] rounded-xl overflow-hidden min-w-0">
+          <img src="assets/img_01.jpg" alt="Container loading with forklift at warehouse in Thailand" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-4"><h2 class="text-lg font-bold text-[#1C241E]">Container Destuffing Bays</h2><p class="text-xs text-[#455248] mt-1">Rapid floor-loaded carton palletisation straight from 40ft ocean containers.</p></div>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#D2C8B6] rounded-xl overflow-hidden min-w-0">
+          <img src="assets/img_02.jpg" alt="Logistics operations photography — Forklift" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-4"><h2 class="text-lg font-bold text-[#1C241E]">Electric Reach Fleet</h2><p class="text-xs text-[#455248] mt-1">Zero-emission indoor MHE handling up to 11.5m racking heights.</p></div>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#D2C8B6] rounded-xl overflow-hidden min-w-0">
+          <img src="assets/img_03.jpg" alt="Forklifts in Warehouse. To the right a 2t forklift fitted for road use, to the right a 3t model fitted for extended outdoor use. Picture..." class="w-full aspect-[3/2] object-cover" />
+          <div class="p-4"><h2 class="text-lg font-bold text-[#1C241E]">Yard &amp; Heavy Lift</h2><p class="text-xs text-[#455248] mt-1">All-weather 3t–5t counterbalance trucks for outdoor steel and timber pallets.</p></div>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#D2C8B6] rounded-xl overflow-hidden min-w-0">
+          <img src="assets/img_06.jpg" alt="FEMA - 24316 - Photograph by Liz Roll taken on 05-11-2006 in Texas — warehouse logistics photography" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-4"><h2 class="text-lg font-bold text-[#1C241E]">Bulk Relief Staging</h2><p class="text-xs text-[#455248] mt-1">High-throughput floor staging lanes for seasonal retail surges.</p></div>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#D2C8B6] rounded-xl overflow-hidden min-w-0">
+          <img src="assets/img_07.jpg" alt="Automated Storage and Retrieval System — warehouse logistics photography" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-4"><h2 class="text-lg font-bold text-[#1C241E]">AS/RS Automated Storage</h2><p class="text-xs text-[#455248] mt-1">Automated shuttle cranes managing fast-moving SKU replenishment.</p></div>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#D2C8B6] rounded-xl overflow-hidden min-w-0">
+          <img src="assets/img_08.jpg" alt="FEMA - 44999 - Pallets of water in Iowa" class="w-full aspect-[3/2] object-cover" />
+          <div class="p-4"><h2 class="text-lg font-bold text-[#1C241E]">Kitting &amp; Re-Palletising</h2><p class="text-xs text-[#455248] mt-1">Shrink-wrapping, SSCC barcode labelling, and mixed-case assembly.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <h2 class="text-2xl sm:text-3xl font-bold uppercase text-[#1C241E] mb-5">Fulfillment Hub Specifications</h2>
+      <div class="w-full overflow-x-auto bg-[#FFFFFF] border border-[#D2C8B6] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[500px]">
+          <thead class="bg-[#EAE3D5] text-[#1C241E]">
+            <tr><th class="py-3 px-4 border-b border-[#D2C8B6]">Depot</th><th class="py-3 px-4 border-b border-[#D2C8B6]">Pallet Spaces</th><th class="py-3 px-4 border-b border-[#D2C8B6]">Dock Doors</th><th class="py-3 px-4 border-b border-[#D2C8B6]">Motorway Link</th></tr>
+          </thead>
+          <tbody class="divide-y divide-[#EAE3D5] text-[#455248]">
+            <tr><td class="py-3 px-4 font-semibold text-[#1C241E]">Leeds Aire Valley Hub</td><td class="py-3 px-4">14,500</td><td class="py-3 px-4">18 Dock + 4 Level</td><td class="py-3 px-4">M1 / M62 Jct 44</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#1C241E]">Birmingham Central Sort</td><td class="py-3 px-4">22,000</td><td class="py-3 px-4">32 Cross-Dock</td><td class="py-3 px-4">M6 / M42 Corridor</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#1C241E]">Tilbury Port Annex</td><td class="py-3 px-4">8,400</td><td class="py-3 px-4">12 Dock Levelers</td><td class="py-3 px-4">A13 / M25 Jct 30</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#1C241E] text-[#F5F1EA] py-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#344037]">
+      <div class="min-w-0">
+        <p class="f-disp text-2xl font-bold uppercase text-[#F5F1EA]">Albion Express Haulage (Sample)</p>
+        <p class="mt-2 text-xs text-[#D8D1C5] leading-relaxed">Illustrative UK &amp; European pallet network, fulfillment warehousing, and dedicated express haulage template. Transit zones are sample copy.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#D8D1C5] mb-3">Depots &amp; Services</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs text-[#F5F1EA]">
+          <li><a href="index.html" class="hover:underline">Hub Overview</a></li>
+          <li><a href="pallet-network.html" class="hover:underline">Pallet Network</a></li>
+          <li><a href="dedicated-vans.html" class="hover:underline">Dedicated Vans</a></li>
+          <li><a href="depots.html" class="hover:underline">Depots</a></li>
+          <li><a href="sustainability.html" class="hover:underline">Sustainability</a></li>
+          <li><a href="book-collection.html" class="hover:underline">Book Collection</a></li>
+        </ul>
+      </div>
+      <div class="min-w-0 text-xs space-y-1.5 text-[#D8D1C5]">
+        <p class="font-semibold uppercase tracking-widest text-[#F5F1EA] mb-2">Traffic Office (Sample)</p>
+        <p>Unit 7, Aire Valley Hub, Leeds LS10 &amp; Midlands Sort</p>
+        <p>Tel: +44 113 496 0218</p>
+        <p>Email: traffic@albion-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#D8D1C5]">
+      <span>Albion Express Haulage (Sample) · Template ENTIU-LOGISTICS-003</span>
+      <span>Warm Kraft Stone, Racing Green &amp; Espresso · 6 Pages</span>
+    </div>
+  </footer>
+  <script>(function(){
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isHidden = mainNav.classList.contains('hidden');
+          if (isHidden) {
+            mainNav.classList.remove('hidden');
+            mainNav.classList.add('flex');
+            navToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mainNav.classList.add('hidden');
+            mainNav.classList.remove('flex');
+            navToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }})();</script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ironbark Strength Club (Sample) — Barbell & Powerlifting Gym</title>
+  <meta name="description" content="Calibrated Olympic plates, 18 power racks, and periodised strength coaching at Ironbark Strength Club (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" />
+  <style>
+:root {
+  --bg: #141518;
+  --surf: #1E2025;
+  --surf2: #282B32;
+  --ink: #F4F4F5;
+  --muted: #C2C5CC;
+  --accent: #F59E0B;
+  --accent-ink: #141518;
+  --foot: #0C0D0F;
+  --foot-ink: #F4F4F5;
+  --foot-muted: #C2C5CC;
+  --border: #32363F;
+  --f-disp: 'Bebas Neue', Impact, sans-serif;
+  --f-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --f-mono: 'Space Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #FBBF24; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--accent); color: var(--accent-ink);
+  padding: 0.75rem 1.25rem; font-weight: 700; z-index: 100;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+.site-header {
+  background-color: var(--foot);
+  border-bottom: 2px solid var(--accent);
+}
+.demo-strip {
+  background-color: var(--surf2);
+  color: var(--ink);
+  text-align: center;
+  font-size: 0.8125rem;
+  padding: 0.45rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.nav-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+.brand-mark {
+  font-family: var(--f-disp);
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1;
+}
+.nav-toggle {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  padding: 0.5rem 0.95rem;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.main-nav {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.5rem;
+}
+.main-nav.is-open { display: flex; }
+.main-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  border-left: 3px solid transparent;
+  background-color: var(--surf);
+}
+.main-nav a[aria-current="page"] {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+@media (min-width: 820px) {
+  .nav-toggle { display: none; }
+  .main-nav {
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+    padding-top: 0;
+  }
+  .main-nav a {
+    background-color: transparent;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.4rem 0.7rem;
+  }
+  .main-nav a[aria-current="page"] {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 3px;
+  }
+}
+main { display: block; }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 1.25rem; }
+h1, h2 {
+  font-family: var(--f-disp);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.02;
+  color: var(--ink);
+  margin: 0 0 1rem;
+  overflow-wrap: break-word;
+}
+h1 { font-size: clamp(2.25rem, 6.2vw, 4.4rem); }
+h2 { font-size: clamp(1.75rem, 4.2vw, 2.85rem); }
+h3 {
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+.kicker {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+.btn-volt {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.85rem 1.45rem;
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  font-family: var(--f-body);
+  font-size: 0.9375rem;
+}
+.btn-volt:hover { background-color: #FBBF24; color: var(--accent-ink); }
+.btn-steel {
+  display: inline-block;
+  background-color: var(--surf2);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.85rem 1.45rem;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  font-family: var(--f-body);
+  font-size: 0.9375rem;
+}
+.btn-steel:hover { border-color: var(--accent); color: var(--ink); }
+.hero-band {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 900px) {
+  .hero-band { grid-template-columns: 1.05fr 1fr; gap: 3rem; padding: 4rem 1.25rem; }
+}
+.hero-copy { min-width: 0; }
+.hero-copy p { color: var(--muted); max-width: 54ch; margin: 0 0 1.5rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-media {
+  margin: 0;
+  background-color: var(--surf);
+  border: 1px solid var(--border);
+  padding: 0.65rem;
+  min-width: 0;
+}
+.hero-media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.hero-media figcaption {
+  padding: 0.65rem 0.25rem 0.15rem;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.tracks-band, .schedule-band, .cta-band, .page-band {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 3.25rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-head { margin-bottom: 1.75rem; max-width: 68ch; }
+.section-head p { color: var(--muted); margin: 0; }
+.cards-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) { .cards-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .cards-4 { grid-template-columns: repeat(4, 1fr); } }
+.lift-card {
+  background-color: var(--surf);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lift-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.lift-card-body { padding: 1.15rem; }
+.lift-card-body p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+.mono-tag {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+.calc-band {
+  background-color: var(--surf);
+  border-bottom: 1px solid var(--border);
+  padding: 3.25rem 1.25rem;
+}
+.calc-grid {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .calc-grid { grid-template-columns: 1.3fr 1fr; }
+  .calc-grid > h2 { grid-column: 1 / -1; margin-bottom: 0.25rem; }
+}
+.calc-box {
+  background-color: var(--surf2);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  min-width: 0;
+}
+.calc-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (min-width: 620px) {
+  .calc-controls { grid-template-columns: 1fr 1fr auto; align-items: end; }
+}
+.field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  background-color: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-family: var(--f-body);
+  font-size: 0.9375rem;
+}
+.calc-result {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: var(--bg);
+  border-left: 4px solid var(--accent);
+  font-family: var(--f-mono);
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+.floor-aside {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  min-width: 0;
+}
+.floor-aside ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+.floor-aside li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.floor-aside p { margin: 0; font-size: 0.875rem; color: var(--muted); }
+.tab-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.tab-btn {
+  background-color: var(--surf);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.95rem;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab-btn[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  background-color: var(--surf);
+  border: 1px solid var(--border);
+}
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+caption {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  background-color: var(--surf2);
+  border-bottom: 1px solid var(--border);
+}
+th, td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+th { background-color: var(--surf2); color: var(--accent); font-family: var(--f-mono); font-size: 0.8125rem; text-transform: uppercase; }
+tr.is-hidden { display: none; }
+.pass-band {
+  background-color: var(--surf);
+  border-bottom: 1px solid var(--border);
+  padding: 3.25rem 1.25rem;
+}
+.pass-wrap { max-width: 960px; margin: 0 auto; }
+.pass-form {
+  background-color: var(--surf2);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 720px) {
+  .pass-form { grid-template-columns: repeat(3, 1fr); }
+  .pass-form .form-actions { grid-column: 1 / -1; }
+}
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.form-status { margin: 0; font-weight: 700; color: var(--accent); min-height: 1.25rem; }
+.cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 0;
+}
+.cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.split-cards { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.split-card {
+  background-color: var(--surf);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr;
+  min-width: 0;
+}
+@media (min-width: 760px) { .split-card { grid-template-columns: 320px 1fr; } }
+.split-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.split-card-body { padding: 1.5rem; min-width: 0; }
+.split-card-body p { color: var(--muted); }
+.steps-grid { display: grid; grid-template-columns: 1fr; gap: 1.15rem; }
+@media (min-width: 720px) { .steps-grid { grid-template-columns: repeat(5, 1fr); } }
+.step-card {
+  background-color: var(--surf);
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  min-width: 0;
+}
+.step-card p { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.mosaic-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media (min-width: 680px) { .mosaic-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .mosaic-grid { grid-template-columns: repeat(3, 1fr); } }
+.faq-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+@media (min-width: 720px) { .faq-grid { grid-template-columns: repeat(2, 1fr); } }
+.faq-card { background-color: var(--surf); border: 1px solid var(--border); padding: 1.25rem; min-width: 0; }
+.faq-card p { color: var(--muted); margin: 0; }
+.two-col { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
+@media (min-width: 900px) { .two-col { grid-template-columns: 1.2fr 1fr; } }
+.site-footer {
+  background-color: var(--foot);
+  color: var(--foot-ink);
+  border-top: 2px solid var(--accent);
+  padding: 3rem 1.25rem 2rem;
+}
+.footer-grid {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+.footer-grid h3 { color: var(--accent); font-family: var(--f-mono); font-size: 0.875rem; text-transform: uppercase; }
+.footer-grid p, .footer-grid li { color: var(--foot-muted); font-size: 0.9rem; margin: 0 0 0.4rem; }
+.footer-grid ul { list-style: none; padding: 0; margin: 0; }
+.footer-grid a { color: var(--foot-ink); text-decoration: none; }
+.footer-grid a:hover { color: var(--accent); text-decoration: underline; }
+.footer-meta {
+  max-width: 1220px;
+  margin: 1.25rem auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--foot-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="demo-strip">
+      ENTIU 4.0 Reference Demo (ENTIU-FITNESS-001) — Ironbark Strength Club (Sample). Illustrative gym floor, coaching blocks &amp; sample GBP rates.
+    </div>
+    <div class="nav-shell">
+      <a class="brand-mark" href="index.html">IRONBARK STRENGTH CLUB (Sample)</a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Primary navigation">
+          <a href="index.html" aria-current="page">Floor</a>
+          <a href="programs.html">Programs</a>
+          <a href="coaches.html">Coaches</a>
+          <a href="facility.html">Facility</a>
+          <a href="timetable.html">Timetable</a>
+          <a href="membership.html">Day Pass</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    
+    <section class="hero-band">
+      <div class="hero-copy">
+        <span class="kicker">Calibrated Kilograms · 18 Power Racks · Sheffield</span>
+        <h1>Built For Heavy Iron And Steady Progress</h1>
+        <p>Ironbark Strength Club (Sample) is an unpretentious barbell gym dedicated to squat, bench, deadlift, and disciplined accessory hypertrophy—without queue bottlenecks or circuit gimmicks.</p>
+        <div class="hero-actions">
+          <a class="btn-volt" href="membership.html">Book a Day Pass</a>
+          <a class="btn-steel" href="programs.html">View Lifting Blocks</a>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="assets/img_05.jpg" width="1280" height="853" alt="Lifter loading matte black Olympic bumper plates onto a steel powerlifting barbell" />
+        <figcaption>Platform Bay 03 — Calibrated Olympic bumper plates &amp; competition steel sleeves (Sample).</figcaption>
+      </figure>
+    </section>
+
+    <section class="tracks-band">
+      <div class="section-head">
+        <h2>Four Core Strength Disciplines</h2>
+        <p>Every platform and rack lane supports a specific strength track led by floor coaches.</p>
+      </div>
+      <div class="cards-4">
+        <article class="lift-card">
+          <img src="assets/img_01.jpg" width="1280" height="960" alt="Athlete performing barbell back squats in front of a timber-framed gym mirror and power rack" />
+          <div class="lift-card-body">
+            <span class="mono-tag">01 · SQUAT &amp; HINGE</span>
+            <h3>Foundational Barbell</h3>
+            <p>Technical squat mechanics, braced pulls, and weekly linear progression for dedicated lifters.</p>
+          </div>
+        </article>
+        <article class="lift-card">
+          <img src="assets/img_06.jpg" width="1280" height="853" alt="Strength athlete setting hand grip on a loaded barbell inside a squat rack bench" />
+          <div class="lift-card-body">
+            <span class="mono-tag">02 · POWERLIFTING</span>
+            <h3>Competition Prep</h3>
+            <p>Twelve-week peaking blocks calibrated to IPF-standard paused bench, squat depth, and lockout speed.</p>
+          </div>
+        </article>
+        <article class="lift-card">
+          <img src="assets/img_03.jpg" width="1280" height="853" alt="Close-up of an athlete's hand gripping a heavy black hex dumbbell on a steel rack" />
+          <div class="lift-card-body">
+            <span class="mono-tag">03 · HYPERTROPHY</span>
+            <h3>Dumbbell &amp; Cable Work</h3>
+            <p>Full-range dumbbell runs up to 70 kg paired with plate-loaded leverage machines.</p>
+          </div>
+        </article>
+        <article class="lift-card">
+          <img src="assets/img_08.jpg" width="1280" height="853" alt="Powerlifter pressing a heavily loaded Olympic barbell on a wooden platform" />
+          <div class="lift-card-body">
+            <span class="mono-tag">04 · SPOTTER FLOOR</span>
+            <h3>Heavy Bench Sessions</h3>
+            <p>Dedicated wide-pad competition benches with safety spotter arms and chalk blocks at every bay.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="calc-band">
+      <div class="calc-grid">
+        <h2>1RM &amp; Training Split Calculator</h2>
+        <div class="calc-box">
+          <h3>Estimate Working Sets From Top Rep Load</h3>
+          <p style="color:var(--muted);margin:0;">Enter your heaviest clean 5-rep or 3-rep set to compute working block weights for Ironbark cycles (illustrative only).</p>
+          <div class="calc-controls">
+            <div class="field">
+              <label for="calcLift">Primary Lift</label>
+              <select id="calcLift">
+                <option value="squat">Back Squat (4-Day Upper/Lower)</option>
+                <option value="bench">Competition Bench (3-Day Full Body)</option>
+                <option value="deadlift">Conventional Deadlift (Hinge Priority)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calcWeight">5-Rep Load (kg)</label>
+              <input id="calcWeight" type="number" min="20" max="400" value="120" />
+            </div>
+            <div>
+              <button type="button" id="calcRmBtn" class="btn-volt">Calculate Working Sets</button>
+            </div>
+          </div>
+          <div id="calcOut" class="calc-result" aria-live="polite">
+            Back Squat Est. 1RM: 140 kg · Volume Work (75%): 105 kg x 4x6 · Heavy Top Set (85%): 120 kg x 3x3.
+          </div>
+        </div>
+        <aside class="floor-aside">
+          <span class="mono-tag">FLOOR SPECIFICATION</span>
+          <h3>Open Gym Standards (Sample)</h3>
+          <ul>
+            <li>18 Half &amp; Full Rogue-style Power Racks</li>
+            <li>6 Deadlifting Platforms with 30mm Oak Inserts</li>
+            <li>Competition 20 kg Power Bars &amp; 15 kg Women's Bars</li>
+            <li>Magnesium Carbonate Chalk Provided at All Bays</li>
+          </ul>
+          <p>Sample drop-in pass: £14 · Monthly open-floor: £58 (Illustrative rates).</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="schedule-band">
+      <div class="section-head">
+        <h2>Filterable Lift Timetable</h2>
+        <p>Filter coached barbell sessions and open-platform supervision windows by training focus.</p>
+        <div class="tab-row" role="group" aria-label="Filter lift schedule">
+          <button type="button" class="tab-btn" data-track="all" aria-pressed="true">All Sessions</button>
+          <button type="button" class="tab-btn" data-track="power" aria-pressed="false">Powerlifting</button>
+          <button type="button" class="tab-btn" data-track="strength" aria-pressed="false">General Strength</button>
+          <button type="button" class="tab-btn" data-track="open" aria-pressed="false">Coached Open Floor</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Weekly Barbell &amp; Coached Floor Schedule (Sample — Subject to Seasonal Meet Calendar)</caption>
+          <thead>
+            <tr>
+              <th>Window</th>
+              <th>Session Focus</th>
+              <th>Coach Ratio</th>
+              <th>Bay Allocation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-track="strength"><td>Mon &amp; Thu · 06:30</td><td>Morning Barbell Foundations</td><td>1 : 8 Max</td><td>Racks 1–4</td></tr>
+            <tr data-track="power"><td>Tue &amp; Fri · 18:00</td><td>Competition Squat &amp; Bench Club</td><td>1 : 6 Max</td><td>Combo Racks A–D</td></tr>
+            <tr data-track="open"><td>Wed · 17:30</td><td>Midweek Deadlift Form Check</td><td>Open Floor</td><td>Platforms 1–6</td></tr>
+            <tr data-track="power"><td>Sat · 10:00</td><td>Heavy Singles &amp; Meet Simulation</td><td>2 Floor Coaches</td><td>Main Platform Row</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pass-band">
+      <div class="pass-wrap">
+        <h2>Claim a Trial Day Pass</h2>
+        <form id="dayPassForm" class="pass-form" data-label="Trial Day Pass">
+          <div class="field">
+            <label for="dpName">Lifter Name</label>
+            <input id="dpName" name="name" type="text" required pattern=".*\S.*" title="Please enter your name." placeholder="e.g. Callum Reid" />
+          </div>
+          <div class="field">
+            <label for="dpEmail">Email Address</label>
+            <input id="dpEmail" name="email" type="email" required placeholder="lifter@example.com" />
+          </div>
+          <div class="field">
+            <label for="dpFocus">Preferred Session</label>
+            <select id="dpFocus" name="focus" required>
+              <option value="open-floor">Open Barbell Floor (£14 Sample)</option>
+              <option value="coached-block">Coached Strength Intro</option>
+              <option value="weekend-heavy">Saturday Heavy Platform</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-volt">Reserve Day Pass</button>
+            <p id="dpStatus" class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <h2>Ready To Train On Calibrated Steel</h2>
+      <div class="cta-actions">
+        <a class="btn-steel" href="facility.html">Inspect Equipment List</a>
+        <a class="btn-volt" href="membership.html">Compare Memberships</a>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h3>Ironbark Strength Club (Sample)</h3>
+        <p>Template ID: ENTIU-FITNESS-001. Independent barbell training room with calibrated competition plates, chalk-friendly racks, and structured strength cycles.</p>
+      </div>
+      <div>
+        <h3>Club Navigation</h3>
+        <ul>
+          <li><a href="index.html">Barbell Floor</a></li>
+          <li><a href="programs.html">Training Programs</a></li>
+          <li><a href="coaches.html">Strength Coaches</a></li>
+          <li><a href="facility.html">Equipment &amp; Racks</a></li>
+          <li><a href="timetable.html">Lift Timetable</a></li>
+          <li><a href="membership.html">Membership &amp; Day Pass</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Floor Desk (Sample)</h3>
+        <p>Unit 9, Foundry Yard, Sheffield (Illustrative)</p>
+        <p>Tel: <a href="tel:+442079460322">+44 20 7946 0322</a></p>
+        <p>Email: floor@ironbark-demo.example</p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>Ironbark Strength Club (Sample) · ENTIU-FITNESS-001</span>
+      <span>Chalk Charcoal, Volt Amber &amp; Obsidian Steel · 6 Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var open = !mainNav.classList.contains('is-open');
+          mainNav.classList.toggle('is-open', open);
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+      document.querySelectorAll('form').forEach(function (form) {
+        var reqFields = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        function checkWhitespace() {
+          reqFields.forEach(function (el) {
+            if (el.value.length > 0 && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-blank value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        }
+        reqFields.forEach(function (el) { el.addEventListener('input', checkWhitespace); });
+        form.addEventListener('submit', function (e) {
+          checkWhitespace();
+          var st = form.querySelector('[aria-live="polite"]');
+          if (!form.checkValidity()) {
+            e.preventDefault();
+            if (st) st.textContent = '';
+            form.reportValidity();
+            return;
+          }
+          e.preventDefault();
+          if (st) {
+            st.textContent = '✓ Request recorded for ' + (form.getAttribute('data-label') || 'Ironbark Strength Club') + ' (Sample demo — connect booking endpoint on launch).';
+          }
+        });
+      });
+      
+      var calcBtn = document.getElementById('calcRmBtn');
+      var calcLift = document.getElementById('calcLift');
+      var calcWeight = document.getElementById('calcWeight');
+      var calcOut = document.getElementById('calcOut');
+      var liftLabels = {
+        squat: 'Back Squat',
+        bench: 'Competition Bench',
+        deadlift: 'Conventional Deadlift'
+      };
+      if (calcBtn && calcLift && calcWeight && calcOut) {
+        calcBtn.addEventListener('click', function () {
+          var w = parseFloat(calcWeight.value);
+          if (isNaN(w) || w < 20) w = 100;
+          var est = Math.round(w * (1 + 5 / 30));
+          var vol = Math.round((est * 0.75) / 2.5) * 2.5;
+          var top = Math.round((est * 0.85) / 2.5) * 2.5;
+          var lbl = liftLabels[calcLift.value] || 'Barbell Lift';
+          calcOut.textContent = lbl + ' Est. 1RM: ' + est + ' kg · Volume Work (75%): ' + vol + ' kg x 4x6 · Heavy Top Set (85%): ' + top + ' kg x 3x3.';
+        });
+      }
+      var tabs = document.querySelectorAll('.tab-btn[data-track]');
+      var rows = document.querySelectorAll('tbody tr[data-track]');
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          var k = t.getAttribute('data-track');
+          tabs.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          t.setAttribute('aria-pressed', 'true');
+          rows.forEach(function (r) {
+            r.classList.toggle('is-hidden', k !== 'all' && r.getAttribute('data-track') !== k);
+          });
+        });
+      });
+    
+    })();
+  </script>
+</body>
+</html>

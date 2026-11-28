@@ -14,6 +14,30 @@ const AUTHORITATIVE_GBP_PRICES_MINOR = {
 };
 
 const ADMIN_ROLES = new Set(["owner", "super_admin", "admin", "support", "finance"]);
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TEMPLATE_CODE_RE = /^(?:ENTIU-[A-Z0-9]+-00[1-3]|UK-\d{5})$/;
+
+function asStr(v) {
+  return typeof v === "string" ? v : "";
+}
+
+function isNonStringDefined(v) {
+  return v !== undefined && v !== null && typeof v !== "string";
+}
+
+function sanitizeTemplateId(raw) {
+  return asStr(raw).replace(/[^A-Za-z0-9_-]/g, "");
+}
+
+async function readJson(req) {
+  try {
+    const parsed = await req.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
 
 function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
@@ -61,11 +85,31 @@ async function hashPassword(password, salt) {
 }
 
 async function verifyStripeSignature(rawBody, sigHeader, secret) {
-  if (!sigHeader || !secret) return false;
-  const parts = Object.fromEntries(sigHeader.split(",").map(kv => kv.split("=")));
-  const ts = parts.t;
-  const v1 = parts.v1;
-  if (!ts || !v1) return false;
+  if (!sigHeader || !secret || typeof sigHeader !== "string") return false;
+
+  let ts = null;
+  const v1List = [];
+  for (const rawSeg of sigHeader.split(",")) {
+    const seg = rawSeg.trim();
+    if (!seg) return false;
+    const eqIdx = seg.indexOf("=");
+    if (eqIdx <= 0) return false;
+    const key = seg.slice(0, eqIdx).trim();
+    const val = seg.slice(eqIdx + 1).trim();
+    if (!key || !val) return false;
+    if (key === "t") {
+      if (ts !== null) return false;
+      ts = val;
+    } else if (key === "v1") {
+      v1List.push(val);
+    }
+  }
+
+  if (!ts || !/^\d+$/.test(ts) || v1List.length === 0) return false;
+  for (const v1 of v1List) {
+    if (!/^[0-9a-f]{64}$/.test(v1)) return false;
+  }
+
   const ageSec = Math.abs(Math.floor(Date.now() / 1000) - Number(ts));
   if (Number.isNaN(ageSec) || ageSec > 300) return false;
 
@@ -78,10 +122,15 @@ async function verifyStripeSignature(rawBody, sigHeader, secret) {
   );
   const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${ts}.${rawBody}`));
   const expected = Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, "0")).join("");
-  if (expected.length !== v1.length) return false;
-  let diff = 0;
-  for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ v1.charCodeAt(i);
-  return diff === 0;
+
+  let matched = false;
+  for (const v1 of v1List) {
+    if (expected.length !== v1.length) continue;
+    let diff = 0;
+    for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ v1.charCodeAt(i);
+    if (diff === 0) matched = true;
+  }
+  return matched;
 }
 
 async function getAuthUser(req, env) {
@@ -119,11 +168,15 @@ export default {
 
       // 2. Auth: Register
       if (path === "/api/auth/register" && req.method === "POST") {
-        const body = await req.json();
-        const email = String(body.email || "").trim().toLowerCase();
-        const password = String(body.password || "");
-        const fullName = String(body.full_name || "").trim().slice(0, 120);
-        if (!email.includes("@") || password.length < 8) {
+        const body = await readJson(req);
+        if (!body) return json({ error: "Invalid JSON body" }, 400, cors);
+        if (isNonStringDefined(body.email) || isNonStringDefined(body.password) || isNonStringDefined(body.full_name)) {
+          return json({ error: "Valid email and password (min 8 chars) required." }, 400, cors);
+        }
+        const email = asStr(body.email).trim().toLowerCase();
+        const password = asStr(body.password);
+        const fullName = asStr(body.full_name).trim().slice(0, 120);
+        if (!EMAIL_RE.test(email) || password.trim().length < 8) {
           return json({ error: "Valid email and password (min 8 chars) required." }, 400, cors);
         }
         const exists = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
@@ -151,9 +204,13 @@ export default {
 
       // 3. Auth: Login
       if (path === "/api/auth/login" && req.method === "POST") {
-        const body = await req.json();
-        const email = String(body.email || "").trim().toLowerCase();
-        const password = String(body.password || "");
+        const body = await readJson(req);
+        if (!body) return json({ error: "Invalid JSON body" }, 400, cors);
+        if (isNonStringDefined(body.email) || isNonStringDefined(body.password)) {
+          return json({ error: "Valid email and password required." }, 400, cors);
+        }
+        const email = asStr(body.email).trim().toLowerCase();
+        const password = asStr(body.password);
         const u = await env.DB.prepare("SELECT * FROM users WHERE email = ?").bind(email).first();
         if (!u) return json({ error: "Invalid credentials." }, 401, cors);
         const candidate = await hashPassword(password, u.password_salt);
@@ -184,29 +241,99 @@ export default {
       // 5. Create Authoritative Server-Side Stripe Checkout Session
       if (path === "/api/checkout" && req.method === "POST") {
         if (!env.STRIPE_SECRET_KEY) return json({ error: "Stripe secret not configured on Worker." }, 503, cors);
-        const body = await req.json();
+        const body = await readJson(req);
+        if (!body) return json({ error: "Invalid JSON body" }, 400, cors);
+        if (isNonStringDefined(body.email)) return json({ error: "Items and customer email required." }, 400, cors);
+        if (isNonStringDefined(body.coupon)) return json({ error: "Invalid or inactive coupon code" }, 400, cors);
         const items = Array.isArray(body.items) ? body.items : [];
-        const email = String(body.email || "").trim().toLowerCase();
-        const couponCode = String(body.coupon || "").trim().toUpperCase();
-        if (!items.length || !email.includes("@")) return json({ error: "Items and customer email required." }, 400, cors);
+        const email = asStr(body.email).trim().toLowerCase();
+        const couponCode = asStr(body.coupon).trim().toUpperCase();
+        if (!items.length || !EMAIL_RE.test(email)) return json({ error: "Items and customer email required." }, 400, cors);
 
         let subtotal = 0;
-        const normalized = items.map(it => {
-          const pkg = it.plan === "zip" ? "zip" : "turnkey";
-          const qty = Math.max(1, Math.min(20, Number(it.qty) || 1));
+        const normalized = [];
+        for (const it of items) {
+          if (!it || typeof it !== "object" || Array.isArray(it)) {
+            return json({ error: "Invalid item" }, 400, cors);
+          }
+          const rawPlan = it.plan;
+          let pkg = "turnkey";
+          if (rawPlan !== undefined && rawPlan !== null) {
+            if (typeof rawPlan !== "string") {
+              return json({ error: "Invalid plan" }, 400, cors);
+            }
+            const trimmedPlan = rawPlan.trim().toLowerCase();
+            if (trimmedPlan !== "") pkg = trimmedPlan;
+          }
+          if (pkg !== "zip" && pkg !== "turnkey") {
+            return json({ error: "Invalid plan" }, 400, cors);
+          }
+
+          let templateId = "ENTIU-AUTO-001";
+          if (it.code !== undefined && it.code !== null) {
+            if (typeof it.code !== "string") {
+              return json({ error: "Invalid template code" }, 400, cors);
+            }
+            const cleanCode = it.code.trim().toUpperCase();
+            if (cleanCode !== "") {
+              if (!TEMPLATE_CODE_RE.test(cleanCode)) {
+                return json({ error: "Invalid template code" }, 400, cors);
+              }
+              templateId = cleanCode;
+            }
+          }
+
+          let qty = 1;
+          if (it.qty !== undefined && it.qty !== null) {
+            if (Array.isArray(it.qty) || typeof it.qty === "object") {
+              return json({ error: "Quantity must be a finite integer" }, 400, cors);
+            }
+            const rawQtyStr = typeof it.qty === "string" ? it.qty.trim() : "";
+            if (typeof it.qty !== "string" || rawQtyStr !== "") {
+              const n = Number(it.qty);
+              if (
+                (typeof it.qty === "number" && !Number.isFinite(it.qty)) ||
+                (rawQtyStr && !Number.isFinite(n) && (/^[+-]?infinity$/i.test(rawQtyStr) || /^[+-]?\d/.test(rawQtyStr) || /^[+-]?\./.test(rawQtyStr)))
+              ) {
+                return json({ error: "Quantity must be a finite integer" }, 400, cors);
+              }
+              if (Number.isFinite(n) && !Number.isInteger(n)) {
+                return json({ error: "Quantity must be an integer" }, 400, cors);
+              }
+              qty = Math.max(1, Math.min(20, Math.floor(n || 1)));
+            }
+          }
+
           const unit = AUTHORITATIVE_GBP_PRICES_MINOR[pkg];
           subtotal += unit * qty;
-          return { template_id: String(it.code || "ENTIU-AUTO-001"), pkg, qty, unit };
-        });
+          normalized.push({ template_id: templateId, pkg, qty, unit });
+        }
 
+        const user = await getAuthUser(req, env);
         let discount = 0;
+        let appliedCoupon = null;
         if (couponCode) {
           const cp = await env.DB.prepare("SELECT * FROM coupons WHERE code = ? AND active = 1").bind(couponCode).first();
-          if (cp) discount = Math.round(subtotal * (cp.discount_percent / 100));
+          if (!cp) {
+            return json({ error: "Invalid or inactive coupon code" }, 400, cors);
+          }
+          if (cp.first_order_only) {
+            const userEmail = user?.email ? asStr(user.email).trim().toLowerCase() : null;
+            const priorOrder = await env.DB.prepare(
+              `SELECT id FROM orders
+               WHERE payment_status IN ('payment_confirmed', 'paid')
+                 AND (customer_email = ? OR (? IS NOT NULL AND (user_id = ? OR customer_email = ?)))
+               LIMIT 1`
+            ).bind(email, user?.id || null, user?.id || null, userEmail).first();
+            if (priorOrder) {
+              return json({ error: "Coupon is valid for first orders only" }, 400, cors);
+            }
+          }
+          discount = Math.round(subtotal * (cp.discount_percent / 100));
+          appliedCoupon = cp.code;
         }
         const total = Math.max(50, subtotal - discount);
         const orderId = `ENT-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${randomHex(3).toUpperCase()}`;
-        const user = await getAuthUser(req, env);
 
         const form = new URLSearchParams();
         form.set("mode", "payment");
@@ -230,7 +357,7 @@ export default {
         await env.DB.prepare(
           `INSERT INTO orders (id, user_id, customer_email, currency, subtotal_minor, discount_minor, total_minor, coupon_code, stripe_session_id, business_brief_json)
            VALUES (?, ?, ?, 'GBP', ?, ?, ?, ?, ?, ?)`
-        ).bind(orderId, user?.id || null, email, subtotal, discount, total, couponCode || null, session.id, JSON.stringify(body.brief || {})).run();
+        ).bind(orderId, user?.id || null, email, subtotal, discount, total, appliedCoupon, session.id, JSON.stringify(body.brief || {})).run();
 
         for (const it of normalized) {
           await env.DB.prepare(
@@ -247,7 +374,19 @@ export default {
         const okSig = await verifyStripeSignature(rawBody, req.headers.get("Stripe-Signature"), env.STRIPE_WEBHOOK_SECRET);
         if (!okSig) return json({ error: "Invalid Stripe signature" }, 400);
 
-        const ev = JSON.parse(rawBody);
+        let ev;
+        try {
+          ev = JSON.parse(rawBody);
+        } catch {
+          return json({ error: "Invalid JSON body" }, 400);
+        }
+        if (!ev || typeof ev !== "object" || Array.isArray(ev) || typeof ev.id !== "string" || !ev.id.trim() || typeof ev.type !== "string" || !ev.type.trim()) {
+          return json({ error: "Invalid webhook event payload" }, 400);
+        }
+        if (ev.type === "checkout.session.completed" && (!ev.data || typeof ev.data.object !== "object" || !ev.data.object || typeof ev.data.object.id !== "string" || !ev.data.object.id.trim())) {
+          return json({ error: "Invalid checkout.session.completed payload" }, 400);
+        }
+
         const dup = await env.DB.prepare("SELECT event_id FROM stripe_events WHERE event_id = ?").bind(ev.id).first();
         if (dup) return json({ received: true, duplicate: true }, 200);
         await env.DB.prepare("INSERT INTO stripe_events (event_id, event_type) VALUES (?, ?)").bind(ev.id, ev.type).run();
@@ -258,15 +397,17 @@ export default {
           if (order) {
             await env.DB.prepare(
               "UPDATE orders SET payment_status = 'payment_confirmed', fulfillment_status = 'ready', stripe_payment_intent = ?, updated_at = datetime('now') WHERE id = ?"
-            ).bind(sess.payment_intent || "", order.id).run();
+            ).bind(asStr(sess.payment_intent), order.id).run();
 
             const items = await env.DB.prepare("SELECT * FROM order_items WHERE order_id = ?").bind(order.id).all();
             for (const it of items.results) {
+              const safeTid = sanitizeTemplateId(it.template_id);
+              if (!safeTid) continue;
               const dlTok = randomHex(24);
               await env.DB.prepare(
                 `INSERT INTO download_tokens (token, order_id, template_id, r2_object_key, expires_at)
                  VALUES (?, ?, ?, ?, datetime('now', '+7 days'))`
-              ).bind(dlTok, order.id, it.template_id, `zips/${it.template_id}.zip`).run();
+              ).bind(dlTok, order.id, safeTid, `zips/${safeTid}.zip`).run();
             }
             await writeAudit(env, "stripe_webhook", "order.paid", "order", order.id, { stripe_event: ev.id });
           }
@@ -284,14 +425,19 @@ export default {
         if (!rec || rec.payment_status !== "payment_confirmed") {
           return json({ error: "Unauthorized or expired download token." }, 403, cors);
         }
-        const obj = await env.ZIPS_BUCKET.get(rec.r2_object_key);
+        const safeTid = sanitizeTemplateId(rec.template_id);
+        if (!safeTid) {
+          return json({ error: "Invalid template archive reference." }, 400, cors);
+        }
+        if (!env.ZIPS_BUCKET) return json({ error: "Private R2 storage not yet enabled." }, 503, cors);
+        const obj = await env.ZIPS_BUCKET.get(`zips/${safeTid}.zip`);
         if (!obj) return json({ error: "Archive not found in private storage." }, 404, cors);
 
         await env.DB.prepare("UPDATE download_tokens SET download_count = download_count + 1 WHERE token = ?").bind(tok).run();
         return new Response(obj.body, {
           headers: {
             "Content-Type": "application/zip",
-            "Content-Disposition": `attachment; filename="${rec.template_id}.zip"`,
+            "Content-Disposition": `attachment; filename="${safeTid}.zip"`,
             "Cache-Control": "private, no-store",
           },
         });
@@ -300,15 +446,37 @@ export default {
       // 8. Support Tickets
       if (path === "/api/tickets" && req.method === "POST") {
         const user = await getAuthUser(req, env);
-        const body = await req.json();
-        const email = user?.email || String(body.email || "").trim().toLowerCase();
-        const subject = String(body.subject || "").trim().slice(0, 160);
-        const desc = String(body.description || "").trim().slice(0, 4000);
-        if (!email.includes("@") || !subject || !desc) return json({ error: "Email, subject and description required." }, 400, cors);
+        const body = await readJson(req);
+        if (!body) return json({ error: "Invalid JSON body" }, 400, cors);
+        if (
+          (!user?.email && isNonStringDefined(body.email)) ||
+          isNonStringDefined(body.subject) ||
+          isNonStringDefined(body.description) ||
+          isNonStringDefined(body.category) ||
+          isNonStringDefined(body.order_id)
+        ) {
+          return json({ error: "Invalid ticket field type." }, 400, cors);
+        }
+        const email = user?.email || asStr(body.email).trim().toLowerCase();
+        const subject = asStr(body.subject).trim().slice(0, 160);
+        const desc = asStr(body.description).trim().slice(0, 4000);
+        if (!EMAIL_RE.test(email) || !subject || !desc) return json({ error: "Email, subject and description required." }, 400, cors);
+
+        let orderId = null;
+        const rawOrderId = asStr(body.order_id).trim();
+        if (rawOrderId !== "") {
+          orderId = rawOrderId;
+          const ord = await env.DB.prepare("SELECT id FROM orders WHERE id = ?").bind(orderId).first();
+          if (!ord) {
+            return json({ error: "Referenced order_id not found." }, 400, cors);
+          }
+        }
+
+        const category = asStr(body.category).trim().slice(0, 60) || "general";
         const tid = "TKT-" + randomHex(5).toUpperCase();
         await env.DB.prepare(
           "INSERT INTO tickets (id, user_id, order_id, customer_email, category, subject, description) VALUES (?, ?, ?, ?, ?, ?, ?)"
-        ).bind(tid, user?.id || null, body.order_id || null, email, String(body.category || "general"), subject, desc).run();
+        ).bind(tid, user?.id || null, orderId, email, category, subject, desc).run();
         return json({ ok: true, ticket_id: tid }, 201, cors);
       }
 

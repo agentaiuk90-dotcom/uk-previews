@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Engagement Intake — Whitmore &amp; Sterling LLP (Sample)</title>
+  <meta name="description" content="Share your entity structure, year-end date, and mandate scope to arrange an illustrative partner review." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --ws-bg: #F6F7F9;
+      --ws-surface: #FFFFFF;
+      --ws-alt: #E9ECF2;
+      --ws-border: #CBD2DF;
+      --ws-text: #101B2E;
+      --ws-muted: #445169;
+      --ws-accent: #1E3A6E;
+    }
+    body { background-color: var(--ws-bg); color: var(--ws-text); font-family: 'Figtree', sans-serif; }
+    h1, h2, .f-disp { font-family: 'Libre Baskerville', serif; }
+    .ws-card { background-color: var(--ws-surface); border: 1px solid var(--ws-border); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#CBD2DF] bg-[#FFFFFF]">
+    <div class="bg-[#101B2E] text-[#F6F7F9] text-[11px] font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-FINANCE-001) — Whitmore &amp; Sterling LLP (Sample). Illustrative statutory audit &amp; corporate tax firm.
+    </div>
+    <div class="bg-[#FFFFFF]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#101B2E] min-w-0">
+          Whitmore &amp; Sterling <span class="text-[#1E3A6E] text-xs font-sans font-semibold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#101B2E] text-xs font-semibold text-[#101B2E] bg-[#FFFFFF]">
+          Menu
+        </button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#101B2E] hover:bg-[#E9ECF2]">Firm</a>
+          <a href="audit-assurance.html" class="px-3 py-1.5 rounded text-[#101B2E] hover:bg-[#E9ECF2]">Audit</a>
+          <a href="corporate-tax.html" class="px-3 py-1.5 rounded text-[#101B2E] hover:bg-[#E9ECF2]">Corp Tax</a>
+          <a href="partners.html" class="px-3 py-1.5 rounded text-[#101B2E] hover:bg-[#E9ECF2]">Partners</a>
+          <a href="insights-briefs.html" class="px-3 py-1.5 rounded text-[#101B2E] hover:bg-[#E9ECF2]">Insights</a>
+          <a href="engagement.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#1E3A6E] text-[#FFFFFF]">Engage</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#CBD2DF] space-y-4">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#1E3A6E]">Confidential Onboarding</span>
+        <h1 class="text-[clamp(2rem,4vw,3.1rem)] leading-[1.08] text-[#101B2E]">Initiate a statutory audit or <span class="text-[#1E3A6E]">tax advisory brief</span></h1>
+      </div>
+      <p class="text-base text-[#445169] max-w-2xl">Share your entity structure, year-end date, and mandate scope to arrange an illustrative partner review.</p>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 bg-[#FFFFFF] border border-[#CBD2DF] rounded-xl p-6 sm:p-8 min-w-0">
+        <h2 class="text-2xl text-[#101B2E] mb-5"><span class="block text-xs font-sans font-bold uppercase tracking-widest text-[#1E3A6E] mb-1">Validated Intake</span>Partner Engagement Request</h2>
+        <form id="intakeForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="inName" class="block text-xs font-semibold text-[#101B2E] mb-1">Full Name *</label>
+              <input id="inName" name="name" type="text" required placeholder="e.g. Eleanor Vance" class="w-full rounded border border-[#CBD2DF] bg-[#F6F7F9] px-3 py-2 text-sm text-[#101B2E]" />
+            </div>
+            <div>
+              <label for="inEmail" class="block text-xs font-semibold text-[#101B2E] mb-1">Work Email *</label>
+              <input id="inEmail" name="email" type="email" required placeholder="eleanor@company-example.com" class="w-full rounded border border-[#CBD2DF] bg-[#F6F7F9] px-3 py-2 text-sm text-[#101B2E]" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="inEntity" class="block text-xs font-semibold text-[#101B2E] mb-1">Entity / Group Name *</label>
+              <input id="inEntity" name="entity" type="text" required placeholder="e.g. Northbridge Holdings Ltd" class="w-full rounded border border-[#CBD2DF] bg-[#F6F7F9] px-3 py-2 text-sm text-[#101B2E]" />
+            </div>
+            <div>
+              <label for="inScope" class="block text-xs font-semibold text-[#101B2E] mb-1">Primary Mandate *</label>
+              <select id="inScope" name="scope" required class="w-full rounded border border-[#CBD2DF] bg-[#F6F7F9] px-3 py-2 text-sm text-[#101B2E]">
+                <option value="">Select option...</option>
+                <option value="audit">Statutory Audit</option><option value="tax">Corporate Tax &amp; R&amp;D</option><option value="mna">Transaction Due Diligence</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="inNotes" class="block text-xs font-semibold text-[#101B2E] mb-1">Briefing Context *</label>
+            <textarea id="inNotes" name="notes" rows="4" required placeholder="Outline reporting deadlines, jurisdictions, or ERP stack..." class="w-full rounded border border-[#CBD2DF] bg-[#F6F7F9] px-3 py-2 text-sm text-[#101B2E]"></textarea>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded bg-[#1E3A6E] text-[#FFFFFF] text-sm font-semibold">
+            Submit Demo Inquiry
+          </button>
+          <div id="intakeStatus" aria-live="polite" class="text-sm font-medium text-[#101B2E]"></div>
+        </form>
+      </div>
+      <aside class="lg:col-span-5 bg-[#E9ECF2] border border-[#CBD2DF] rounded-xl p-6 space-y-4 min-w-0">
+        <img src="assets/img_01.jpg" alt="Bank of Montreal Building, Walkerville, Windsor, Ontario, 2025-09-01" class="w-full aspect-[4/3] object-cover rounded-lg border border-[#CBD2DF]" />
+        <div class="space-y-2">
+          <h3 class="text-xl font-semibold text-[#101B2E]">Onboarding Checklist</h3>
+          <ul class="space-y-2 text-sm text-[#445169] list-disc list-inside"><li>Prior-year signed statutory accounts</li><li>Group ownership chart &amp; subsidiary list</li><li>Preferred audit fieldwork window</li></ul>
+        </div>
+        <div class="pt-3 border-t border-[#CBD2DF] text-xs text-[#445169] space-y-1">
+          <p class="font-semibold text-[#101B2E]">Illustrative Desk Contact</p>
+          <p>60 Bishopsgate Walk, London</p>
+          <p>Tel: +44 20 7946 0811 · audit@whitmoresterling-sample.example</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="bg-[#101B2E] text-[#F6F7F9] py-12 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#CBD2DF]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl text-[#F6F7F9]">Whitmore &amp; Sterling LLP (Sample)</p>
+        <p class="mt-2 text-xs text-[#BFC9DB] leading-relaxed">Illustrative chartered accountancy, statutory audit, and UK corporate tax partnership. All figures and deadlines are sample reference copy.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#BFC9DB] mb-3">Practice Pages</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="hover:underline text-[#F6F7F9]">Firm</a></li>
+          <li><a href="audit-assurance.html" class="hover:underline text-[#F6F7F9]">Audit</a></li>
+          <li><a href="corporate-tax.html" class="hover:underline text-[#F6F7F9]">Corp Tax</a></li>
+          <li><a href="partners.html" class="hover:underline text-[#F6F7F9]">Partners</a></li>
+          <li><a href="insights-briefs.html" class="hover:underline text-[#F6F7F9]">Insights</a></li>
+          <li><a href="engagement.html" class="hover:underline text-[#F6F7F9]">Engage</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#BFC9DB] min-w-0">
+        <p class="font-semibold uppercase tracking-widest mb-2 text-[#F6F7F9]">Illustrative Office</p>
+        <p>60 Bishopsgate Walk, London</p>
+        <p>Tel: <a href="tel:+442079460811" class="underline text-[#F6F7F9]">+44 20 7946 0811</a></p>
+        <p class="break-words">Email: audit@whitmoresterling-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#CBD2DF] text-xs text-[#BFC9DB]">
+      <span>Reference Demo Notice: Statutory timelines and tax rates shown are illustrative examples for template demonstration.</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#BFC9DB]">
+      <span>Whitmore &amp; Sterling LLP (Sample) · Template ENTIU-FINANCE-001</span>
+      <span>Institutional Navy, Alabaster &amp; Heritage Slate · 6 Business Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const navToggle = document.getElementById('navToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          const open = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+      const inForm = document.getElementById('intakeForm');
+      const inStatus = document.getElementById('intakeStatus');
+      if (inForm && inStatus) {
+        inForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!inForm.checkValidity()) { inForm.reportValidity(); return; }
+          const nm = document.getElementById('inName').value.trim();
+          const ent = document.getElementById('inEntity').value.trim();
+          inStatus.className = 'mt-3 p-3.5 rounded bg-[#E9ECF2] border border-[#1E3A6E] text-sm font-medium text-[#101B2E]';
+          inStatus.textContent = 'Demo inquiry logged for ' + nm + ' (' + ent + ') — Reference WS-DEMO-401. No external email was transmitted.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

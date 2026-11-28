@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Survey — Helios Roof &amp; Storage (Sample)</title>
+  <meta name="description" content="Validated residential solar roof survey request form and Bristol office schedule" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --solar-bg: #F8FAFC;
+      --solar-surface: #FFFFFF;
+      --solar-alt: #E8EFF7;
+      --solar-border: #CBD8E6;
+      --solar-text: #0C1D36;
+      --solar-muted: #3F5470;
+      --solar-accent: #1250B5;
+      --solar-accent-fg: #FFFFFF;
+      --solar-footer-bg: #0C1D36;
+      --solar-footer-fg: #F8FAFC;
+      --solar-footer-muted: #B8CBE0;
+    }
+    body {
+      background-color: var(--solar-bg);
+      color: var(--solar-text);
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40">
+    <div class="bg-[#0C1D36] text-[#F8FAFC] text-xs font-medium py-2 px-4 text-center border-b border-[#CBD8E6]">ENTIU 4.0 Reference Demo (ENTIU-SOLAR-001) — Helios Roof &amp; Storage (Sample). Illustrative residential solar PV &amp; home battery installer.</div>
+    <div class="bg-[#FFFFFF] border-b border-[#CBD8E6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#0C1D36] min-w-0">
+          Helios Roof &amp; Storage <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#E8EFF7] text-[#0C1D36] border border-[#CBD8E6]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#CBD8E6] text-xs font-semibold text-[#0C1D36] bg-[#FFFFFF]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">Overview</a>
+            <a href="rooftop-pv.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">Rooftop PV</a>
+            <a href="home-batteries.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">Batteries</a>
+            <a href="ev-chargers.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">EV Chargers</a>
+            <a href="yield-calculator.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">Yield &amp; Plans</a>
+            <a href="book-survey.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#1250B5] text-[#FFFFFF] font-semibold">Book Survey</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#CBD8E6] bg-[#E8EFF7]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#1250B5]">Site Survey &amp; Design</span>
+        <h1 class="mt-2 text-[clamp(1.9rem,4vw,3.1rem)] font-bold text-[#0C1D36]">Book an illustrative <span class="text-[#1250B5]">roof &amp; battery survey</span></h1>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+        <p class="text-base text-[#3F5470] max-w-2xl">Request a shading analysis, structural rafter check, and tailored yield forecast from Helios Roof &amp; Storage (Sample).</p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 min-w-0 bg-[#FFFFFF] border border-[#CBD8E6] rounded-xl p-6 sm:p-8">
+        <h2 class="text-2xl font-bold text-[#0C1D36] mb-5">Residential survey <span class="text-[#1250B5]">intake form</span></h2>
+        <form id="bookingForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="bName" class="block text-xs font-semibold text-[#0C1D36] mb-1">Full Name *</label>
+              <input id="bName" name="name" type="text" required placeholder="e.g. Jordan Ellis" class="w-full rounded border border-[#CBD8E6] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0C1D36]" />
+            </div>
+            <div>
+              <label for="bEmail" class="block text-xs font-semibold text-[#0C1D36] mb-1">Email Address *</label>
+              <input id="bEmail" name="email" type="email" required placeholder="name@example.com" class="w-full rounded border border-[#CBD8E6] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0C1D36]" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="bPhone" class="block text-xs font-semibold text-[#0C1D36] mb-1">Telephone *</label>
+              <input id="bPhone" name="phone" type="tel" required placeholder="+44 20 7946 0511" class="w-full rounded border border-[#CBD8E6] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0C1D36]" />
+            </div>
+            <div>
+              <label for="bDate" class="block text-xs font-semibold text-[#0C1D36] mb-1">Preferred Survey Date *</label>
+              <input id="bDate" name="date" type="date" required class="w-full rounded border border-[#CBD8E6] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0C1D36]" />
+            </div>
+          </div>
+          <div>
+            <label for="bScope" class="block text-xs font-semibold text-[#0C1D36] mb-1">System Scope *</label>
+            <select id="bScope" name="scope" required class="w-full rounded border border-[#CBD8E6] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0C1D36]">
+              <option value="">Select scope...</option>
+              <option value="pv-only">Rooftop Solar PV Only (4–8 kWp)</option>
+                <option value="pv-battery">Solar PV + LFP Home Battery</option>
+                <option value="pv-ev">Solar PV + Battery + EV Wallbox</option>
+            </select>
+          </div>
+          <div>
+            <label for="bNotes" class="block text-xs font-semibold text-[#0C1D36] mb-1">Site Notes &amp; Roof / Grid Context *</label>
+            <textarea id="bNotes" name="notes" rows="4" required placeholder="Share roof orientation, meter location, or target kWh demand..." class="w-full rounded border border-[#CBD8E6] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0C1D36]"></textarea>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded bg-[#1250B5] text-[#FFFFFF] text-sm font-semibold hover:opacity-95">
+            Submit Survey Request
+          </button>
+          <div id="bookingStatus" aria-live="polite" class="text-sm font-medium text-[#0C1D36]"></div>
+        </form>
+      </div>
+
+      <aside class="lg:col-span-5 min-w-0 bg-[#E8EFF7] border border-[#CBD8E6] rounded-xl p-6 space-y-4">
+        <img src="assets/img_02.jpg" alt="Clean residential rooftop photovoltaic solar panel installation" class="w-full aspect-[3/2] object-cover rounded-lg border border-[#CBD8E6]" />
+        <div class="space-y-2">
+          <h3 class="text-lg font-bold text-[#0C1D36]">Pre-Survey Checklist</h3>
+          <ul class="space-y-1.5 text-sm text-[#3F5470]">
+            <li>• Recent annual kWh electricity bill or MPAN / meter reference</li>
+            <li>• Main fuse rating photo (60A / 80A / 100A or 3-phase)</li>
+            <li>• Preferred inverter &amp; battery wall mounting location</li>
+          </ul>
+        </div>
+        <div class="pt-3 border-t border-[#CBD8E6] text-xs text-[#3F5470] space-y-1">
+          <p class="font-semibold text-[#0C1D36]">Illustrative Engineering Desk</p>
+          <p>74 Meridian Way, Bristol</p>
+          <p>Tel: +44 20 7946 0511 · surveys@heliosroof-sample.example</p>
+          <p>Demo Notice: Form submits locally with HTML5 validation; connect FormSubmit or Formspree for live emails.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <footer class="bg-[#0C1D36] text-[#F8FAFC] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#CBD8E6]">
+      <div class="min-w-0">
+        <p class="f-disp text-lg font-bold text-[#F8FAFC]">Helios Roof &amp; Storage (Sample)</p>
+        <p class="mt-2 text-xs text-[#B8CBE0] leading-relaxed">Reference Demo template for residential rooftop solar PV, home battery storage, and EV smart charging. All kWp outputs, tariff yields, and project schedules are illustrative sample figures.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#B8CBE0] mb-3">Site Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#F8FAFC] hover:underline">Overview</a></li>
+            <li><a href="rooftop-pv.html" class="text-[#F8FAFC] hover:underline">Rooftop PV</a></li>
+            <li><a href="home-batteries.html" class="text-[#F8FAFC] hover:underline">Batteries</a></li>
+            <li><a href="ev-chargers.html" class="text-[#F8FAFC] hover:underline">EV Chargers</a></li>
+            <li><a href="yield-calculator.html" class="text-[#F8FAFC] hover:underline">Yield &amp; Plans</a></li>
+            <li><a href="book-survey.html" class="text-[#F8FAFC] hover:underline">Book Survey</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#B8CBE0] min-w-0">
+        <p class="font-semibold uppercase tracking-widest text-[#F8FAFC] mb-2">Engineering Desk (Sample)</p>
+        <p>74 Meridian Way, Bristol</p>
+        <p>Tel: +44 20 7946 0511</p>
+        <p>Email: surveys@heliosroof-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#CBD8E6] text-xs text-[#B8CBE0] flex flex-wrap justify-between gap-2">
+      <span>ENTIU 4.0 Reference Demo Notice: Illustrative business showcase — no live commercial services offered.</span>
+      <span>Standards: MCS / IEC 61215 / IEEE 1547 (Illustrative)</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-3 text-xs text-[#B8CBE0]">
+      <span>Helios Roof &amp; Storage (Sample) · Template ENTIU-SOLAR-001</span>
+      <span>Crisp Daylight Ivory, Deep Cobalt &amp; Amber · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isHidden = nav.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('bookingForm');
+      var status = document.getElementById('bookingStatus');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var name = document.getElementById('bName').value.trim();
+          var scope = document.getElementById('bScope').value;
+          status.className = 'mt-3 p-3.5 rounded bg-[#E8EFF7] border border-[#1250B5] text-sm font-medium text-[#0C1D36]';
+          status.textContent = 'Demo request logged for ' + name + ' (' + scope + ') — Reference ENTIU-SOLAR-001-DEMO. No external transmission occurred.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

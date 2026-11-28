@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air-Source Heat Pumps — Kaldor Hydronics (Sample)</title>
+  <meta name="description" content="Monobloc air-source heat pump pairing, buffer sizing, and seasonal SCOP comparison tables." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --surface: #FFFFFF;
+      --alt: #ECE7DD;
+      --border: #D6CEC0;
+      --text: #1B2622;
+      --muted: #475751;
+      --accent: #9A4D26;
+      --accent-fg: #FFFFFF;
+      --footer-bg: #1B2622;
+      --footer-fg: #F7F4EF;
+      --footer-muted: #C8D1CC;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Fraunces', serif;
+    }
+    .limestone-band { background-color: #ECE7DD; border-top: 1px solid #D6CEC0; border-bottom: 1px solid #D6CEC0; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#D6CEC0] bg-[#FFFFFF]">
+    <div>
+      <div class="bg-[#1B2622] text-[#F7F4EF] text-xs font-medium py-1.5 px-4 text-center">
+        ENTIU 4.0 Reference Demo (ENTIU-PLUMB-002) — Kaldor Hydronics (Sample). Illustrative low-temperature hydronic &amp; heat pump engineering practice.
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#1B2622] min-w-0 font-bold">
+          Kaldor Hydronics <span class="text-[#9A4D26] text-xs font-semibold uppercase tracking-wider">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center px-3 py-1.5 rounded border border-[#1B2622] text-xs font-semibold text-[#1B2622] bg-[#FFFFFF]">
+          Menu
+        </button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#1B2622] hover:bg-[#ECE7DD] whitespace-nowrap">Studio Overview</a>
+          <a href="underfloor-heating.html" class="px-3 py-1.5 rounded text-[#1B2622] hover:bg-[#ECE7DD] whitespace-nowrap">Underfloor Heating</a>
+          <a href="heat-pumps.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#9A4D26] text-[#FFFFFF] whitespace-nowrap">Heat Pumps</a>
+          <a href="case-studies.html" class="px-3 py-1.5 rounded text-[#1B2622] hover:bg-[#ECE7DD] whitespace-nowrap">Case Studies</a>
+          <a href="manifolds-controls.html" class="px-3 py-1.5 rounded text-[#1B2622] hover:bg-[#ECE7DD] whitespace-nowrap">Manifolds &amp; Plans</a>
+          <a href="survey-quote.html" class="px-3 py-1.5 rounded text-[#1B2622] hover:bg-[#ECE7DD] whitespace-nowrap">Heat-Loss Survey</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="limestone-band py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-3">
+        <h1 class="text-4xl sm:text-5xl font-bold text-[#1B2622]">Heat Pump &amp; <span class="text-[#9A4D26]">Buffer Engineering</span></h1>
+        <p class="text-sm text-[#475751] max-w-2xl">Low-noise R290 and R32 monobloc heat pumps matched to wide-bore primary pipework and pre-plumbed cylinders.</p>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-6">
+        <img src="assets/img_08.jpg" alt="Compact plant-room heat pump buffer and hydronic manifold piping" class="w-full max-h-[360px] object-cover rounded-xl border border-[#D6CEC0]" />
+      </div>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#D6CEC0] space-y-5">
+      <div><h2 class="text-3xl font-bold text-[#1B2622]">Illustrative SCOP &amp; <span class="text-[#9A4D26]">Flow Temperature</span></h2></div>
+      <div class="overflow-x-auto max-w-full bg-[#FFFFFF] border border-[#D6CEC0] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[540px]">
+          <thead class="bg-[#ECE7DD] text-[#1B2622]">
+            <tr><th class="py-3 px-4 border-b border-[#D6CEC0]">Design Flow Temp</th><th class="py-3 px-4 border-b border-[#D6CEC0]">Emitter Pairing</th><th class="py-3 px-4 border-b border-[#D6CEC0]">Indicative SCOP</th></tr>
+          </thead>
+          <tbody class="divide-y divide-[#D6CEC0] text-[#475751]">
+            <tr><td class="py-3 px-4 font-semibold text-[#1B2622]">35°C Ultra-Low</td><td class="py-3 px-4">Screed underfloor heating (150mm)</td><td class="py-3 px-4">4.2 – 4.5 (Sample)</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#1B2622]">45°C Hybrid</td><td class="py-3 px-4">UFH ground + oversized K2/K3 radiators</td><td class="py-3 px-4">3.6 – 3.9 (Sample)</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#1B2622]">50°C Retrofit</td><td class="py-3 px-4">High-output fan-assisted convectors</td><td class="py-3 px-4">3.2 – 3.4 (Sample)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#D6CEC0] grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 min-w-0 bg-[#FFFFFF] border border-[#D6CEC0] rounded-xl p-6 space-y-4">
+        <h2 class="text-2xl font-bold text-[#1B2622]">Flow-Temperature <span class="text-[#9A4D26]">Efficiency Toggle</span></h2>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-flow="35" class="px-3.5 py-2 rounded bg-[#9A4D26] text-[#FFFFFF] text-xs font-semibold">35°C UFH Curve</button>
+          <button type="button" data-flow="45" class="px-3.5 py-2 rounded border border-[#D6CEC0] bg-[#F7F4EF] text-[#1B2622] text-xs font-semibold">45°C Mixed Curve</button>
+          <button type="button" data-flow="55" class="px-3.5 py-2 rounded border border-[#D6CEC0] bg-[#F7F4EF] text-[#1B2622] text-xs font-semibold">55°C DHW Boost</button>
+        </div>
+        <p id="flowReadout" aria-live="polite" class="text-sm text-[#1B2622] bg-[#ECE7DD] p-4 rounded-lg">35°C UFH Curve: Ideal for continuous radiant slabs; minimises compressor draw during mild UK winters.</p>
+      </div>
+      <aside class="lg:col-span-5 min-w-0 bg-[#FFFFFF] border border-[#D6CEC0] rounded-xl p-6 space-y-4">
+        <div><h3 class="text-lg font-bold text-[#1B2622]">Hydraulic Separation Rules</h3></div>
+        <div class="text-xs text-[#475751] space-y-2">
+          <p>Minimum open-loop volume: 20 litres per kW output (illustrative).</p>
+          <p>28mm primary flow &amp; return copper with 19mm elastomeric lagging.</p>
+          <p>Magnetic &amp; micro-bubble air separation at boiler/heat-pump return.</p>
+        </div>
+      </aside>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-wrap justify-between items-center gap-4">
+      <div class="min-w-0"><p class="text-sm font-semibold text-[#1B2622]">Pair your heat pump plant with balanced hydronic emitters.</p></div>
+      <a href="survey-quote.html" class="px-5 py-3 rounded bg-[#9A4D26] text-[#FFFFFF] text-sm font-semibold">Book Heat-Loss Assessment →</a>
+    </section>
+  </main>
+  <footer class="bg-[#1B2622] text-[#F7F4EF] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-4">
+      <p class="f-disp text-2xl font-bold">Kaldor Hydronics (Sample)</p>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#D6CEC0]/30">
+      <div class="min-w-0">
+        <p class="text-xs text-[#C8D1CC] leading-relaxed">Low-temperature underfloor loops, air-source heat pump integration, and precision manifold balancing across Northern England. Sample demo.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#C8D1CC] mb-3">Pages</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#F7F4EF] hover:underline">Studio Overview</a></li>
+            <li><a href="underfloor-heating.html" class="text-[#F7F4EF] hover:underline">Underfloor Heating</a></li>
+            <li><a href="heat-pumps.html" class="text-[#F7F4EF] hover:underline">Heat Pumps</a></li>
+            <li><a href="case-studies.html" class="text-[#F7F4EF] hover:underline">Case Studies</a></li>
+            <li><a href="manifolds-controls.html" class="text-[#F7F4EF] hover:underline">Manifolds &amp; Plans</a></li>
+            <li><a href="survey-quote.html" class="text-[#F7F4EF] hover:underline">Heat-Loss Survey</a></li>
+        </ul>
+      </div>
+      <div class="min-w-0 text-xs space-y-1.5 text-[#C8D1CC]">
+        <p class="font-semibold uppercase tracking-widest text-[#F7F4EF] mb-2">Engineering Desk (Illustrative)</p>
+        <p>9 Timber Mill Court, Leeds</p>
+        <p>Tel: +44 20 7946 0422</p>
+        <p>Email: hello@kaldorhydronics-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#C8D1CC]">
+      <span>Kaldor Hydronics (Sample) · Template ENTIU-PLUMB-002</span>
+      <span>Nordic Warm Limestone, Copper &amp; Pine</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-2 text-xs text-[#C8D1CC]">
+      <span>Reference Demo: All sizing outputs and heat-loss schedules are illustrative sample copy.</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var out = document.getElementById('flowReadout');
+      var info = {
+        '35': '35°C UFH Curve: Ideal for continuous radiant slabs; minimises compressor draw during mild UK winters.',
+        '45': '45°C Mixed Curve: Balances ground-floor underfloor loops with upper-storey high-surface radiators.',
+        '55': '55°C DHW Boost: Scheduled cylinder pasteurisation cycle using twin-coil large-surface heat exchanger.'
+      };
+      document.querySelectorAll('[data-flow]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          out.textContent = info[b.getAttribute('data-flow')] || '';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

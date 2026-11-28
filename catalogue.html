@@ -39,17 +39,18 @@
     .lb-scroll-inner { transition: transform 0.75s cubic-bezier(.22,1,.36,1); }
     .lb-card:hover .lb-scroll-inner { transform: translateY(-68px); }
     .offer-menu:hover .offer-dropdown, .offer-menu:focus-within .offer-dropdown { display: block; }
+    #langSwitcherSlot, #langSwitcherSlot > div, #entiuRegionSelect { max-width: 100%; }
   </style>
 </head>
 <body class="min-h-screen">
 
   <!-- Shared Top Navbar with Offer Subcategories Dropdown -->
   <header class="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/95 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-3.5">
-      <div class="flex items-center gap-7">
+    <div class="mx-auto flex max-w-[1400px] flex-wrap min-w-0 max-w-full items-center justify-between gap-4 px-5 py-3.5">
+      <div class="flex items-center gap-7 min-w-0">
         <a href="index.html" class="flex items-center gap-2.5">
           <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 font-display text-xs font-extrabold text-white">ES</span>
-          <span class="font-display text-[15px] font-extrabold tracking-tight text-zinc-950">Entiu<span class="text-zinc-400 font-semibold">.store</span></span>
+          <span class="font-display text-[15px] font-extrabold tracking-tight text-zinc-950">Entiu<span class="text-zinc-600 font-semibold">.store</span></span>
         </a>
         <nav class="hidden items-center gap-6 text-[13px] font-medium text-zinc-500 md:flex">
           <a href="index.html" data-i18n="nav_home" class="hover:text-zinc-950 transition">Home</a>
@@ -64,7 +65,7 @@
             <div class="offer-dropdown hidden absolute left-0 top-full pt-2 w-[540px] z-50">
               <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xl grid grid-cols-2 gap-5">
                 <div>
-                  <div data-i18n="menu_cat_1" class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-400 mb-2.5">Trades &amp; Construction</div>
+                  <div data-i18n="menu_cat_1" class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-600 mb-2.5">Trades &amp; Construction</div>
                   <div class="space-y-1 text-xs">
                     <a href="catalogue.html?trade=plumber" data-i18n="tr_plumber" class="block rounded-lg px-2.5 py-1.5 font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Plumbers &amp; Heating</a>
                     <a href="catalogue.html?trade=electrician" data-i18n="tr_electrician" class="block rounded-lg px-2.5 py-1.5 font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Electricians &amp; EV</a>
@@ -75,7 +76,7 @@
                   </div>
                 </div>
                 <div>
-                  <div data-i18n="menu_cat_2" class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-400 mb-2.5">Auto, Transport &amp; Local</div>
+                  <div data-i18n="menu_cat_2" class="text-[10px] font-extrabold uppercase tracking-widest text-zinc-600 mb-2.5">Auto, Transport &amp; Local</div>
                   <div class="space-y-1 text-xs">
                     <a href="catalogue.html?trade=mechanic" data-i18n="tr_mechanic" class="block rounded-lg px-2.5 py-1.5 font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Garages &amp; Mechanics</a>
                     <a href="catalogue.html?trade=manvan" data-i18n="tr_manvan" class="block rounded-lg px-2.5 py-1.5 font-semibold text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950">Man &amp; Van / Removals</a>
@@ -98,9 +99,9 @@
         <input id="navSearch" data-i18n-placeholder="nav_search" type="text" placeholder="Search 11,520 designs — e.g. Swiss, Plumber, Dark, UK-04812..." class="w-full rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2 text-xs text-zinc-900 placeholder-zinc-400 focus:border-zinc-900 focus:bg-white focus:outline-none transition" />
       </div>
 
-      <div class="flex items-center gap-2">
-        <div id="langSwitcherSlot"></div>
-        <div id="clientPortalSlot"></div>
+      <div class="flex flex-wrap min-w-0 max-w-full items-center gap-2">
+        <div id="langSwitcherSlot" class="min-w-0 max-w-full"></div>
+        <div id="clientPortalSlot" class="shrink-0"></div>
         <button onclick="openRandomPreview()" data-i18n="prev_shuffle" class="hidden rounded-full border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 sm:inline-flex items-center gap-1.5 transition cursor-pointer">
           ↻ Shuffle
         </button>
@@ -147,9 +148,9 @@
           <select id="archFilter" class="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 focus:border-zinc-900 focus:outline-none"></select>
           <select id="paletteFilter" class="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 focus:border-zinc-900 focus:outline-none"></select>
           <select id="fontFilter" class="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 focus:border-zinc-900 focus:outline-none"></select>
-          <button onclick="resetFilters()" data-i18n="cat_reset" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-zinc-500 hover:text-zinc-950 cursor-pointer">Reset</button>
+          <button onclick="resetFilters()" data-i18n="cat_reset" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-zinc-600 hover:text-zinc-950 cursor-pointer">Reset</button>
         </div>
-        <div id="resultsCount" class="text-xs font-medium text-zinc-500">11,520</div>
+        <div id="resultsCount" class="text-xs font-medium text-zinc-600">11,520</div>
       </div>
     </div>
   </section>
@@ -184,47 +185,47 @@
     <div class="mt-5 space-y-5">
       <div>
         <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Items in Cart</span>
-          <button onclick="clearCart()" class="text-[11px] font-semibold text-zinc-400 hover:text-rose-600 cursor-pointer">Clear cart</button>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-600">Items in Cart</span>
+          <button onclick="clearCart()" class="text-[11px] font-semibold text-zinc-600 hover:text-rose-600 cursor-pointer">Clear cart</button>
         </div>
         <div id="cartItemsList" class="space-y-2"></div>
       </div>
       <div id="drawerDomainBlock">
         <label class="text-xs font-semibold text-zinc-700">Desired Domain (.com / .pl / .de / .co.uk)</label>
         <div class="mt-1.5 flex gap-2">
-          <input id="drawerDomain" type="text" placeholder="yourbusiness.com" class="flex-1 rounded-xl border border-zinc-200 px-3 py-2.5 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
-          <button onclick="checkDrawerDomain()" class="rounded-xl bg-zinc-950 px-3.5 text-xs font-bold text-white hover:bg-zinc-800 cursor-pointer">Check</button>
+          <input id="drawerDomain" type="text" placeholder="yourbusiness.com" class="min-w-0 flex-1 rounded-xl border border-zinc-200 px-3 py-2.5 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
+          <button onclick="checkDrawerDomain()" class="shrink-0 rounded-xl bg-zinc-950 px-3.5 text-xs font-bold text-white hover:bg-zinc-800 cursor-pointer">Check</button>
         </div>
         <div id="drawerDomainStatus" class="mt-1.5 text-[11px] text-zinc-500"></div>
       </div>
       <div class="rounded-2xl border border-zinc-200 bg-[#fafafa] p-4 space-y-3">
         <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">What Should Go On Your Website?</div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="min-w-0">
             <label class="text-[11px] font-semibold text-zinc-700">Business Name *</label>
             <input id="drawerBiz" type="text" placeholder="Apex Plumbing Ltd" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="text-[11px] font-semibold text-zinc-700">City &amp; Postal Code *</label>
             <input id="drawerCity" type="text" placeholder="City & Postal Code" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="min-w-0">
             <label class="text-[11px] font-semibold text-zinc-700">Phone / WhatsApp *</label>
             <input id="drawerPhone" type="text" placeholder="07700 900123" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="text-[11px] font-semibold text-zinc-700">Your Email *</label>
             <input id="drawerEmail" type="email" placeholder="you@gmail.com" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="min-w-0">
             <label class="text-[11px] font-semibold text-zinc-700">Business Address (for Map)</label>
             <input id="drawerAddress" type="text" placeholder="14 Main Street, Your City" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="text-[11px] font-semibold text-zinc-700">Opening Hours</label>
             <input id="drawerHours" type="text" placeholder="Mon–Sat 8am–6pm / 24/7" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
           </div>
@@ -416,6 +417,15 @@
     function clearCart() { EntiuCart.clear(); }
     function updateDrawer() { EntiuCart.render(); }
 
+    function escHtml(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     async function checkDrawerDomain() {
       const out = document.getElementById("drawerDomainStatus");
       let d = document.getElementById("drawerDomain").value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
@@ -426,9 +436,9 @@
         const res = await fetch(`https://rdap.nominet.uk/uk/domain/${encodeURIComponent(d)}`);
         if (res.status === 404) {
           document.getElementById("drawerDomain").value = d;
-          out.innerHTML = `<span class="text-emerald-600 font-bold">✓ ${d} is AVAILABLE</span>`;
+          out.innerHTML = `<span class="text-emerald-700 font-bold">✓ ${escHtml(d)} is AVAILABLE</span>`;
         } else if (res.status === 200) {
-          out.innerHTML = `<span class="text-rose-600 font-semibold">✕ ${d} is taken</span>`;
+          out.innerHTML = `<span class="text-rose-600 font-semibold">✕ ${escHtml(d)} is taken</span>`;
         } else {
           out.textContent = "Registry busy — try again.";
         }

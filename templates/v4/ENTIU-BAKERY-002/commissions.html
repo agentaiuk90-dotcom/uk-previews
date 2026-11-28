@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Commissions — Maison Éclair Patisserie (Sample)</title>
+  <meta name="description" content="Commission bespoke celebration cakes, wedding entremets, and macaron gift boxes at Maison Éclair Patisserie (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap" />
+  <style>
+    /* ENTIU-BAKERY-002 · commissions */
+    :root {
+      --me-bg: #1A1118;
+      --me-surf: #261923;
+      --me-surf2: #342230;
+      --me-ink: #FAF4F6;
+      --me-muted: #D4C3CC;
+      --me-accent: #E6B88A;
+      --me-accent-hover: #F0CA9E;
+      --me-accent-ink: #1A1118;
+      --me-foot: #110B10;
+      --me-foot-ink: #FAF4F6;
+      --me-foot-muted: #D4C3CC;
+      --me-border: #4A3343;
+      --me-disp: 'Playfair Display', Georgia, serif;
+      --me-body: 'Lato', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--me-bg);
+      color: var(--me-ink);
+      font-family: var(--me-body);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--me-accent); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--me-accent); outline-offset: 2px; }
+    .min-w-0 { min-width: 0; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--me-accent); color: var(--me-accent-ink);
+      padding: 0.75rem 1.25rem; font-weight: 700; z-index: 100;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .me-header {
+      background-color: var(--me-foot);
+      border-bottom: 1px solid var(--me-border);
+    }
+    .me-demo-bar {
+      background-color: var(--me-surf2);
+      color: var(--me-ink);
+      text-align: center;
+      font-size: 0.8125rem;
+      padding: 0.45rem 1rem;
+      border-bottom: 1px solid var(--me-border);
+    }
+    .me-hdr-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+    }
+    .me-brand {
+      font-family: var(--me-disp);
+      font-weight: 600;
+      font-size: clamp(1.15rem, 3.2vw, 1.65rem);
+      color: var(--me-accent);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .me-hdr-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .me-hours { font-size: 0.85rem; color: var(--me-muted); display: none; }
+    .me-toggle {
+      background-color: var(--me-accent);
+      color: var(--me-accent-ink);
+      border: 0;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-family: var(--me-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .me-nav {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.25rem 0.9rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .me-nav.is-open { display: flex; }
+    .me-nav a {
+      color: var(--me-ink);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.75rem;
+      border-radius: 4px;
+    }
+    .me-nav a:hover { background-color: var(--me-surf); color: var(--me-accent); }
+    .me-nav a[aria-current="page"] {
+      background-color: var(--me-accent);
+      color: var(--me-accent-ink);
+    }
+    @media (min-width: 860px) {
+      .me-hours { display: inline; }
+      .me-toggle { display: none; }
+      .me-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        padding: 0.65rem 1.25rem 0.9rem;
+        border-top: 1px solid var(--me-surf);
+      }
+    }
+    .me-wrap { max-width: 1220px; margin: 0 auto; padding: 0 1.25rem; }
+    .me-sec { padding: 3rem 0; border-bottom: 1px solid var(--me-border); }
+    h1, h2 {
+      font-family: var(--me-disp);
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0 0 0.85rem;
+      color: var(--me-ink);
+      overflow-wrap: break-word;
+      max-width: 100%;
+    }
+    h1 { font-size: clamp(1.85rem, 5vw, 3.6rem); }
+    h2 { font-size: clamp(1.4rem, 3.6vw, 2.35rem); }
+    h3 {
+      font-family: var(--me-disp);
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: 0 0 0.4rem;
+      color: var(--me-accent);
+    }
+    .me-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--me-accent);
+      margin-bottom: 0.6rem;
+    }
+    .me-lead { color: var(--me-muted); max-width: 58ch; margin: 0 0 1.35rem; }
+    .btn-gold {
+      display: inline-block;
+      background-color: var(--me-accent);
+      color: var(--me-accent-ink);
+      text-decoration: none;
+      font-family: var(--me-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-gold:hover { background-color: var(--me-accent-hover); }
+    .btn-plum {
+      display: inline-block;
+      background-color: var(--me-surf2);
+      color: var(--me-ink);
+      border: 1px solid var(--me-accent);
+      text-decoration: none;
+      font-family: var(--me-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.76rem 1.35rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-plum:hover { background-color: var(--me-surf); }
+    .hero-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (min-width: 900px) { .hero-stage { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr); } }
+    .hero-diptych {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .hero-diptych img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--me-border);
+    }
+    .section-intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .me-tab {
+      background-color: var(--me-surf);
+      color: var(--me-ink);
+      border: 1px solid var(--me-border);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-family: var(--me-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .me-tab[aria-pressed="true"] {
+      background-color: var(--me-accent);
+      color: var(--me-accent-ink);
+      border-color: var(--me-accent);
+    }
+    .vitrine-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+    @media (min-width: 640px) { .vitrine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1080px) { .vitrine-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .vitrine-card {
+      background-color: var(--me-surf);
+      border: 1px solid var(--me-border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .vitrine-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .vitrine-info { padding: 1rem; }
+    .vitrine-info p { margin: 0.35rem 0 0; font-size: 0.875rem; color: var(--me-muted); }
+    .atelier-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    @media (min-width: 880px) { .atelier-split { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); } }
+    .tasting-estimator {
+      background-color: var(--me-surf);
+      border: 1px solid var(--me-accent);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .estimator-controls { margin: 0.75rem 0 1.15rem; }
+    .est-group { margin-bottom: 0.85rem; }
+    .est-label { display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--me-muted); margin-bottom: 0.4rem; }
+    .est-readout {
+      background-color: var(--me-surf2);
+      border: 1px solid var(--me-border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      color: var(--me-accent);
+      margin-top: 0.75rem;
+    }
+    .atelier-story img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--me-border);
+      margin-top: 1rem;
+    }
+    .commission-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    @media (min-width: 900px) { .commission-split { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); } }
+    .commission-panel {
+      background-color: var(--me-surf);
+      border: 1px solid var(--me-border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 580px) { .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--me-ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.62rem 0.75rem;
+      background-color: var(--me-bg);
+      color: var(--me-ink);
+      border: 1px solid var(--me-border);
+      border-radius: 6px;
+      font-family: var(--me-body);
+      font-size: 0.9375rem;
+    }
+    .form-status { margin-top: 0.85rem; font-weight: 700; color: var(--me-accent); min-height: 1.25rem; }
+    .table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+      background-color: var(--me-surf);
+      border: 1px solid var(--me-border);
+      border-radius: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 480px; }
+    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--me-border); font-size: 0.9rem; }
+    th { background-color: var(--me-surf2); color: var(--me-accent); font-weight: 700; }
+    tr.is-hidden { display: none; }
+    .me-footer {
+      background-color: var(--me-foot);
+      color: var(--me-foot-ink);
+      padding: 2.5rem 1.25rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 820px) {
+      .me-footer {
+        grid-template-columns: 1.3fr 1fr 1fr;
+        padding: 2.75rem max(1.25rem, calc((100% - 1220px) / 2 + 1.25rem));
+      }
+    }
+    .me-footer h3 { color: var(--me-accent); margin-bottom: 0.5rem; }
+    .me-footer p, .me-footer li { font-size: 0.9rem; color: var(--me-foot-muted); margin: 0 0 0.35rem; }
+    .me-footer ul { list-style: none; padding: 0; margin: 0; }
+    .me-footer a { color: var(--me-foot-ink); text-decoration: none; }
+    .me-footer a:hover { color: var(--me-accent); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .comm-grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem; align-items: start; }
+    @media (min-width: 880px) { .comm-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr); } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="me-header">
+    <div class="me-demo-bar">
+      ENTIU 4.0 Reference Demo (ENTIU-BAKERY-002) — Maison Éclair Patisserie (Sample). Illustrative entremets &amp; sample USD pricing.
+    </div>
+    <div class="me-hdr-inner">
+      <a class="me-brand" href="index.html">Maison Éclair Patisserie (Sample)</a>
+      <div class="me-hdr-meta">
+        <span class="me-hours">28 Rue Saint-Roch · +1 555-0177</span>
+        <a class="btn-gold" href="commissions.html">Commission Box</a>
+        <button type="button" id="navToggle" class="me-toggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      </div>
+    </div>
+    <nav id="mainNav" class="me-nav" aria-label="Primary navigation">
+      <a href="index.html">Salon</a>
+      <a href="patisserie.html">Patisserie</a>
+      <a href="bespoke-cakes.html">Bespoke Cakes</a>
+      <a href="macarons.html">Macarons</a>
+      <a href="atelier.html">Atelier</a>
+      <a href="commissions.html" aria-current="page">Commissions</a>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="me-sec">
+      <div class="me-wrap comm-grid">
+        <div class="commission-panel min-w-0">
+          <span class="me-kicker">Bespoke Orders · Tasting Flights</span>
+          <h1>Commission a Cake or Gift Box</h1>
+          <p class="me-lead">Share your celebration date and guest count below. Illustrative demo inquiry — our salon replies within one business day.</p>
+          <form id="commForm" data-salon-form="1" data-out="commOut">
+            <div class="form-row">
+              <div class="field min-w-0">
+                <label for="cmName">Your Name *</label>
+                <input id="cmName" type="text" required pattern=".*\S.*" placeholder="e.g. Henriette Valois" />
+              </div>
+              <div class="field min-w-0">
+                <label for="cmEmail">Email Address *</label>
+                <input id="cmEmail" type="email" required placeholder="henriette@example.com" />
+              </div>
+              <div class="field min-w-0">
+                <label for="cmPhone">Phone (Optional)</label>
+                <input id="cmPhone" type="tel" placeholder="+1 555-0177" />
+              </div>
+              <div class="field min-w-0">
+                <label for="cmDate">Event Date *</label>
+                <input id="cmDate" type="date" required />
+              </div>
+              <div class="field min-w-0">
+                <label for="cmTier">Commission Type *</label>
+                <select id="cmTier" required>
+                  <option value="">Choose commission...</option>
+                  <option value="Noir Velours (12-18)">Noir Velours (12–18 Guests · $95)</option>
+                  <option value="Fraise Champagne (20-35)">Fraise &amp; Champagne (20–35 Guests · $185)</option>
+                  <option value="Grand Salon Tower (40-60)">Grand Salon Tower (40–60 Guests · $310)</option>
+                  <option value="Corporate Macaron Gift Boxes">Corporate Macaron Gift Boxes</option>
+                </select>
+              </div>
+              <div class="field min-w-0">
+                <label for="cmGuests">Estimated Guests *</label>
+                <input id="cmGuests" type="number" required value="2" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom: 1rem;">
+              <label for="cmNotes">Flavour &amp; Inscription Notes *</label>
+              <textarea id="cmNotes" rows="3" required pattern=".*\S.*" placeholder="Mirror cocoa glaze, gold leaf edge, pickup at 16:00"></textarea>
+            </div>
+            <button type="submit" class="btn-gold">Send Salon Commission</button>
+            <div id="commOut" class="form-status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="tasting-estimator min-w-0">
+          <h2>Salon Desk</h2>
+          <p class="me-lead">28 Rue Saint-Roch · +1 555-0177</p>
+          <p class="me-lead">salon@maisoneclair-demo.example</p>
+          <p class="me-lead">Tasting flights include four plated mini entremets and two espresso or Darjeeling pairings.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="me-sec">
+      <div class="me-wrap">
+        <h2>Commission Lead-Time Schedule</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Notice Required</th>
+                <th>Deposit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gift Coffrets &amp; Éclair Boxes</td>
+                <td>24 hours</td>
+                <td>Pay on pickup</td>
+              </tr>
+              <tr>
+                <td>Single-Tier Celebration Entremet</td>
+                <td>72 hours</td>
+                <td>50% on confirmation</td>
+              </tr>
+              <tr>
+                <td>Multi-Tier Wedding Cake Tower</td>
+                <td>4 weeks</td>
+                <td>50% on tasting approval</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="me-footer">
+    <div class="min-w-0">
+      <h3>Maison Éclair Patisserie (Sample)</h3>
+      <p>Nocturnal pastry salon crafting laminated viennoiserie, glazed éclairs, almond macarons, and tiered celebration entremets. All tasting menus and pricing are illustrative sample data.</p>
+    </div>
+    <div class="min-w-0">
+      <h3>Salon Directory</h3>
+      <ul>
+        <li><a href="index.html">Salon</a></li>
+        <li><a href="patisserie.html">Patisserie</a></li>
+        <li><a href="bespoke-cakes.html">Bespoke Cakes</a></li>
+        <li><a href="macarons.html">Macarons</a></li>
+        <li><a href="atelier.html">Atelier</a></li>
+        <li><a href="commissions.html">Commissions</a></li>
+      </ul>
+    </div>
+    <div class="min-w-0">
+      <h3>Salon &amp; Desk (Sample)</h3>
+      <p>28 Rue Saint-Roch, Pavilion District</p>
+      <p>Tel: +1 555-0177</p>
+      <p>Email: salon@maisoneclair-demo.example</p>
+      <p>Template ENTIU-BAKERY-002 · 6 Business Pages</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var open = nav.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+      var catBtns = document.querySelectorAll('.me-tab[data-cat]');
+      var catCards = document.querySelectorAll('[data-pastry-cat]');
+      if (catBtns.length && catCards.length) {
+        catBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var c = b.getAttribute('data-cat');
+            catBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            catCards.forEach(function (card) {
+              card.style.display = (c === 'all' || card.getAttribute('data-pastry-cat') === c) ? '' : 'none';
+            });
+          });
+        });
+      }
+      var tierBtns = document.querySelectorAll('.me-tab[data-tier-size]');
+      var finishBtns = document.querySelectorAll('.me-tab[data-finish]');
+      var estOut = document.getElementById('cakeEstReadout');
+      var curSize = '12-18 Guests ($95)';
+      var curFinish = 'Mirror Chocolate Glaze';
+      function updateEst() {
+        if (estOut) estOut.textContent = curSize + ' · ' + curFinish;
+      }
+      tierBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          curSize = b.getAttribute('data-tier-size');
+          tierBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          updateEst();
+        });
+      });
+      finishBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          curFinish = b.getAttribute('data-finish');
+          finishBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          updateEst();
+        });
+      });
+      var forms = document.querySelectorAll('form[data-salon-form]');
+      forms.forEach(function (form) {
+        var reqTexts = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        reqTexts.forEach(function (el) {
+          el.addEventListener('input', function () {
+            el.setCustomValidity(el.value.trim() ? '' : 'Please enter a non-empty value.');
+          });
+        });
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          reqTexts.forEach(function (el) {
+            el.setCustomValidity(el.value.trim() ? '' : 'Please enter a non-empty value.');
+          });
+          if (!form.checkValidity()) { form.reportValidity(); return; }
+          var outId = form.getAttribute('data-out');
+          var out = outId ? document.getElementById(outId) : form.querySelector('[aria-live="polite"]');
+          var nm = form.querySelector('input[type="text"]');
+          var who = nm ? nm.value.trim() : 'Guest';
+          if (out) {
+            out.textContent = 'Demo salon commission recorded for ' + who + ' — Ref ME-SALON-819 (no charge made).';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weddings — Marquee &amp; Co. Weddings (Sample)</title>
+  <meta name="description" content="Filterable seasonal wedding formats and full-weekend production" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #F9F8F5;
+      --surf: #FFFFFF;
+      --surf2: #ECEAE2;
+      --ink: #1F2421;
+      --muted: #4B544F;
+      --accent: #3E5C4B;
+      --accent-ink: #FFFFFF;
+      --foot: #1F2421;
+      --foot-ink: #F9F8F5;
+      --foot-muted: #D1D6D0;
+      --border: #D6D2C7;
+    }
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      overflow-x: clip;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+    
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#D6D2C7]">
+    <div class="bg-[#1F2421] text-[#F9F8F5] text-[11px] font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-EVENTS-001) — Marquee &amp; Co. Weddings (Sample). Illustrative architectural wedding &amp; estate reception studio.
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#1F2421] min-w-0">
+        Marquee &amp; Co. <span class="text-xs font-sans font-semibold text-[#3E5C4B]">(Sample)</span>
+      </a>
+      <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden px-3 py-1.5 rounded border border-[#1F2421] bg-[#FFFFFF] text-xs font-semibold text-[#1F2421]">
+        Menu
+      </button>
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded font-medium text-[#1F2421] hover:bg-[#ECEAE2]">Atelier</a>
+          <a href="weddings.html" aria-current="page" class="px-3 py-1.5 rounded font-semibold bg-[#3E5C4B] text-[#FFFFFF]">Weddings</a>
+          <a href="florals-tablescape.html" class="px-3 py-1.5 rounded font-medium text-[#1F2421] hover:bg-[#ECEAE2]">Florals</a>
+          <a href="venues.html" class="px-3 py-1.5 rounded font-medium text-[#1F2421] hover:bg-[#ECEAE2]">Venues</a>
+          <a href="portfolio.html" class="px-3 py-1.5 rounded font-medium text-[#1F2421] hover:bg-[#ECEAE2]">Portfolio</a>
+          <a href="consultation.html" class="px-3 py-1.5 rounded font-medium text-[#1F2421] hover:bg-[#ECEAE2]">Consultation</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#D6D2C7] space-y-4">
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#3E5C4B]">Bespoke Wedding Production</span>
+      <h1 class="text-[clamp(1.9rem,4.5vw,3.3rem)] leading-[1.08] text-[#1F2421]">Weekend celebrations &amp; single-day estate weddings</h1>
+      <p class="text-base text-[#4B544F] max-w-2xl">Filter our core celebration formats across glasshouses, historic halls, and open-air manor lawns.</p>
+      <div class="flex flex-wrap gap-2 pt-2" data-filter-group="sub1Grid" role="group" aria-label="Category filter">
+        <button type="button" data-filter="all" aria-pressed="true" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#3E5C4B] text-[#FFFFFF]">All Formats (3)</button>
+        <button type="button" data-filter="weekend" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#FFFFFF] border border-[#D6D2C7] text-[#1F2421]">Full Weekend</button>
+        <button type="button" data-filter="estate" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#FFFFFF] border border-[#D6D2C7] text-[#1F2421]">Estate Day</button>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-8 lg:grid-cols-12 items-start">
+      <div id="sub1Grid" class="lg:col-span-8 space-y-6 min-w-0">
+        <h2 class="text-2xl sm:text-3xl text-[#1F2421]">Curated wedding production tiers</h2>
+        <article data-cat="weekend" class="bg-[#FFFFFF] border border-[#D6D2C7] rounded-xl overflow-hidden grid md:grid-cols-12 items-center min-w-0">
+          <img src="assets/img_01.jpg" alt="0113Ha. St. Petersburg. Vladimir Palace (interior)" class="md:col-span-5 w-full aspect-[3/2] object-cover" />
+          <div class="md:col-span-7 p-6 space-y-2 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#3E5C4B]">Full 3-Day Weekend · Up to 240 Guests</span>
+            <h3 class="text-2xl font-semibold text-[#1F2421]">Grand Estate Weekend Buyout</h3>
+            <p class="text-sm text-[#4B544F] leading-relaxed">Friday welcome supper, Saturday marquee or hall reception, and Sunday conservatory brunch with full production crew.</p>
+          </div>
+        </article>
+        <article data-cat="estate" class="bg-[#FFFFFF] border border-[#D6D2C7] rounded-xl overflow-hidden grid md:grid-cols-12 items-center min-w-0">
+          <img src="assets/img_03.jpg" alt="Taken from inside the conservatory at the National Botanical Gardens of Wales" class="md:col-span-5 w-full aspect-[3/2] object-cover" />
+          <div class="md:col-span-7 p-6 space-y-2 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#3E5C4B]">Conservatory &amp; Gardens · Up to 140 Guests</span>
+            <h3 class="text-2xl font-semibold text-[#1F2421]">Botanical Glasshouse Wedding</h3>
+            <p class="text-sm text-[#4B544F] leading-relaxed">Natural-light vows amidst lush palms followed by courtyard aperitifs and long-table banquet service.</p>
+          </div>
+        </article>
+        <article data-cat="weekend" class="bg-[#FFFFFF] border border-[#D6D2C7] rounded-xl overflow-hidden grid md:grid-cols-12 items-center min-w-0">
+          <img src="assets/img_07.jpg" alt="Banquet Hall, Biltmore House, Biltmore Estate, Asheville, NC (45812655515)" class="md:col-span-5 w-full aspect-[3/2] object-cover" />
+          <div class="md:col-span-7 p-6 space-y-2 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#3E5C4B]">Historic Manor · Up to 165 Guests</span>
+            <h3 class="text-2xl font-semibold text-[#1F2421]">Candlelit Banquet Hall Celebration</h3>
+            <p class="text-sm text-[#4B544F] leading-relaxed">Architectural timber-and-stone dining hall dressed with custom taper stands, linen runners, and acoustic ensemble.</p>
+          </div>
+        </article>
+      </div>
+      <aside class="lg:col-span-4 bg-[#ECEAE2] border border-[#D6D2C7] rounded-xl p-6 space-y-4 min-w-0">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#3E5C4B]">Included Planning Scope</span>
+        <h3 class="text-xl font-semibold text-[#1F2421]">Standard Atelier Deliverables</h3>
+        <ul class="divide-y divide-[#D6D2C7] text-sm text-[#4B544F]">
+          <li class="py-2.5 flex justify-between gap-2"><span class="text-[#1F2421] font-medium">CAD Floorplans</span><span>Scaled 1:100</span></li><li class="py-2.5 flex justify-between gap-2"><span class="text-[#1F2421] font-medium">Floral Mockup</span><span>6 weeks prior</span></li><li class="py-2.5 flex justify-between gap-2"><span class="text-[#1F2421] font-medium">On-Site Producers</span><span>3–5 leads</span></li><li class="py-2.5 flex justify-between gap-2"><span class="text-[#1F2421] font-medium">Marquee Power</span><span>Silent Stage-V</span></li>
+        </ul>
+        <a href="consultation.html" class="inline-block w-full text-center px-4 py-2.5 rounded bg-[#3E5C4B] text-[#FFFFFF] text-xs font-semibold">Book Consultation →</a>
+      </aside>
+    </section>
+  </main>
+  <footer class="bg-[#1F2421] text-[#F9F8F5] py-10 border-t border-[#D6D2C7] mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-xs pb-6 border-b border-[#D6D2C7]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl text-[#F9F8F5]">Marquee &amp; Co. Weddings (Sample)</p>
+        <p class="mt-2 text-[#D1D6D0] leading-relaxed">Illustrative wedding architecture, estate marquee production, and botanical tablescape studio. All venue capacities and sample timelines are reference copy.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 min-w-0">
+          <a href="index.html" class="text-[#D1D6D0] hover:text-[#F9F8F5] underline-offset-4 hover:underline">Atelier</a>
+          <a href="weddings.html" class="text-[#D1D6D0] hover:text-[#F9F8F5] underline-offset-4 hover:underline">Weddings</a>
+          <a href="florals-tablescape.html" class="text-[#D1D6D0] hover:text-[#F9F8F5] underline-offset-4 hover:underline">Florals</a>
+          <a href="venues.html" class="text-[#D1D6D0] hover:text-[#F9F8F5] underline-offset-4 hover:underline">Venues</a>
+          <a href="portfolio.html" class="text-[#D1D6D0] hover:text-[#F9F8F5] underline-offset-4 hover:underline">Portfolio</a>
+          <a href="consultation.html" class="text-[#D1D6D0] hover:text-[#F9F8F5] underline-offset-4 hover:underline">Consultation</a>
+      </div>
+      <div class="space-y-1 text-[#D1D6D0] min-w-0">
+        <p class="font-semibold uppercase tracking-wider text-[#F9F8F5]">Booking Desk (Illustrative)</p>
+        <p>18 Conservatory Walk, Cotswolds &amp; London</p>
+        <p>Tel: +44 20 7946 0644</p>
+        <p>Email: atelier@marqueeco-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-2 text-xs text-[#D1D6D0]">
+      <span>Marquee &amp; Co. Weddings (Sample) · Template ENTIU-EVENTS-001</span>
+      <span>Silk Ivory, Sage Moss &amp; Deep Charcoal (Romantic Editorial Light) · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navBtn = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navBtn && mainNav) {
+        navBtn.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      document.querySelectorAll('form').forEach(function (form) {
+        var reqTexts = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        reqTexts.forEach(function (el) {
+          el.addEventListener('input', function () {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-empty details.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          reqTexts.forEach(function (el) {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-empty details.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var out = form.querySelector('[aria-live="polite"]');
+          if (out) {
+            var nameEl = form.querySelector('input[type="text"]');
+            var nm = nameEl && nameEl.value.trim() ? nameEl.value.trim() : 'Client';
+            var ref = 'EVT-' + Math.floor(1000 + Math.random() * 9000);
+            out.classList.remove('hidden');
+            out.textContent = 'Demo request logged for ' + nm + ' — Reference ' + ref + '. Illustrative preview only; no network submission sent.';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-filter-group]').forEach(function (group) {
+        var btns = group.querySelectorAll('button[data-filter]');
+        var targetId = group.getAttribute('data-filter-group');
+        var container = document.getElementById(targetId);
+        if (!container) return;
+        var items = container.querySelectorAll('[data-cat]');
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var val = b.getAttribute('data-filter');
+            btns.forEach(function (x) {
+              var active = x === b;
+              x.setAttribute('aria-pressed', String(active));
+              x.classList.toggle('is-active-filter', active);
+            });
+            items.forEach(function (it) {
+              var cats = (it.getAttribute('data-cat') || '').split(',');
+              it.style.display = (val === 'all' || cats.indexOf(val) !== -1) ? '' : 'none';
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

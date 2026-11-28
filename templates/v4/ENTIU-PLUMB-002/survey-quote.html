@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heat-Loss Survey &amp; Quote — Kaldor Hydronics (Sample)</title>
+  <meta name="description" content="Book a room-by-room EN 12831 hydronic heat-loss survey or submit architectural floorplans." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --surface: #FFFFFF;
+      --alt: #ECE7DD;
+      --border: #D6CEC0;
+      --text: #1B2622;
+      --muted: #475751;
+      --accent: #9A4D26;
+      --accent-fg: #FFFFFF;
+      --footer-bg: #1B2622;
+      --footer-fg: #F7F4EF;
+      --footer-muted: #C8D1CC;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Fraunces', serif;
+    }
+    .limestone-band { background-color: #ECE7DD; border-top: 1px solid #D6CEC0; border-bottom: 1px solid #D6CEC0; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#D6CEC0] bg-[#FFFFFF]">
+    <div>
+      <div class="bg-[#1B2622] text-[#F7F4EF] text-xs font-medium py-1.5 px-4 text-center">
+        ENTIU 4.0 Reference Demo (ENTIU-PLUMB-002) — Kaldor Hydronics (Sample). Illustrative low-temperature hydronic &amp; heat pump engineering practice.
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#1B2622] min-w-0 font-bold">
+          Kaldor Hydronics <span class="text-[#9A4D26] text-xs font-semibold uppercase tracking-wider">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center px-3 py-1.5 rounded border border-[#1B2622] text-xs font-semibold text-[#1B2622] bg-[#FFFFFF]">
+          Menu
+        </button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#1B2622] hover:bg-[#ECE7DD] whitespace-nowrap">Studio Overview</a>
+          <a href="underfloor-heating.html" class="px-3 py-1.5 rounded text-[#1B2622] hover:bg-[#ECE7DD] whitespace-nowrap">Underfloor Heating</a>
+          <a href="heat-pumps.html" class="px-3 py-1.5 rounded text-[#1B2622] hover:bg-[#ECE7DD] whitespace-nowrap">Heat Pumps</a>
+          <a href="case-studies.html" class="px-3 py-1.5 rounded text-[#1B2622] hover:bg-[#ECE7DD] whitespace-nowrap">Case Studies</a>
+          <a href="manifolds-controls.html" class="px-3 py-1.5 rounded text-[#1B2622] hover:bg-[#ECE7DD] whitespace-nowrap">Manifolds &amp; Plans</a>
+          <a href="survey-quote.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#9A4D26] text-[#FFFFFF] whitespace-nowrap">Heat-Loss Survey</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="limestone-band py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-2">
+        <h1 class="text-4xl sm:text-5xl font-bold text-[#1B2622]">Heat-Loss Survey &amp; <span class="text-[#9A4D26]">Quote Brief</span></h1>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-2">
+        <p class="text-sm text-[#475751] max-w-2xl">Submit your project details below to log a sample hydronic engineering survey request (no external message is transmitted).</p>
+      </div>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 min-w-0 bg-[#FFFFFF] border border-[#D6CEC0] rounded-2xl p-6 space-y-5">
+        <h2 class="text-2xl font-bold text-[#1B2622]">Project Survey <span class="text-[#9A4D26]">Intake</span></h2>
+        <form id="surveyQuoteForm" class="space-y-4" novalidate>
+          <div>
+            <label for="sqName" class="block text-xs font-semibold text-[#1B2622] mb-1">Client or Architect Name *</label>
+            <input id="sqName" type="text" required placeholder="e.g. Claire Whitaker" class="w-full rounded border border-[#D6CEC0] bg-[#F7F4EF] px-3 py-2 text-sm text-[#1B2622]" />
+          </div>
+          <div>
+            <label for="sqEmail" class="block text-xs font-semibold text-[#1B2622] mb-1">Email Address *</label>
+            <input id="sqEmail" type="email" required placeholder="name@example.com" class="w-full rounded border border-[#D6CEC0] bg-[#F7F4EF] px-3 py-2 text-sm text-[#1B2622]" />
+          </div>
+          <div>
+            <label for="sqDate" class="block text-xs font-semibold text-[#1B2622] mb-1">Target First-Fix Date *</label>
+            <input id="sqDate" type="date" required class="w-full rounded border border-[#D6CEC0] bg-[#F7F4EF] px-3 py-2 text-sm text-[#1B2622]" />
+          </div>
+          <div>
+            <label for="sqScope" class="block text-xs font-semibold text-[#1B2622] mb-1">System Scope *</label>
+            <select id="sqScope" required class="w-full rounded border border-[#D6CEC0] bg-[#F7F4EF] px-3 py-2 text-sm text-[#1B2622]">
+              <option value="">Select scope...</option>
+              <option value="ufh">Underfloor Heating Design &amp; Install</option>
+              <option value="ashp">Air-Source Heat Pump + Emitters</option>
+              <option value="balance">Existing Manifold Balancing</option>
+            </select>
+          </div>
+          <div>
+            <label for="sqNotes" class="block text-xs font-semibold text-[#1B2622] mb-1">Floor Construction &amp; Notes *</label>
+            <textarea id="sqNotes" rows="3" required placeholder="Screed depth, floor finish, or heat source..." class="w-full rounded border border-[#D6CEC0] bg-[#F7F4EF] px-3 py-2 text-sm text-[#1B2622]"></textarea>
+          </div>
+          <div>
+            <button type="submit" class="px-6 py-3 rounded bg-[#9A4D26] text-[#FFFFFF] text-sm font-semibold">Submit Survey Request</button>
+            <p id="sqStatus" aria-live="polite" class="mt-3 text-xs font-semibold text-[#1B2622]"></p>
+          </div>
+        </form>
+      </div>
+      <aside class="lg:col-span-5 min-w-0 bg-[#FFFFFF] border border-[#D6CEC0] rounded-2xl p-6 space-y-4">
+        <div>
+          <h3 class="text-xl font-bold text-[#1B2622]">Leeds Hydronics Studio</h3>
+          <p class="text-xs text-[#475751] mt-1">Illustrative Contact &amp; Hours</p>
+        </div>
+        <div class="text-sm text-[#475751] space-y-2">
+          <p><strong class="text-[#1B2622]">Address:</strong> 9 Timber Mill Court, Leeds</p>
+          <p><strong class="text-[#1B2622]">Phone:</strong> +44 20 7946 0422</p>
+          <p><strong class="text-[#1B2622]">Email:</strong> hello@kaldorhydronics-sample.example</p>
+          <p><strong class="text-[#1B2622]">Survey Hours:</strong> Mon–Fri 08:00–17:30 (Sample)</p>
+        </div>
+        <div>
+          <img src="assets/img_01.jpg" alt="Underfloor heating pipes" class="w-full aspect-[4/3] object-cover rounded-lg border border-[#D6CEC0]" />
+        </div>
+      </aside>
+    </section>
+  </main>
+  <footer class="bg-[#1B2622] text-[#F7F4EF] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-4">
+      <p class="f-disp text-2xl font-bold">Kaldor Hydronics (Sample)</p>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#D6CEC0]/30">
+      <div class="min-w-0">
+        <p class="text-xs text-[#C8D1CC] leading-relaxed">Low-temperature underfloor loops, air-source heat pump integration, and precision manifold balancing across Northern England. Sample demo.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#C8D1CC] mb-3">Pages</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#F7F4EF] hover:underline">Studio Overview</a></li>
+            <li><a href="underfloor-heating.html" class="text-[#F7F4EF] hover:underline">Underfloor Heating</a></li>
+            <li><a href="heat-pumps.html" class="text-[#F7F4EF] hover:underline">Heat Pumps</a></li>
+            <li><a href="case-studies.html" class="text-[#F7F4EF] hover:underline">Case Studies</a></li>
+            <li><a href="manifolds-controls.html" class="text-[#F7F4EF] hover:underline">Manifolds &amp; Plans</a></li>
+            <li><a href="survey-quote.html" class="text-[#F7F4EF] hover:underline">Heat-Loss Survey</a></li>
+        </ul>
+      </div>
+      <div class="min-w-0 text-xs space-y-1.5 text-[#C8D1CC]">
+        <p class="font-semibold uppercase tracking-widest text-[#F7F4EF] mb-2">Engineering Desk (Illustrative)</p>
+        <p>9 Timber Mill Court, Leeds</p>
+        <p>Tel: +44 20 7946 0422</p>
+        <p>Email: hello@kaldorhydronics-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#C8D1CC]">
+      <span>Kaldor Hydronics (Sample) · Template ENTIU-PLUMB-002</span>
+      <span>Nordic Warm Limestone, Copper &amp; Pine</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-2 text-xs text-[#C8D1CC]">
+      <span>Reference Demo: All sizing outputs and heat-loss schedules are illustrative sample copy.</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('surveyQuoteForm');
+      var status = document.getElementById('sqStatus');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!form.checkValidity()) { form.reportValidity(); return; }
+          var who = document.getElementById('sqName').value.trim();
+          var scope = document.getElementById('sqScope').value;
+          status.textContent = 'Demo survey brief recorded for ' + who + ' (' + scope + ') — No external data sent.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

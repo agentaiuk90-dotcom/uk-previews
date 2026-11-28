@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pallet Network — Albion Express Haulage (Sample)</title>
+  <meta name="description" content="Overnight UK and European pallet distribution tiers with tail-lift and forklift delivery." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ENTIU-LOGISTICS-003 :: pallets */
+    :root {
+      --kraft-bg: #F5F1EA;
+      --kraft-surf: #FFFFFF;
+      --kraft-band: #EAE3D5;
+      --kraft-border: #D2C8B6;
+      --kraft-ink: #1C241E;
+      --kraft-muted: #455248;
+      --racing-green: #1B4332;
+      --racing-deep: #143326;
+      --kraft-foot: #1C241E;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--kraft-bg);
+      color: var(--kraft-ink);
+      font-family: 'Work Sans', sans-serif;
+    }
+    h1, h2, .f-disp { font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.01em; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head><body class="min-h-screen flex flex-col antialiased">
+  <div class="bg-[#1C241E] text-[#F5F1EA] text-[11px] font-medium py-1.5 px-4 text-center">
+    ENTIU 4.0 Reference Demo (ENTIU-LOGISTICS-003) — Albion Express Haulage (Sample). Illustrative pallet haulage &amp; fulfillment warehouse template.
+  </div>
+  <header class="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#D2C8B6]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="f-disp text-2xl font-bold uppercase tracking-wide text-[#1C241E] min-w-0">
+        Albion Express <span class="text-[#1B4332] text-xs font-sans font-semibold normal-case">(Sample)</span>
+      </a>
+      <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden inline-flex items-center px-3 py-1.5 rounded border border-[#1C241E] bg-[#F5F1EA] text-xs font-semibold text-[#1C241E]">
+        Menu
+      </button>
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs font-semibold">
+        <a href="index.html" class="px-3 py-1.5 rounded text-[#1C241E] hover:bg-[#EAE3D5] whitespace-nowrap">Hub</a><a href="pallet-network.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#1B4332] text-[#F5F1EA] whitespace-nowrap">Pallet Network</a><a href="dedicated-vans.html" class="px-3 py-1.5 rounded text-[#1C241E] hover:bg-[#EAE3D5] whitespace-nowrap">Dedicated Vans</a><a href="depots.html" class="px-3 py-1.5 rounded text-[#1C241E] hover:bg-[#EAE3D5] whitespace-nowrap">Depots</a><a href="sustainability.html" class="px-3 py-1.5 rounded text-[#1C241E] hover:bg-[#EAE3D5] whitespace-nowrap">Sustainability</a><a href="book-collection.html" class="px-3 py-1.5 rounded text-[#1C241E] hover:bg-[#EAE3D5] whitespace-nowrap">Book Collection</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="bg-[#FFFFFF] border-b border-[#D2C8B6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid gap-8 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 min-w-0 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#1B4332]">OVERNIGHT TRUNKING</p>
+          <h1 class="text-[clamp(1.85rem,4.5vw,3.15rem)] font-bold uppercase text-[#1C241E] break-words">UK &amp; European Pallet Network</h1>
+          <p class="text-sm sm:text-base text-[#455248] leading-relaxed">Standardized pallet footprints sorted nightly through our automated central Midlands cross-dock.</p>
+        </div>
+        <figure class="lg:col-span-5 min-w-0">
+          <img src="assets/img_08.jpg" alt="FEMA - 44999 - Pallets of water in Iowa" class="w-full aspect-[16/10] object-cover rounded-xl border border-[#D2C8B6]" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-b border-[#D2C8B6]">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold uppercase text-[#1C241E]">Filter pallet footprints</h2>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-pfilter="all" class="px-3.5 py-1.5 rounded bg-[#1B4332] text-[#F5F1EA] text-xs font-semibold">All Tiers</button>
+          <button type="button" data-pfilter="compact" class="px-3.5 py-1.5 rounded border border-[#D2C8B6] bg-[#FFFFFF] text-[#1C241E] text-xs font-semibold">Quarter &amp; Half</button>
+          <button type="button" data-pfilter="standard" class="px-3.5 py-1.5 rounded border border-[#D2C8B6] bg-[#FFFFFF] text-[#1C241E] text-xs font-semibold">Full &amp; Oversize</button>
+        </div>
+      </div>
+      <div id="palletCards" class="grid gap-6 md:grid-cols-2">
+        <article data-pcat="compact" class="bg-[#FFFFFF] border border-[#D2C8B6] rounded-xl p-5 grid sm:grid-cols-5 gap-4 items-center min-w-0">
+          <img src="assets/img_02.jpg" alt="Logistics operations photography — Forklift" class="sm:col-span-2 w-full aspect-[4/3] object-cover rounded-lg" />
+          <div class="sm:col-span-3 space-y-1.5 min-w-0">
+            <span class="text-xs font-bold text-[#1B4332]">250 KG MAX</span>
+            <h3 class="text-lg font-bold text-[#1C241E]">Quarter Pallet</h3>
+            <p class="text-xs text-[#455248]">120 × 100 × 80 cm max height. Ideal for boxed spares, beverages, and small-batch retail drops.</p>
+          </div>
+        </article>
+        <article data-pcat="compact" class="bg-[#FFFFFF] border border-[#D2C8B6] rounded-xl p-5 grid sm:grid-cols-5 gap-4 items-center min-w-0">
+          <img src="assets/img_03.jpg" alt="Forklifts in Warehouse. To the right a 2t forklift fitted for road use, to the right a 3t model fitted for extended outdoor use. Picture..." class="sm:col-span-2 w-full aspect-[4/3] object-cover rounded-lg" />
+          <div class="sm:col-span-3 space-y-1.5 min-w-0">
+            <span class="text-xs font-bold text-[#1B4332]">500 KG MAX</span>
+            <h3 class="text-lg font-bold text-[#1C241E]">Half Pallet</h3>
+            <p class="text-xs text-[#455248]">120 × 100 × 110 cm max height. Fits tail-lift deliveries without requiring a site forklift.</p>
+          </div>
+        </article>
+        <article data-pcat="standard" class="bg-[#FFFFFF] border border-[#D2C8B6] rounded-xl p-5 grid sm:grid-cols-5 gap-4 items-center min-w-0">
+          <img src="assets/img_06.jpg" alt="FEMA - 24316 - Photograph by Liz Roll taken on 05-11-2006 in Texas — warehouse logistics photography" class="sm:col-span-2 w-full aspect-[4/3] object-cover rounded-lg" />
+          <div class="sm:col-span-3 space-y-1.5 min-w-0">
+            <span class="text-xs font-bold text-[#1B4332]">1,000 KG MAX</span>
+            <h3 class="text-lg font-bold text-[#1C241E]">Full UK / Euro Pallet</h3>
+            <p class="text-xs text-[#455248]">120 × 100 × 220 cm. Standard industrial footprint with wrap-around barcode manifest.</p>
+          </div>
+        </article>
+        <article data-pcat="standard" class="bg-[#FFFFFF] border border-[#D2C8B6] rounded-xl p-5 grid sm:grid-cols-5 gap-4 items-center min-w-0">
+          <img src="assets/img_08.jpg" alt="FEMA - 44999 - Pallets of water in Iowa" class="sm:col-span-2 w-full aspect-[4/3] object-cover rounded-lg" />
+          <div class="sm:col-span-3 space-y-1.5 min-w-0">
+            <span class="text-xs font-bold text-[#1B4332]">OVERSIZE / LONG</span>
+            <h3 class="text-lg font-bold text-[#1C241E]">Double / Stillage Space</h3>
+            <p class="text-xs text-[#455248]">240 × 100 cm double bay for crated machinery, extrusion lengths, and double-stacked pallets.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <aside class="bg-[#EAE3D5] border border-[#D2C8B6] rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="min-w-0 space-y-1">
+          <h2 class="text-2xl font-bold uppercase text-[#1C241E]">Sending 6+ pallets on one consignment?</h2>
+          <p class="text-xs text-[#455248]">Ask our traffic desk about part-load curtain-sider rates to avoid hub handling.</p>
+        </div>
+        <a href="book-collection.html" class="px-5 py-2.5 rounded bg-[#1B4332] text-[#F5F1EA] text-xs font-semibold">Book Pallet Collection →</a>
+      </aside>
+    </section>
+  </main>
+  <footer class="bg-[#1C241E] text-[#F5F1EA] py-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#344037]">
+      <div class="min-w-0">
+        <p class="f-disp text-2xl font-bold uppercase text-[#F5F1EA]">Albion Express Haulage (Sample)</p>
+        <p class="mt-2 text-xs text-[#D8D1C5] leading-relaxed">Illustrative UK &amp; European pallet network, fulfillment warehousing, and dedicated express haulage template. Transit zones are sample copy.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#D8D1C5] mb-3">Depots &amp; Services</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs text-[#F5F1EA]">
+          <li><a href="index.html" class="hover:underline">Hub Overview</a></li>
+          <li><a href="pallet-network.html" class="hover:underline">Pallet Network</a></li>
+          <li><a href="dedicated-vans.html" class="hover:underline">Dedicated Vans</a></li>
+          <li><a href="depots.html" class="hover:underline">Depots</a></li>
+          <li><a href="sustainability.html" class="hover:underline">Sustainability</a></li>
+          <li><a href="book-collection.html" class="hover:underline">Book Collection</a></li>
+        </ul>
+      </div>
+      <div class="min-w-0 text-xs space-y-1.5 text-[#D8D1C5]">
+        <p class="font-semibold uppercase tracking-widest text-[#F5F1EA] mb-2">Traffic Office (Sample)</p>
+        <p>Unit 7, Aire Valley Hub, Leeds LS10 &amp; Midlands Sort</p>
+        <p>Tel: +44 113 496 0218</p>
+        <p>Email: traffic@albion-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#D8D1C5]">
+      <span>Albion Express Haulage (Sample) · Template ENTIU-LOGISTICS-003</span>
+      <span>Warm Kraft Stone, Racing Green &amp; Espresso · 6 Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isHidden = mainNav.classList.contains('hidden');
+          if (isHidden) {
+            mainNav.classList.remove('hidden');
+            mainNav.classList.add('flex');
+            navToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mainNav.classList.add('hidden');
+            mainNav.classList.remove('flex');
+            navToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      var btns = document.querySelectorAll('[data-pfilter]');
+      var cards = document.querySelectorAll('#palletCards article');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var p = b.getAttribute('data-pfilter');
+          btns.forEach(function (x) {
+            x.className = 'px-3.5 py-1.5 rounded border border-[#D2C8B6] bg-[#FFFFFF] text-[#1C241E] text-xs font-semibold';
+          });
+          b.className = 'px-3.5 py-1.5 rounded bg-[#1B4332] text-[#F5F1EA] text-xs font-semibold';
+          cards.forEach(function (c) {
+            c.style.display = (p === 'all' || c.getAttribute('data-pcat') === p) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

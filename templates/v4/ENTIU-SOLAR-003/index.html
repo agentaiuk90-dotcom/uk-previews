@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solstice Off-Grid Engineering (Sample) — Off-Grid Solar &amp; Rural Energy Engineering</title>
+  <meta name="description" content="Standalone off-grid solar kits, LFP battery banks, and heat-pump pairing by Solstice Off-Grid Engineering (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --solar-bg: #FAF6EE;
+      --solar-surface: #FFFFFF;
+      --solar-alt: #EFE7D8;
+      --solar-border: #D8CCB8;
+      --solar-text: #23201A;
+      --solar-muted: #575044;
+      --solar-accent: #255E44;
+      --solar-accent-fg: #FFFFFF;
+      --solar-footer-bg: #23201A;
+      --solar-footer-fg: #FAF6EE;
+      --solar-footer-muted: #D4CBB9;
+    }
+    body {
+      background-color: var(--solar-bg);
+      color: var(--solar-text);
+      font-family: 'Work Sans', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Bitter', serif;
+    }
+    
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40">
+    <div>
+      <div class="bg-[#23201A] text-[#FAF6EE] text-xs font-medium py-2 px-4 text-center border-b border-[#D8CCB8]">ENTIU 4.0 Reference Demo (ENTIU-SOLAR-003) — Solstice Off-Grid Engineering (Sample). Illustrative rural off-grid solar &amp; heat pump engineering.</div>
+      <div class="bg-[#FFFFFF] border-b border-[#D8CCB8]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#23201A] min-w-0">
+          Solstice Off-Grid <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#EFE7D8] text-[#23201A] border border-[#D8CCB8]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#D8CCB8] text-xs font-semibold text-[#23201A] bg-[#FFFFFF]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs">
+          <a href="index.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#255E44] text-[#FFFFFF] font-semibold">Homestead</a>
+            <a href="off-grid-kits.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Off-Grid Kits</a>
+            <a href="heat-pump-pairing.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Heat Pumps</a>
+            <a href="rural-installations.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Rural Projects</a>
+            <a href="sizing-guide.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Sizing Guide</a>
+            <a href="site-assessment.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Site Assessment</a>
+        </nav>
+      </div>
+    </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#D8CCB8] bg-[#FAF6EE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid gap-10 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6 min-w-0 space-y-5">
+          <p class="inline-block px-3 py-1 rounded bg-[#EFE7D8] border border-[#9A5B32] text-[#7A3E18] text-xs font-bold uppercase tracking-wider">
+            Rural Off-Grid Solar &amp; Thermal · Herefordshire
+          </p>
+          <h1 class="text-[clamp(2rem,4.3vw,3.4rem)] font-bold leading-[1.08] text-[#23201A]">
+            Self-reliant off-grid power for <span class="text-[#255E44]">rural homesteads &amp; barns.</span>
+          </h1>
+          <p class="text-base text-[#575044] leading-relaxed max-w-xl">
+            Solstice Off-Grid Engineering (Sample) engineers standalone 48V solar-plus-battery systems, solar-assisted heat pumps, and thermal hot-water arrays for properties beyond grid reach.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="off-grid-kits.html" class="px-5 py-3 rounded bg-[#255E44] text-[#FFFFFF] text-sm font-semibold hover:opacity-95">Explore Off-Grid Kits</a>
+            <a href="site-assessment.html" class="px-5 py-3 rounded border border-[#D8CCB8] bg-[#FFFFFF] text-[#23201A] text-sm font-semibold hover:bg-[#EFE7D8]">Book Site Assessment</a>
+          </div>
+        </div>
+        <figure class="lg:col-span-6 min-w-0 bg-[#FFFFFF] border border-[#D8CCB8] rounded-2xl p-3 shadow-sm">
+          <img src="assets/img_04.jpg" alt="Standalone solar homestead exterior featuring pitched roof photovoltaic arrays" class="w-full aspect-[3/2] object-cover rounded-xl" />
+          <figcaption class="mt-2.5 px-1 text-xs text-[#575044]">Illustrative Rural Homestead · 9.6 kWp PV + 30 kWh 48V LFP Bank</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#D8CCB8] space-y-8">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#23201A]">Three pre-engineered <span class="text-[#255E44]">standalone packages</span></h2>
+        <p class="mt-2 text-sm text-[#575044]">Factory-tested DC busbars, MPPT charge controllers, and pure-sine inverter-chargers ready for remote installation.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl p-5 space-y-3 min-w-0">
+          <img src="assets/img_01.jpg" alt="Mobile off-grid solar trailer unit powering remote site equipment" class="w-full aspect-[3/2] object-cover rounded-lg border border-[#D8CCB8]" />
+          <h3 class="text-lg font-bold text-[#23201A]">Cabin &amp; Shepherd Hut (5 kVA)</h3>
+          <p class="text-sm text-[#575044]">2.4 kWp array with 10 kWh heated LFP bank for off-grid retreats, glamping cabins, and forestry workshops.</p>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl p-5 space-y-3 min-w-0">
+          <img src="assets/img_03.jpg" alt="Ground and facade-mounted photovoltaic solar array capturing low winter sun" class="w-full aspect-[3/2] object-cover rounded-lg border border-[#D8CCB8]" />
+          <h3 class="text-lg font-bold text-[#23201A]">Smallholding &amp; Barn (10 kVA)</h3>
+          <p class="text-sm text-[#575044]">6.0 kWp steep-pitch array with 25 kWh storage and automatic backup generator integration for winter resilience.</p>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl p-5 space-y-3 min-w-0">
+          <img src="assets/img_05.jpg" alt="Steep residential solar photovoltaic installation tested under snow conditions" class="w-full aspect-[3/2] object-cover rounded-lg border border-[#D8CCB8]" />
+          <h3 class="text-lg font-bold text-[#23201A]">Farmstead Microgrid (15–30 kVA)</h3>
+          <p class="text-sm text-[#575044]">Three-phase capable inverter cluster, 45+ kWh battery enclosure, and borehole pump soft-start control.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#D8CCB8] grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-4 min-w-0 space-y-3">
+        <h2 class="text-3xl font-bold text-[#23201A]">PVT thermal &amp; <span class="text-[#255E44]">heat pump pairing</span></h2>
+        <p class="text-sm text-[#575044] leading-relaxed">Dual photovoltaic-thermal collectors pre-heat brine loops and domestic hot water cylinders simultaneously, raising winter heat-pump COP.</p>
+        <a href="heat-pump-pairing.html" class="inline-block text-sm font-semibold text-[#255E44] hover:underline">Inspect Heat Pump Schematic →</a>
+      </div>
+      <div class="lg:col-span-4 min-w-0 grid gap-4">
+        <img src="assets/img_07.jpg" alt="Hybrid photovoltaic-thermal PVT panels feeding a solar-assisted heat pump" class="w-full aspect-[3/2] object-cover rounded-xl border border-[#D8CCB8]" />
+        <img src="assets/img_06.jpg" alt="Rooftop solar thermal hot water collector arrays with insulated tank" class="w-full aspect-[3/2] object-cover rounded-xl border border-[#D8CCB8]" />
+      </div>
+      <aside class="lg:col-span-4 min-w-0 bg-[#EFE7D8] border border-[#D8CCB8] rounded-xl p-6 space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#255E44]">Winter Autonomy Spec</span>
+          <h3 class="mt-1 text-lg font-bold text-[#23201A]">3-Day Zero-Sun Reserve</h3>
+        </div>
+        <ul class="space-y-2 text-sm text-[#575044]">
+          <li>• Heated LFP enclosures rated to -15°C ambient</li>
+          <li>• Type II DC surge &amp; equipotential lightning bonding</li>
+          <li>• Smart load-shedding relays for immersion &amp; EVs</li>
+          <li>• Automatic 2-wire generator start below 20% SoC</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#D8CCB8] space-y-6">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-bold text-[#23201A]">Battery autonomy <span class="text-[#255E44]">sizing matrix</span></h2>
+        <p class="mt-2 text-sm text-[#575044]">Illustrative winter-month sizing figures assuming 80% usable Depth of Discharge (DoD).</p>
+      </div>
+      <div class="overflow-x-auto max-w-full bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[560px]">
+          <thead class="bg-[#EFE7D8] text-[#23201A]">
+            <tr>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D8CCB8]">Daily Load</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D8CCB8]">48V Battery Bank</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D8CCB8]">Winter PV Array</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D8CCB8]">Backup Runtime</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#D8CCB8] text-[#575044]">
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#23201A]">4.5 kWh / day (Cabin)</td>
+              <td class="py-3 px-4">15 kWh LFP</td>
+              <td class="py-3 px-4">3.4 kWp @ 45° Tilt</td>
+              <td class="py-3 px-4">~64 hrs Reserve</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#23201A]">11.0 kWh / day (Cottage)</td>
+              <td class="py-3 px-4">30 kWh LFP</td>
+              <td class="py-3 px-4">6.8 kWp Ground Mount</td>
+              <td class="py-3 px-4">~52 hrs Reserve</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#23201A]">22.0 kWh / day (Farmhouse)</td>
+              <td class="py-3 px-4">60 kWh LFP Cluster</td>
+              <td class="py-3 px-4">12.0 kWp Dual-Aspect</td>
+              <td class="py-3 px-4">~55 hrs + Gen Auto</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-5 min-w-0 space-y-3">
+        <h2 class="text-3xl font-bold text-[#23201A]">Quick rural <span class="text-[#255E44]">site pre-check</span></h2>
+        <p class="text-sm text-[#575044] leading-relaxed">Enter your county, daily kWh estimate, and email to log an illustrative off-grid sizing brief with our Herefordshire desk.</p>
+      </div>
+      <div class="lg:col-span-7 min-w-0 bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl p-6 sm:p-8">
+        <form id="siteQuickForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div>
+              <label for="sgRegion" class="block text-xs font-semibold text-[#23201A] mb-1">County / Grid Ref *</label>
+              <input id="sgRegion" name="region" type="text" required placeholder="e.g. Herefordshire" class="w-full rounded border border-[#D8CCB8] bg-[#FAF6EE] px-3 py-2 text-sm text-[#23201A]" />
+            </div>
+            <div>
+              <label for="sgEmail" class="block text-xs font-semibold text-[#23201A] mb-1">Contact Email *</label>
+              <input id="sgEmail" name="email" type="email" required placeholder="owner@homestead.example" class="w-full rounded border border-[#D8CCB8] bg-[#FAF6EE] px-3 py-2 text-sm text-[#23201A]" />
+            </div>
+            <div>
+              <label for="sgLoad" class="block text-xs font-semibold text-[#23201A] mb-1">Daily Load (kWh) *</label>
+              <input id="sgLoad" name="load" type="number" min="1" required placeholder="12" class="w-full rounded border border-[#D8CCB8] bg-[#FAF6EE] px-3 py-2 text-sm text-[#23201A]" />
+            </div>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded bg-[#255E44] text-[#FFFFFF] text-sm font-semibold hover:opacity-95">
+            Run Preliminary Sizing Log
+          </button>
+          <div id="siteQuickStatus" aria-live="polite" class="text-xs font-medium text-[#23201A]"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#23201A] text-[#FAF6EE] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#D8CCB8]">
+      <div class="min-w-0">
+        <p class="f-disp text-lg font-bold text-[#FAF6EE]">Solstice Off-Grid Engineering (Sample)</p>
+        <p class="mt-2 text-xs text-[#D4CBB9] leading-relaxed">Reference Demo template for rural off-grid solar-plus-storage, solar thermal collectors, and heat pump integration. All kWp outputs, tariff yields, and project schedules are illustrative sample figures.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#D4CBB9] mb-3">Site Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#FAF6EE] hover:underline">Homestead</a></li>
+            <li><a href="off-grid-kits.html" class="text-[#FAF6EE] hover:underline">Off-Grid Kits</a></li>
+            <li><a href="heat-pump-pairing.html" class="text-[#FAF6EE] hover:underline">Heat Pumps</a></li>
+            <li><a href="rural-installations.html" class="text-[#FAF6EE] hover:underline">Rural Projects</a></li>
+            <li><a href="sizing-guide.html" class="text-[#FAF6EE] hover:underline">Sizing Guide</a></li>
+            <li><a href="site-assessment.html" class="text-[#FAF6EE] hover:underline">Site Assessment</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#D4CBB9] min-w-0">
+        <p class="font-semibold uppercase tracking-widest text-[#FAF6EE] mb-2">Engineering Desk (Sample)</p>
+        <p>5 Orchard Barn, Hereford</p>
+        <p>Tel: +44 20 7946 0533</p>
+        <p>Email: offgrid@solsticeeng-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#D8CCB8] text-xs text-[#D4CBB9] flex flex-wrap justify-between gap-2">
+      <span>ENTIU 4.0 Reference Demo Notice: Illustrative business showcase — no live commercial services offered.</span>
+      <span>Standards: MCS / IEC 61215 / IEEE 1547 (Illustrative)</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-3 text-xs text-[#D4CBB9]">
+      <span>Solstice Off-Grid Engineering (Sample) · Template ENTIU-SOLAR-003</span>
+      <span>Sunlit Terracotta, Sage &amp; Sand · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isHidden = nav.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var f = document.getElementById('siteQuickForm');
+      var st = document.getElementById('siteQuickStatus');
+      if (f && st) {
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!f.checkValidity()) { f.reportValidity(); return; }
+          var reg = document.getElementById('sgRegion').value.trim();
+          var kwh = parseFloat(document.getElementById('sgLoad').value || '10');
+          var bank = Math.max(10, Math.round(kwh * 2.7));
+          st.className = 'mt-2 p-3 rounded bg-[#EFE7D8] border border-[#255E44] text-xs font-medium text-[#23201A]';
+          st.textContent = 'Sample sizing logged for ' + reg + ': ~' + bank + ' kWh 48V LFP bank recommended for ' + kwh + ' kWh/day. Demo preview only.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

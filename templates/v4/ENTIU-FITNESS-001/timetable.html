@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Lift Timetable — Ironbark Strength Club (Sample)</title>
+  <meta name="description" content="Check coached barbell hours, weekend heavy platform times, and floor rules at Ironbark Strength Club (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" />
+  <style>
+:root {
+  --bg: #141518;
+  --surf: #1E2025;
+  --surf2: #282B32;
+  --ink: #F4F4F5;
+  --muted: #C2C5CC;
+  --accent: #F59E0B;
+  --accent-ink: #141518;
+  --foot: #0C0D0F;
+  --foot-ink: #F4F4F5;
+  --foot-muted: #C2C5CC;
+  --border: #32363F;
+  --f-disp: 'Bebas Neue', Impact, sans-serif;
+  --f-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --f-mono: 'Space Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #FBBF24; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--accent); color: var(--accent-ink);
+  padding: 0.75rem 1.25rem; font-weight: 700; z-index: 100;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+.site-header {
+  background-color: var(--foot);
+  border-bottom: 2px solid var(--accent);
+}
+.demo-strip {
+  background-color: var(--surf2);
+  color: var(--ink);
+  text-align: center;
+  font-size: 0.8125rem;
+  padding: 0.45rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.nav-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+.brand-mark {
+  font-family: var(--f-disp);
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1;
+}
+.nav-toggle {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  padding: 0.5rem 0.95rem;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.main-nav {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.5rem;
+}
+.main-nav.is-open { display: flex; }
+.main-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  border-left: 3px solid transparent;
+  background-color: var(--surf);
+}
+.main-nav a[aria-current="page"] {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+@media (min-width: 820px) {
+  .nav-toggle { display: none; }
+  .main-nav {
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+    padding-top: 0;
+  }
+  .main-nav a {
+    background-color: transparent;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.4rem 0.7rem;
+  }
+  .main-nav a[aria-current="page"] {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 3px;
+  }
+}
+main { display: block; }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 1.25rem; }
+h1, h2 {
+  font-family: var(--f-disp);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.02;
+  color: var(--ink);
+  margin: 0 0 1rem;
+  overflow-wrap: break-word;
+}
+h1 { font-size: clamp(2.25rem, 6.2vw, 4.4rem); }
+h2 { font-size: clamp(1.75rem, 4.2vw, 2.85rem); }
+h3 {
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+.kicker {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+.btn-volt {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.85rem 1.45rem;
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  font-family: var(--f-body);
+  font-size: 0.9375rem;
+}
+.btn-volt:hover { background-color: #FBBF24; color: var(--accent-ink); }
+.btn-steel {
+  display: inline-block;
+  background-color: var(--surf2);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.85rem 1.45rem;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  font-family: var(--f-body);
+  font-size: 0.9375rem;
+}
+.btn-steel:hover { border-color: var(--accent); color: var(--ink); }
+.hero-band {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 900px) {
+  .hero-band { grid-template-columns: 1.05fr 1fr; gap: 3rem; padding: 4rem 1.25rem; }
+}
+.hero-copy { min-width: 0; }
+.hero-copy p { color: var(--muted); max-width: 54ch; margin: 0 0 1.5rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-media {
+  margin: 0;
+  background-color: var(--surf);
+  border: 1px solid var(--border);
+  padding: 0.65rem;
+  min-width: 0;
+}
+.hero-media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.hero-media figcaption {
+  padding: 0.65rem 0.25rem 0.15rem;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.tracks-band, .schedule-band, .cta-band, .page-band {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 3.25rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-head { margin-bottom: 1.75rem; max-width: 68ch; }
+.section-head p { color: var(--muted); margin: 0; }
+.cards-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) { .cards-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .cards-4 { grid-template-columns: repeat(4, 1fr); } }
+.lift-card {
+  background-color: var(--surf);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lift-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.lift-card-body { padding: 1.15rem; }
+.lift-card-body p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+.mono-tag {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+.calc-band {
+  background-color: var(--surf);
+  border-bottom: 1px solid var(--border);
+  padding: 3.25rem 1.25rem;
+}
+.calc-grid {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .calc-grid { grid-template-columns: 1.3fr 1fr; }
+  .calc-grid > h2 { grid-column: 1 / -1; margin-bottom: 0.25rem; }
+}
+.calc-box {
+  background-color: var(--surf2);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  min-width: 0;
+}
+.calc-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (min-width: 620px) {
+  .calc-controls { grid-template-columns: 1fr 1fr auto; align-items: end; }
+}
+.field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  background-color: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  font-family: var(--f-body);
+  font-size: 0.9375rem;
+}
+.calc-result {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: var(--bg);
+  border-left: 4px solid var(--accent);
+  font-family: var(--f-mono);
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+.floor-aside {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  min-width: 0;
+}
+.floor-aside ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+.floor-aside li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.floor-aside p { margin: 0; font-size: 0.875rem; color: var(--muted); }
+.tab-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.tab-btn {
+  background-color: var(--surf);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.95rem;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab-btn[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  background-color: var(--surf);
+  border: 1px solid var(--border);
+}
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+caption {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  background-color: var(--surf2);
+  border-bottom: 1px solid var(--border);
+}
+th, td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+th { background-color: var(--surf2); color: var(--accent); font-family: var(--f-mono); font-size: 0.8125rem; text-transform: uppercase; }
+tr.is-hidden { display: none; }
+.pass-band {
+  background-color: var(--surf);
+  border-bottom: 1px solid var(--border);
+  padding: 3.25rem 1.25rem;
+}
+.pass-wrap { max-width: 960px; margin: 0 auto; }
+.pass-form {
+  background-color: var(--surf2);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 720px) {
+  .pass-form { grid-template-columns: repeat(3, 1fr); }
+  .pass-form .form-actions { grid-column: 1 / -1; }
+}
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.form-status { margin: 0; font-weight: 700; color: var(--accent); min-height: 1.25rem; }
+.cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 0;
+}
+.cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.split-cards { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.split-card {
+  background-color: var(--surf);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr;
+  min-width: 0;
+}
+@media (min-width: 760px) { .split-card { grid-template-columns: 320px 1fr; } }
+.split-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.split-card-body { padding: 1.5rem; min-width: 0; }
+.split-card-body p { color: var(--muted); }
+.steps-grid { display: grid; grid-template-columns: 1fr; gap: 1.15rem; }
+@media (min-width: 720px) { .steps-grid { grid-template-columns: repeat(5, 1fr); } }
+.step-card {
+  background-color: var(--surf);
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  min-width: 0;
+}
+.step-card p { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.mosaic-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media (min-width: 680px) { .mosaic-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .mosaic-grid { grid-template-columns: repeat(3, 1fr); } }
+.faq-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+@media (min-width: 720px) { .faq-grid { grid-template-columns: repeat(2, 1fr); } }
+.faq-card { background-color: var(--surf); border: 1px solid var(--border); padding: 1.25rem; min-width: 0; }
+.faq-card p { color: var(--muted); margin: 0; }
+.two-col { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
+@media (min-width: 900px) { .two-col { grid-template-columns: 1.2fr 1fr; } }
+.site-footer {
+  background-color: var(--foot);
+  color: var(--foot-ink);
+  border-top: 2px solid var(--accent);
+  padding: 3rem 1.25rem 2rem;
+}
+.footer-grid {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+.footer-grid h3 { color: var(--accent); font-family: var(--f-mono); font-size: 0.875rem; text-transform: uppercase; }
+.footer-grid p, .footer-grid li { color: var(--foot-muted); font-size: 0.9rem; margin: 0 0 0.4rem; }
+.footer-grid ul { list-style: none; padding: 0; margin: 0; }
+.footer-grid a { color: var(--foot-ink); text-decoration: none; }
+.footer-grid a:hover { color: var(--accent); text-decoration: underline; }
+.footer-meta {
+  max-width: 1220px;
+  margin: 1.25rem auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--foot-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="demo-strip">
+      ENTIU 4.0 Reference Demo (ENTIU-FITNESS-001) — Ironbark Strength Club (Sample). Illustrative gym floor, coaching blocks &amp; sample GBP rates.
+    </div>
+    <div class="nav-shell">
+      <a class="brand-mark" href="index.html">IRONBARK STRENGTH CLUB (Sample)</a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Primary navigation">
+          <a href="index.html">Floor</a>
+          <a href="programs.html">Programs</a>
+          <a href="coaches.html">Coaches</a>
+          <a href="facility.html">Facility</a>
+          <a href="timetable.html" aria-current="page">Timetable</a>
+          <a href="membership.html">Day Pass</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    
+    <section class="page-band">
+      <div class="section-head">
+        <span class="kicker">Open 05:30–22:00 Daily</span>
+        <h1>Weekly Timetable &amp; Floor Etiquette</h1>
+        <p>Open-floor members have uninterrupted rack access all day; coached club sessions occupy designated bays only.</p>
+      </div>
+    </section>
+
+    <section class="page-band">
+      <h2>Coached &amp; Supervised Floor Windows</h2>
+      <div class="tab-row" role="group" aria-label="Filter timetable day">
+        <button type="button" class="tab-btn" data-day="all" aria-pressed="true">Full Week</button>
+        <button type="button" class="tab-btn" data-day="weekday" aria-pressed="false">Mon–Fri</button>
+        <button type="button" class="tab-btn" data-day="weekend" aria-pressed="false">Sat–Sun</button>
+      </div>
+      <div class="table-wrap" style="margin-top:1rem;">
+        <table>
+          <thead><tr><th>Day</th><th>Time</th><th>Class / Window</th><th>Coach / Floor Lead</th></tr></thead>
+          <tbody>
+            <tr data-day="weekday"><td>Monday</td><td>06:30–07:30</td><td>Squat &amp; Brace Foundations</td><td>Coach M. Vance (Sample)</td></tr>
+            <tr data-day="weekday"><td>Tuesday</td><td>18:00–19:30</td><td>Powerlifting Squad Night</td><td>Coach R. Holloway (Sample)</td></tr>
+            <tr data-day="weekday"><td>Wednesday</td><td>17:30–19:00</td><td>Deadlift Clinic &amp; Pulls</td><td>Coach M. Vance (Sample)</td></tr>
+            <tr data-day="weekday"><td>Thursday</td><td>18:30–19:30</td><td>Upper Hypertrophy &amp; Press</td><td>Coach D. Okafor (Sample)</td></tr>
+            <tr data-day="weekend"><td>Saturday</td><td>10:00–12:00</td><td>Heavy Platform &amp; Spotter Hours</td><td>All Floor Coaches</td></tr>
+            <tr data-day="weekend"><td>Sunday</td><td>09:00–18:00</td><td>Open Barbell &amp; Mobility Floor</td><td>Duty Floor Manager</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="page-band" style="border-bottom:0;">
+      <h2>Common Floor Questions</h2>
+      <div class="faq-grid">
+        <article class="faq-card"><h3>Do I need to book a squat rack?</h3><p>No booking needed for open gym. Eighteen racks keep waiting rare even at 18:00.</p></article>
+        <article class="faq-card"><h3>Is chalk allowed on every bar?</h3><p>Yes. Dry block chalk and liquid chalk are welcome on all bars and platforms.</p></article>
+        <article class="faq-card"><h3>Are lifting belts and wraps stocked?</h3><p>Shared club dip belts, fractional 0.5 kg plates, and safety collars are free to use.</p></article>
+        <article class="faq-card"><h3>Can beginners join Barbell Foundations?</h3><p>Yes—Monday and Wednesday sessions start from empty-bar mechanics.</p></article>
+      </div>
+      <aside class="floor-aside">
+        <span class="mono-tag">PEAK HOURS GUIDANCE</span>
+        <h3>Quietest Lifting Windows</h3>
+        <p>Weekdays 09:30–15:30 and Sunday mornings offer open platform runs with immediate equipment access.</p>
+      </aside>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h3>Ironbark Strength Club (Sample)</h3>
+        <p>Template ID: ENTIU-FITNESS-001. Independent barbell training room with calibrated competition plates, chalk-friendly racks, and structured strength cycles.</p>
+      </div>
+      <div>
+        <h3>Club Navigation</h3>
+        <ul>
+          <li><a href="index.html">Barbell Floor</a></li>
+          <li><a href="programs.html">Training Programs</a></li>
+          <li><a href="coaches.html">Strength Coaches</a></li>
+          <li><a href="facility.html">Equipment &amp; Racks</a></li>
+          <li><a href="timetable.html">Lift Timetable</a></li>
+          <li><a href="membership.html">Membership &amp; Day Pass</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Floor Desk (Sample)</h3>
+        <p>Unit 9, Foundry Yard, Sheffield (Illustrative)</p>
+        <p>Tel: <a href="tel:+442079460322">+44 20 7946 0322</a></p>
+        <p>Email: floor@ironbark-demo.example</p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>Ironbark Strength Club (Sample) · ENTIU-FITNESS-001</span>
+      <span>Chalk Charcoal, Volt Amber &amp; Obsidian Steel · 6 Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var open = !mainNav.classList.contains('is-open');
+          mainNav.classList.toggle('is-open', open);
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+      document.querySelectorAll('form').forEach(function (form) {
+        var reqFields = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        function checkWhitespace() {
+          reqFields.forEach(function (el) {
+            if (el.value.length > 0 && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-blank value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        }
+        reqFields.forEach(function (el) { el.addEventListener('input', checkWhitespace); });
+        form.addEventListener('submit', function (e) {
+          checkWhitespace();
+          var st = form.querySelector('[aria-live="polite"]');
+          if (!form.checkValidity()) {
+            e.preventDefault();
+            if (st) st.textContent = '';
+            form.reportValidity();
+            return;
+          }
+          e.preventDefault();
+          if (st) {
+            st.textContent = '✓ Request recorded for ' + (form.getAttribute('data-label') || 'Ironbark Strength Club') + ' (Sample demo — connect booking endpoint on launch).';
+          }
+        });
+      });
+      
+      var dBtns = document.querySelectorAll('.tab-btn[data-day]');
+      var dRows = document.querySelectorAll('tbody tr[data-day]');
+      dBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-day');
+          dBtns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true');
+          dRows.forEach(function (r) { r.classList.toggle('is-hidden', v !== 'all' && r.getAttribute('data-day') !== v); });
+        });
+      });
+    
+    })();
+  </script>
+</body>
+</html>

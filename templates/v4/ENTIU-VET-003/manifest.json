@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-VET-003",
+  "version": "4.0.0",
+  "industry": "24/7 Emergency Veterinary Hospital & Critical Care",
+  "creative_direction": "High-Contrast Triage Teal, Crisp White & Crimson",
+  "pages": [
+    "index.html",
+    "emergency-triage.html",
+    "exotic-medicine.html",
+    "icu-surgery.html",
+    "visiting-hours.html",
+    "triage-intake.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Beacon 24/7 Animal Hospital (Sample)"
+}

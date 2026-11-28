@@ -208,12 +208,25 @@
     return I18N.en;
   }
 
+  function escHtml(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function loadJSON(k, def) { try { return JSON.parse(localStorage.getItem(k) || "null") ?? def; } catch { return def; } }
+  function loadJsonArray(k) { const v = loadJSON(k, []); return Array.isArray(v) ? v.filter(x => x && typeof x === "object" && !Array.isArray(x)) : []; }
+  function loadJsonObject(k) { const v = loadJSON(k, {}); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
   function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 
-  function getSession() { return loadJSON(SESSION_KEY, null); }
+  function getSession() { const v = loadJSON(SESSION_KEY, null); return v && typeof v === "object" && !Array.isArray(v) ? v : null; }
   function setSession(u) { saveJSON(SESSION_KEY, u); syncCartProfile(u); renderHeaderBtn(); }
-  function getPromo() { return loadJSON(PROMO_KEY, null); }
+  function getPromo() { const v = loadJSON(PROMO_KEY, null); return v && typeof v === "object" && !Array.isArray(v) ? v : null; }
+  function getOrders() { return loadJsonArray(ORDERS_KEY); }
+  function getSavedDesigns() { return loadJsonArray(SAVED_KEY); }
 
   function activatePromo(code, source) {
     const clean = String(code || "").trim().toUpperCase();
@@ -225,36 +238,39 @@
 
   function getDiscountPercent() {
     const p = getPromo();
-    return p && p.percent ? Number(p.percent) : 0;
+    if (!p || typeof p.code !== "string" || !p.code.trim()) return 0;
+    const n = p.percent !== undefined ? Number(p.percent) : 0;
+    if (!Number.isFinite(n) || n <= 0) return 0;
+    return Math.min(90, Math.floor(n));
   }
 
   function getPromoCode() {
     const p = getPromo();
-    return p && p.code ? p.code : "";
+    return p && typeof p.code === "string" && p.code.trim() ? p.code.trim() : "";
   }
 
   function recordOrder(order) {
-    const list = loadJSON(ORDERS_KEY, []);
+    const list = getOrders();
     list.unshift(Object.assign({ id: "ORD-" + String(Date.now()).slice(-6), date: new Date().toISOString().slice(0, 10) }, order));
     saveJSON(ORDERS_KEY, list.slice(0, 25));
   }
 
   function toggleSavedDesign(code, bizName) {
-    let list = loadJSON(SAVED_KEY, []);
-    const exists = list.some(x => x.code === code);
-    if (exists) list = list.filter(x => x.code !== code);
+    let list = getSavedDesigns();
+    const exists = list.some(x => x && x.code === code);
+    if (exists) list = list.filter(x => x && x.code !== code);
     else list.unshift({ code, bizName: bizName || code, at: Date.now() });
     saveJSON(SAVED_KEY, list.slice(0, 30));
     return !exists;
   }
 
   function isSavedDesign(code) {
-    return loadJSON(SAVED_KEY, []).some(x => x.code === code);
+    return getSavedDesigns().some(x => x && x.code === code);
   }
 
   function syncCartProfile(u) {
     if (!u) return;
-    const setIfEmpty = (id, val) => { const el = document.getElementById(id); if (el && !el.value && val) el.value = val; };
+    const setIfEmpty = (id, val) => { const el = document.getElementById(id); if (el && !el.value && typeof val === "string" && val) el.value = val; };
     setIfEmpty("drawerBiz", u.name);
     setIfEmpty("drawerEmail", u.email);
     setIfEmpty("drawerCity", u.city);
@@ -274,11 +290,11 @@
     const s = t();
     const u = getSession();
     if (u) {
-      const init = (u.name || u.email || "U").charAt(0).toUpperCase();
+      const init = String((typeof u.name === "string" && u.name) || (typeof u.email === "string" && u.email) || "U").charAt(0).toUpperCase();
       slot.innerHTML = `
         <button onclick="EntiuPortal.open()" class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-950 hover:bg-emerald-100 transition cursor-pointer">
-          <span class="flex h-5 w-5 items-center justify-center rounded-full bg-zinc-950 text-[10px] font-extrabold text-white">${init}</span>
-          <span class="hidden sm:inline max-w-[110px] truncate">${u.name || s.btn_portal}</span>
+          <span class="flex h-5 w-5 items-center justify-center rounded-full bg-zinc-950 text-[10px] font-extrabold text-white">${escHtml(init)}</span>
+          <span class="hidden sm:inline max-w-[110px] truncate">${escHtml((typeof u.name === "string" && u.name) ? u.name : s.btn_portal)}</span>
         </button>`;
     } else {
       slot.innerHTML = `
@@ -349,8 +365,8 @@
             <button onclick="EntiuPortal.close()" class="rounded-full border border-zinc-200 px-2.5 py-1 text-xs text-zinc-500 hover:text-zinc-950 cursor-pointer">✕</button>
           </div>
           <div class="mt-4 grid grid-cols-2 rounded-xl bg-zinc-100 p-1 text-xs font-bold">
-            <button onclick="EntiuPortal.setTab('login')" class="rounded-lg py-2 transition cursor-pointer ${authTab === 'login' ? 'bg-white text-zinc-950 shadow-2xs' : 'text-zinc-500'}">${s.tab_login}</button>
-            <button onclick="EntiuPortal.setTab('register')" class="rounded-lg py-2 transition cursor-pointer ${authTab === 'register' ? 'bg-white text-zinc-950 shadow-2xs' : 'text-zinc-500'}">${s.tab_register}</button>
+            <button onclick="EntiuPortal.setTab('login')" class="rounded-lg py-2 transition cursor-pointer ${authTab === 'login' ? 'bg-white text-zinc-950 shadow-2xs' : 'text-zinc-600'}">${s.tab_login}</button>
+            <button onclick="EntiuPortal.setTab('register')" class="rounded-lg py-2 transition cursor-pointer ${authTab === 'register' ? 'bg-white text-zinc-950 shadow-2xs' : 'text-zinc-600'}">${s.tab_register}</button>
           </div>
           <form onsubmit="EntiuPortal.submitAuth(event)" class="mt-4 space-y-3">
             ${authTab === "register" ? `
@@ -378,20 +394,20 @@
           </form>
         </div>`;
     } else {
-      const orders = loadJSON(ORDERS_KEY, []);
-      const saved = loadJSON(SAVED_KEY, []);
+      const orders = getOrders();
+      const saved = getSavedDesigns();
       const promoOn = getDiscountPercent() > 0;
       wrap.innerHTML = `
         <div dir="${dir}" class="w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-3xl border border-zinc-200 bg-white p-6 shadow-2xl space-y-5">
           <div class="flex items-center justify-between border-b border-zinc-200 pb-4">
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">${s.welcome_hi} ${u.name || u.email}</div>
-              <div class="font-display text-lg font-extrabold text-zinc-950">${s.btn_portal}</div>
-              <div class="text-[11px] text-zinc-500">${u.email}</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">${escHtml(s.welcome_hi)} ${escHtml(u.name || u.email)}</div>
+              <div class="font-display text-lg font-extrabold text-zinc-950">${escHtml(s.btn_portal)}</div>
+              <div class="text-[11px] text-zinc-600">${escHtml(u.email)}</div>
             </div>
             <div class="flex items-center gap-2">
               <button onclick="EntiuPortal.logout()" class="rounded-full border border-zinc-200 px-3 py-1 text-[11px] font-bold text-zinc-600 hover:border-rose-300 hover:text-rose-600 cursor-pointer">${s.logout}</button>
-              <button onclick="EntiuPortal.close()" class="rounded-full border border-zinc-200 px-2.5 py-1 text-xs text-zinc-500 hover:text-zinc-950 cursor-pointer">✕</button>
+              <button onclick="EntiuPortal.close()" class="rounded-full border border-zinc-200 px-2.5 py-1 text-xs text-zinc-600 hover:text-zinc-950 cursor-pointer">✕</button>
             </div>
           </div>
 
@@ -400,37 +416,37 @@
               <div class="text-xs font-extrabold text-emerald-950">${s.promo_box_t}</div>
               <div class="text-[11px] text-emerald-800">${s.promo_box_s} <code class="rounded bg-white px-1.5 py-0.5 font-mono font-extrabold text-zinc-950">WELCOME10</code></div>
             </div>
-            <button onclick="EntiuPortal.activatePromo('WELCOME10','portal');EntiuPortal.renderModal();" class="shrink-0 rounded-full ${promoOn ? 'bg-emerald-600 text-white' : 'bg-zinc-950 text-white'} px-3.5 py-1.5 text-[11px] font-extrabold cursor-pointer">
+            <button onclick="EntiuPortal.activatePromo('WELCOME10','portal');EntiuPortal.renderModal();" class="shrink-0 rounded-full ${promoOn ? 'bg-emerald-700 text-white' : 'bg-zinc-950 text-white'} px-3.5 py-1.5 text-[11px] font-extrabold cursor-pointer">
               ${promoOn ? s.promo_applied : s.promo_apply}
             </button>
           </div>
 
           <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">${s.sec_orders} (${orders.length})</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-2">${s.sec_orders} (${orders.length})</div>
             ${orders.length ? `<div class="space-y-2">${orders.map(o => `
               <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-3 flex items-center justify-between text-xs">
                 <div>
-                  <div class="font-bold text-zinc-950">${o.id} · ${o.date}</div>
-                  <div class="text-[11px] text-zinc-500">${o.items || ""}</div>
+                  <div class="font-bold text-zinc-950">${escHtml(o.id)} · ${escHtml(o.date)}</div>
+                  <div class="text-[11px] text-zinc-600">${escHtml(o.items || "")}</div>
                 </div>
-                <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800">${o.total || ""}</span>
-              </div>`).join("")}</div>` : `<div class="rounded-xl border border-dashed border-zinc-200 p-3.5 text-xs text-zinc-500">${s.no_orders}</div>`}
+                <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800">${escHtml(o.total || "")}</span>
+              </div>`).join("")}</div>` : `<div class="rounded-xl border border-dashed border-zinc-200 p-3.5 text-xs text-zinc-600">${s.no_orders}</div>`}
           </div>
 
           <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">${s.sec_saved} (${saved.length})</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-2">${s.sec_saved} (${saved.length})</div>
             ${saved.length ? `<div class="grid grid-cols-2 gap-2">${saved.map(d => `
-              <a href="preview.html?id=${d.code}" class="rounded-xl border border-zinc-200 bg-white p-2.5 text-xs hover:border-zinc-900 transition flex items-center justify-between">
-                <span class="font-bold text-zinc-900 truncate">${d.code}</span>
+              <a href="preview.html?id=${encodeURIComponent(d.code || "")}" class="rounded-xl border border-zinc-200 bg-white p-2.5 text-xs hover:border-zinc-900 transition flex items-center justify-between">
+                <span class="font-bold text-zinc-900 truncate">${escHtml(d.code)}</span>
                 <span class="text-[10px] font-bold text-emerald-700">↗</span>
-              </a>`).join("")}</div>` : `<div class="rounded-xl border border-dashed border-zinc-200 p-3.5 text-xs text-zinc-500">${s.no_saved}</div>`}
+              </a>`).join("")}</div>` : `<div class="rounded-xl border border-dashed border-zinc-200 p-3.5 text-xs text-zinc-600">${s.no_saved}</div>`}
           </div>
 
           <form onsubmit="EntiuPortal.saveProfile(event)" class="rounded-2xl border border-zinc-200 bg-[#fafafa] p-4 space-y-2.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">${s.sec_profile}</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-600">${s.sec_profile}</div>
             <div class="grid grid-cols-2 gap-2">
-              <input id="epProfName" type="text" value="${u.name || ""}" placeholder="${s.f_name}" class="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950" />
-              <input id="epProfCity" type="text" value="${u.city || ""}" placeholder="${s.f_city}" class="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950" />
+              <input id="epProfName" type="text" value="${escHtml(u.name || "")}" placeholder="${escHtml(s.f_name)}" class="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950" />
+              <input id="epProfCity" type="text" value="${escHtml(u.city || "")}" placeholder="${escHtml(s.f_city)}" class="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950" />
             </div>
             <div class="flex items-center justify-between">
               <button type="submit" class="rounded-full bg-zinc-950 px-4 py-1.5 text-[11px] font-extrabold text-white hover:bg-zinc-800 cursor-pointer">${s.btn_save_prof}</button>
@@ -451,7 +467,7 @@
       if (st) st.innerHTML = `<span class="text-rose-600 font-semibold">${s.err_fill}</span>`;
       return;
     }
-    const accounts = loadJSON(ACCOUNTS_KEY, {});
+    const accounts = loadJsonObject(ACCOUNTS_KEY);
     if (authTab === "register") {
       if (accounts[email]) {
         if (st) st.innerHTML = `<span class="text-rose-600 font-semibold">${s.err_exists}</span>`;
@@ -468,7 +484,7 @@
       renderModal();
     } else {
       const acc = accounts[email];
-      if (!acc || acc.pass !== pass) {
+      if (!acc || typeof acc !== "object" || Array.isArray(acc) || acc.pass !== pass) {
         if (st) st.innerHTML = `<span class="text-rose-600 font-semibold">${s.err_wrong}</span>`;
         return;
       }
@@ -483,8 +499,8 @@
     if (!u) return;
     const name = (document.getElementById("epProfName")?.value || "").trim();
     const city = (document.getElementById("epProfCity")?.value || "").trim();
-    const accounts = loadJSON(ACCOUNTS_KEY, {});
-    if (accounts[u.email]) {
+    const accounts = loadJsonObject(ACCOUNTS_KEY);
+    if (typeof u.email === "string" && accounts[u.email] && typeof accounts[u.email] === "object" && !Array.isArray(accounts[u.email])) {
       accounts[u.email].name = name;
       accounts[u.email].city = city;
       saveJSON(ACCOUNTS_KEY, accounts);
@@ -533,7 +549,7 @@
 
   global.EntiuPortal = {
     open, close, setTab, submitAuth, saveProfile, logout, submitNewsletter,
-    activatePromo, getDiscountPercent, getPromoCode, recordOrder,
+    activatePromo, getDiscountPercent, getPromoCode, getOrders, getSavedDesigns, recordOrder,
     toggleSavedDesign, isSavedDesign, getSession, t, renderModal
   };
 

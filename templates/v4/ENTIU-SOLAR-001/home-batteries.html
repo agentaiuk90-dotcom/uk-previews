@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batteries — Helios Roof &amp; Storage (Sample)</title>
+  <meta name="description" content="LFP home storage specifications, backup gateway standards, and depth-of-discharge lookup" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --solar-bg: #F8FAFC;
+      --solar-surface: #FFFFFF;
+      --solar-alt: #E8EFF7;
+      --solar-border: #CBD8E6;
+      --solar-text: #0C1D36;
+      --solar-muted: #3F5470;
+      --solar-accent: #1250B5;
+      --solar-accent-fg: #FFFFFF;
+      --solar-footer-bg: #0C1D36;
+      --solar-footer-fg: #F8FAFC;
+      --solar-footer-muted: #B8CBE0;
+    }
+    body {
+      background-color: var(--solar-bg);
+      color: var(--solar-text);
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40">
+    <div class="bg-[#0C1D36] text-[#F8FAFC] text-xs font-medium py-2 px-4 text-center border-b border-[#CBD8E6]">ENTIU 4.0 Reference Demo (ENTIU-SOLAR-001) — Helios Roof &amp; Storage (Sample). Illustrative residential solar PV &amp; home battery installer.</div>
+    <div class="bg-[#FFFFFF] border-b border-[#CBD8E6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#0C1D36] min-w-0">
+          Helios Roof &amp; Storage <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#E8EFF7] text-[#0C1D36] border border-[#CBD8E6]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#CBD8E6] text-xs font-semibold text-[#0C1D36] bg-[#FFFFFF]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">Overview</a>
+            <a href="rooftop-pv.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">Rooftop PV</a>
+            <a href="home-batteries.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#1250B5] text-[#FFFFFF] font-semibold">Batteries</a>
+            <a href="ev-chargers.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">EV Chargers</a>
+            <a href="yield-calculator.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">Yield &amp; Plans</a>
+            <a href="book-survey.html" class="px-3 py-1.5 rounded text-[#0C1D36] hover:bg-[#E8EFF7] font-medium">Book Survey</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#CBD8E6] bg-[#E8EFF7]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#1250B5]">Home Storage &amp; Backup</span>
+        <h1 class="text-[clamp(1.9rem,4vw,3.1rem)] font-bold text-[#0C1D36]">Modular LFP home <span class="text-[#1250B5]">battery specifications</span></h1>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+        <p class="text-base text-[#3F5470] max-w-2xl leading-relaxed">Cobalt-free lithium iron phosphate storage blocks engineered for daily tariff arbitrage and storm resilience.</p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#CBD8E6] space-y-6">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#0C1D36]">Battery &amp; inverter <span class="text-[#1250B5]">technical matrix</span></h2>
+        <p class="mt-1 text-sm text-[#3F5470]">Illustrative residential storage modules compatible with single-phase 230V UK supplies.</p>
+      </div>
+      <div class="overflow-x-auto max-w-full bg-[#FFFFFF] border border-[#CBD8E6] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[580px]">
+          <thead class="bg-[#E8EFF7] text-[#0C1D36]">
+            <tr>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#CBD8E6]">Storage Tier</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#CBD8E6]">Usable Capacity</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#CBD8E6]">Continuous Power</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#CBD8E6]">Protection Rating</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#CBD8E6] text-[#3F5470]">
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0C1D36]">Compact 5.0</td>
+              <td class="py-3 px-4">5.12 kWh (LFP)</td>
+              <td class="py-3 px-4">3.68 kW AC (G98)</td>
+              <td class="py-3 px-4">IP65 Indoor/Outdoor</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0C1D36]">Family 10.2</td>
+              <td class="py-3 px-4">10.24 kWh (LFP)</td>
+              <td class="py-3 px-4">5.0 kW Hybrid (G99)</td>
+              <td class="py-3 px-4">IP65 + Active Heating</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0C1D36]">Whole-Home 15.4</td>
+              <td class="py-3 px-4">15.36 kWh (LFP)</td>
+              <td class="py-3 px-4">6.0 kW + Backup Gateway</td>
+              <td class="py-3 px-4">IP66 + &lt;20ms Switchover</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#CBD8E6] grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 min-w-0 bg-[#FFFFFF] border border-[#CBD8E6] rounded-xl p-6 space-y-4">
+        <h2 class="text-2xl font-bold text-[#0C1D36]">Interactive battery <span class="text-[#1250B5]">profile inspector</span></h2>
+        <p class="text-sm text-[#3F5470]">Select a household demand profile to inspect recommended LFP storage and overnight reserve.</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-spec="ev" class="spec-btn px-3.5 py-2 rounded border border-[#CBD8E6] bg-[#FFFFFF] text-xs font-semibold text-[#0C1D36] hover:bg-[#E8EFF7]">Evening EV &amp; Cooking</button>
+            <button type="button" data-spec="heat" class="spec-btn px-3.5 py-2 rounded border border-[#CBD8E6] bg-[#FFFFFF] text-xs font-semibold text-[#0C1D36] hover:bg-[#E8EFF7]">Heat Pump Household</button>
+            <button type="button" data-spec="backup" class="spec-btn px-3.5 py-2 rounded border border-[#CBD8E6] bg-[#FFFFFF] text-xs font-semibold text-[#0C1D36] hover:bg-[#E8EFF7]">Essential Circuit Backup</button>
+        </div>
+        <div id="specInspectorOut" aria-live="polite" class="p-4 rounded-lg bg-[#E8EFF7] border border-[#CBD8E6] text-sm text-[#0C1D36]">
+          Recommended: 10.24 kWh LFP bank + 5.0 kW hybrid inverter. Covers evening induction cooking and overnight base load while charging at off-peak winter tariffs.
+        </div>
+      </div>
+      <aside class="lg:col-span-5 min-w-0 bg-[#FFFFFF] border border-[#CBD8E6] rounded-xl p-6 space-y-4">
+        <div>
+          <img src="assets/img_05.jpg" alt="Residential roof fitted with dark photovoltaic solar array" class="w-full aspect-[3/2] object-cover rounded-lg border border-[#CBD8E6]" />
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-[#0C1D36]">PAS 63100 Thermal &amp; Safety Routing</h3>
+          <p class="mt-1 text-sm text-[#3F5470] leading-relaxed">Installed outside habitable escape corridors in utility rooms, garages, or shaded north-facing exterior walls with DC isolator signage.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div class="p-6 rounded-xl bg-[#E8EFF7] border border-[#CBD8E6] flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm font-medium text-[#0C1D36]">All battery specifications are illustrative engineering templates ready for DNO G98/G99 submission.</p>
+        <a href="book-survey.html" class="px-5 py-2.5 rounded bg-[#1250B5] text-[#FFFFFF] text-sm font-semibold hover:opacity-95">Request Spec Sheet →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#0C1D36] text-[#F8FAFC] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#CBD8E6]">
+      <div class="min-w-0">
+        <p class="f-disp text-lg font-bold text-[#F8FAFC]">Helios Roof &amp; Storage (Sample)</p>
+        <p class="mt-2 text-xs text-[#B8CBE0] leading-relaxed">Reference Demo template for residential rooftop solar PV, home battery storage, and EV smart charging. All kWp outputs, tariff yields, and project schedules are illustrative sample figures.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#B8CBE0] mb-3">Site Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#F8FAFC] hover:underline">Overview</a></li>
+            <li><a href="rooftop-pv.html" class="text-[#F8FAFC] hover:underline">Rooftop PV</a></li>
+            <li><a href="home-batteries.html" class="text-[#F8FAFC] hover:underline">Batteries</a></li>
+            <li><a href="ev-chargers.html" class="text-[#F8FAFC] hover:underline">EV Chargers</a></li>
+            <li><a href="yield-calculator.html" class="text-[#F8FAFC] hover:underline">Yield &amp; Plans</a></li>
+            <li><a href="book-survey.html" class="text-[#F8FAFC] hover:underline">Book Survey</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#B8CBE0] min-w-0">
+        <p class="font-semibold uppercase tracking-widest text-[#F8FAFC] mb-2">Engineering Desk (Sample)</p>
+        <p>74 Meridian Way, Bristol</p>
+        <p>Tel: +44 20 7946 0511</p>
+        <p>Email: surveys@heliosroof-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#CBD8E6] text-xs text-[#B8CBE0] flex flex-wrap justify-between gap-2">
+      <span>ENTIU 4.0 Reference Demo Notice: Illustrative business showcase — no live commercial services offered.</span>
+      <span>Standards: MCS / IEC 61215 / IEEE 1547 (Illustrative)</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-3 text-xs text-[#B8CBE0]">
+      <span>Helios Roof &amp; Storage (Sample) · Template ENTIU-SOLAR-001</span>
+      <span>Crisp Daylight Ivory, Deep Cobalt &amp; Amber · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isHidden = nav.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var presets = {"ev": {"btn": "Evening EV & Cooking", "detail": "Recommended: 10.24 kWh LFP bank + 5.0 kW hybrid inverter. Covers evening induction cooking and overnight base load while charging at off-peak winter tariffs."}, "heat": {"btn": "Heat Pump Household", "detail": "Recommended: 15.36 kWh heated LFP stack + 6.0 kW inverter. Buffers morning hot-water cylinder heating and daytime PV spikes."}, "backup": {"btn": "Essential Circuit Backup", "detail": "Recommended: 10.24 kWh + automatic EPS changeover gateway feeding fridge, router, lighting, and boiler controls."}};
+      var out = document.getElementById('specInspectorOut');
+      var btns = document.querySelectorAll('.spec-btn');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-spec');
+          if (presets[k] && out) {
+            out.textContent = presets[k].detail;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-BAKERY-002",
+  "version": "4.0.0",
+  "industry": "French Patisserie, Entremets & Fine Bakery",
+  "creative_direction": "Velvet Plum, Champagne Ivory & Gold Leaf Nocturnal Luxury Patisserie",
+  "pages": [
+    "index.html",
+    "patisserie.html",
+    "bespoke-cakes.html",
+    "macarons.html",
+    "atelier.html",
+    "commissions.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Maison \u00c9clair Patisserie (Sample)"
+}

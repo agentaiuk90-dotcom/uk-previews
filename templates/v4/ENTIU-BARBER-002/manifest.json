@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-BARBER-002",
+  "version": "4.0.0",
+  "industry": "Modern Fade Studio & Urban Barbering",
+  "creative_direction": "Brutalist Monochrome, Asphalt & Signal Amber",
+  "pages": [
+    "index.html",
+    "fade-menu.html",
+    "lookbook.html",
+    "barber-crew.html",
+    "membership.html",
+    "appointments.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Fade District Studio (Sample)"
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobility Programs — Pawsitive Motion Rehab &amp; Diagnostics (Sample)</title>
+  <meta name="description" content="Structured canine and feline physiotherapy, laser therapy, and home exercise programs." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --vet-bg: #F7F9FC;
+      --vet-surface: #FFFFFF;
+      --vet-alt: #EAF0F8;
+      --vet-border: #CBD6E6;
+      --vet-text: #13233A;
+      --vet-muted: #465A75;
+      --vet-accent: #0E6BA8;
+    }
+    body {
+      background-color: var(--vet-bg);
+      color: var(--vet-text);
+      font-family: 'Open Sans', system-ui, sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Outfit', system-ui, sans-serif;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#CBD6E6] bg-[#FFFFFF]">
+    <div class="bg-[#FFFFFF]">
+      <div class="bg-[#13233A] text-[#F7F9FC] text-xs font-medium py-1.5 px-4 text-center">
+        ENTIU 4.0 Reference Demo (ENTIU-VET-002) — Pawsitive Motion Rehab &amp; Diagnostics (Sample). Illustrative veterinary rehab and imaging center.
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#13233A] min-w-0">
+          Pawsitive Motion <span class="text-[#0E6BA8] text-xs font-sans font-bold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#13233A] bg-[#FFFFFF] text-xs font-bold text-[#13233A]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-bold">
+          <a href="index.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#13233A] hover:bg-[#EAF0F8]">Center</a>
+          <a href="hydrotherapy.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#13233A] hover:bg-[#EAF0F8]">Hydrotherapy</a>
+          <a href="imaging-lab.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#13233A] hover:bg-[#EAF0F8]">Imaging Lab</a>
+          <a href="mobility-programs.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#0E6BA8] text-[#FFFFFF]">Mobility</a>
+          <a href="patient-stories.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#13233A] hover:bg-[#EAF0F8]">Patients</a>
+          <a href="referral-form.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#13233A] hover:bg-[#EAF0F8]">Referrals</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#CBD6E6] bg-[#EAF0F8]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-4">
+        <span class="inline-block px-3 py-1 rounded bg-[#FFFFFF] border border-[#CBD6E6] text-xs font-bold uppercase tracking-wider text-[#0E6BA8]">Targeted Physiotherapy</span>
+        <h1 class="text-[clamp(1.75rem,3.8vw,2.9rem)] font-bold leading-tight text-[#13233A]">Custom mobility <span class="text-[#0E6BA8]">care pathways</span></h1>
+        <p class="text-base text-[#465A75] max-w-2xl">Filter our rehabilitation programs by clinical goal—from acute surgical recovery to senior comfort.</p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#CBD6E6] space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#13233A]">Filter programs by <span class="text-[#0E6BA8]">patient need</span></h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-filter="all" class="vet-filter-btn px-4 py-2 rounded-lg border border-[#CBD6E6] bg-[#FFFFFF] text-xs font-bold text-[#13233A]">All Programs</button>
+        <button type="button" data-filter="postop" class="vet-filter-btn px-4 py-2 rounded-lg border border-[#CBD6E6] bg-[#FFFFFF] text-xs font-bold text-[#13233A]">Post-Operative</button>
+        <button type="button" data-filter="senior" class="vet-filter-btn px-4 py-2 rounded-lg border border-[#CBD6E6] bg-[#FFFFFF] text-xs font-bold text-[#13233A]">Senior &amp; Arthritis</button>
+      </div>
+      <div id="filterStatus" aria-live="polite" class="text-xs font-semibold text-[#0E6BA8]">Showing all 3 profiles.</div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article data-cat="postop" class="vet-card bg-[#FFFFFF] border border-[#CBD6E6] rounded-xl p-5 space-y-3 min-w-0">
+          <img src="assets/img_01.jpg" alt="Canine physical therapist and veterinary handlers supporting a recovering dog at a rehabilitation center" class="w-full aspect-[3/2] object-cover rounded-lg" />
+          <h3 class="text-lg font-bold text-[#13233A]">12-Week Post-TPLO Pathway</h3>
+          <p class="text-sm text-[#465A75]">Phased cryotherapy, passive range-of-motion, cavaletti poles, and underwater treadmill.</p>
+        </article>
+        <article data-cat="senior" class="vet-card bg-[#FFFFFF] border border-[#CBD6E6] rounded-xl p-5 space-y-3 min-w-0">
+          <img src="assets/img_08.jpg" alt="Calm service dog seated attentively indoors during a mobility and recovery program" class="w-full aspect-[3/2] object-cover rounded-lg" />
+          <h3 class="text-lg font-bold text-[#13233A]">Senior Joint Comfort Plan</h3>
+          <p class="text-sm text-[#465A75]">Class IV laser therapy paired with gentle balance-pad strengthening and home rug-grip guidance.</p>
+        </article>
+        <article data-cat="postop" class="vet-card bg-[#FFFFFF] border border-[#CBD6E6] rounded-xl p-5 space-y-3 min-w-0">
+          <img src="assets/img_03.jpg" alt="Two veterinary clinicians reviewing real-time ultrasound imaging during a diagnostic workshop" class="w-full aspect-[3/2] object-cover rounded-lg" />
+          <h3 class="text-lg font-bold text-[#13233A]">Soft-Tissue &amp; Tendon Rehab</h3>
+          <p class="text-sm text-[#465A75]">Serial ultrasound tracking alongside controlled eccentric loading exercises.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 flex flex-wrap items-center justify-between gap-4">
+      <p class="text-sm text-[#465A75]">Programs are customised following a 60-minute baseline goniometry assessment.</p>
+      <a href="referral-form.html" class="px-5 py-2.5 rounded-lg bg-[#0E6BA8] text-[#FFFFFF] text-sm font-bold">Refer a Patient</a>
+    </section>
+  </main>
+  <footer class="bg-[#13233A] text-[#F7F9FC] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#465A75]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl font-bold text-[#F7F9FC]">Pawsitive Motion Rehab &amp; Diagnostics (Sample)</p>
+        <p class="mt-2 text-xs text-[#C0CEE0] leading-relaxed">Illustrative veterinary physical rehabilitation, hydrotherapy, and diagnostic ultrasound/radiograph referral studio.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-bold text-xs uppercase tracking-widest text-[#C0CEE0] mb-3">Clinic Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#F7F9FC] hover:underline">Center</a></li>
+          <li><a href="hydrotherapy.html" class="text-[#F7F9FC] hover:underline">Hydrotherapy</a></li>
+          <li><a href="imaging-lab.html" class="text-[#F7F9FC] hover:underline">Imaging Lab</a></li>
+          <li><a href="mobility-programs.html" class="text-[#F7F9FC] hover:underline">Mobility</a></li>
+          <li><a href="patient-stories.html" class="text-[#F7F9FC] hover:underline">Patients</a></li>
+          <li><a href="referral-form.html" class="text-[#F7F9FC] hover:underline">Referrals</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#C0CEE0] min-w-0">
+        <p class="font-bold uppercase tracking-widest text-[#F7F9FC] mb-2">Reception (Illustrative)</p>
+        <p>412 Oakridge Blvd, Portland, OR</p>
+        <p>Tel: <a href="tel:+1555-0172" class="text-[#F7F9FC] underline">+1 555-0172</a></p>
+        <p>Email: referrals@pawsitivemotion-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#C0CEE0]">
+      <span>Pawsitive Motion Rehab &amp; Diagnostics (Sample) · Template ENTIU-VET-002</span>
+      <span>Clean Nordic Sky, Soft Slate &amp; Cobalt · Reference Demo</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.vet-filter-btn');
+      var cards = document.querySelectorAll('.vet-card');
+      var status = document.getElementById('filterStatus');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-filter');
+          var count = 0;
+          cards.forEach(function (c) {
+            var show = (f === 'all' || c.getAttribute('data-cat') === f);
+            c.classList.toggle('hidden', !show);
+            if (show) count++;
+          });
+          if (status) status.textContent = 'Showing ' + count + ' matching entries.';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

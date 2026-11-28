@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Triage — Beacon 24/7 Animal Hospital (Sample)</title>
+  <meta name="description" content="24/7 emergency triage workflow, stabilisation bays, and toxin decontamination at Beacon 24/7 Animal Hospital (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --vet-bg: #FFFFFF;
+      --vet-surface: #F3F7F8;
+      --vet-alt: #E2ECEE;
+      --vet-border: #C2D4D8;
+      --vet-text: #0D2329;
+      --vet-muted: #3D5860;
+      --vet-accent: #0B6B74;
+    }
+    body {
+      background-color: var(--vet-bg);
+      color: var(--vet-text);
+      font-family: 'Roboto', system-ui, sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Lexend', system-ui, sans-serif;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#C2D4D8] bg-[#FFFFFF]">
+    <div class="bg-[#0D2329] text-[#F3F7F8] text-xs font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-VET-003) — Beacon 24/7 Animal Hospital (Sample). Illustrative 24/7 emergency animal hospital.
+    </div>
+    <div class="bg-[#A61B1B] text-[#FFFFFF] text-xs font-bold py-1.5 px-4">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <span>24/7 Emergency Triage Desk · Open Night &amp; Day</span>
+        <span>Urgent Triage Line: +44 20 7946 0733</span>
+      </div>
+    </div>
+    <div class="bg-[#FFFFFF]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#0D2329] min-w-0">
+          Beacon 24/7 Hospital <span class="text-[#0B6B74] text-xs font-sans font-bold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#0D2329] bg-[#FFFFFF] text-xs font-bold text-[#0D2329]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-bold">
+          <a href="index.html" class="px-3 py-1.5 rounded bg-[#F3F7F8] text-[#0D2329] hover:bg-[#E2ECEE]">Hospital</a>
+          <a href="emergency-triage.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#0B6B74] text-[#FFFFFF]">Triage</a>
+          <a href="exotic-medicine.html" class="px-3 py-1.5 rounded bg-[#F3F7F8] text-[#0D2329] hover:bg-[#E2ECEE]">Exotics</a>
+          <a href="icu-surgery.html" class="px-3 py-1.5 rounded bg-[#F3F7F8] text-[#0D2329] hover:bg-[#E2ECEE]">ICU &amp; Surgery</a>
+          <a href="visiting-hours.html" class="px-3 py-1.5 rounded bg-[#F3F7F8] text-[#0D2329] hover:bg-[#E2ECEE]">Visiting</a>
+          <a href="triage-intake.html" class="px-3 py-1.5 rounded bg-[#F3F7F8] text-[#0D2329] hover:bg-[#E2ECEE]">Pre-Arrival</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#C2D4D8] bg-[#E2ECEE]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-8 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 min-w-0 space-y-4">
+          <span class="inline-block px-3 py-1 rounded bg-[#F3F7F8] border border-[#C2D4D8] text-xs font-bold uppercase tracking-wider text-[#0B6B74]">Immediate Care</span>
+          <h1 class="text-[clamp(1.75rem,3.8vw,2.9rem)] font-bold leading-tight text-[#0D2329]">Rapid veterinary <span class="text-[#0B6B74]">emergency triage</span></h1>
+          <p class="text-base text-[#3D5860]">Patients are assessed on arrival by a senior triage nurse and prioritised strictly by clinical urgency rather than arrival order.</p>
+        </div>
+        <div class="lg:col-span-5 min-w-0">
+          <img src="assets/img_02.jpg" alt="24/7 veterinary specialists and urgent care animal hospital building facade" class="w-full aspect-[3/2] object-cover rounded-xl border border-[#C2D4D8]" />
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#C2D4D8]">
+      <div class="mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#0D2329]">Emergency <span class="text-[#0B6B74]">stabilisation bays</span></h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="bg-[#F3F7F8] border border-[#C2D4D8] rounded-xl p-5 space-y-3 min-w-0">
+          <img src="assets/img_04.jpg" alt="Dedicated veterinary procedure suite equipped with padded table, overhead surgical lamp, and anesthesia machine" class="w-full aspect-[3/2] object-cover rounded-lg" />
+          <div class="space-y-1.5">
+            <h3 class="text-lg font-bold text-[#0D2329]">Oxygen &amp; Shock Bay</h3>
+            <p class="text-sm text-[#3D5860] leading-relaxed">Immediate flow-by oxygen, IV catheterisation, and point-of-care blood gas lactate testing.</p>
+          </div>
+        </article>
+        <article class="bg-[#F3F7F8] border border-[#C2D4D8] rounded-xl p-5 space-y-3 min-w-0">
+          <img src="assets/img_03.jpg" alt="Veterinary surgeon in sterile gown and mask performing an emergency operation under surgical lighting" class="w-full aspect-[3/2] object-cover rounded-lg" />
+          <div class="space-y-1.5">
+            <h3 class="text-lg font-bold text-[#0D2329]">Toxin &amp; GI Emergencies</h3>
+            <p class="text-sm text-[#3D5860] leading-relaxed">Rapid emesis induction, activated charcoal, and IV lipid emulsion protocols.</p>
+          </div>
+        </article>
+        <article class="bg-[#F3F7F8] border border-[#C2D4D8] rounded-xl p-5 space-y-3 min-w-0">
+          <img src="assets/img_06.jpg" alt="Veterinary surgical team monitoring a German Shepherd on the operating table" class="w-full aspect-[3/2] object-cover rounded-lg" />
+          <div class="space-y-1.5">
+            <h3 class="text-lg font-bold text-[#0D2329]">Trauma &amp; Fracture Care</h3>
+            <p class="text-sm text-[#3D5860] leading-relaxed">FAST ultrasound screening, pain management, and orthopaedic splinting.</p>
+          </div>
+        </article>
+        <article class="bg-[#F3F7F8] border border-[#C2D4D8] rounded-xl p-5 space-y-3 min-w-0">
+          <img src="assets/img_05.jpg" alt="Urban animal hospital storefront and emergency reception entrance" class="w-full aspect-[3/2] object-cover rounded-lg" />
+          <div class="space-y-1.5">
+            <h3 class="text-lg font-bold text-[#0D2329]">Direct Ambulance &amp; Night Desk</h3>
+            <p class="text-sm text-[#3D5860] leading-relaxed">Well-lit overnight reception with step-free stretcher access from the car park.</p>
+          </div>
+        </article>
+      </div>
+      <div class="mt-8">
+        <a href="triage-intake.html" class="inline-block px-5 py-2.5 rounded-lg bg-[#0B6B74] text-[#FFFFFF] text-sm font-bold">Send Pre-Arrival Notice →</a>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 flex flex-wrap items-center justify-between gap-4">
+      <div class="min-w-0">
+        <h2 class="text-xl font-bold text-[#0D2329]">Calling Ahead Helps <span class="text-[#0B6B74]">Next Steps</span></h2>
+        <p class="text-sm text-[#3D5860] mt-1">Phone our triage desk while en route so our resuscitation team is ready at the door.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="emergency-triage.html" class="px-4 py-2 rounded-lg border border-[#0D2329] bg-[#F3F7F8] text-[#0D2329] text-xs font-bold">All Care Pathways</a>
+        <a href="index.html" class="px-4 py-2 rounded-lg bg-[#0B6B74] text-[#FFFFFF] text-xs font-bold">Back to Overview</a>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#0D2329] text-[#F3F7F8] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#3D5860]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl font-bold text-[#F3F7F8]">Beacon 24/7 Animal Hospital (Sample)</p>
+        <p class="mt-2 text-xs text-[#BDD1D6] leading-relaxed">Illustrative 24/7 emergency animal hospital, intensive care unit, soft-tissue theatre, and exotic species service.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-bold text-xs uppercase tracking-widest text-[#BDD1D6] mb-3">Clinic Pages</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#F3F7F8] hover:underline">Hospital</a></li>
+          <li><a href="emergency-triage.html" class="text-[#F3F7F8] hover:underline">Triage</a></li>
+          <li><a href="exotic-medicine.html" class="text-[#F3F7F8] hover:underline">Exotics</a></li>
+          <li><a href="icu-surgery.html" class="text-[#F3F7F8] hover:underline">ICU &amp; Surgery</a></li>
+          <li><a href="visiting-hours.html" class="text-[#F3F7F8] hover:underline">Visiting</a></li>
+          <li><a href="triage-intake.html" class="text-[#F3F7F8] hover:underline">Pre-Arrival</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#BDD1D6] min-w-0">
+        <p class="font-bold uppercase tracking-widest text-[#F3F7F8] mb-2">Clinic Desk (Illustrative)</p>
+        <p>109 Station Approach, Reading</p>
+        <p>Tel: <a href="tel:+442079460733" class="text-[#F3F7F8] underline">+44 20 7946 0733</a></p>
+        <p>Email: triage@beaconvet-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#3D5860] flex flex-wrap justify-between gap-3 text-xs text-[#BDD1D6]">
+      <span>Open 24 Hours / 365 Days · Separate Cat &amp; Exotic Wards</span>
+      <span>Illustrative sample schedule — no live medical booking</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-3 text-xs text-[#BDD1D6]">
+      <span>Beacon 24/7 Animal Hospital (Sample) · Template ENTIU-VET-003</span>
+      <span>High-Contrast Triage Teal, Crisp White &amp; Crimson · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

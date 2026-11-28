@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Health Plans — Cloverfield Veterinary Practice (Sample)</title>
+  <meta name="description" content="Illustrative monthly preventive health plans covering vaccinations, parasite control, and health checks." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --vet-bg: #F5F8F5;
+      --vet-surface: #FFFFFF;
+      --vet-alt: #E5EEE6;
+      --vet-border: #C5D6C7;
+      --vet-text: #16261C;
+      --vet-muted: #44594B;
+      --vet-accent: #236B43;
+    }
+    body {
+      background-color: var(--vet-bg);
+      color: var(--vet-text);
+      font-family: 'Nunito Sans', system-ui, sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#C5D6C7] bg-[#FFFFFF]">
+    <div class="bg-[#16261C] text-[#F5F8F5] text-xs font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-VET-001) — Cloverfield Veterinary Practice (Sample). Illustrative community veterinary clinic.
+    </div>
+    <div class="bg-[#FFFFFF]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#16261C] min-w-0">
+          Cloverfield Veterinary <span class="text-[#236B43] text-xs font-sans font-bold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#16261C] bg-[#FFFFFF] text-xs font-bold text-[#16261C]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-bold">
+          <a href="index.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#16261C] hover:bg-[#E5EEE6]">Practice</a>
+          <a href="clinical-services.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#16261C] hover:bg-[#E5EEE6]">Services</a>
+          <a href="preventive-care.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#16261C] hover:bg-[#E5EEE6]">Preventive</a>
+          <a href="our-vets.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#16261C] hover:bg-[#E5EEE6]">Our Vets</a>
+          <a href="pet-plans.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#236B43] text-[#FFFFFF]">Pet Plans</a>
+          <a href="register-pet.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#16261C] hover:bg-[#E5EEE6]">Register Pet</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#C5D6C7] bg-[#E5EEE6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-8 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 min-w-0 space-y-4">
+          <span class="inline-block px-3 py-1 rounded bg-[#FFFFFF] border border-[#C5D6C7] text-xs font-bold uppercase tracking-wider text-[#236B43]">Preventive Membership</span>
+          <h1 class="text-[clamp(1.75rem,3.8vw,2.9rem)] font-bold leading-tight text-[#16261C]">Predictable care with <span class="text-[#236B43]">Cloverfield Pet Plans</span></h1>
+          <p class="text-base text-[#44594B]">Spread the cost of routine annual vaccinations, year-round parasite protection, and nurse clinics across simple monthly installments.</p>
+        </div>
+        <div class="lg:col-span-5 min-w-0">
+          <img src="assets/img_08.jpg" alt="Healthy mixed-breed companion dog resting calmly outdoors in warm daylight" class="w-full aspect-[3/2] object-cover rounded-xl border border-[#C5D6C7]" />
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#C5D6C7]">
+      <div class="mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#16261C]">Illustrative Plan <span class="text-[#236B43]">Options</span></h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="bg-[#FFFFFF] border border-[#C5D6C7] rounded-xl p-6 space-y-3 min-w-0">
+          <span class="inline-block px-2.5 py-1 rounded bg-[#E5EEE6] text-xs font-bold text-[#236B43]">Small Mammals</span>
+          <h3 class="text-xl font-bold text-[#16261C]">Rabbit &amp; Small Pet Plan</h3>
+          <p class="text-sm text-[#44594B]">Annual RHD/Myxomatosis vaccination, twice-yearly dental checks, and nail clipping.</p>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#C5D6C7] rounded-xl p-6 space-y-3 min-w-0">
+          <span class="inline-block px-2.5 py-1 rounded bg-[#E5EEE6] text-xs font-bold text-[#236B43]">Most Popular</span>
+          <h3 class="text-xl font-bold text-[#16261C]">Cat &amp; Dog Core Plan</h3>
+          <p class="text-sm text-[#44594B]">Annual booster vaccinations, year-round flea/worm/tick cover, and two vet checks.</p>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#C5D6C7] rounded-xl p-6 space-y-3 min-w-0">
+          <span class="inline-block px-2.5 py-1 rounded bg-[#E5EEE6] text-xs font-bold text-[#236B43]">7+ Years</span>
+          <h3 class="text-xl font-bold text-[#16261C]">Senior Vitality Plan</h3>
+          <p class="text-sm text-[#44594B]">Core coverage plus annual senior blood screen, urinalysis, and blood pressure check.</p>
+        </article>
+      </div>
+      <div class="mt-6">
+        <a href="register-pet.html" class="inline-block px-5 py-2.5 rounded-lg bg-[#236B43] text-[#FFFFFF] text-sm font-bold">Register for a Pet Plan</a>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#C5D6C7]">
+      <div class="mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#16261C]">Plan Inclusions <span class="text-[#236B43]">Schedule</span></h2>
+      </div>
+      <div class="overflow-x-auto max-w-full bg-[#FFFFFF] border border-[#C5D6C7] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead class="bg-[#E5EEE6] text-[#16261C]">
+            <tr>
+              <th class="py-3 px-4 font-bold border-b border-[#C5D6C7]">Benefit</th>
+              <th class="py-3 px-4 font-bold border-b border-[#C5D6C7]">Small Pet</th>
+              <th class="py-3 px-4 font-bold border-b border-[#C5D6C7]">Core Plan</th>
+              <th class="py-3 px-4 font-bold border-b border-[#C5D6C7]">Senior Vitality</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#C5D6C7] text-[#44594B]">
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#16261C]">Annual Core Vaccinations</td>
+              <td class="py-3 px-4">Included</td>
+              <td class="py-3 px-4">Included</td>
+              <td class="py-3 px-4">Included</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#16261C]">Year-Round Parasite Cover</td>
+              <td class="py-3 px-4">Flystrike season</td>
+              <td class="py-3 px-4">12 months</td>
+              <td class="py-3 px-4">12 months</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#16261C]">Annual Blood &amp; Urine Screen</td>
+              <td class="py-3 px-4">Optional</td>
+              <td class="py-3 px-4">10% discount</td>
+              <td class="py-3 px-4">Included annually</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 flex flex-wrap items-center justify-between gap-4">
+      <div class="min-w-0">
+        <h2 class="text-xl font-bold text-[#16261C]">Plan Enrollment <span class="text-[#236B43]">Details</span></h2>
+        <p class="text-sm text-[#44594B] mt-1">Illustrative plans are non-insurance preventive care schedules; no live billing is active in this demo.</p>
+      </div>
+      <a href="index.html" class="px-4 py-2 rounded-lg border border-[#16261C] bg-[#FFFFFF] text-[#16261C] text-xs font-bold">Return Home</a>
+    </section>
+  </main>
+  <footer class="bg-[#16261C] text-[#F5F8F5] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#44594B]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl font-bold text-[#F5F8F5]">Cloverfield Veterinary Practice (Sample)</p>
+        <p class="mt-2 text-xs text-[#C2D4C6] leading-relaxed">Illustrative neighbourhood veterinary clinic supporting dogs, cats, and small mammals with calm daytime consultations and preventive care.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-bold text-xs uppercase tracking-widest text-[#C2D4C6] mb-3">Clinic Pages</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#F5F8F5] hover:underline">Practice</a></li>
+          <li><a href="clinical-services.html" class="text-[#F5F8F5] hover:underline">Services</a></li>
+          <li><a href="preventive-care.html" class="text-[#F5F8F5] hover:underline">Preventive</a></li>
+          <li><a href="our-vets.html" class="text-[#F5F8F5] hover:underline">Our Vets</a></li>
+          <li><a href="pet-plans.html" class="text-[#F5F8F5] hover:underline">Pet Plans</a></li>
+          <li><a href="register-pet.html" class="text-[#F5F8F5] hover:underline">Register Pet</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#C2D4C6] min-w-0">
+        <p class="font-bold uppercase tracking-widest text-[#F5F8F5] mb-2">Clinic Desk (Illustrative)</p>
+        <p>24 Meadowbrook Road, Guildford</p>
+        <p>Tel: <a href="tel:+442079460711" class="text-[#F5F8F5] underline">+44 20 7946 0711</a></p>
+        <p>Email: reception@cloverfieldvet-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#44594B] flex flex-wrap justify-between gap-3 text-xs text-[#C2D4C6]">
+      <span>Mon–Fri 08:00–19:30 · Sat 08:30–16:00 · Sun Urgent Care Rota</span>
+      <span>Illustrative sample schedule — no live medical booking</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-3 text-xs text-[#C2D4C6]">
+      <span>Cloverfield Veterinary Practice (Sample) · Template ENTIU-VET-001</span>
+      <span>Warm Meadow Sage, Linen &amp; Slate · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

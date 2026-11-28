@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-FINANCE-001",
+  "version": "4.0.0",
+  "industry": "Accounting, Audit & Corporate Tax Advisory",
+  "creative_direction": "Institutional Navy, Alabaster & Heritage Slate",
+  "pages": [
+    "index.html",
+    "audit-assurance.html",
+    "corporate-tax.html",
+    "partners.html",
+    "insights-briefs.html",
+    "engagement.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Whitmore & Sterling LLP (Sample)"
+}

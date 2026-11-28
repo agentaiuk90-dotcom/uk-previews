@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-SOLAR-003",
+  "version": "4.0.0",
+  "industry": "Off-Grid Solar, Thermal & Rural Energy Systems",
+  "creative_direction": "Sunlit Terracotta, Sage & Sand",
+  "pages": [
+    "index.html",
+    "off-grid-kits.html",
+    "heat-pump-pairing.html",
+    "rural-installations.html",
+    "sizing-guide.html",
+    "site-assessment.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Solstice Off-Grid Engineering (Sample)"
+}

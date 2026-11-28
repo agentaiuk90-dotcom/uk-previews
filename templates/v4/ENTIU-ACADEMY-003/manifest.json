@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-ACADEMY-003",
+  "version": "4.0.0",
+  "industry": "Conversational Fluency & Business Language Academy",
+  "creative_direction": "Studio Alabaster, Emerald Teal & Charcoal",
+  "pages": [
+    "index.html",
+    "bootcamps.html",
+    "corporate-training.html",
+    "methodology.html",
+    "calendar.html",
+    "placement-test.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "LinguaBridge Studio (Sample)"
+}

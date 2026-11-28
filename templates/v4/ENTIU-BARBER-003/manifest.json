@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-BARBER-003",
+  "version": "4.0.0",
+  "industry": "Luxury Shave Lounge & Private Grooming",
+  "creative_direction": "Deep Espresso, Champagne Linen & Forest",
+  "pages": [
+    "index.html",
+    "rituals.html",
+    "private-suites.html",
+    "tonics-blades.html",
+    "etiquette.html",
+    "reserve.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Sovereign Shave Lounge (Sample)"
+}

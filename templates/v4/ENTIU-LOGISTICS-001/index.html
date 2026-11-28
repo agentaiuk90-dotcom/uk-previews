@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northport Freight Lines (Sample) — Maritime, Intermodal &amp; Road Freight Forwarding</title>
+  <meta name="description" content="Container ocean forwarding, UK-EU road haulage, air charter, and bonded customs clearance by Northport Freight Lines (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ENTIU-LOGISTICS-001 :: index */
+    :root {
+      --bg-manifest: #F8FAFC;
+      --surf-card: #FFFFFF;
+      --surf-band: #EDF2F7;
+      --border-line: #CBD5E1;
+      --ink-navy: #0F172A;
+      --muted-slate: #475569;
+      --accent-signal: #C2410C;
+      --accent-deep: #9A3412;
+      --foot-harbor: #0F2942;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg-manifest);
+      color: var(--ink-navy);
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, .f-disp { font-family: 'Space Grotesk', sans-serif; }
+    .f-mono { font-family: 'JetBrains Mono', monospace; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head><body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#CBD5E1]">
+    <div class="bg-[#0F2942] text-[#F8FAFC] text-[11px] font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-LOGISTICS-001) — Northport Freight Lines (Sample). Illustrative freight forwarding template.
+    </div>
+    <div class="bg-[#FFFFFF]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#0F172A] min-w-0">
+          Northport Freight <span class="text-[#9A3412] text-xs font-semibold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden inline-flex items-center px-3 py-1.5 rounded border border-[#0F172A] bg-[#FFFFFF] text-xs font-semibold text-[#0F172A]">
+          Menu
+        </button>
+        <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs font-semibold">
+          <a href="index.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#C2410C] text-[#FFFFFF] whitespace-nowrap">Overview</a><a href="ocean-freight.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Ocean Freight</a><a href="air-charter.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Air Charter</a><a href="customs.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Customs</a><a href="fleet.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Fleet</a><a href="quote.html" class="px-3 py-1.5 rounded text-[#0F172A] hover:bg-[#EDF2F7] whitespace-nowrap">Quote</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="bg-[#FFFFFF] border-b border-[#CBD5E1]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14 grid gap-10 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6 min-w-0 space-y-5">
+          <p class="f-mono text-xs font-semibold uppercase tracking-widest text-[#9A3412] bg-[#EDF2F7] inline-block px-3 py-1 rounded">
+            UK · NORTHERN EUROPE · ATLANTIC CORRIDORS
+          </p>
+          <h1 class="text-[clamp(1.85rem,4.4vw,3.35rem)] font-bold leading-[1.08] tracking-tight text-[#0F172A] break-words">
+            Predictable container haulage and cross-border freight forwarding.
+          </h1>
+          <p class="text-base text-[#475569] leading-relaxed">
+            Northport Freight Lines (Sample) coordinates FCL ocean slots, Euro-6 road linehaul, priority air charter, and CDS customs brokerage under unified milestone tracking.
+          </p>
+          <form id="homeRateForm" class="bg-[#EDF2F7] border border-[#CBD5E1] rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="grid gap-3 sm:grid-cols-3">
+              <div class="min-w-0">
+                <label for="hrLane" class="block text-xs font-semibold text-[#0F172A] mb-1">Trade Lane *</label>
+                <select id="hrLane" name="lane" required class="w-full rounded border border-[#CBD5E1] bg-[#FFFFFF] px-2.5 py-2 text-xs text-[#0F172A]">
+                  <option value="">Select lane...</option>
+                  <option value="rtm-flx">Rotterdam → Felixstowe (2 Days)</option>
+                  <option value="ham-lon">Hamburg → London Gateway (3 Days)</option>
+                  <option value="nyc-sou">New York → Southampton (11 Days)</option>
+                </select>
+              </div>
+              <div class="min-w-0">
+                <label for="hrTeu" class="block text-xs font-semibold text-[#0F172A] mb-1">Units (TEU) *</label>
+                <input id="hrTeu" name="teu" type="number" required placeholder="2" class="w-full rounded border border-[#CBD5E1] bg-[#FFFFFF] px-2.5 py-2 text-xs text-[#0F172A]" />
+              </div>
+              <div class="min-w-0">
+                <label for="hrEmail" class="block text-xs font-semibold text-[#0F172A] mb-1">Work Email *</label>
+                <input id="hrEmail" name="email" type="email" required placeholder="ops@shipper-example.com" class="w-full rounded border border-[#CBD5E1] bg-[#FFFFFF] px-2.5 py-2 text-xs text-[#0F172A]" />
+              </div>
+            </div>
+            <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded bg-[#C2410C] hover:bg-[#9A3412] text-[#FFFFFF] text-xs font-semibold">
+              Calculate Indicative Transit &amp; Slot
+            </button>
+            <div data-form-status role="status" aria-live="polite" class="text-xs font-semibold text-[#0F172A]"></div>
+          </form>
+        </div>
+        <figure class="lg:col-span-6 min-w-0 bg-[#F8FAFC] p-3 rounded-xl border border-[#CBD5E1]">
+          <img src="assets/img_01.jpg" alt="Airline Highway with freight train, Metaire Louisiana June 2026" class="w-full aspect-[16/10] object-cover rounded-lg" />
+          <figcaption class="mt-2.5 flex flex-wrap justify-between gap-2 text-xs text-[#475569] px-1">
+            <span>Intermodal Highway &amp; Rail Transfer Corridor</span>
+            <span class="f-mono font-semibold text-[#9A3412]">DAILY LINEHAUL</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#CBD5E1]">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div class="min-w-0">
+          <p class="f-mono text-xs font-semibold uppercase tracking-widest text-[#9A3412]">OPERATIONAL CAPABILITIES</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">Four integrated freight divisions</h2>
+        </div>
+        <a href="ocean-freight.html" class="text-xs font-semibold text-[#9A3412] underline underline-offset-4">Inspect Ocean Schedules →</a>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="bg-[#FFFFFF] border border-[#CBD5E1] rounded-xl p-5 space-y-2.5 min-w-0">
+          <span class="f-mono inline-block px-2.5 py-1 rounded bg-[#EDF2F7] text-xs font-semibold text-[#9A3412]">FCL / LCL</span>
+          <h3 class="text-lg font-bold text-[#0F172A]">Container Ocean Freight</h3>
+          <p class="text-sm text-[#475569] leading-relaxed">Weekly contracted sailings into Felixstowe, Southampton, and Rotterdam with priority quay release.</p>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#CBD5E1] rounded-xl p-5 space-y-2.5 min-w-0">
+          <span class="f-mono inline-block px-2.5 py-1 rounded bg-[#EDF2F7] text-xs font-semibold text-[#9A3412]">EURO-6</span>
+          <h3 class="text-lg font-bold text-[#0F172A]">Port-to-Door Haulage</h3>
+          <p class="text-sm text-[#475569] leading-relaxed">GPS-tracked skeletal trailers, curtain-siders, and box vans operating 24/7 port shunting shifts.</p>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#CBD5E1] rounded-xl p-5 space-y-2.5 min-w-0">
+          <span class="f-mono inline-block px-2.5 py-1 rounded bg-[#EDF2F7] text-xs font-semibold text-[#9A3412]">IATA / AOG</span>
+          <h3 class="text-lg font-bold text-[#0F172A]">Express Air Charter</h3>
+          <p class="text-sm text-[#475569] leading-relaxed">Same-day tarmac uplift for urgent industrial spares, medical consumables, and production-line tooling.</p>
+        </article>
+        <article class="bg-[#FFFFFF] border border-[#CBD5E1] rounded-xl p-5 space-y-2.5 min-w-0">
+          <span class="f-mono inline-block px-2.5 py-1 rounded bg-[#EDF2F7] text-xs font-semibold text-[#9A3412]">CDS / ETSF</span>
+          <h3 class="text-lg font-bold text-[#0F172A]">Bonded Customs Desk</h3>
+          <p class="text-sm text-[#475569] leading-relaxed">Pre-lodged import declarations, T1 transit bonds, and fiscal representation across UK and EU hubs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#CBD5E1]">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div class="min-w-0">
+          <p class="f-mono text-xs font-semibold uppercase tracking-widest text-[#9A3412]">SAILING &amp; LINEHAUL TIMETABLE</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">Representative port-pair transit windows</h2>
+        </div>
+        <p class="text-xs text-[#475569]">Sample cut-off schedules for planning reference</p>
+      </div>
+      <div class="w-full overflow-x-auto bg-[#FFFFFF] border border-[#CBD5E1] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[560px]">
+          <caption class="sr-only">Representative port-pair sailing and linehaul transit schedule</caption>
+          <thead class="bg-[#EDF2F7] text-[#0F172A]">
+            <tr>
+              <th class="py-3 px-4 font-semibold border-b border-[#CBD5E1]">Origin Port / Hub</th>
+              <th class="py-3 px-4 font-semibold border-b border-[#CBD5E1]">Destination Terminal</th>
+              <th class="py-3 px-4 font-semibold border-b border-[#CBD5E1]">Mode</th>
+              <th class="py-3 px-4 font-semibold border-b border-[#CBD5E1]">Cut-Off</th>
+              <th class="py-3 px-4 font-semibold border-b border-[#CBD5E1]">Transit</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#EDF2F7] text-[#475569]">
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A]">Rotterdam Maasvlakte</td>
+              <td class="py-3 px-4">Felixstowe Trinity</td>
+              <td class="py-3 px-4">Short-Sea Feeder</td>
+              <td class="py-3 px-4 f-mono text-xs">Tue / Fri 16:00</td>
+              <td class="py-3 px-4 font-semibold text-[#9A3412]">36 Hours</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A]">Hamburg Eurogate</td>
+              <td class="py-3 px-4">London Gateway</td>
+              <td class="py-3 px-4">Container Vessel</td>
+              <td class="py-3 px-4 f-mono text-xs">Wed 14:00</td>
+              <td class="py-3 px-4 font-semibold text-[#9A3412]">3 Days</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A]">Port Newark NY</td>
+              <td class="py-3 px-4">Southampton DPW</td>
+              <td class="py-3 px-4">Deep-Sea FCL</td>
+              <td class="py-3 px-4 f-mono text-xs">Thu 18:00</td>
+              <td class="py-3 px-4 font-semibold text-[#9A3412]">11 Days</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A]">Antwerp Deurganck</td>
+              <td class="py-3 px-4">Birmingham Rail Hub</td>
+              <td class="py-3 px-4">Ro-Ro + Road</td>
+              <td class="py-3 px-4 f-mono text-xs">Daily 19:00</td>
+              <td class="py-3 px-4 font-semibold text-[#9A3412]">48 Hours</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#CBD5E1] grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 space-y-5 min-w-0">
+        <p class="f-mono text-xs font-semibold uppercase tracking-widest text-[#9A3412]">TRACTION &amp; ROAD EQUIPMENT</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A]">Dedicated road haulage synchronized with quay release</h2>
+        <p class="text-sm text-[#475569] leading-relaxed">
+          From heavy-duty skeletal container chassis to regional box-van distribution, our dispatch coordinators pre-book port VBS slots before vessel arrival to eliminate quay demurrage.
+        </p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <figure class="bg-[#FFFFFF] p-2.5 rounded-xl border border-[#CBD5E1]">
+            <img src="assets/img_02.jpg" alt="Freight transportation by road on open truck" class="w-full aspect-[3/2] object-cover rounded-lg" />
+            <figcaption class="mt-2 text-xs text-[#475569]">Open-deck commercial road freight unit</figcaption>
+          </figure>
+          <figure class="bg-[#FFFFFF] p-2.5 rounded-xl border border-[#CBD5E1]">
+            <img src="assets/img_03.jpg" alt="Freight truck as seen on highway — road haulage freight transport" class="w-full aspect-[3/2] object-cover rounded-lg" />
+            <figcaption class="mt-2 text-xs text-[#475569]">Long-haul highway tractor-trailer corridor</figcaption>
+          </figure>
+        </div>
+        <a href="fleet.html" class="inline-block text-sm font-semibold text-[#9A3412] underline underline-offset-4">Inspect Full Fleet Roster →</a>
+      </div>
+      <aside class="lg:col-span-5 bg-[#FFFFFF] border border-[#CBD5E1] rounded-xl p-6 space-y-4 min-w-0">
+        <span class="f-mono text-xs font-semibold uppercase tracking-widest text-[#9A3412]">FLEET SPECIFICATION</span>
+        <h2 class="text-xl font-bold text-[#0F172A]">Standard Linehaul Assets</h2>
+        <ul class="divide-y divide-[#EDF2F7] text-sm">
+          <li class="py-2.5 flex justify-between gap-2"><span class="font-medium text-[#0F172A]">44t Skeletal Chassis</span><span class="text-[#475569]">20ft / 40ft / 45ft HC</span></li>
+          <li class="py-2.5 flex justify-between gap-2"><span class="font-medium text-[#0F172A]">Curtain-Sider Mega</span><span class="text-[#475569]">26 UK / 33 Euro Pallets</span></li>
+          <li class="py-2.5 flex justify-between gap-2"><span class="font-medium text-[#0F172A]">Tail-Lift Box Vans</span><span class="text-[#475569]">7.5t &amp; 18t Urban Drop</span></li>
+          <li class="py-2.5 flex justify-between gap-2"><span class="font-medium text-[#0F172A]">ADR / Bonded Seals</span><span class="text-[#475569]">Class 2–9 Certified</span></li>
+        </ul>
+        <figure class="pt-1">
+          <img src="assets/img_04.jpg" alt="1984 Peterbilt Tractor at the National Museum of American History - 54821299715" class="w-full aspect-[4/3] object-cover rounded-lg border border-[#CBD5E1]" />
+        </figure>
+      </aside>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 flex flex-wrap items-center justify-between gap-6">
+      <div class="min-w-0 space-y-1">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A]">Ready to route a container or charter shipment?</h2>
+        <p class="text-sm text-[#475569]">Submit origin, incoterms, and target delivery window to our forwarding desk.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="customs.html" class="px-5 py-3 rounded border border-[#0F172A] bg-[#FFFFFF] text-sm font-semibold text-[#0F172A] hover:bg-[#EDF2F7]">Review Customs Scope</a>
+        <a href="quote.html" class="px-5 py-3 rounded bg-[#C2410C] hover:bg-[#9A3412] text-sm font-semibold text-[#FFFFFF]">Request Freight Quote →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#0F2942] text-[#F8FAFC] py-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#24466B]">
+      <div class="min-w-0">
+        <p class="f-disp text-lg font-bold text-[#F8FAFC]">Northport Freight Lines (Sample)</p>
+        <p class="mt-2 text-xs text-[#CBD5E1] leading-relaxed">Illustrative maritime, intermodal road haulage, and bonded customs forwarding template. Schedules and tariff figures are sample reference copy.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#CBD5E1] mb-3">Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs text-[#F8FAFC]">
+          <li><a href="index.html" class="hover:underline">Overview</a></li>
+          <li><a href="ocean-freight.html" class="hover:underline">Ocean Freight</a></li>
+          <li><a href="air-charter.html" class="hover:underline">Air Charter</a></li>
+          <li><a href="customs.html" class="hover:underline">Customs</a></li>
+          <li><a href="fleet.html" class="hover:underline">Fleet</a></li>
+          <li><a href="quote.html" class="hover:underline">Request Quote</a></li>
+        </ul>
+      </div>
+      <div class="min-w-0 text-xs space-y-1.5 text-[#CBD5E1]">
+        <p class="font-semibold uppercase tracking-widest text-[#F8FAFC] mb-2">Operations Desk (Sample)</p>
+        <p>Berth 14, Portway House, Felixstowe &amp; London EC3N</p>
+        <p>Tel: +44 20 7946 0211</p>
+        <p>Email: desk@northport-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#CBD5E1]">
+      <span>Northport Freight Lines (Sample) · Template ENTIU-LOGISTICS-001</span>
+      <span>Harbor Navy, Signal Orange &amp; Manifest White · 6 Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isHidden = mainNav.classList.contains('hidden');
+          if (isHidden) {
+            mainNav.classList.remove('hidden');
+            mainNav.classList.add('flex');
+            navToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mainNav.classList.add('hidden');
+            mainNav.classList.remove('flex');
+            navToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      var hf = document.getElementById('homeRateForm');
+      if (hf) {
+        hf.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!hf.checkValidity()) { hf.reportValidity(); return; }
+          var laneEl = document.getElementById('hrLane');
+          var teuEl = document.getElementById('hrTeu');
+          var teu = Math.max(1, parseInt(teuEl.value, 10) || 1);
+          var daysMap = { 'rtm-flx': '2 days', 'ham-lon': '3 days', 'nyc-sou': '11 days' };
+          var laneText = laneEl.options[laneEl.selectedIndex].text;
+          var est = daysMap[laneEl.value] || '2-5 days';
+          var out = hf.querySelector('[data-form-status]');
+          if (out) {
+            out.textContent = 'Indicative allocation logged for ' + teu + ' TEU on ' + laneText + ' (target transit ' + est + '). Connect a live TMS endpoint before production use.';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

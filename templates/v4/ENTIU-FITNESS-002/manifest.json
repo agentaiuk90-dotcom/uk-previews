@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-FITNESS-002",
+  "version": "4.0.0",
+  "industry": "Reformer Pilates & Movement Fitness Studio",
+  "creative_direction": "Warm Oat Linen, Terracotta Clay & Espresso",
+  "pages": [
+    "book-session.html",
+    "index.html",
+    "instructors.html",
+    "mat-mobility.html",
+    "reformer.html",
+    "schedule.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Solstice Reformer Pilates (Sample)"
+}

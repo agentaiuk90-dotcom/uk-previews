@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprint Calendar — LinguaBridge Studio (Sample)</title>
+  <meta name="description" content="Upcoming six-week language sprint cohorts, campus lab hours, and seasonal intakes." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --acad3-bg: #F6F9F8;
+      --acad3-surf: #FFFFFF;
+      --acad3-surf2: #E6EFEA;
+      --acad3-ink: #111C18;
+      --acad3-muted: #3F544C;
+      --acad3-accent: #0F766E;
+      --acad3-accent-hover: #0B5E57;
+      --acad3-border: #CBE0D7;
+    }
+    html, body { max-width: 100%; overflow-x: clip; background-color: var(--acad3-bg); color: var(--acad3-ink); font-family: 'Nunito Sans', sans-serif; }
+    h1, h2, .f-edtech { font-family: 'Lexend', sans-serif; }
+    .filter-active { background-color: #0F766E !important; color: #FFFFFF !important; border-color: #0F766E !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head><body class="min-h-screen flex flex-col antialiased">
+  <div class="bg-[#111C18] text-[#F6F9F8] text-[11px] font-semibold py-1.5 px-4 text-center">
+    ENTIU 4.0 Reference Demo (ENTIU-ACADEMY-003) — LinguaBridge Studio (Sample). Illustrative conversational fluency &amp; digital bootcamp academy.
+  </div>
+  <header class="sticky top-0 z-40 border-b border-[#CBE0D7] bg-[#FFFFFF]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="f-edtech text-xl font-bold tracking-tight text-[#111C18] min-w-0">
+        LinguaBridge <span class="text-[#0F766E] text-xs font-semibold">(Sample)</span>
+      </a>
+      <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden inline-flex items-center px-3 py-1.5 rounded border border-[#0F766E] bg-[#FFFFFF] text-xs font-bold text-[#111C18]">
+        Menu
+      </button>
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs font-bold">
+        <a href="index.html" class="px-3 py-1.5 rounded-full text-[#111C18] bg-[#F6F9F8] hover:bg-[#E6EFEA] whitespace-nowrap">Studio</a><a href="bootcamps.html" class="px-3 py-1.5 rounded-full text-[#111C18] bg-[#F6F9F8] hover:bg-[#E6EFEA] whitespace-nowrap">Bootcamps</a><a href="corporate-training.html" class="px-3 py-1.5 rounded-full text-[#111C18] bg-[#F6F9F8] hover:bg-[#E6EFEA] whitespace-nowrap">Corporate</a><a href="methodology.html" class="px-3 py-1.5 rounded-full text-[#111C18] bg-[#F6F9F8] hover:bg-[#E6EFEA] whitespace-nowrap">Methodology</a><a href="calendar.html" aria-current="page" class="px-3 py-1.5 rounded-full bg-[#0F766E] text-[#FFFFFF] whitespace-nowrap">Calendar</a><a href="placement-test.html" class="px-3 py-1.5 rounded-full text-[#111C18] bg-[#F6F9F8] hover:bg-[#E6EFEA] whitespace-nowrap">Placement</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#CBE0D7]">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Seasonal Intakes</p>
+      <h1 class="mt-2 text-[clamp(1.85rem,4vw,3.1rem)] font-bold text-[#111C18]">Six-week sprint calendar &amp; studio lab hours</h1>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#CBE0D7]">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-5" data-filter-group="calBody">
+        <h2 class="text-2xl font-bold text-[#111C18]">Filter upcoming cohorts (Illustrative)</h2>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter-val="all" aria-pressed="true" class="filter-active px-3 py-1.5 rounded-full border border-[#CBE0D7] bg-[#FFFFFF] text-xs font-bold text-[#111C18]">All</button>
+          <button type="button" data-filter-val="en" aria-pressed="false" class="px-3 py-1.5 rounded-full border border-[#CBE0D7] bg-[#FFFFFF] text-xs font-bold text-[#111C18]">Tech English</button>
+          <button type="button" data-filter-val="eu" aria-pressed="false" class="px-3 py-1.5 rounded-full border border-[#CBE0D7] bg-[#FFFFFF] text-xs font-bold text-[#111C18]">German / Spanish</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto bg-[#FFFFFF] border border-[#CBE0D7] rounded-xl">
+        <table class="w-full text-left text-xs border-collapse min-w-[520px]">
+          <thead class="bg-[#E6EFEA] text-[#111C18]"><tr><th class="px-4 py-3 font-bold">Cohort</th><th class="px-4 py-3 font-bold">Level</th><th class="px-4 py-3 font-bold">Format</th><th class="px-4 py-3 font-bold">Fee (Sample)</th></tr></thead>
+          <tbody id="calBody" class="divide-y divide-[#E6EFEA] text-[#3F544C]">
+            <tr data-cat="en"><td class="px-4 py-3 font-bold text-[#111C18]">Engineering Stand-Up Sprint</td><td class="px-4 py-3">B1–B2</td><td class="px-4 py-3">Mon/Wed 08:30</td><td class="px-4 py-3 font-bold text-[#0F766E]">£480</td></tr>
+            <tr data-cat="eu"><td class="px-4 py-3 font-bold text-[#111C18]">German Product &amp; UX Lab</td><td class="px-4 py-3">B2</td><td class="px-4 py-3">Tue/Thu 18:30</td><td class="px-4 py-3 font-bold text-[#0F766E]">£510</td></tr>
+            <tr data-cat="eu"><td class="px-4 py-3 font-bold text-[#111C18]">Spanish Client Negotiation</td><td class="px-4 py-3">B1–C1</td><td class="px-4 py-3">Sat 10:00</td><td class="px-4 py-3 font-bold text-[#0F766E]">£390</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-8 grid gap-5 sm:grid-cols-2 min-w-0">
+        <article class="bg-[#FFFFFF] border border-[#CBE0D7] rounded-xl p-5 space-y-2 min-w-0"><h3 class="font-bold text-[#111C18]">Week 1: Baseline</h3><p class="text-xs text-[#3F544C]">Diagnostic recording and personalised lexicon setup.</p></article>
+        <article class="bg-[#FFFFFF] border border-[#CBE0D7] rounded-xl p-5 space-y-2 min-w-0"><h3 class="font-bold text-[#111C18]">Weeks 2–4: Drills</h3><p class="text-xs text-[#3F544C]">Twice-weekly live scenarios and lab playback.</p></article>
+        <article class="bg-[#FFFFFF] border border-[#CBE0D7] rounded-xl p-5 space-y-2 min-w-0"><h3 class="font-bold text-[#111C18]">Week 5: Escalations</h3><p class="text-xs text-[#3F544C]">Unscripted Q&amp;A and stakeholder resistance drills.</p></article>
+        <article class="bg-[#FFFFFF] border border-[#CBE0D7] rounded-xl p-5 space-y-2 min-w-0"><h3 class="font-bold text-[#111C18]">Week 6: Capstone</h3><p class="text-xs text-[#3F544C]">Recorded final briefing and updated CEFR score.</p></article>
+      </div>
+      <aside class="lg:col-span-4 bg-[#FFFFFF] border border-[#CBE0D7] rounded-xl p-5 space-y-3 min-w-0">
+        <img src="assets/img_08.jpg" alt="Glass-walled modern university seminar room with curved collaborative desks and presentation screens" class="w-full aspect-[3/2] object-cover rounded-lg" />
+        <h3 class="font-bold text-base text-[#111C18]">Edinburgh Open Lab</h3>
+        <p class="text-xs text-[#3F544C]">Mon–Sat 08:00–20:00 for enrolled cohort participants.</p>
+      </aside>
+    </section>
+  </main>  <footer class="bg-[#111C18] text-[#F6F9F8] py-12 mt-10 border-t border-[#263B33]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#263B33]">
+      <div class="min-w-0">
+        <p class="f-edtech text-lg font-bold text-[#F6F9F8]">LinguaBridge Studio (Sample)</p>
+        <p class="mt-2 text-xs text-[#C9DBD3] leading-relaxed">Illustrative tech-enabled language bootcamp &amp; corporate communication studio. Sprint schedules and lab rates are sample reference copy.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-bold text-xs uppercase tracking-widest text-[#C9DBD3] mb-3">Studio Links</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs text-[#F6F9F8]">
+          <li><a href="index.html" class="hover:underline">Studio</a></li>
+          <li><a href="bootcamps.html" class="hover:underline">Bootcamps</a></li>
+          <li><a href="corporate-training.html" class="hover:underline">Corporate</a></li>
+          <li><a href="methodology.html" class="hover:underline">Methodology</a></li>
+          <li><a href="calendar.html" class="hover:underline">Calendar</a></li>
+          <li><a href="placement-test.html" class="hover:underline">Placement</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#C9DBD3] min-w-0">
+        <p class="font-bold uppercase tracking-widest text-[#F6F9F8] mb-2">Studio Desk (Illustrative)</p>
+        <p>27 Quartermile Arcade, Edinburgh (Sample)</p>
+        <p>Tel: +44 131 496 0422</p>
+        <p>Email: hello@linguabridge-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#C9DBD3]">
+      <span>LinguaBridge Studio (Sample) · Template ENTIU-ACADEMY-003</span>
+      <span>Studio Alabaster, Emerald Teal &amp; Charcoal · 6 Pages · 8 Local Assets</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isHidden = mainNav.classList.toggle('hidden');
+          mainNav.classList.toggle('flex', !isHidden);
+          navToggle.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+
+      document.querySelectorAll('form').forEach(function (form) {
+        form.querySelectorAll('input[type="text"][required], textarea[required]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            if (el.value.length > 0 && !el.value.trim()) {
+              el.setCustomValidity('Please enter non-whitespace text.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          form.querySelectorAll('input[type="text"][required], textarea[required]').forEach(function (el) {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-whitespace text.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var out = form.querySelector('[data-form-status]');
+          if (out) {
+            out.textContent = form.getAttribute('data-success-msg') || 'Demo submission validated locally (illustrative preview — connect a live endpoint before launch).';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-filter-group]').forEach(function (group) {
+        var targetId = group.getAttribute('data-filter-group');
+        var target = document.getElementById(targetId);
+        if (!target) return;
+        var buttons = group.querySelectorAll('button[data-filter-val]');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var val = btn.getAttribute('data-filter-val');
+            buttons.forEach(function (b) {
+              var active = (b === btn);
+              b.setAttribute('aria-pressed', String(active));
+              b.classList.toggle('filter-active', active);
+            });
+            target.querySelectorAll('[data-cat]').forEach(function (item) {
+              var cat = item.getAttribute('data-cat') || '';
+              if (val === 'all' || cat.indexOf(val) !== -1) {
+                item.classList.remove('hidden');
+              } else {
+                item.classList.add('hidden');
+              }
+            });
+          });
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Wholesale Supply — Korn & Rye Nordisk Bageri (Sample)</title>
+  <meta name="description" content="Wholesale Nordic rye loaves, fika pastry trays, and café supply tiers at Korn & Rye Nordisk Bageri (Sample)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Karla:wght@400;500;600;700&display=swap" />
+  <style>
+    /* ENTIU-BAKERY-003 · wholesale */
+    :root {
+      --kr-bg: #F4F5F7;
+      --kr-surf: #FFFFFF;
+      --kr-surf2: #E6E9EE;
+      --kr-ink: #18202C;
+      --kr-muted: #475467;
+      --kr-accent: #2B4C7E;
+      --kr-accent-hover: #1E375D;
+      --kr-accent-ink: #FFFFFF;
+      --kr-foot: #18202C;
+      --kr-foot-ink: #F4F5F7;
+      --kr-foot-muted: #CBD2DC;
+      --kr-border: #D2D8E2;
+      --kr-disp: 'DM Serif Display', Georgia, serif;
+      --kr-body: 'Karla', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--kr-bg);
+      color: var(--kr-ink);
+      font-family: var(--kr-body);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--kr-accent); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--kr-accent); outline-offset: 2px; }
+    .min-w-0 { min-width: 0; }
+    .skip-main {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--kr-accent); color: var(--kr-accent-ink);
+      padding: 0.75rem 1.25rem; font-weight: 700; z-index: 100;
+    }
+    .skip-main:focus { left: 1rem; top: 1rem; }
+    .kr-demo-strip {
+      background-color: var(--kr-foot);
+      color: var(--kr-foot-ink);
+      text-align: center;
+      font-size: 0.8125rem;
+      padding: 0.45rem 1rem;
+      border-bottom: 2px solid var(--kr-accent);
+    }
+    .kr-header {
+      background-color: var(--kr-surf);
+      border-bottom: 1px solid var(--kr-border);
+    }
+    .kr-hdr-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .kr-hdr-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .kr-brand {
+      font-family: var(--kr-disp);
+      font-size: clamp(1.2rem, 3.2vw, 1.6rem);
+      color: var(--kr-ink);
+      text-decoration: none;
+    }
+    .kr-hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .kr-phone { font-size: 0.875rem; color: var(--kr-muted); display: none; }
+    .kr-toggle {
+      background-color: var(--kr-accent);
+      color: var(--kr-accent-ink);
+      border: 0;
+      padding: 0.48rem 0.9rem;
+      border-radius: 4px;
+      font-family: var(--kr-body);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .kr-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--kr-surf2);
+    }
+    .kr-nav.is-open { display: flex; }
+    .kr-nav a {
+      color: var(--kr-ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.42rem 0.7rem;
+      border-radius: 4px;
+    }
+    .kr-nav a:hover { background-color: var(--kr-surf2); }
+    .kr-nav a[aria-current="page"] {
+      background-color: var(--kr-accent);
+      color: var(--kr-accent-ink);
+    }
+    @media (min-width: 860px) {
+      .kr-phone { display: inline; }
+      .kr-toggle { display: none; }
+      .kr-hdr-shell { flex-direction: row; align-items: center; justify-content: space-between; }
+      .kr-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.75rem;
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+    .kr-wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    .kr-sec { padding: 2.75rem 0; border-bottom: 1px solid var(--kr-border); }
+    h1, h2 {
+      font-family: var(--kr-disp);
+      font-weight: 400;
+      line-height: 1.12;
+      margin: 0 0 0.85rem;
+      color: var(--kr-ink);
+      overflow-wrap: break-word;
+      max-width: 100%;
+    }
+    h1 { font-size: clamp(1.85rem, 5vw, 3.45rem); }
+    h2 { font-size: clamp(1.4rem, 3.6vw, 2.3rem); }
+    h3 {
+      font-family: var(--kr-disp);
+      font-weight: 400;
+      font-size: 1.2rem;
+      margin: 0 0 0.4rem;
+      color: var(--kr-ink);
+    }
+    .kr-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--kr-accent);
+      margin-bottom: 0.6rem;
+    }
+    .kr-lead { color: var(--kr-muted); max-width: 58ch; margin: 0 0 1.3rem; }
+    .kr-btn {
+      display: inline-block;
+      background-color: var(--kr-accent);
+      color: var(--kr-accent-ink);
+      text-decoration: none;
+      font-family: var(--kr-body);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 4px;
+      border: 0;
+      cursor: pointer;
+    }
+    .kr-btn:hover { background-color: var(--kr-accent-hover); }
+    .kr-btn-ghost {
+      display: inline-block;
+      background-color: var(--kr-surf);
+      color: var(--kr-ink);
+      border: 1.5px solid var(--kr-ink);
+      text-decoration: none;
+      font-family: var(--kr-body);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.74rem 1.3rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .kr-btn-ghost:hover { background-color: var(--kr-surf2); }
+    .kr-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .fika-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (min-width: 900px) { .fika-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+    .hero-diptych {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .hero-diptych img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--kr-border);
+    }
+    .board-head, .buns-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+    .kr-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .kr-tab {
+      background-color: var(--kr-surf);
+      color: var(--kr-ink);
+      border: 1px solid var(--kr-border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 4px;
+      font-family: var(--kr-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .kr-tab[aria-pressed="true"] {
+      background-color: var(--kr-accent);
+      color: var(--kr-accent-ink);
+      border-color: var(--kr-accent);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+      background-color: var(--kr-surf);
+      border: 1px solid var(--kr-border);
+      border-radius: 6px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 500px; }
+    caption {
+      text-align: left;
+      padding: 0.8rem 1rem;
+      font-weight: 700;
+      color: var(--kr-ink);
+      background-color: var(--kr-surf2);
+      border-bottom: 1px solid var(--kr-border);
+    }
+    th, td { text-align: left; padding: 0.82rem 1rem; border-bottom: 1px solid var(--kr-border); font-size: 0.92rem; }
+    th { background-color: var(--kr-surf2); color: var(--kr-ink); font-weight: 700; }
+    tr.is-hidden { display: none; }
+    .buns-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+    @media (min-width: 720px) { .buns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .bun-card {
+      background-color: var(--kr-surf);
+      border: 1px solid var(--kr-border);
+      border-radius: 6px;
+      overflow: hidden;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .bun-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+    .bun-card p { margin: 0; color: var(--kr-muted); font-size: 0.92rem; }
+    .coffee-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    @media (min-width: 880px) { .coffee-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr); } }
+    .coffee-imgs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    @media (min-width: 560px) { .coffee-imgs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .coffee-imgs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; border: 1px solid var(--kr-border); }
+    .roast-aside {
+      background-color: var(--kr-surf);
+      border: 1px solid var(--kr-border);
+      border-top: 4px solid var(--kr-accent);
+      border-radius: 6px;
+      padding: 1.4rem;
+    }
+    .roast-list { list-style: none; padding: 0; margin: 0.75rem 0 1.15rem; }
+    .roast-list li { padding: 0.55rem 0; border-bottom: 1px solid var(--kr-surf2); font-size: 0.92rem; color: var(--kr-muted); }
+    .wholesale-card {
+      background-color: var(--kr-surf);
+      border: 1px solid var(--kr-border);
+      border-radius: 8px;
+      padding: 1.65rem;
+    }
+    .w-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 640px) { .w-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .field label { display: block; font-size: 0.875rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--kr-ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.62rem 0.75rem;
+      background-color: var(--kr-bg);
+      color: var(--kr-ink);
+      border: 1px solid var(--kr-border);
+      border-radius: 4px;
+      font-family: var(--kr-body);
+      font-size: 0.9375rem;
+    }
+    .form-status { margin-top: 0.85rem; font-weight: 700; color: var(--kr-accent); min-height: 1.25rem; }
+    .kr-footer {
+      background-color: var(--kr-foot);
+      color: var(--kr-foot-ink);
+      padding: 2.5rem 1.25rem 2rem;
+    }
+    .kr-foot-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #303B4D;
+    }
+    @media (min-width: 780px) { .kr-foot-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .kr-footer h3 { color: var(--kr-foot-ink); margin-bottom: 0.55rem; }
+    .kr-footer p, .kr-footer li { font-size: 0.9rem; color: var(--kr-foot-muted); margin: 0 0 0.35rem; }
+    .kr-footer ul { list-style: none; padding: 0; margin: 0; }
+    .kr-footer a { color: var(--kr-foot-ink); text-decoration: none; }
+    .kr-footer a:hover { text-decoration: underline; }
+    .kr-foot-base {
+      max-width: 1200px;
+      margin: 1.25rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      color: var(--kr-foot-muted);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .faq-grid { display: grid; grid-template-columns: 1fr; gap: 1.15rem; }
+    @media (min-width: 720px) { .faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .faq-card { background: var(--kr-surf); border: 1px solid var(--kr-border); border-radius: 6px; padding: 1.25rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-main" href="#main-content">Skip to main content</a>
+  <div class="kr-demo-strip">
+    ENTIU 4.0 Reference Demo (ENTIU-BAKERY-003) — Korn &amp; Rye Nordisk Bageri (Sample). Illustrative fika menu &amp; sample GBP pricing.
+  </div>
+  <header class="kr-header">
+    <div class="kr-hdr-shell">
+      <div class="kr-hdr-top">
+        <a class="kr-brand" href="index.html">Korn &amp; Rye Nordisk Bageri (Sample)</a>
+        <div class="kr-hdr-right">
+          <span class="kr-phone">9 Birch Wharf · +44 121 496 0540</span>
+          <button type="button" id="navToggle" class="kr-toggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+        </div>
+      </div>
+      <nav id="mainNav" class="kr-nav" aria-label="Primary navigation">
+        <a href="index.html">Bageri Home</a>
+        <a href="rye-loaves.html">Rye Loaves</a>
+        <a href="fika-buns.html">Fika Buns</a>
+        <a href="coffee-bar.html">Coffee Bar</a>
+        <a href="wholesale.html" aria-current="page">Wholesale</a>
+        <a href="catering.html">Catering</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="kr-sec">
+      <div class="kr-wrap">
+        <span class="kr-tag">Hospitality · Independent Cafés · Offices</span>
+        <h1>Wholesale Rye Loaves &amp; Café Supply</h1>
+        <p class="kr-lead">Early-morning bicycle and electric-van deliveries across Birmingham canal basin and central districts Tuesday through Sunday.</p>
+      </div>
+    </section>
+
+    <section class="kr-sec">
+      <div class="kr-wrap">
+        <h2>Wholesale Account Tiers</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Weekly Minimum</th>
+                <th>Included Lineup</th>
+                <th>Drop Window</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Espresso Bar Partner</td>
+                <td>£120 / week</td>
+                <td>Fika buns, pecan swirls &amp; chocolate cake trays</td>
+                <td>06:30 – 07:30</td>
+              </tr>
+              <tr>
+                <td>Bistro &amp; Smørrebrød</td>
+                <td>£180 / week</td>
+                <td>Whole &amp; pre-sliced seeded rugbrød tins</td>
+                <td>06:30 – 07:30</td>
+              </tr>
+              <tr>
+                <td>Studio Friday Fika</td>
+                <td>Standing order</td>
+                <td>24 mixed buns + whole-bean roast bags</td>
+                <td>08:00 – 09:00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="kr-sec">
+      <div class="kr-wrap">
+        <h2>Wholesale Account Notes</h2>
+        <div class="faq-grid">
+          <article class="faq-card min-w-0">
+            <h3>Order Cutoffs</h3>
+            <p class="kr-lead">Adjustments to Tuesday–Friday drops close at 14:00 two days prior due to rye scald times.</p>
+          </article>
+          <article class="faq-card min-w-0">
+            <h3>Sample Tasting Box</h3>
+            <p class="kr-lead">Prospective cafés receive a complimentary tasting box of two rugbrød loaves and six buns.</p>
+          </article>
+          <article class="faq-card min-w-0">
+            <h3>Returnable Crates</h3>
+            <p class="kr-lead">All loaves arrive in stackable washable timber-trimmed crates swapped on the next delivery.</p>
+          </article>
+          <article class="faq-card min-w-0">
+            <h3>Roast Coffee Bundles</h3>
+            <p class="kr-lead">Pair your pastry drop with 2kg espresso bags roasted to match our counter calibration.</p>
+          </article>
+        </div>
+        <aside class="roast-aside" style="margin-top: 1.5rem;">
+          <h3>Open a Trade Account</h3>
+          <p class="kr-lead">Use our <a href="catering.html">Catering &amp; Wholesale Request</a> form or call +44 121 496 0540 before 15:00.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="kr-footer">
+    <div class="kr-foot-grid">
+      <div class="min-w-0">
+        <h3>Korn &amp; Rye Nordisk Bageri (Sample)</h3>
+        <p>Nordic dark rye loaves, spiced cardamom and cinnamon fika buns, and light-roast specialty espresso bar. All sample prices and bake schedules are illustrative placeholders.</p>
+      </div>
+      <div class="min-w-0">
+        <h3>Bageri Navigation</h3>
+        <ul>
+          <li><a href="index.html">Bageri Home</a></li>
+          <li><a href="rye-loaves.html">Rye Loaves</a></li>
+          <li><a href="fika-buns.html">Fika Buns</a></li>
+          <li><a href="coffee-bar.html">Coffee Bar</a></li>
+          <li><a href="wholesale.html">Wholesale</a></li>
+          <li><a href="catering.html">Catering</a></li>
+        </ul>
+      </div>
+      <div class="min-w-0">
+        <h3>Counter &amp; Roastery (Sample)</h3>
+        <p>9 Birch Wharf, Canal Basin</p>
+        <p>Tel: +44 121 496 0540</p>
+        <p>Email: fika@kornrye-demo.example</p>
+        <p>Tue–Sun · 07:30 – 16:30</p>
+      </div>
+    </div>
+    <div class="kr-foot-base">
+      <span>Korn &amp; Rye Nordisk Bageri (Sample) · Template ENTIU-BAKERY-003</span>
+      <span>Birch Paper, Nordic Blueberry &amp; Ochre · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var open = nav.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+      var menuTabs = document.querySelectorAll('.kr-tab[data-menu]');
+      var menuRows = document.querySelectorAll('tbody tr[data-cat]');
+      if (menuTabs.length && menuRows.length) {
+        menuTabs.forEach(function (t) {
+          t.addEventListener('click', function () {
+            var cat = t.getAttribute('data-menu');
+            menuTabs.forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+            menuRows.forEach(function (r) {
+              r.classList.toggle('is-hidden', !(cat === 'all' || r.getAttribute('data-cat') === cat));
+            });
+          });
+        });
+      }
+      var cardTabs = document.querySelectorAll('.kr-tab[data-loaf]');
+      var cardEls = document.querySelectorAll('[data-loaf-type]');
+      if (cardTabs.length && cardEls.length) {
+        cardTabs.forEach(function (t) {
+          t.addEventListener('click', function () {
+            var k = t.getAttribute('data-loaf');
+            cardTabs.forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+            cardEls.forEach(function (el) {
+              el.style.display = (k === 'all' || el.getAttribute('data-loaf-type') === k) ? '' : 'none';
+            });
+          });
+        });
+      }
+      var forms = document.querySelectorAll('form[data-fika-form]');
+      forms.forEach(function (form) {
+        var reqTexts = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        reqTexts.forEach(function (el) {
+          el.addEventListener('input', function () {
+            el.setCustomValidity(el.value.trim() ? '' : 'Please enter a non-empty value.');
+          });
+        });
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          reqTexts.forEach(function (el) {
+            el.setCustomValidity(el.value.trim() ? '' : 'Please enter a non-empty value.');
+          });
+          if (!form.checkValidity()) { form.reportValidity(); return; }
+          var outId = form.getAttribute('data-out');
+          var out = outId ? document.getElementById(outId) : form.querySelector('[aria-live="polite"]');
+          var nm = form.querySelector('input[type="text"]');
+          var who = nm ? nm.value.trim() : 'Guest';
+          if (out) {
+            out.textContent = 'Demo fika order logged for ' + who + ' — Ref KR-FIKA-305 (no payment processed).';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

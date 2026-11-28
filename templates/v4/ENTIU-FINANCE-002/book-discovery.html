@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discovery Call Intake — LedgerPulse Advisory (Sample)</title>
+  <meta name="description" content="Share your current accounting stack, ARR stage, and close goals to log an illustrative discovery request." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --lp-bg: #F8FAFC;
+      --lp-surface: #FFFFFF;
+      --lp-alt: #EEF2FF;
+      --lp-border: #D1D9EC;
+      --lp-text: #111827;
+      --lp-muted: #4B5563;
+      --lp-accent: #4338CA;
+    }
+    body { background-color: var(--lp-bg); color: var(--lp-text); font-family: 'Instrument Sans', sans-serif; }
+    h1, h2, .f-disp { font-family: 'Sora', sans-serif; }
+    .f-mono { font-family: 'Fira Code', monospace; }
+    .lp-panel { background-color: var(--lp-surface); border: 1px solid var(--lp-border); border-radius: 0.75rem; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#D1D9EC] bg-[#FFFFFF]">
+    <div class="bg-[#111827] text-[#F8FAFC] text-[11px] font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-FINANCE-002) — LedgerPulse Advisory (Sample). Illustrative fractional CFO &amp; SaaS finance practice.
+    </div>
+    <div class="bg-[#FFFFFF]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#111827] min-w-0">
+          LedgerPulse <span class="text-[#4338CA] text-xs font-sans font-semibold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#111827] text-xs font-semibold text-[#111827] bg-[#FFFFFF]">
+          Menu
+        </button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#111827] hover:bg-[#EEF2FF]">Overview</a>
+          <a href="fractional-cfo.html" class="px-3 py-1.5 rounded text-[#111827] hover:bg-[#EEF2FF]">Fractional CFO</a>
+          <a href="saas-bookkeeping.html" class="px-3 py-1.5 rounded text-[#111827] hover:bg-[#EEF2FF]">SaaS Close</a>
+          <a href="runway-planner.html" class="px-3 py-1.5 rounded text-[#111827] hover:bg-[#EEF2FF]">Scenarios</a>
+          <a href="retainer-tiers.html" class="px-3 py-1.5 rounded text-[#111827] hover:bg-[#EEF2FF]">Retainers</a>
+          <a href="book-discovery.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#4338CA] text-[#FFFFFF]">Discovery</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#D1D9EC] space-y-4">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#4338CA]">CFO Scope Session</span>
+        <h1 class="text-[clamp(2rem,4vw,3.1rem)] leading-[1.08] text-[#111827]">Schedule a 30-minute SaaS <span class="text-[#4338CA]">finance diagnostic</span></h1>
+      </div>
+      <p class="text-base text-[#4B5563] max-w-2xl">Share your current accounting stack, ARR stage, and close goals to log an illustrative discovery request.</p>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 bg-[#FFFFFF] border border-[#D1D9EC] rounded-xl p-6 sm:p-8 min-w-0">
+        <h2 class="text-2xl text-[#111827] mb-5"><span class="block text-xs font-sans font-bold uppercase tracking-widest text-[#4338CA] mb-1">Validated Intake</span>CFO Discovery Intake</h2>
+        <form id="intakeForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="inName" class="block text-xs font-semibold text-[#111827] mb-1">Full Name *</label>
+              <input id="inName" name="name" type="text" required placeholder="e.g. Eleanor Vance" class="w-full rounded border border-[#D1D9EC] bg-[#F8FAFC] px-3 py-2 text-sm text-[#111827]" />
+            </div>
+            <div>
+              <label for="inEmail" class="block text-xs font-semibold text-[#111827] mb-1">Work Email *</label>
+              <input id="inEmail" name="email" type="email" required placeholder="eleanor@company-example.com" class="w-full rounded border border-[#D1D9EC] bg-[#F8FAFC] px-3 py-2 text-sm text-[#111827]" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="inEntity" class="block text-xs font-semibold text-[#111827] mb-1">Entity / Group Name *</label>
+              <input id="inEntity" name="entity" type="text" required placeholder="e.g. Northbridge Holdings Ltd" class="w-full rounded border border-[#D1D9EC] bg-[#F8FAFC] px-3 py-2 text-sm text-[#111827]" />
+            </div>
+            <div>
+              <label for="inScope" class="block text-xs font-semibold text-[#111827] mb-1">Current Stage *</label>
+              <select id="inScope" name="scope" required class="w-full rounded border border-[#D1D9EC] bg-[#F8FAFC] px-3 py-2 text-sm text-[#111827]">
+                <option value="">Select option...</option>
+                <option value="seed">Seed / Pre-Seed</option><option value="seriesa">Series A ($2M–$10M ARR)</option><option value="seriesb">Series B+ Multi-Entity</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="inNotes" class="block text-xs font-semibold text-[#111827] mb-1">Briefing Context *</label>
+            <textarea id="inNotes" name="notes" rows="4" required placeholder="Outline reporting deadlines, jurisdictions, or ERP stack..." class="w-full rounded border border-[#D1D9EC] bg-[#F8FAFC] px-3 py-2 text-sm text-[#111827]"></textarea>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded bg-[#4338CA] text-[#FFFFFF] text-sm font-semibold">
+            Submit Demo Inquiry
+          </button>
+          <div id="intakeStatus" aria-live="polite" class="text-sm font-medium text-[#111827]"></div>
+        </form>
+      </div>
+      <aside class="lg:col-span-5 bg-[#EEF2FF] border border-[#D1D9EC] rounded-xl p-6 space-y-4 min-w-0">
+        <img src="assets/img_02.jpg" alt="A business professional is seated at a sleek desk, actively taking notes with a pen while focused on a laptop screen. Natural..." class="w-full aspect-[4/3] object-cover rounded-lg border border-[#D1D9EC]" />
+        <div class="space-y-2">
+          <h3 class="text-xl font-semibold text-[#111827]">Diagnostic Prep Notes</h3>
+          <ul class="space-y-2 text-sm text-[#4B5563] list-disc list-inside"><li>Current accounting ledger (QBO, Xero, NetSuite)</li><li>Billing processor (Stripe, Chargebee, manual)</li><li>Target board or fundraise timeline</li></ul>
+        </div>
+        <div class="pt-3 border-t border-[#D1D9EC] text-xs text-[#4B5563] space-y-1">
+          <p class="font-semibold text-[#111827]">Illustrative Desk Contact</p>
+          <p>350 Howard Street, Suite 400, San Francisco, CA</p>
+          <p>Tel: +1 555-0182 · cfo@ledgerpulse-sample.example</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="bg-[#111827] text-[#F8FAFC] py-12 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#D1D9EC]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl text-[#F8FAFC]">LedgerPulse Advisory (Sample)</p>
+        <p class="mt-2 text-xs text-[#C5CBD6] leading-relaxed">Illustrative fractional CFO, ASC 606 SaaS revenue recognition, and 10-day monthly close operations for venture-backed teams.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#C5CBD6] mb-3">Practice Pages</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="hover:underline text-[#F8FAFC]">Overview</a></li>
+          <li><a href="fractional-cfo.html" class="hover:underline text-[#F8FAFC]">Fractional CFO</a></li>
+          <li><a href="saas-bookkeeping.html" class="hover:underline text-[#F8FAFC]">SaaS Close</a></li>
+          <li><a href="runway-planner.html" class="hover:underline text-[#F8FAFC]">Scenarios</a></li>
+          <li><a href="retainer-tiers.html" class="hover:underline text-[#F8FAFC]">Retainers</a></li>
+          <li><a href="book-discovery.html" class="hover:underline text-[#F8FAFC]">Discovery</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#C5CBD6] min-w-0">
+        <p class="font-semibold uppercase tracking-widest mb-2 text-[#F8FAFC]">Illustrative Office</p>
+        <p>350 Howard Street, Suite 400, San Francisco, CA</p>
+        <p>Tel: <a href="tel:+1555-0182" class="underline text-[#F8FAFC]">+1 555-0182</a></p>
+        <p class="break-words">Email: cfo@ledgerpulse-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#D1D9EC] text-xs text-[#C5CBD6]">
+      <span>Reference Demo Notice: Runway simulations, close benchmarks, and retainer pricing are illustrative sample data.</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#C5CBD6]">
+      <span>LedgerPulse Advisory (Sample) · Template ENTIU-FINANCE-002</span>
+      <span>Modern Fintech Chalk, Deep Slate &amp; Indigo · 6 Business Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const navToggle = document.getElementById('navToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          const open = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+      const inForm = document.getElementById('intakeForm');
+      const inStatus = document.getElementById('intakeStatus');
+      if (inForm && inStatus) {
+        inForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!inForm.checkValidity()) { inForm.reportValidity(); return; }
+          const nm = document.getElementById('inName').value.trim();
+          const ent = document.getElementById('inEntity').value.trim();
+          inStatus.className = 'mt-3 p-3.5 rounded bg-[#EEF2FF] border border-[#4338CA] text-sm font-medium text-[#111827]';
+          inStatus.textContent = 'Demo inquiry logged for ' + nm + ' (' + ent + ') — Reference LP-DEMO-402. No external email was transmitted.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

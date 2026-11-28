@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-FITNESS-001",
+  "version": "4.0.0",
+  "industry": "Strength Training & Barbell Fitness Gym",
+  "creative_direction": "Chalk Charcoal, Volt Amber & Obsidian Steel",
+  "pages": [
+    "coaches.html",
+    "facility.html",
+    "index.html",
+    "membership.html",
+    "programs.html",
+    "timetable.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Ironbark Strength Club (Sample)"
+}

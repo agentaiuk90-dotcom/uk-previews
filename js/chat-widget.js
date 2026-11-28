@@ -28,6 +28,15 @@
     { id: "fencing", label: "Fencing & Paving", words: ["fenc", "paving", "cedar", "ogrodzen"] }
   ];
 
+  function escHtml(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function findTradeMatch(text) {
     const t = text.toLowerCase();
     for (const item of TRADE_KEYWORDS) {
@@ -173,18 +182,18 @@
       // 1. Live .co.uk domain availability check right inside chat!
       const foundDomain = extractDomain(text);
       if (foundDomain) {
-        const checking = addBubble(`Checking <strong>${foundDomain}</strong> live against the official Nominet UK registry...`, "bot");
+        const checking = addBubble(`Checking <strong>${escHtml(foundDomain)}</strong> live against the official Nominet UK registry...`, "bot");
         const res = await checkRdapLive(foundDomain);
         checking.remove();
         if (res.ok && res.available) {
           addBubble(
-            `✅ <strong>${res.domain} is AVAILABLE!</strong><br/>It's included FREE for 1 year in our £60/yr Turnkey package (domain + hosting + HTTPS SSL + custom logo).<br/>` +
-            `<button class="ec-act ec-act-dark" onclick="if(window.claimDomain){claimDomain('${res.domain}')}else{window.open('${STRIPE_TURNKEY}','_blank')}">Claim ${res.domain} (£60/yr) →</button>`,
+            `✅ <strong>${escHtml(res.domain)} is AVAILABLE!</strong><br/>It's included FREE for 1 year in our £60/yr Turnkey package (domain + hosting + HTTPS SSL + custom logo).<br/>` +
+            `<button class="ec-act ec-act-dark" onclick="if(window.claimDomain){claimDomain('${escHtml(res.domain)}')}else{window.open('${STRIPE_TURNKEY}','_blank')}">Claim ${escHtml(res.domain)} (£60/yr) →</button>`,
             "bot"
           );
         } else if (res.ok) {
           addBubble(
-            `❌ <strong>${res.domain}</strong> is already registered.<br/>Try adding your UK city (e.g. <strong>${res.domain.replace('.co.uk', 'uk.co.uk')}</strong>) — type another domain here and I'll check it instantly!`,
+            `❌ <strong>${escHtml(res.domain)}</strong> is already registered.<br/>Try adding your UK city (e.g. <strong>${escHtml(res.domain.replace('.co.uk', 'uk.co.uk'))}</strong>) — type another domain here and I'll check it instantly!`,
             "bot"
           );
         } else {
@@ -200,15 +209,15 @@
         if (samples.length) {
           const cardsHtml = samples.map(l =>
             `<div style="margin-top:6px;padding:7px 9px;background:#fff;border:1px solid #e4e4e7;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;">` +
-            `<div style="min-width:0;"><strong style="font-size:11px;">${l.code}</strong> · <span style="font-size:10px;color:#52525b;">${l.arch.name} (${l.palette.name})</span></div>` +
+            `<div style="min-width:0;"><strong style="font-size:11px;">${escHtml(l.code)}</strong> · <span style="font-size:10px;color:#52525b;">${escHtml(l.arch.name)} (${escHtml(l.palette.name)})</span></div>` +
             `<div style="display:flex;gap:4px;shrink:0;">` +
-            `<a href="/preview.html?id=${l.code}" style="font-size:10px;font-weight:700;color:#111;text-decoration:underline;">View</a>` +
-            `<button onclick="if(window.EntiuCart){EntiuCart.addItem(${l.index},'turnkey',false)}" style="background:#111;color:#fff;border:none;border-radius:6px;padding:3px 6px;font-size:10px;font-weight:700;cursor:pointer;">+Cart</button>` +
+            `<a href="/preview.html?id=${encodeURIComponent(l.code)}" style="font-size:10px;font-weight:700;color:#111;text-decoration:underline;">View</a>` +
+            `<button onclick="if(window.EntiuCart){EntiuCart.addItem(${Number(l.index)},'turnkey',false)}" style="background:#111;color:#fff;border:none;border-radius:6px;padding:3px 6px;font-size:10px;font-weight:700;cursor:pointer;">+Cart</button>` +
             `</div></div>`
           ).join("");
           addBubble(
-            `We have <strong>576 exclusive, non-repeating ${trade.label} designs</strong>! Here are 3 popular editions you can preview or add to your cart right now:${cardsHtml}` +
-            `<button class="ec-act ec-act-dark" onclick="if(window.setIndustry){setIndustry('${trade.id}');document.getElementById('gallery')?.scrollIntoView({behavior:'smooth'});}">Filter All ${trade.label} →</button>`,
+            `We have <strong>576 exclusive, non-repeating ${escHtml(trade.label)} designs</strong>! Here are 3 popular editions you can preview or add to your cart right now:${cardsHtml}` +
+            `<button class="ec-act ec-act-dark" onclick="if(window.setIndustry){setIndustry('${escHtml(trade.id)}');document.getElementById('gallery')?.scrollIntoView({behavior:'smooth'});}">Filter All ${escHtml(trade.label)} →</button>`,
             "bot"
           );
           return;
@@ -261,7 +270,7 @@
       // 7. General / Custom enquiry -> intelligent helpful guidance + forward to owner!
       forwardToOwner(text, email);
       addBubble(
-        `Got it! I've forwarded your note to the ENTIU support team${email ? ` (we'll reply to <strong>${email}</strong> shortly)` : " — add your email above if you'd like a direct reply"}.<br/><br/>In the meantime, you can add any layouts to your Cart &amp; fill out your exact Website Brief, or test a design live with your logo:` +
+        `Got it! I've forwarded your note to the ENTIU support team${email ? ` (we'll reply to <strong>${escHtml(email)}</strong> shortly)` : " — add your email above if you'd like a direct reply"}.<br/><br/>In the meantime, you can add any layouts to your Cart &amp; fill out your exact Website Brief, or test a design live with your logo:` +
         `<br/><button class="ec-act ec-act-dark" onclick="if(window.EntiuCart){EntiuCart.open()}">Open Cart &amp; Brief →</button>` +
         `<a class="ec-act ec-act-light" href="/preview.html?id=UK-00018">Open Live Studio ↗</a>`,
         "bot"

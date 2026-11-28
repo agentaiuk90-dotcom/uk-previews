@@ -77,26 +77,57 @@
   };
 
   const PREF_KEY = "entiu_global_prefs_v4";
+  let _applyingI18n = false;
+  let _i18nHooked = false;
+  let _syncingPrefs = false;
+
   function loadPrefs() {
-    try { return JSON.parse(localStorage.getItem(PREF_KEY) || "null") || { country: "GB", locale: "en-gb", currency: "GBP" }; }
-    catch { return { country: "GB", locale: "en-gb", currency: "GBP" }; }
+    try {
+      const parsed = JSON.parse(localStorage.getItem(PREF_KEY) || "null");
+      if (!parsed || typeof parsed !== "object") {
+        return { country: "GB", locale: "en-gb", currency: "GBP" };
+      }
+      const locale = findLocale(parsed.locale).code;
+      const rawCcy = String(parsed.currency || "GBP").trim().toUpperCase();
+      const currency = CURRENCIES_33[rawCcy] ? rawCcy : "GBP";
+      return Object.assign({ country: "GB" }, parsed, { locale, currency });
+    } catch {
+      return { country: "GB", locale: "en-gb", currency: "GBP" };
+    }
   }
+
   function savePrefs(p) {
-    const next = Object.assign(loadPrefs(), p);
+    const prev = loadPrefs();
+    const patch = p && typeof p === "object" ? Object.assign({}, p) : {};
+    if (patch.locale !== undefined) {
+      patch.locale = findLocale(patch.locale).code;
+    }
+    if (patch.currency !== undefined) {
+      const rawCcy = String(patch.currency || "").trim().toUpperCase();
+      patch.currency = CURRENCIES_33[rawCcy] ? rawCcy : "GBP";
+    }
+    const next = Object.assign({}, prev, patch);
+    next.locale = findLocale(next.locale).code;
+    if (!CURRENCIES_33[next.currency]) next.currency = "GBP";
     try { localStorage.setItem(PREF_KEY, JSON.stringify(next)); } catch {}
     global.dispatchEvent(new CustomEvent("entiu:prefs", { detail: next }));
     return next;
   }
 
   // Exact integer-math pricing converter (avoids floating point drift)
+  // Preserves 2-decimal precision for fractional GBP (e.g. 13.5 -> £13.50, 67.5 -> £67.50)
   function convertFromGbp(gbpAmount, ccyCode) {
-    const code = (ccyCode || loadPrefs().currency || "GBP").toUpperCase();
-    const c = CURRENCIES_33[code] || CURRENCIES_33.GBP;
-    const raw = Math.round(Number(gbpAmount) * c.rate);
-    const formattedNum = raw.toLocaleString("en-US");
+    const rawCode = String(ccyCode || loadPrefs().currency || "GBP").trim().toUpperCase();
+    const code = CURRENCIES_33[rawCode] ? rawCode : "GBP";
+    const c = CURRENCIES_33[code];
+    const rawNum = Number(gbpAmount);
+    const numGbp = Number.isFinite(rawNum) ? rawNum : 0;
+    const isFractionalBase = !c.zeroDec && c.rate === 1 && (numGbp % 1 !== 0);
+    const raw = isFractionalBase ? Math.round(numGbp * 100) / 100 : Math.round(numGbp * c.rate);
+    const formattedNum = isFractionalBase ? raw.toFixed(2) : raw.toLocaleString("en-US");
     const formatted = c.pos === "pre" ? `${c.sym}${formattedNum}` : `${formattedNum}${c.sym}`;
     return {
-      baseGbp: Number(gbpAmount),
+      baseGbp: numGbp,
       currency: code,
       rate: c.rate,
       amount: raw,
@@ -106,11 +137,201 @@
     };
   }
 
+  function findLocale(code) {
+    const clean = String(code || "").trim().toLowerCase();
+    return LOCALES_34.find(l => l.code === clean) || LOCALES_34.find(l => l.code === "en-gb") || LOCALES_34[0];
+  }
+
+  function resolveLocaleFromParam(langParam) {
+    const raw = String(langParam || "").trim().toLowerCase();
+    if (!raw) return null;
+    const aliases = {
+      "en": "en-gb",
+      "en-au": "en-gb",
+      "pt": "pt-br",
+      "zh": "zh-cn",
+      "no": "nb",
+      "jp": "ja",
+      "ua": "uk"
+    };
+    const target = aliases[raw] || raw;
+    return LOCALES_34.find(l => l.code === target) || null;
+  }
+
+  function mapToI18nCode(localeCode) {
+    const c = String(localeCode || "").trim().toLowerCase();
+    if (c === "en-gb") return "en";
+    if (c === "pt-br" || c === "pt-pt") return "pt";
+    if (c === "zh-cn" || c === "zh-tw") return "zh";
+    if (c === "es-mx") return "es";
+    if (c === "fr-ca") return "fr";
+    if (global.EntiuI18n && Array.isArray(global.EntiuI18n.REGIONS)) {
+      if (global.EntiuI18n.REGIONS.some(r => r.code === c)) return c;
+    }
+    const base = c.split("-")[0];
+    if (global.EntiuI18n && Array.isArray(global.EntiuI18n.REGIONS)) {
+      if (global.EntiuI18n.REGIONS.some(r => r.code === base)) return base;
+    }
+    return "en";
+  }
+
+  function applyPrices(root) {
+    const prefs = loadPrefs();
+    const scope = root || document;
+    if (!scope || !scope.querySelectorAll) return;
+    scope.querySelectorAll("[data-price-gbp]").forEach(el => {
+      const val = parseFloat(el.getAttribute("data-price-gbp"));
+      if (!Number.isNaN(val)) {
+        el.textContent = convertFromGbp(val, prefs.currency).formatted;
+      }
+    });
+  }
+
+  function syncMountedSelectors() {
+    const prefs = loadPrefs();
+    const locSel = document.getElementById("gmLocaleSelect");
+    const ccySel = document.getElementById("gmCurrencySelect");
+    if (locSel && locSel.value !== prefs.locale) locSel.value = prefs.locale;
+    if (ccySel && ccySel.value !== prefs.currency) ccySel.value = prefs.currency;
+  }
+
+  function applyLocaleToDom(localeCode) {
+    const loc = findLocale(localeCode);
+    document.documentElement.lang = loc.code;
+    document.documentElement.dir = loc.dir || "ltr";
+    if (global.EntiuI18n && typeof global.EntiuI18n.set === "function") {
+      _applyingI18n = true;
+      try {
+        global.EntiuI18n.set(mapToI18nCode(loc.code));
+      } finally {
+        _applyingI18n = false;
+      }
+      // Immediately re-enforce canonical 34-locale lang & dir (critical for 'he' RTL & extra locales)
+      document.documentElement.lang = loc.code;
+      document.documentElement.dir = loc.dir || "ltr";
+    }
+    syncMountedSelectors();
+    applyPrices();
+    try {
+      if (global.EntiuCart && typeof global.EntiuCart.render === "function") {
+        global.EntiuCart.render();
+      }
+    } catch (_) {}
+  }
+
+  function mount(target) {
+    const slot = typeof target === "string"
+      ? document.getElementById(target)
+      : (target || document.getElementById("globalMatrixSlot"));
+    if (!slot) return false;
+
+    const prefs = loadPrefs();
+    slot.innerHTML =
+      `<div class="inline-flex items-center gap-1 min-w-0 max-w-full">` +
+      `<select id="gmLocaleSelect" aria-label="Language / Locale" class="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-1.5 text-[11px] font-semibold text-zinc-800 hover:border-zinc-400 focus:border-zinc-900 focus:outline-none cursor-pointer max-w-[90px] sm:max-w-[140px] truncate">` +
+      LOCALES_34.map(l => `<option value="${l.code}" ${l.code === prefs.locale ? "selected" : ""}>${l.name}</option>`).join("") +
+      `</select>` +
+      `<select id="gmCurrencySelect" aria-label="Currency" class="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-1.5 text-[11px] font-bold text-zinc-900 hover:border-zinc-400 focus:border-zinc-900 focus:outline-none cursor-pointer w-[62px] sm:w-[70px] shrink-0">` +
+      Object.keys(CURRENCIES_33).map(c => `<option value="${c}" ${c === prefs.currency ? "selected" : ""}>${c}</option>`).join("") +
+      `</select>` +
+      `</div>`;
+
+    const locSel = document.getElementById("gmLocaleSelect");
+    const ccySel = document.getElementById("gmCurrencySelect");
+    if (locSel) {
+      locSel.addEventListener("change", function () {
+        savePrefs({ locale: locSel.value });
+        applyLocaleToDom(locSel.value);
+      });
+    }
+    if (ccySel) {
+      ccySel.addEventListener("change", function () {
+        savePrefs({ currency: ccySel.value });
+        applyPrices();
+        try {
+          if (global.EntiuCart && typeof global.EntiuCart.render === "function") {
+            global.EntiuCart.render();
+          }
+        } catch (_) {}
+      });
+    }
+    return true;
+  }
+
+  function hookI18n() {
+    if (_i18nHooked || !global.EntiuI18n || typeof global.EntiuI18n.onChange !== "function") return;
+    _i18nHooked = true;
+    global.EntiuI18n.onChange(function () {
+      if (_applyingI18n) return;
+      const hasSlot = !!document.getElementById("globalMatrixSlot");
+      const urlLang = new URLSearchParams(global.location.search).get("lang");
+      if (hasSlot || urlLang) {
+        const loc = findLocale(loadPrefs().locale);
+        document.documentElement.lang = loc.code;
+        document.documentElement.dir = loc.dir || "ltr";
+      }
+      applyPrices();
+      try {
+        if (global.EntiuCart && typeof global.EntiuCart.render === "function") {
+          global.EntiuCart.render();
+        }
+      } catch (_) {}
+    });
+  }
+
+  function boot() {
+    hookI18n();
+    const urlLang = new URLSearchParams(global.location.search).get("lang");
+    const matched = resolveLocaleFromParam(urlLang);
+    if (matched) {
+      savePrefs({ locale: matched.code, currency: matched.defaultCcy });
+    }
+    const mounted = mount("globalMatrixSlot");
+    const stored = loadPrefs();
+    if (mounted || matched || (!urlLang && stored && stored.locale && stored.locale !== "en-gb")) {
+      applyLocaleToDom(stored.locale);
+    } else {
+      applyPrices();
+    }
+  }
+
+  global.addEventListener("entiu:prefs", function (ev) {
+    if (_syncingPrefs) return;
+    _syncingPrefs = true;
+    try {
+      const nextLocale = ev && ev.detail && ev.detail.locale;
+      if (nextLocale) {
+        applyLocaleToDom(nextLocale);
+      } else {
+        syncMountedSelectors();
+        applyPrices();
+        try {
+          if (global.EntiuCart && typeof global.EntiuCart.render === "function") {
+            global.EntiuCart.render();
+          }
+        } catch (_) {}
+      }
+    } finally {
+      _syncingPrefs = false;
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
   global.EntiuGlobalMatrix = {
     LOCALES: LOCALES_34,
     CURRENCIES: CURRENCIES_33,
     getPrefs: loadPrefs,
     setPrefs: savePrefs,
-    convertFromGbp
+    convertFromGbp,
+    resolveLocaleFromParam,
+    mapToI18nCode,
+    applyPrices,
+    applyLocaleToDom,
+    mount
   };
 })(window);

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Assessment — Solstice Off-Grid Engineering (Sample)</title>
+  <meta name="description" content="Validated rural off-grid site assessment request form and Herefordshire engineering desk" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --solar-bg: #FAF6EE;
+      --solar-surface: #FFFFFF;
+      --solar-alt: #EFE7D8;
+      --solar-border: #D8CCB8;
+      --solar-text: #23201A;
+      --solar-muted: #575044;
+      --solar-accent: #255E44;
+      --solar-accent-fg: #FFFFFF;
+      --solar-footer-bg: #23201A;
+      --solar-footer-fg: #FAF6EE;
+      --solar-footer-muted: #D4CBB9;
+    }
+    body {
+      background-color: var(--solar-bg);
+      color: var(--solar-text);
+      font-family: 'Work Sans', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Bitter', serif;
+    }
+    
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40">
+    <div class="bg-[#23201A] text-[#FAF6EE] text-xs font-medium py-2 px-4 text-center border-b border-[#D8CCB8]">ENTIU 4.0 Reference Demo (ENTIU-SOLAR-003) — Solstice Off-Grid Engineering (Sample). Illustrative rural off-grid solar &amp; heat pump engineering.</div>
+    <div class="bg-[#FFFFFF] border-b border-[#D8CCB8]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#23201A] min-w-0">
+          Solstice Off-Grid <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#EFE7D8] text-[#23201A] border border-[#D8CCB8]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#D8CCB8] text-xs font-semibold text-[#23201A] bg-[#FFFFFF]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Homestead</a>
+            <a href="off-grid-kits.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Off-Grid Kits</a>
+            <a href="heat-pump-pairing.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Heat Pumps</a>
+            <a href="rural-installations.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Rural Projects</a>
+            <a href="sizing-guide.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Sizing Guide</a>
+            <a href="site-assessment.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#255E44] text-[#FFFFFF] font-semibold">Site Assessment</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#D8CCB8] bg-[#EFE7D8]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#255E44]">Rural Site Engineering</span>
+        <h1 class="mt-2 text-[clamp(1.9rem,4vw,3.1rem)] font-bold text-[#23201A]">Request an off-grid <span class="text-[#255E44]">site assessment</span></h1>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+        <p class="text-base text-[#575044] max-w-2xl">Share your property grid reference, daily kWh profile, and heating setup to schedule an illustrative assessment with Solstice Off-Grid Engineering (Sample).</p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 min-w-0 bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl p-6 sm:p-8">
+        <h2 class="text-2xl font-bold text-[#23201A] mb-5">Off-grid site <span class="text-[#255E44]">assessment form</span></h2>
+        <form id="bookingForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="bName" class="block text-xs font-semibold text-[#23201A] mb-1">Full Name *</label>
+              <input id="bName" name="name" type="text" required placeholder="e.g. Jordan Ellis" class="w-full rounded border border-[#D8CCB8] bg-[#FAF6EE] px-3 py-2 text-sm text-[#23201A]" />
+            </div>
+            <div>
+              <label for="bEmail" class="block text-xs font-semibold text-[#23201A] mb-1">Email Address *</label>
+              <input id="bEmail" name="email" type="email" required placeholder="name@example.com" class="w-full rounded border border-[#D8CCB8] bg-[#FAF6EE] px-3 py-2 text-sm text-[#23201A]" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="bPhone" class="block text-xs font-semibold text-[#23201A] mb-1">Telephone *</label>
+              <input id="bPhone" name="phone" type="tel" required placeholder="+44 20 7946 0533" class="w-full rounded border border-[#D8CCB8] bg-[#FAF6EE] px-3 py-2 text-sm text-[#23201A]" />
+            </div>
+            <div>
+              <label for="bDate" class="block text-xs font-semibold text-[#23201A] mb-1">Preferred Survey Date *</label>
+              <input id="bDate" name="date" type="date" required class="w-full rounded border border-[#D8CCB8] bg-[#FAF6EE] px-3 py-2 text-sm text-[#23201A]" />
+            </div>
+          </div>
+          <div>
+            <label for="bScope" class="block text-xs font-semibold text-[#23201A] mb-1">System Scope *</label>
+            <select id="bScope" name="scope" required class="w-full rounded border border-[#D8CCB8] bg-[#FAF6EE] px-3 py-2 text-sm text-[#23201A]">
+              <option value="">Select scope...</option>
+              <option value="cabin-5kva">Cabin / Studio Off-Grid Kit (5 kVA)</option>
+                <option value="homestead-10kva">Full-Time Homestead (10 kVA + 30 kWh)</option>
+                <option value="pvt-heatpump">Off-Grid Solar + PVT Heat Pump Pairing</option>
+            </select>
+          </div>
+          <div>
+            <label for="bNotes" class="block text-xs font-semibold text-[#23201A] mb-1">Site Notes &amp; Roof / Grid Context *</label>
+            <textarea id="bNotes" name="notes" rows="4" required placeholder="Share roof orientation, meter location, or target kWh demand..." class="w-full rounded border border-[#D8CCB8] bg-[#FAF6EE] px-3 py-2 text-sm text-[#23201A]"></textarea>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded bg-[#255E44] text-[#FFFFFF] text-sm font-semibold hover:opacity-95">
+            Log Assessment Request
+          </button>
+          <div id="bookingStatus" aria-live="polite" class="text-sm font-medium text-[#23201A]"></div>
+        </form>
+      </div>
+
+      <aside class="lg:col-span-5 min-w-0 bg-[#EFE7D8] border border-[#D8CCB8] rounded-xl p-6 space-y-4">
+        <img src="assets/img_02.jpg" alt="Photovoltaic system lightning and equipotential bonding installation" class="w-full aspect-[3/2] object-cover rounded-lg border border-[#D8CCB8]" />
+        <div class="space-y-2">
+          <h3 class="text-lg font-bold text-[#23201A]">Pre-Survey Checklist</h3>
+          <ul class="space-y-1.5 text-sm text-[#575044]">
+            <li>• Recent annual kWh electricity bill or MPAN / meter reference</li>
+            <li>• Main fuse rating photo (60A / 80A / 100A or 3-phase)</li>
+            <li>• Preferred inverter &amp; battery wall mounting location</li>
+          </ul>
+        </div>
+        <div class="pt-3 border-t border-[#D8CCB8] text-xs text-[#575044] space-y-1">
+          <p class="font-semibold text-[#23201A]">Illustrative Engineering Desk</p>
+          <p>5 Orchard Barn, Hereford</p>
+          <p>Tel: +44 20 7946 0533 · offgrid@solsticeeng-sample.example</p>
+          <p>Demo Notice: Form submits locally with HTML5 validation; connect FormSubmit or Formspree for live emails.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <footer class="bg-[#23201A] text-[#FAF6EE] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#D8CCB8]">
+      <div class="min-w-0">
+        <p class="f-disp text-lg font-bold text-[#FAF6EE]">Solstice Off-Grid Engineering (Sample)</p>
+        <p class="mt-2 text-xs text-[#D4CBB9] leading-relaxed">Reference Demo template for rural off-grid solar-plus-storage, solar thermal collectors, and heat pump integration. All kWp outputs, tariff yields, and project schedules are illustrative sample figures.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#D4CBB9] mb-3">Site Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#FAF6EE] hover:underline">Homestead</a></li>
+            <li><a href="off-grid-kits.html" class="text-[#FAF6EE] hover:underline">Off-Grid Kits</a></li>
+            <li><a href="heat-pump-pairing.html" class="text-[#FAF6EE] hover:underline">Heat Pumps</a></li>
+            <li><a href="rural-installations.html" class="text-[#FAF6EE] hover:underline">Rural Projects</a></li>
+            <li><a href="sizing-guide.html" class="text-[#FAF6EE] hover:underline">Sizing Guide</a></li>
+            <li><a href="site-assessment.html" class="text-[#FAF6EE] hover:underline">Site Assessment</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#D4CBB9] min-w-0">
+        <p class="font-semibold uppercase tracking-widest text-[#FAF6EE] mb-2">Engineering Desk (Sample)</p>
+        <p>5 Orchard Barn, Hereford</p>
+        <p>Tel: +44 20 7946 0533</p>
+        <p>Email: offgrid@solsticeeng-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#D8CCB8] text-xs text-[#D4CBB9] flex flex-wrap justify-between gap-2">
+      <span>ENTIU 4.0 Reference Demo Notice: Illustrative business showcase — no live commercial services offered.</span>
+      <span>Standards: MCS / IEC 61215 / IEEE 1547 (Illustrative)</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-3 text-xs text-[#D4CBB9]">
+      <span>Solstice Off-Grid Engineering (Sample) · Template ENTIU-SOLAR-003</span>
+      <span>Sunlit Terracotta, Sage &amp; Sand · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isHidden = nav.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('bookingForm');
+      var status = document.getElementById('bookingStatus');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var name = document.getElementById('bName').value.trim();
+          var scope = document.getElementById('bScope').value;
+          status.className = 'mt-3 p-3.5 rounded bg-[#EFE7D8] border border-[#255E44] text-sm font-medium text-[#23201A]';
+          status.textContent = 'Demo request logged for ' + name + ' (' + scope + ') — Reference ENTIU-SOLAR-003-DEMO. No external transmission occurred.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

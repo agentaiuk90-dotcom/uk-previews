@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Brief — Atelier Gala &amp; Cultural Events (Sample)</title>
+  <meta name="description" content="Curatorial event brief submission and production readiness guide" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #F5F2EE;
+      --surf: #FFFFFF;
+      --surf2: #E7E1DA;
+      --ink: #1D1719;
+      --muted: #53464A;
+      --accent: #6E1E32;
+      --accent-ink: #FFFFFF;
+      --foot: #1D1719;
+      --foot-ink: #F5F2EE;
+      --foot-muted: #D9CFD2;
+      --border: #D5CCC2;
+    }
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Outfit', system-ui, sans-serif;
+      overflow-x: clip;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    }
+    
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div class="bg-[#1D1719] text-[#F5F2EE] text-[11px] font-medium py-1.5 px-4 text-center">
+    ENTIU 4.0 Reference Demo (ENTIU-EVENTS-003) — Atelier Gala &amp; Cultural Events (Sample). Illustrative cultural gala, museum reception &amp; brand launch producer.
+  </div>
+  <header class="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#D5CCC2]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#1D1719] min-w-0">
+        Atelier Gala <span class="text-xs font-sans font-semibold text-[#6E1E32]">(Sample)</span>
+      </a>
+      <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden px-3 py-1.5 rounded border border-[#1D1719] bg-[#FFFFFF] text-xs font-semibold text-[#1D1719]">
+        Menu
+      </button>
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded font-medium text-[#1D1719] hover:bg-[#E7E1DA]">Gallery</a>
+          <a href="galas.html" class="px-3 py-1.5 rounded font-medium text-[#1D1719] hover:bg-[#E7E1DA]">Galas</a>
+          <a href="brand-launches.html" class="px-3 py-1.5 rounded font-medium text-[#1D1719] hover:bg-[#E7E1DA]">Launches</a>
+          <a href="scenography.html" class="px-3 py-1.5 rounded font-medium text-[#1D1719] hover:bg-[#E7E1DA]">Scenography</a>
+          <a href="partners.html" class="px-3 py-1.5 rounded font-medium text-[#1D1719] hover:bg-[#E7E1DA]">Partners</a>
+          <a href="brief.html" aria-current="page" class="px-3 py-1.5 rounded font-semibold bg-[#6E1E32] text-[#FFFFFF]">Event Brief</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#D5CCC2] grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 bg-[#FFFFFF] border border-[#D5CCC2] rounded-xl p-6 sm:p-8 space-y-5 min-w-0">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#6E1E32]">Curatorial Event Brief</span>
+        <h1 class="text-[clamp(1.9rem,4.2vw,3.1rem)] leading-[1.08] text-[#1D1719]">Commission a cultural gala or launch production</h1>
+        <p class="text-sm text-[#53464A]">Send your institutional dates, venue status, and artistic direction to start an illustrative production brief.</p>
+        <form id="fullBookingForm" class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="fbName" class="block text-xs font-semibold text-[#1D1719] mb-1">Full Name *</label>
+              <input id="fbName" type="text" required pattern=".*\S.*" placeholder="e.g. Jordan Ellis" class="w-full rounded border border-[#D5CCC2] bg-[#F5F2EE] px-3 py-2 text-sm text-[#1D1719]" />
+            </div>
+            <div>
+              <label for="fbEmail" class="block text-xs font-semibold text-[#1D1719] mb-1">Email Address *</label>
+              <input id="fbEmail" type="email" required placeholder="jordan@example.com" class="w-full rounded border border-[#D5CCC2] bg-[#F5F2EE] px-3 py-2 text-sm text-[#1D1719]" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div>
+              <label for="fbTel" class="block text-xs font-semibold text-[#1D1719] mb-1">Phone (Optional)</label>
+              <input id="fbTel" type="tel" placeholder="+44 117 496 0652" class="w-full rounded border border-[#D5CCC2] bg-[#F5F2EE] px-3 py-2 text-sm text-[#1D1719]" />
+            </div>
+            <div>
+              <label for="fbDate" class="block text-xs font-semibold text-[#1D1719] mb-1">Target Date *</label>
+              <input id="fbDate" type="date" required class="w-full rounded border border-[#D5CCC2] bg-[#F5F2EE] px-3 py-2 text-sm text-[#1D1719]" />
+            </div>
+            <div>
+              <label for="fbTime" class="block text-xs font-semibold text-[#1D1719] mb-1">Arrival Time</label>
+              <input id="fbTime" type="time" value="10:30" class="w-full rounded border border-[#D5CCC2] bg-[#F5F2EE] px-3 py-2 text-sm text-[#1D1719]" />
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="fbScope" class="block text-xs font-semibold text-[#1D1719] mb-1">Production Scope *</label>
+              <select id="fbScope" required class="w-full rounded border border-[#D5CCC2] bg-[#F5F2EE] px-3 py-2 text-sm text-[#1D1719]">
+                <option value="">Select scope...</option>
+                <option value="Museum Patron Gala Dinner">Museum Patron Gala Dinner</option>
+                <option value="Architectural Brand Launch">Architectural Brand Launch</option>
+                <option value="Concert Hall / Festival Production">Concert Hall / Festival Production</option>
+              </select>
+            </div>
+            <div>
+              <label for="fbGuests" class="block text-xs font-semibold text-[#1D1719] mb-1">Estimated Count (x100) *</label>
+              <input id="fbGuests" type="number" value="2" required class="w-full rounded border border-[#D5CCC2] bg-[#F5F2EE] px-3 py-2 text-sm text-[#1D1719]" />
+            </div>
+          </div>
+          <div>
+            <label for="fbNotes" class="block text-xs font-semibold text-[#1D1719] mb-1">Venue &amp; Technical Notes *</label>
+            <textarea id="fbNotes" rows="3" required placeholder="Share venue name, access hours, and production priorities..." class="w-full rounded border border-[#D5CCC2] bg-[#F5F2EE] px-3 py-2 text-sm text-[#1D1719]"></textarea>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-[#53464A]">
+            <input id="fbAck" type="checkbox" required class="rounded" />
+            <span>I understand this ENTIU 4.0 template preview logs requests locally without external transmission. *</span>
+          </label>
+          <button type="submit" class="px-6 py-3 rounded bg-[#6E1E32] text-[#FFFFFF] text-sm font-semibold">Submit Curatorial Event Brief</button>
+          <div id="fbOut" aria-live="polite" class="hidden p-3.5 rounded bg-[#E7E1DA] border border-[#D5CCC2] text-sm font-medium text-[#1D1719]"></div>
+        </form>
+      </div>
+
+      <aside class="lg:col-span-5 bg-[#E7E1DA] border border-[#D5CCC2] rounded-xl p-6 space-y-5 min-w-0">
+        <img src="assets/img_02.jpg" alt="24-2 ROK-U S Alliance Veterans Conference and Gala Dinner (8736772)" class="w-full aspect-[4/3] object-cover rounded-lg border border-[#D5CCC2]" />
+        <h2 class="text-2xl text-[#1D1719]">Production Readiness Guide</h2>
+        <ul class="space-y-2 text-sm text-[#53464A] list-disc pl-5">
+          <li>Confirmed or shortlisted cultural venue and curfew</li><li>Seated dinner vs. standing cocktail reception ratio</li><li>Live orchestral, DJ, or spoken-word AV requirements</li><li>Heritage conservation or VIP security arrival protocols</li>
+        </ul>
+        <div class="pt-2 border-t border-[#D5CCC2] text-xs text-[#53464A] space-y-1">
+          <p class="font-semibold text-[#1D1719]">Direct Desk (Illustrative)</p>
+          <p>Tel: +44 117 496 0652 · curate@ateliergala-demo.example</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <h2 class="text-2xl sm:text-3xl text-[#1D1719] mb-6">Standard curatorial production timeline</h2>
+      <div class="overflow-x-auto bg-[#FFFFFF] border border-[#D5CCC2] rounded-xl min-w-0">
+        <table class="w-full text-left text-sm border-collapse min-w-[520px]">
+          <thead class="bg-[#E7E1DA] text-[#1D1719]">
+            <tr>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D5CCC2]">Topic</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D5CCC2]">Standard Lead Time</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D5CCC2]">Notes</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#D5CCC2] text-[#53464A]">
+            <tr><td class="py-3 px-4 font-semibold text-[#1D1719]">Concept &amp; Scenography Deck</td><td class="py-3 px-4">10–14 days</td><td class="py-3 px-4">Spatial moodboard and preliminary rig plot</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#1D1719]">Venue Technical Recce</td><td class="py-3 px-4">8 weeks out</td><td class="py-3 px-4">Joint walkthrough with registrar and caterer</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#1D1719]">Full Production Run-of-Show</td><td class="py-3 px-4">2 weeks out</td><td class="py-3 px-4">Minute-by-minute lighting, audio &amp; service cues</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#1D1719] text-[#F5F2EE] py-10 border-t border-[#D5CCC2] mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-6 border-b border-[#D5CCC2] flex flex-wrap items-center justify-between gap-4">
+      <p class="f-disp text-2xl text-[#F5F2EE]">Atelier Gala &amp; Cultural Events (Sample)</p>
+      <a href="brief.html" class="px-4 py-2 rounded bg-[#6E1E32] text-[#FFFFFF] text-xs font-semibold">Send Brief</a>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid gap-8 md:grid-cols-3 text-xs border-b border-[#D5CCC2]">
+      <p class="text-[#D9CFD2] leading-relaxed min-w-0">Illustrative cultural gala production, museum after-hours receptions, symphonic staging, and architectural brand launches. All schedules and briefs are sample data.</p>
+      <div class="grid grid-cols-2 gap-2 min-w-0">
+          <a href="index.html" class="text-[#D9CFD2] hover:text-[#F5F2EE] underline-offset-4 hover:underline">Gallery</a>
+          <a href="galas.html" class="text-[#D9CFD2] hover:text-[#F5F2EE] underline-offset-4 hover:underline">Galas</a>
+          <a href="brand-launches.html" class="text-[#D9CFD2] hover:text-[#F5F2EE] underline-offset-4 hover:underline">Launches</a>
+          <a href="scenography.html" class="text-[#D9CFD2] hover:text-[#F5F2EE] underline-offset-4 hover:underline">Scenography</a>
+          <a href="partners.html" class="text-[#D9CFD2] hover:text-[#F5F2EE] underline-offset-4 hover:underline">Partners</a>
+          <a href="brief.html" class="text-[#D9CFD2] hover:text-[#F5F2EE] underline-offset-4 hover:underline">Event Brief</a>
+      </div>
+      <div class="space-y-1 text-[#D9CFD2] min-w-0">
+        <p class="font-semibold uppercase tracking-wider text-[#F5F2EE]">Curatorial Desk (Illustrative)</p>
+        <p>9 Harbourside Assembly Rooms, Bristol &amp; Paris</p>
+        <p>Tel: +44 117 496 0652</p>
+        <p>Email: curate@ateliergala-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-2 text-xs text-[#D9CFD2]">
+      <span>Atelier Gala &amp; Cultural Events (Sample) · Template ENTIU-EVENTS-003</span>
+      <span>Gallery Limestone, Deep Bordeaux &amp; Matte Ink (Editorial Gallery Light) · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navBtn = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navBtn && mainNav) {
+        navBtn.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      document.querySelectorAll('form').forEach(function (form) {
+        var reqTexts = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        reqTexts.forEach(function (el) {
+          el.addEventListener('input', function () {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-empty details.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          reqTexts.forEach(function (el) {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-empty details.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var out = form.querySelector('[aria-live="polite"]');
+          if (out) {
+            var nameEl = form.querySelector('input[type="text"]');
+            var nm = nameEl && nameEl.value.trim() ? nameEl.value.trim() : 'Client';
+            var ref = 'EVT-' + Math.floor(1000 + Math.random() * 9000);
+            out.classList.remove('hidden');
+            out.textContent = 'Demo request logged for ' + nm + ' — Reference ' + ref + '. Illustrative preview only; no network submission sent.';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-filter-group]').forEach(function (group) {
+        var btns = group.querySelectorAll('button[data-filter]');
+        var targetId = group.getAttribute('data-filter-group');
+        var container = document.getElementById(targetId);
+        if (!container) return;
+        var items = container.querySelectorAll('[data-cat]');
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var val = b.getAttribute('data-filter');
+            btns.forEach(function (x) {
+              var active = x === b;
+              x.setAttribute('aria-pressed', String(active));
+              x.classList.toggle('is-active-filter', active);
+            });
+            items.forEach(function (it) {
+              var cats = (it.getAttribute('data-cat') || '').split(',');
+              it.style.display = (val === 'all' || cats.indexOf(val) !== -1) ? '' : 'none';
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

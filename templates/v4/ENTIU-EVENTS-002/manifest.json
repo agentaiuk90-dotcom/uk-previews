@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-EVENTS-002",
+  "version": "4.0.0",
+  "industry": "Corporate Summits, AV & Event Management",
+  "creative_direction": "Backstage Obsidian, Laser Violet & Cool Silver (Technical Dark)",
+  "pages": [
+    "index.html",
+    "summits.html",
+    "av-rigging.html",
+    "exhibitions.html",
+    "case-logs.html",
+    "rfp.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Stagecraft Live Production (Sample)"
+}

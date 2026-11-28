@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Viennoiserie & Baguettes — Hearth & Crumb Bakehouse (Sample)</title>
+  <meta name="description" content="Hand-shaped baguettes, laminated morning pastries, and filled market ficelles baked fresh each morning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" />
+  <style>
+    /* ENTIU-BAKERY-001 · viennoiserie */
+    :root {
+      --hc-bg: #FBF7F0;
+      --hc-surf: #FFFFFF;
+      --hc-surf2: #F1E8DA;
+      --hc-ink: #291D14;
+      --hc-muted: #5A4738;
+      --hc-accent: #9C4221;
+      --hc-accent-hover: #7D3318;
+      --hc-accent-ink: #FFFFFF;
+      --hc-foot: #291D14;
+      --hc-foot-ink: #FBF7F0;
+      --hc-foot-muted: #E2D5C1;
+      --hc-border: #DDD0BD;
+      --hc-disp: 'Fraunces', Georgia, serif;
+      --hc-body: 'Work Sans', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--hc-bg);
+      color: var(--hc-ink);
+      font-family: var(--hc-body);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--hc-accent); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--hc-accent); outline-offset: 2px; }
+    .min-w-0 { min-width: 0; }
+    .skip-to-main {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--hc-accent); color: var(--hc-accent-ink);
+      padding: 0.75rem 1.25rem; font-weight: 600; z-index: 100;
+    }
+    .skip-to-main:focus { left: 1rem; top: 1rem; }
+    .demo-banner {
+      background-color: var(--hc-foot);
+      color: var(--hc-foot-ink);
+      font-size: 0.8125rem;
+      text-align: center;
+      padding: 0.45rem 1rem;
+      border-bottom: 2px solid var(--hc-accent);
+    }
+    .hc-header {
+      background-color: var(--hc-surf);
+      border-bottom: 1px solid var(--hc-border);
+    }
+    .hc-hdr-row {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+    }
+    .hc-brand {
+      font-family: var(--hc-disp);
+      font-weight: 700;
+      font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+      color: var(--hc-ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .hc-hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hc-hdr-phone {
+      font-size: 0.875rem;
+      color: var(--hc-muted);
+      display: none;
+    }
+    .hc-nav-btn {
+      background-color: var(--hc-accent);
+      color: var(--hc-accent-ink);
+      border: 0;
+      padding: 0.5rem 0.95rem;
+      border-radius: 4px;
+      font-family: var(--hc-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .hc-nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem 0.9rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .hc-nav.is-open { display: flex; }
+    .hc-nav a {
+      color: var(--hc-ink);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 4px;
+    }
+    .hc-nav a:hover { background-color: var(--hc-surf2); }
+    .hc-nav a[aria-current="page"] {
+      background-color: var(--hc-accent);
+      color: var(--hc-accent-ink);
+      font-weight: 600;
+    }
+    @media (min-width: 860px) {
+      .hc-hdr-phone { display: inline; }
+      .hc-nav-btn { display: none; }
+      .hc-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.4rem 1rem;
+        padding: 0 1.25rem 0.85rem;
+        border-top: 1px solid var(--hc-surf2);
+        padding-top: 0.65rem;
+      }
+    }
+    .hc-wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    .hc-sec { padding: 2.75rem 0; border-bottom: 1px solid var(--hc-border); }
+    h1, h2 {
+      font-family: var(--hc-disp);
+      font-weight: 600;
+      line-height: 1.12;
+      margin: 0 0 0.85rem;
+      color: var(--hc-ink);
+      overflow-wrap: break-word;
+      max-width: 100%;
+    }
+    h1 { font-size: clamp(1.85rem, 5vw, 3.5rem); }
+    h2 { font-size: clamp(1.4rem, 3.6vw, 2.35rem); }
+    h3 {
+      font-family: var(--hc-disp);
+      font-weight: 600;
+      font-size: 1.18rem;
+      margin: 0 0 0.45rem;
+      color: var(--hc-ink);
+    }
+    .hc-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--hc-accent);
+      margin-bottom: 0.6rem;
+    }
+    .hc-lead { color: var(--hc-muted); max-width: 58ch; margin: 0 0 1.35rem; }
+    .hc-btn {
+      display: inline-block;
+      background-color: var(--hc-accent);
+      color: var(--hc-accent-ink);
+      text-decoration: none;
+      font-family: var(--hc-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 4px;
+      border: 0;
+      cursor: pointer;
+    }
+    .hc-btn:hover { background-color: var(--hc-accent-hover); }
+    .hc-btn-outline {
+      display: inline-block;
+      background-color: var(--hc-surf);
+      color: var(--hc-ink);
+      border: 1.5px solid var(--hc-ink);
+      text-decoration: none;
+      font-family: var(--hc-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 0.74rem 1.3rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .hc-btn-outline:hover { background-color: var(--hc-surf2); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (min-width: 920px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr); }
+    }
+    .hero-photo-frame {
+      background: var(--hc-surf);
+      border: 1px solid var(--hc-border);
+      padding: 0.5rem;
+      border-radius: 6px;
+    }
+    .hero-photo-frame img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+    .mill-ledger {
+      background-color: var(--hc-surf2);
+      border: 1px solid var(--hc-border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+    .pull-list { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+    .pull-list li {
+      padding: 0.65rem 0;
+      border-top: 1px solid var(--hc-border);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+    }
+    .pull-time { font-weight: 700; color: var(--hc-accent); white-space: nowrap; }
+    .band-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .loaf-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 640px) { .loaf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1060px) { .loaf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .loaf-card {
+      background-color: var(--hc-surf);
+      border: 1px solid var(--hc-border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .loaf-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .loaf-meta {
+      padding: 0.65rem 1rem 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--hc-accent);
+    }
+    .loaf-body { padding: 0.45rem 1rem 1.15rem; }
+    .loaf-body p { margin: 0; font-size: 0.9rem; color: var(--hc-muted); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-tab {
+      background: var(--hc-surf);
+      color: var(--hc-ink);
+      border: 1px solid var(--hc-border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 4px;
+      font-family: var(--hc-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .filter-tab[aria-pressed="true"] {
+      background: var(--hc-accent);
+      color: var(--hc-accent-ink);
+      border-color: var(--hc-accent);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+      background-color: var(--hc-surf);
+      border: 1px solid var(--hc-border);
+      border-radius: 6px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    caption {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-family: var(--hc-disp);
+      font-weight: 600;
+      color: var(--hc-ink);
+      background: var(--hc-surf2);
+      border-bottom: 1px solid var(--hc-border);
+    }
+    th, td { text-align: left; padding: 0.8rem 1rem; border-bottom: 1px solid var(--hc-border); font-size: 0.92rem; }
+    th { background-color: var(--hc-surf2); color: var(--hc-ink); font-weight: 700; }
+    tr.is-hidden { display: none; }
+    .craft-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 780px) { .craft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .craft-card {
+      background: var(--hc-surf);
+      border: 1px solid var(--hc-border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 540px) { .craft-card { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+    .craft-card img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; }
+    .craft-body { padding: 1.25rem; }
+    .craft-body p { color: var(--hc-muted); font-size: 0.92rem; margin: 0 0 0.85rem; }
+    .preorder-box {
+      background-color: var(--hc-surf);
+      border: 2px solid var(--hc-accent);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 720px) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .field label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--hc-ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      background-color: var(--hc-bg);
+      color: var(--hc-ink);
+      border: 1px solid var(--hc-border);
+      border-radius: 4px;
+      font-family: var(--hc-body);
+      font-size: 0.9375rem;
+    }
+    .form-status { margin-top: 0.85rem; font-weight: 600; color: var(--hc-accent); min-height: 1.25rem; }
+    .hc-footer {
+      background-color: var(--hc-foot);
+      color: var(--hc-foot-ink);
+      padding: 2.5rem 1.25rem 2rem;
+    }
+    .hc-footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #4A392C;
+    }
+    @media (min-width: 768px) { .hc-footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .hc-footer h3 { color: var(--hc-foot-ink); margin-bottom: 0.6rem; }
+    .hc-footer p, .hc-footer li { font-size: 0.9rem; color: var(--hc-foot-muted); margin: 0 0 0.35rem; }
+    .hc-footer ul { list-style: none; padding: 0; margin: 0; }
+    .hc-footer a { color: var(--hc-foot-ink); text-decoration: none; }
+    .hc-footer a:hover { text-decoration: underline; }
+    .hc-footer-legal {
+      max-width: 1200px;
+      margin: 1.25rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      color: var(--hc-foot-muted);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .v-hero { display: grid; grid-template-columns: 1fr; gap: 1.75rem; align-items: start; }
+    @media (min-width: 860px) { .v-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); } }
+    .v-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 680px) { .v-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .v-card { background: var(--hc-surf); border: 1px solid var(--hc-border); border-radius: 6px; padding: 1.15rem; }
+    .v-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; margin-bottom: 0.75rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <div class="demo-banner">
+    ENTIU 4.0 Reference Demo (ENTIU-BAKERY-001) — Hearth &amp; Crumb Bakehouse (Sample). Illustrative bake schedule &amp; sample pricing.
+  </div>
+  <header class="hc-header">
+    <div class="hc-hdr-row">
+      <a class="hc-brand" href="index.html">Hearth &amp; Crumb Bakehouse (Sample)</a>
+      <div class="hc-hdr-actions">
+        <span class="hc-hdr-phone">14 Millers Yard · +44 20 7946 0531</span>
+        <a class="hc-btn" href="pre-order.html">Reserve Loaf</a>
+        <button type="button" id="navToggle" class="hc-nav-btn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      </div>
+    </div>
+    <nav id="mainNav" class="hc-nav" aria-label="Primary navigation">
+      <a href="index.html">Hearth Home</a>
+      <a href="sourdough.html">Sourdough</a>
+      <a href="viennoiserie.html" aria-current="page">Viennoiserie</a>
+      <a href="flour-mill.html">Flour & Mill</a>
+      <a href="bake-schedule.html">Bake Schedule</a>
+      <a href="pre-order.html">Pre-Order</a>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="hc-sec">
+      <div class="hc-wrap v-hero">
+        <div class="min-w-0">
+          <span class="hc-kicker">Cultured Butter · Lunch Baguettes</span>
+          <h1>Morning Viennoiserie &amp; Market Baguettes</h1>
+          <p class="hc-lead">From 07:00 we pull hand-rolled poolish baguettes, laminated morning buns, and crisp filled ficelles from our steam deck.</p>
+          <img src="assets/img_07.jpg" width="1280" height="853" alt="Crusty bakery baguette sandwiches prepared with fresh fillings" />
+        </div>
+        <aside class="mill-ledger min-w-0">
+          <h3>Counter Availability</h3>
+          <p class="hc-lead">Filled baguettes are dressed to order from 11:00 using roasted seasonal vegetables, aged cheddar, and cured ham.</p>
+          <a class="hc-btn" href="pre-order.html">Order Lunch Box</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="hc-sec">
+      <div class="hc-wrap">
+        <h2>Five morning bench staples</h2>
+        <div class="v-grid">
+          <article class="v-card min-w-0">
+            <img src="assets/img_06.jpg" width="1280" height="960" alt="Hand-shaped baguette dough batons proofing on linen couche cloth" />
+            <h3>Poolish Baguette de Tradition</h3>
+            <p>Shaped on linen couches from an 18-hour liquid preferment for a shattering golden crust.</p>
+          </article>
+          <article class="v-card min-w-0">
+            <img src="assets/img_07.jpg" width="1280" height="853" alt="Crusty bakery baguette sandwiches prepared with fresh fillings" />
+            <h3>Market Filled Baguette</h3>
+            <p>Split warm baguette layered with cultured butter, comte cheese, cornichons, and bitter greens.</p>
+          </article>
+          <article class="v-card min-w-0">
+            <h3>Cardamom Morning Knot</h3>
+            <p>Brioche dough twisted with freshly cracked green cardamom pods and pearl sugar.</p>
+          </article>
+          <article class="v-card min-w-0">
+            <h3>Brown-Butter Kouign-Amann</h3>
+            <p>Salted Breton pastry caramelised in cast-iron rings with toasted raw cane sugar.</p>
+          </article>
+          <article class="v-card min-w-0">
+            <h3>Buckwheat &amp; Honey Bostock</h3>
+            <p>Twice-baked day-old brioche soaked in orange-blossom syrup and almond frangipane.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="hc-footer">
+    <div class="hc-footer-grid">
+      <div class="min-w-0">
+        <h3>Hearth &amp; Crumb Bakehouse (Sample)</h3>
+        <p>Stone-milled sourdough loaves, wild-fermented country boules, and morning viennoiserie baked daily on deck stone. All batch schedules and prices are illustrative demo data.</p>
+      </div>
+      <div class="min-w-0">
+        <h3>Bakehouse Pages</h3>
+        <ul>
+          <li><a href="index.html">Hearth Home</a></li>
+          <li><a href="sourdough.html">Sourdough</a></li>
+          <li><a href="viennoiserie.html">Viennoiserie</a></li>
+          <li><a href="flour-mill.html">Flour & Mill</a></li>
+          <li><a href="bake-schedule.html">Bake Schedule</a></li>
+          <li><a href="pre-order.html">Pre-Order</a></li>
+        </ul>
+      </div>
+      <div class="min-w-0">
+        <h3>Mill &amp; Counter (Sample)</h3>
+        <p>14 Millers Yard, Maltings Quarter</p>
+        <p>Tel: +44 20 7946 0531</p>
+        <p>Email: oven@hearthcrumb-demo.example</p>
+        <p>Wed–Sun · 07:00 – 15:30</p>
+      </div>
+    </div>
+    <div class="hc-footer-legal">
+      <span>Hearth &amp; Crumb Bakehouse (Sample) · Template ENTIU-BAKERY-001</span>
+      <span>Flour Cream, Crust Sienna &amp; Espresso · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var open = nav.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+      var tabs = document.querySelectorAll('.filter-tab[data-filter]');
+      var rows = document.querySelectorAll('tbody tr[data-batch]');
+      if (tabs.length && rows.length) {
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var f = tab.getAttribute('data-filter');
+            tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+            rows.forEach(function (r) {
+              var show = f === 'all' || r.getAttribute('data-batch') === f;
+              r.classList.toggle('is-hidden', !show);
+            });
+          });
+        });
+      }
+      var cardTabs = document.querySelectorAll('.filter-tab[data-card-cat]');
+      var cards = document.querySelectorAll('[data-item-cat]');
+      if (cardTabs.length && cards.length) {
+        cardTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var cat = tab.getAttribute('data-card-cat');
+            cardTabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+            cards.forEach(function (c) {
+              var show = cat === 'all' || c.getAttribute('data-item-cat') === cat;
+              c.style.display = show ? '' : 'none';
+            });
+          });
+        });
+      }
+      var forms = document.querySelectorAll('form[data-demo-form]');
+      forms.forEach(function (form) {
+        var reqTexts = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        reqTexts.forEach(function (el) {
+          el.addEventListener('input', function () {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter a non-empty value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        });
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          reqTexts.forEach(function (el) {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter a non-empty value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var outId = form.getAttribute('data-out');
+          var out = outId ? document.getElementById(outId) : form.querySelector('[aria-live="polite"]');
+          var nameEl = form.querySelector('input[type="text"]');
+          var who = nameEl ? nameEl.value.trim() : 'Guest';
+          if (out) {
+            out.textContent = 'Demo loaf reservation logged for ' + who + ' — Ref HC-OVEN-402 (no payment charged).';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

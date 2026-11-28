@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-PLUMB-003",
+  "version": "4.0.0",
+  "industry": "Architectural Bathrooms & Brassware Plumbing",
+  "creative_direction": "Architectural Charcoal, Porcelain & Brushed Bronze",
+  "pages": [
+    "index.html",
+    "wetrooms.html",
+    "brassware-catalogue.html",
+    "portfolio.html",
+    "tiling-stonework.html",
+    "consultation.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Mercer & Brass Bathworks (Sample)"
+}

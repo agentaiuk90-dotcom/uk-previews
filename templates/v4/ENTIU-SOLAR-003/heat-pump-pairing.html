@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heat Pumps — Solstice Off-Grid Engineering (Sample)</title>
+  <meta name="description" content="PVT hybrid collectors, air-source heat pump buffer specs, and interactive COP thermal estimator" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --solar-bg: #FAF6EE;
+      --solar-surface: #FFFFFF;
+      --solar-alt: #EFE7D8;
+      --solar-border: #D8CCB8;
+      --solar-text: #23201A;
+      --solar-muted: #575044;
+      --solar-accent: #255E44;
+      --solar-accent-fg: #FFFFFF;
+      --solar-footer-bg: #23201A;
+      --solar-footer-fg: #FAF6EE;
+      --solar-footer-muted: #D4CBB9;
+    }
+    body {
+      background-color: var(--solar-bg);
+      color: var(--solar-text);
+      font-family: 'Work Sans', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Bitter', serif;
+    }
+    
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40">
+    <div class="bg-[#23201A] text-[#FAF6EE] text-xs font-medium py-2 px-4 text-center border-b border-[#D8CCB8]">ENTIU 4.0 Reference Demo (ENTIU-SOLAR-003) — Solstice Off-Grid Engineering (Sample). Illustrative rural off-grid solar &amp; heat pump engineering.</div>
+    <div class="bg-[#FFFFFF] border-b border-[#D8CCB8]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#23201A] min-w-0">
+          Solstice Off-Grid <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#EFE7D8] text-[#23201A] border border-[#D8CCB8]">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#D8CCB8] text-xs font-semibold text-[#23201A] bg-[#FFFFFF]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Homestead</a>
+            <a href="off-grid-kits.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Off-Grid Kits</a>
+            <a href="heat-pump-pairing.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#255E44] text-[#FFFFFF] font-semibold">Heat Pumps</a>
+            <a href="rural-installations.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Rural Projects</a>
+            <a href="sizing-guide.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Sizing Guide</a>
+            <a href="site-assessment.html" class="px-3 py-1.5 rounded text-[#23201A] hover:bg-[#EFE7D8] font-medium">Site Assessment</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#D8CCB8] bg-[#EFE7D8]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#255E44]">Thermal &amp; Heat Pump Synergy</span>
+        <h1 class="text-[clamp(1.9rem,4vw,3.1rem)] font-bold text-[#23201A]">PVT collectors &amp; <span class="text-[#255E44]">heat pump pairing</span></h1>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+        <p class="text-base text-[#575044] max-w-2xl leading-relaxed">Combine photovoltaic electricity and solar water pre-heating to cut winter wood, LPG, or diesel generator hours.</p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#D8CCB8] space-y-6">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#23201A]">Thermal collector <span class="text-[#255E44]">performance specs</span></h2>
+        <p class="mt-1 text-sm text-[#575044]">Illustrative seasonal efficiency across evacuated tubes, flat-plate thermal, and hybrid PVT modules.</p>
+      </div>
+      <div class="overflow-x-auto max-w-full bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[580px]">
+          <thead class="bg-[#EFE7D8] text-[#23201A]">
+            <tr>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D8CCB8]">Collector Type</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D8CCB8]">Electrical Output</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D8CCB8]">Thermal Yield</th>
+              <th class="py-3.5 px-4 font-semibold border-b border-[#D8CCB8]">Best Application</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#D8CCB8] text-[#575044]">
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#23201A]">Hybrid PVT Module</td>
+              <td class="py-3 px-4">400 Wp per panel</td>
+              <td class="py-3 px-4">~450 Wth brine pre-heat</td>
+              <td class="py-3 px-4">Brine-to-water heat pump source</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#23201A]">Evacuated Tube Array</td>
+              <td class="py-3 px-4">N/A (Thermal Only)</td>
+              <td class="py-3 px-4">~680 Wth @ 60°C</td>
+              <td class="py-3 px-4">Winter DHW &amp; buffer cylinder</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#23201A]">PV + Diverter + ASHP</td>
+              <td class="py-3 px-4">430 Wp per panel</td>
+              <td class="py-3 px-4">COP 3.4 – 4.2 Space Heat</td>
+              <td class="py-3 px-4">Underfloor heated barns &amp; cottages</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#D8CCB8] grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 min-w-0 bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl p-6 space-y-4">
+        <h2 class="text-2xl font-bold text-[#23201A]">Interactive thermal <span class="text-[#255E44]">pairing lookup</span></h2>
+        <p class="text-sm text-[#575044]">Select a rural heating setup to inspect recommended inverter surge rating and cylinder volume.</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-spec="dhw" class="spec-btn px-3.5 py-2 rounded border border-[#D8CCB8] bg-[#FFFFFF] text-xs font-semibold text-[#23201A] hover:bg-[#EFE7D8]">Solar Thermal DHW + PV</button>
+            <button type="button" data-spec="ashp" class="spec-btn px-3.5 py-2 rounded border border-[#D8CCB8] bg-[#FFFFFF] text-xs font-semibold text-[#23201A] hover:bg-[#EFE7D8]">8 kW Air-Source Heat Pump</button>
+            <button type="button" data-spec="pvt" class="spec-btn px-3.5 py-2 rounded border border-[#D8CCB8] bg-[#FFFFFF] text-xs font-semibold text-[#23201A] hover:bg-[#EFE7D8]">Hybrid PVT + Ground Loop</button>
+        </div>
+        <div id="specInspectorOut" aria-live="polite" class="p-4 rounded-lg bg-[#EFE7D8] border border-[#D8CCB8] text-sm text-[#23201A]">
+          Recommended: 30-tube solar thermal collector + 300L twin-coil cylinder + proportional PV immersion diverter.
+        </div>
+      </div>
+      <aside class="lg:col-span-5 min-w-0 bg-[#FFFFFF] border border-[#D8CCB8] rounded-xl p-6 space-y-4">
+        <div>
+          <img src="assets/img_07.jpg" alt="Hybrid PVT photovoltaic-thermal panels installed for solar-assisted heat pump" class="w-full aspect-[3/2] object-cover rounded-lg border border-[#D8CCB8]" />
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-[#23201A]">Smart Load Prioritisation</h3>
+          <p class="mt-1 text-sm text-[#575044] leading-relaxed">Programmable auxiliary relays hold battery reserve for lighting and refrigeration before diverting surplus solar into thermal buffer tanks.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div class="p-6 rounded-xl bg-[#EFE7D8] border border-[#D8CCB8] flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm font-medium text-[#23201A]">Illustrative off-grid thermal pairings — final heat-loss calculation completed during site survey.</p>
+        <a href="site-assessment.html" class="px-5 py-2.5 rounded bg-[#255E44] text-[#FFFFFF] text-sm font-semibold hover:opacity-95">Request Spec Sheet →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#23201A] text-[#FAF6EE] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#D8CCB8]">
+      <div class="min-w-0">
+        <p class="f-disp text-lg font-bold text-[#FAF6EE]">Solstice Off-Grid Engineering (Sample)</p>
+        <p class="mt-2 text-xs text-[#D4CBB9] leading-relaxed">Reference Demo template for rural off-grid solar-plus-storage, solar thermal collectors, and heat pump integration. All kWp outputs, tariff yields, and project schedules are illustrative sample figures.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#D4CBB9] mb-3">Site Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#FAF6EE] hover:underline">Homestead</a></li>
+            <li><a href="off-grid-kits.html" class="text-[#FAF6EE] hover:underline">Off-Grid Kits</a></li>
+            <li><a href="heat-pump-pairing.html" class="text-[#FAF6EE] hover:underline">Heat Pumps</a></li>
+            <li><a href="rural-installations.html" class="text-[#FAF6EE] hover:underline">Rural Projects</a></li>
+            <li><a href="sizing-guide.html" class="text-[#FAF6EE] hover:underline">Sizing Guide</a></li>
+            <li><a href="site-assessment.html" class="text-[#FAF6EE] hover:underline">Site Assessment</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#D4CBB9] min-w-0">
+        <p class="font-semibold uppercase tracking-widest text-[#FAF6EE] mb-2">Engineering Desk (Sample)</p>
+        <p>5 Orchard Barn, Hereford</p>
+        <p>Tel: +44 20 7946 0533</p>
+        <p>Email: offgrid@solsticeeng-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#D8CCB8] text-xs text-[#D4CBB9] flex flex-wrap justify-between gap-2">
+      <span>ENTIU 4.0 Reference Demo Notice: Illustrative business showcase — no live commercial services offered.</span>
+      <span>Standards: MCS / IEC 61215 / IEEE 1547 (Illustrative)</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-3 text-xs text-[#D4CBB9]">
+      <span>Solstice Off-Grid Engineering (Sample) · Template ENTIU-SOLAR-003</span>
+      <span>Sunlit Terracotta, Sage &amp; Sand · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var isHidden = nav.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var presets = {"dhw": {"btn": "Solar Thermal DHW + PV", "detail": "Recommended: 30-tube solar thermal collector + 300L twin-coil cylinder + proportional PV immersion diverter."}, "ashp": {"btn": "8 kW Air-Source Heat Pump", "detail": "Recommended: 10 kVA pure-sine inverter-charger + 30 kWh 48V LFP bank + soft-start inverter compressor."}, "pvt": {"btn": "Hybrid PVT + Ground Loop", "detail": "Recommended: 12 x Hybrid PVT modules regenerating shallow ground-loop glycol temperatures through shoulder seasons."}};
+      var out = document.getElementById('specInspectorOut');
+      var btns = document.querySelectorAll('.spec-btn');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-spec');
+          if (presets[k] && out) {
+            out.textContent = presets[k].detail;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

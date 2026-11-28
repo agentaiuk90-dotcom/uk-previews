@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galas — Atelier Gala &amp; Cultural Events (Sample)</title>
+  <meta name="description" content="Patron dinners, museum after-hours receptions, and orchestral evenings" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #F5F2EE;
+      --surf: #FFFFFF;
+      --surf2: #E7E1DA;
+      --ink: #1D1719;
+      --muted: #53464A;
+      --accent: #6E1E32;
+      --accent-ink: #FFFFFF;
+      --foot: #1D1719;
+      --foot-ink: #F5F2EE;
+      --foot-muted: #D9CFD2;
+      --border: #D5CCC2;
+    }
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Outfit', system-ui, sans-serif;
+      overflow-x: clip;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    }
+    
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div class="bg-[#1D1719] text-[#F5F2EE] text-[11px] font-medium py-1.5 px-4 text-center">
+    ENTIU 4.0 Reference Demo (ENTIU-EVENTS-003) — Atelier Gala &amp; Cultural Events (Sample). Illustrative cultural gala, museum reception &amp; brand launch producer.
+  </div>
+  <header class="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#D5CCC2]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#1D1719] min-w-0">
+        Atelier Gala <span class="text-xs font-sans font-semibold text-[#6E1E32]">(Sample)</span>
+      </a>
+      <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden px-3 py-1.5 rounded border border-[#1D1719] bg-[#FFFFFF] text-xs font-semibold text-[#1D1719]">
+        Menu
+      </button>
+      <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs">
+          <a href="index.html" class="px-3 py-1.5 rounded font-medium text-[#1D1719] hover:bg-[#E7E1DA]">Gallery</a>
+          <a href="galas.html" aria-current="page" class="px-3 py-1.5 rounded font-semibold bg-[#6E1E32] text-[#FFFFFF]">Galas</a>
+          <a href="brand-launches.html" class="px-3 py-1.5 rounded font-medium text-[#1D1719] hover:bg-[#E7E1DA]">Launches</a>
+          <a href="scenography.html" class="px-3 py-1.5 rounded font-medium text-[#1D1719] hover:bg-[#E7E1DA]">Scenography</a>
+          <a href="partners.html" class="px-3 py-1.5 rounded font-medium text-[#1D1719] hover:bg-[#E7E1DA]">Partners</a>
+          <a href="brief.html" class="px-3 py-1.5 rounded font-medium text-[#1D1719] hover:bg-[#E7E1DA]">Event Brief</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#D5CCC2] space-y-4">
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#6E1E32]">Patron Galas &amp; Institutional Dinners</span>
+      <h1 class="text-[clamp(1.9rem,4.5vw,3.3rem)] leading-[1.08] text-[#1D1719]">Museum openings, patron dinners &amp; orchestral evenings</h1>
+      <p class="text-base text-[#53464A] max-w-2xl">Filter our cultural gala formats staged inside listed galleries, concert halls, and civic rotundas.</p>
+      <div class="flex flex-wrap gap-2 pt-2" data-filter-group="sub1Grid" role="group" aria-label="Category filter">
+        <button type="button" data-filter="all" aria-pressed="true" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#6E1E32] text-[#FFFFFF]">All Formats (3)</button>
+        <button type="button" data-filter="museum" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#FFFFFF] border border-[#D5CCC2] text-[#1D1719]">Museum &amp; Gallery</button>
+        <button type="button" data-filter="concert" aria-pressed="false" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#FFFFFF] border border-[#D5CCC2] text-[#1D1719]">Concert &amp; Opera</button>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-8 lg:grid-cols-12 items-start">
+      <div id="sub1Grid" class="lg:col-span-8 space-y-6 min-w-0">
+        <h2 class="text-2xl sm:text-3xl text-[#1D1719]">Curated cultural gala programmes</h2>
+        <article data-cat="museum" class="bg-[#FFFFFF] border border-[#D5CCC2] rounded-xl overflow-hidden grid md:grid-cols-12 items-center min-w-0">
+          <img src="assets/img_05.jpg" alt="Ambiance Hall en soirée Palais des Beaux-Arts de Lille Octobre 2016 WikiMuseum 3" class="md:col-span-5 w-full aspect-[3/2] object-cover" />
+          <div class="md:col-span-7 p-6 space-y-2 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#6E1E32]">Museum Atrium · 120–450 Guests</span>
+            <h3 class="text-2xl font-semibold text-[#1D1719]">After-Hours Patron Reception &amp; Dinner</h3>
+            <p class="text-sm text-[#53464A] leading-relaxed">Conservation-safe lighting washes, acoustic chamber ensembles, and white-glove banquet choreography after public closing.</p>
+          </div>
+        </article>
+        <article data-cat="concert" class="bg-[#FFFFFF] border border-[#D5CCC2] rounded-xl overflow-hidden grid md:grid-cols-12 items-center min-w-0">
+          <img src="assets/img_07.jpg" alt="Royal Albert Hall" class="md:col-span-5 w-full aspect-[3/2] object-cover" />
+          <div class="md:col-span-7 p-6 space-y-2 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#6E1E32]">Concert Rotunda · 600–2,200 Guests</span>
+            <h3 class="text-2xl font-semibold text-[#1D1719]">Symphonic Gala &amp; Awards Evening</h3>
+            <p class="text-sm text-[#53464A] leading-relaxed">Tiered box hospitality, theatrical stage lighting cues, and seamless changeover to late-evening dessert salons.</p>
+          </div>
+        </article>
+        <article data-cat="museum" class="bg-[#FFFFFF] border border-[#D5CCC2] rounded-xl overflow-hidden grid md:grid-cols-12 items-center min-w-0">
+          <img src="assets/img_02.jpg" alt="24-2 ROK-U S Alliance Veterans Conference and Gala Dinner (8736772)" class="md:col-span-5 w-full aspect-[3/2] object-cover" />
+          <div class="md:col-span-7 p-6 space-y-2 min-w-0">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#6E1E32]">Grand Ballroom · 200–500 Guests</span>
+            <h3 class="text-2xl font-semibold text-[#1D1719]">Foundation Benefit Banquet</h3>
+            <p class="text-sm text-[#53464A] leading-relaxed">Bespoke floral runners, pin-spotted table numbers, and discreet auctioneer audio reinforcement.</p>
+          </div>
+        </article>
+      </div>
+      <aside class="lg:col-span-4 bg-[#E7E1DA] border border-[#D5CCC2] rounded-xl p-6 space-y-4 min-w-0">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#6E1E32]">Conservation Standards</span>
+        <h3 class="text-xl font-semibold text-[#1D1719]">Heritage Venue Safeguards</h3>
+        <ul class="divide-y divide-[#D5CCC2] text-sm text-[#53464A]">
+          <li class="py-2.5 flex justify-between gap-2"><span class="text-[#1D1719] font-medium">UV Output</span><span>0% (LED Only)</span></li><li class="py-2.5 flex justify-between gap-2"><span class="text-[#1D1719] font-medium">Floor Protection</span><span>18mm Ply + Felt</span></li><li class="py-2.5 flex justify-between gap-2"><span class="text-[#1D1719] font-medium">Rigging Method</span><span>Ballasted Towers</span></li><li class="py-2.5 flex justify-between gap-2"><span class="text-[#1D1719] font-medium">Acoustic Cap</span><span>94 dBA Leq</span></li>
+        </ul>
+        <a href="brief.html" class="inline-block w-full text-center px-4 py-2.5 rounded bg-[#6E1E32] text-[#FFFFFF] text-xs font-semibold">Send Brief →</a>
+      </aside>
+    </section>
+  </main>
+  <footer class="bg-[#1D1719] text-[#F5F2EE] py-10 border-t border-[#D5CCC2] mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-6 border-b border-[#D5CCC2] flex flex-wrap items-center justify-between gap-4">
+      <p class="f-disp text-2xl text-[#F5F2EE]">Atelier Gala &amp; Cultural Events (Sample)</p>
+      <a href="brief.html" class="px-4 py-2 rounded bg-[#6E1E32] text-[#FFFFFF] text-xs font-semibold">Send Brief</a>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid gap-8 md:grid-cols-3 text-xs border-b border-[#D5CCC2]">
+      <p class="text-[#D9CFD2] leading-relaxed min-w-0">Illustrative cultural gala production, museum after-hours receptions, symphonic staging, and architectural brand launches. All schedules and briefs are sample data.</p>
+      <div class="grid grid-cols-2 gap-2 min-w-0">
+          <a href="index.html" class="text-[#D9CFD2] hover:text-[#F5F2EE] underline-offset-4 hover:underline">Gallery</a>
+          <a href="galas.html" class="text-[#D9CFD2] hover:text-[#F5F2EE] underline-offset-4 hover:underline">Galas</a>
+          <a href="brand-launches.html" class="text-[#D9CFD2] hover:text-[#F5F2EE] underline-offset-4 hover:underline">Launches</a>
+          <a href="scenography.html" class="text-[#D9CFD2] hover:text-[#F5F2EE] underline-offset-4 hover:underline">Scenography</a>
+          <a href="partners.html" class="text-[#D9CFD2] hover:text-[#F5F2EE] underline-offset-4 hover:underline">Partners</a>
+          <a href="brief.html" class="text-[#D9CFD2] hover:text-[#F5F2EE] underline-offset-4 hover:underline">Event Brief</a>
+      </div>
+      <div class="space-y-1 text-[#D9CFD2] min-w-0">
+        <p class="font-semibold uppercase tracking-wider text-[#F5F2EE]">Curatorial Desk (Illustrative)</p>
+        <p>9 Harbourside Assembly Rooms, Bristol &amp; Paris</p>
+        <p>Tel: +44 117 496 0652</p>
+        <p>Email: curate@ateliergala-demo.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap justify-between gap-2 text-xs text-[#D9CFD2]">
+      <span>Atelier Gala &amp; Cultural Events (Sample) · Template ENTIU-EVENTS-003</span>
+      <span>Gallery Limestone, Deep Bordeaux &amp; Matte Ink (Editorial Gallery Light) · 6 Business Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navBtn = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navBtn && mainNav) {
+        navBtn.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      document.querySelectorAll('form').forEach(function (form) {
+        var reqTexts = form.querySelectorAll('input[type="text"][required], textarea[required]');
+        reqTexts.forEach(function (el) {
+          el.addEventListener('input', function () {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-empty details.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          reqTexts.forEach(function (el) {
+            if (!el.value.trim()) {
+              el.setCustomValidity('Please enter non-empty details.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          var out = form.querySelector('[aria-live="polite"]');
+          if (out) {
+            var nameEl = form.querySelector('input[type="text"]');
+            var nm = nameEl && nameEl.value.trim() ? nameEl.value.trim() : 'Client';
+            var ref = 'EVT-' + Math.floor(1000 + Math.random() * 9000);
+            out.classList.remove('hidden');
+            out.textContent = 'Demo request logged for ' + nm + ' — Reference ' + ref + '. Illustrative preview only; no network submission sent.';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-filter-group]').forEach(function (group) {
+        var btns = group.querySelectorAll('button[data-filter]');
+        var targetId = group.getAttribute('data-filter-group');
+        var container = document.getElementById(targetId);
+        if (!container) return;
+        var items = container.querySelectorAll('[data-cat]');
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var val = b.getAttribute('data-filter');
+            btns.forEach(function (x) {
+              var active = x === b;
+              x.setAttribute('aria-pressed', String(active));
+              x.classList.toggle('is-active-filter', active);
+            });
+            items.forEach(function (it) {
+              var cats = (it.getAttribute('data-cat') || '').split(',');
+              it.style.display = (val === 'all' || cats.indexOf(val) !== -1) ? '' : 'none';
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

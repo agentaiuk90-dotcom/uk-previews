@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Referral Form — Pawsitive Motion Rehab &amp; Diagnostics (Sample)</title>
+  <meta name="description" content="Submit a veterinary rehabilitation or diagnostic imaging referral to Pawsitive Motion (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --vet-bg: #F7F9FC;
+      --vet-surface: #FFFFFF;
+      --vet-alt: #EAF0F8;
+      --vet-border: #CBD6E6;
+      --vet-text: #13233A;
+      --vet-muted: #465A75;
+      --vet-accent: #0E6BA8;
+    }
+    body {
+      background-color: var(--vet-bg);
+      color: var(--vet-text);
+      font-family: 'Open Sans', system-ui, sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Outfit', system-ui, sans-serif;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#CBD6E6] bg-[#FFFFFF]">
+    <div class="bg-[#FFFFFF]">
+      <div class="bg-[#13233A] text-[#F7F9FC] text-xs font-medium py-1.5 px-4 text-center">
+        ENTIU 4.0 Reference Demo (ENTIU-VET-002) — Pawsitive Motion Rehab &amp; Diagnostics (Sample). Illustrative veterinary rehab and imaging center.
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-bold tracking-tight text-[#13233A] min-w-0">
+          Pawsitive Motion <span class="text-[#0E6BA8] text-xs font-sans font-bold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#13233A] bg-[#FFFFFF] text-xs font-bold text-[#13233A]">Menu</button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-bold">
+          <a href="index.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#13233A] hover:bg-[#EAF0F8]">Center</a>
+          <a href="hydrotherapy.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#13233A] hover:bg-[#EAF0F8]">Hydrotherapy</a>
+          <a href="imaging-lab.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#13233A] hover:bg-[#EAF0F8]">Imaging Lab</a>
+          <a href="mobility-programs.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#13233A] hover:bg-[#EAF0F8]">Mobility</a>
+          <a href="patient-stories.html" class="px-3 py-1.5 rounded bg-[#FFFFFF] text-[#13233A] hover:bg-[#EAF0F8]">Patients</a>
+          <a href="referral-form.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#0E6BA8] text-[#FFFFFF]">Referrals</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="border-b border-[#CBD6E6] bg-[#EAF0F8]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid gap-8 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 min-w-0 space-y-4">
+          <span class="inline-block px-3 py-1 rounded bg-[#FFFFFF] border border-[#CBD6E6] text-xs font-bold uppercase tracking-wider text-[#0E6BA8]">Clinician &amp; Owner Intake</span>
+          <h1 class="text-[clamp(1.75rem,3.8vw,2.9rem)] font-bold leading-tight text-[#13233A]">Refer a patient to <span class="text-[#0E6BA8]">Pawsitive Motion</span></h1>
+          <p class="text-base text-[#465A75]">Complete this sample intake form for hydrotherapy, physiotherapy, or diagnostic ultrasound/radiograph scheduling.</p>
+        </div>
+        <div class="lg:col-span-5 min-w-0">
+          <img src="assets/img_05.jpg" alt="Digital veterinary radiograph displayed on a diagnostic workstation monitor" class="w-full aspect-[3/2] object-cover rounded-xl border border-[#CBD6E6]" />
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 space-y-6 min-w-0">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#13233A]">Referral &amp; Diagnostic <span class="text-[#0E6BA8]">Submission</span></h2>
+        <form id="intakeForm" class="bg-[#FFFFFF] border border-[#CBD6E6] rounded-xl p-6 space-y-4">
+          <div class="min-w-0">
+            <label for="inName" class="block text-xs font-bold text-[#13233A] mb-1">Contact Name *</label>
+            <input id="inName" name="name" type="text" required placeholder="Full name" class="w-full rounded-lg border border-[#CBD6E6] bg-[#F7F9FC] px-3 py-2 text-sm text-[#13233A]" />
+          </div>
+          <div class="min-w-0">
+            <label for="inEmail" class="block text-xs font-bold text-[#13233A] mb-1">Email Address *</label>
+            <input id="inEmail" name="email" type="email" required placeholder="name@example.com" class="w-full rounded-lg border border-[#CBD6E6] bg-[#F7F9FC] px-3 py-2 text-sm text-[#13233A]" />
+          </div>
+          <div class="min-w-0">
+            <label for="inPhone" class="block text-xs font-bold text-[#13233A] mb-1">Telephone *</label>
+            <input id="inPhone" name="phone" type="tel" required placeholder="+1 555-0172" class="w-full rounded-lg border border-[#CBD6E6] bg-[#F7F9FC] px-3 py-2 text-sm text-[#13233A]" />
+          </div>
+          <div class="min-w-0">
+            <label for="inTopic" class="block text-xs font-bold text-[#13233A] mb-1">Service Requested *</label>
+            <select id="inTopic" name="topic" required class="w-full rounded-lg border border-[#CBD6E6] bg-[#F7F9FC] px-3 py-2 text-sm text-[#13233A]">
+              <option value="">Choose an option...</option>
+              <option value="hydro">Post-Op Hydrotherapy &amp; Physiotherapy</option>
+            <option value="ultrasound">Diagnostic Ultrasound</option>
+            <option value="xray">Orthopaedic Digital Radiographs</option>
+            </select>
+          </div>
+          <div class="min-w-0">
+            <label for="inNotes" class="block text-xs font-bold text-[#13233A] mb-1">Patient Species &amp; Clinical Notes *</label>
+            <textarea id="inNotes" name="notes" rows="3" required placeholder="Species, age, and reason for visit..." class="w-full rounded-lg border border-[#CBD6E6] bg-[#F7F9FC] px-3 py-2 text-sm text-[#13233A]"></textarea>
+          </div>
+          <div class="space-y-2">
+            <button type="submit" class="px-5 py-3 rounded-lg bg-[#0E6BA8] text-[#FFFFFF] text-sm font-bold">Log Sample Referral</button>
+            <div id="intakeStatus" aria-live="polite" class="text-xs font-bold text-[#0E6BA8]"></div>
+          </div>
+        </form>
+      </div>
+      <aside class="lg:col-span-5 bg-[#EAF0F8] border border-[#CBD6E6] rounded-xl p-6 space-y-4 min-w-0">
+        <h3 class="text-lg font-bold text-[#13233A]">Direct Clinic Desk</h3>
+        <div class="text-sm text-[#465A75] space-y-2">
+          <p><strong>Address:</strong> 412 Oakridge Blvd, Portland, OR</p>
+          <p><strong>Phone:</strong> +1 555-0172</p>
+          <p><strong>Email:</strong> referrals@pawsitivemotion-sample.example</p>
+          <p><strong>Hours:</strong> Mon–Sat 07:30–18:30 · Referring DVM Portal Open Daily</p>
+        </div>
+        <img src="assets/img_02.jpg" alt="Veterinarian and veterinary technician performing a diagnostic abdominal ultrasound scan" class="w-full aspect-[3/2] object-cover rounded-lg border border-[#CBD6E6]" />
+      </aside>
+    </section>
+  </main>
+  <footer class="bg-[#13233A] text-[#F7F9FC] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#465A75]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl font-bold text-[#F7F9FC]">Pawsitive Motion Rehab &amp; Diagnostics (Sample)</p>
+        <p class="mt-2 text-xs text-[#C0CEE0] leading-relaxed">Illustrative veterinary physical rehabilitation, hydrotherapy, and diagnostic ultrasound/radiograph referral studio.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-bold text-xs uppercase tracking-widest text-[#C0CEE0] mb-3">Clinic Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#F7F9FC] hover:underline">Center</a></li>
+          <li><a href="hydrotherapy.html" class="text-[#F7F9FC] hover:underline">Hydrotherapy</a></li>
+          <li><a href="imaging-lab.html" class="text-[#F7F9FC] hover:underline">Imaging Lab</a></li>
+          <li><a href="mobility-programs.html" class="text-[#F7F9FC] hover:underline">Mobility</a></li>
+          <li><a href="patient-stories.html" class="text-[#F7F9FC] hover:underline">Patients</a></li>
+          <li><a href="referral-form.html" class="text-[#F7F9FC] hover:underline">Referrals</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#C0CEE0] min-w-0">
+        <p class="font-bold uppercase tracking-widest text-[#F7F9FC] mb-2">Reception (Illustrative)</p>
+        <p>412 Oakridge Blvd, Portland, OR</p>
+        <p>Tel: <a href="tel:+1555-0172" class="text-[#F7F9FC] underline">+1 555-0172</a></p>
+        <p>Email: referrals@pawsitivemotion-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#C0CEE0]">
+      <span>Pawsitive Motion Rehab &amp; Diagnostics (Sample) · Template ENTIU-VET-002</span>
+      <span>Clean Nordic Sky, Soft Slate &amp; Cobalt · Reference Demo</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('intakeForm');
+      var status = document.getElementById('intakeStatus');
+      if (form && status) {
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          status.textContent = 'Sample intake logged for Pawsitive Motion Rehab & Diagnostics (Sample) (Reference Demo — no external network request transmitted).';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

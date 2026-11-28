@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vektor Cold-Chain Logistics (Sample) — Maritime Cold-Chain &amp; Reefer Telemetry</title>
+  <meta name="description" content="Port-to-port reefer containers, GDP pharmaceutical corridors, and real-time thermal telemetry by Vektor Cold-Chain Logistics (Sample)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ENTIU-LOGISTICS-002 :: index */
+    :root {
+      --cryo-bg: #0D1520;
+      --cryo-surf: #152233;
+      --cryo-surf2: #1C2D42;
+      --cryo-border: #2B415E;
+      --cryo-ink: #F1F5F9;
+      --cryo-muted: #B4C6D9;
+      --cryo-mint: #2DD4BF;
+      --cryo-mint-ink: #07201E;
+      --cryo-foot: #080E16;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--cryo-bg);
+      color: var(--cryo-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, .f-disp { font-family: 'Syne', sans-serif; }
+    .f-mono { font-family: 'IBM Plex Mono', monospace; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head><body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 bg-[#0D1520] border-b border-[#2B415E]">
+    <div class="bg-[#080E16] text-[#F1F5F9] text-[11px] font-medium py-1.5 px-4 text-center border-b border-[#1C2D42]">
+      ENTIU 4.0 Reference Demo (ENTIU-LOGISTICS-002) — Vektor Cold-Chain Logistics (Sample). Illustrative maritime &amp; cold-chain telemetry template.
+    </div>
+    <div class="bg-[#152233] border-b border-[#2B415E] px-4 py-1.5 text-[11px] text-[#B4C6D9] f-mono">
+      <div class="max-w-7xl mx-auto flex flex-wrap justify-between gap-2">
+        <span>CRYO MONITORING · -70°C / 2–8°C / 15–25°C</span>
+        <span>CRYO DESK: +1 555-0142 · cryo@vektor-demo.example</span>
+      </div>
+    </div>
+    <div class="bg-[#0D1520]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-lg sm:text-xl font-extrabold tracking-tight text-[#F1F5F9] min-w-0">
+          VEKTOR <span class="text-[#2DD4BF] text-xs font-sans font-semibold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="md:hidden inline-flex items-center px-3 py-1.5 rounded border border-[#2DD4BF] bg-[#152233] text-xs font-semibold text-[#F1F5F9]">
+          Menu
+        </button>
+        <nav id="mainNav" aria-label="Primary" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-1.5 pt-2 md:pt-0 text-xs font-semibold">
+          <a href="index.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#2DD4BF] text-[#07201E] font-bold whitespace-nowrap">Console</a><a href="cold-corridors.html" class="px-3 py-1.5 rounded text-[#F1F5F9] hover:bg-[#1C2D42] whitespace-nowrap">Cold Corridors</a><a href="gdp-compliance.html" class="px-3 py-1.5 rounded text-[#F1F5F9] hover:bg-[#1C2D42] whitespace-nowrap">GDP Compliance</a><a href="warehousing.html" class="px-3 py-1.5 rounded text-[#F1F5F9] hover:bg-[#1C2D42] whitespace-nowrap">Warehousing</a><a href="fleet-telemetry.html" class="px-3 py-1.5 rounded text-[#F1F5F9] hover:bg-[#1C2D42] whitespace-nowrap">Telemetry</a><a href="dispatch.html" class="px-3 py-1.5 rounded text-[#F1F5F9] hover:bg-[#1C2D42] whitespace-nowrap">Dispatch</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="bg-[#0D1520] border-b border-[#2B415E] max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14 grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 min-w-0 space-y-5">
+        <p class="f-mono text-xs font-semibold uppercase tracking-widest text-[#2DD4BF]">INTERMODAL REEFER &amp; PHARMA TELEMETRY</p>
+        <h1 class="text-[clamp(1.85rem,4.3vw,3.25rem)] font-extrabold leading-[1.08] tracking-tight text-[#F1F5F9] break-words">
+          Unbroken thermal control across deep-sea ports and cold lanes.
+        </h1>
+        <p class="text-sm sm:text-base text-[#B4C6D9] leading-relaxed">
+          Vektor Cold-Chain Logistics (Sample) unites active marine reefer containers, dual-probe IoT loggers, and GDP-certified portside cross-docks from origin lab to hospital depot.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="dispatch.html" class="px-5 py-3 rounded bg-[#2DD4BF] text-[#07201E] text-xs font-bold uppercase tracking-wider hover:bg-[#5EEAD4]">Schedule Cold Dispatch</a>
+          <a href="cold-corridors.html" class="px-5 py-3 rounded border border-[#2B415E] bg-[#152233] text-[#F1F5F9] text-xs font-bold uppercase tracking-wider hover:bg-[#1C2D42]">Explore Corridors</a>
+        </div>
+        <figure class="bg-[#152233] border border-[#2B415E] p-3 rounded-xl">
+          <img src="assets/img_01.jpg" alt="Container ship NYK Themis at the Port of Los Angeles" class="w-full aspect-[16/9] object-cover rounded-lg" />
+          <figcaption class="mt-2.5 flex flex-wrap justify-between gap-2 text-xs text-[#B4C6D9]">
+            <span>Deep-Water Container Terminal Reefer Berth</span>
+            <span class="f-mono text-[#2DD4BF]">PLUG-IN SHORE TELEMETRY</span>
+          </figcaption>
+        </figure>
+      </div>
+      <aside class="lg:col-span-5 bg-[#152233] border border-[#2B415E] rounded-xl p-6 space-y-5 min-w-0">
+        <h2 class="text-xl font-bold text-[#F1F5F9]">Live Thermal Corridor Selector</h2>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Select thermal band">
+          <button type="button" data-band="cryo" class="px-3.5 py-2 rounded bg-[#2DD4BF] text-[#07201E] f-mono text-xs font-bold">-70°C Ultra-Low</button>
+          <button type="button" data-band="chilled" class="px-3.5 py-2 rounded border border-[#2B415E] bg-[#1C2D42] text-[#F1F5F9] f-mono text-xs font-bold">2–8°C Biologics</button>
+          <button type="button" data-band="crt" class="px-3.5 py-2 rounded border border-[#2B415E] bg-[#1C2D42] text-[#F1F5F9] f-mono text-xs font-bold">15–25°C CRT</button>
+        </div>
+        <div id="corridorReadout" aria-live="polite" class="bg-[#1C2D42] border border-[#2B415E] rounded-lg p-4 space-y-2 text-xs">
+          <p class="f-mono text-[#2DD4BF] font-bold">ACTIVE PROFILE: -70°C ULTRA-LOW CRYO</p>
+          <p class="text-[#F1F5F9] leading-relaxed">Dry-ice &amp; Stirling cryo-shippers with 120-hour autonomous holdover, dual NIST-traceable probes, and priority port crane release.</p>
+          <p class="text-[#B4C6D9] f-mono">Deviation Alert Threshold: ±1.5°C · Sampling: 60s</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#2B415E]">
+      <div class="mb-8 min-w-0">
+        <p class="f-mono text-xs font-semibold uppercase tracking-widest text-[#2DD4BF]">PORT &amp; INTERMODAL NETWORK</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#F1F5F9] mt-1">Three temperature-controlled transport modes</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="bg-[#152233] border border-[#2B415E] rounded-xl p-5 space-y-3 min-w-0">
+          <div class="aspect-[3/2] overflow-hidden rounded-lg"><img src="assets/img_02.jpg" alt="Container ship in Kronstadt" class="w-full h-full object-cover" /></div>
+          <span class="f-mono inline-block text-xs font-semibold text-[#2DD4BF]">MARITIME REEFER</span>
+          <h3 class="text-lg font-bold text-[#F1F5F9]">40ft Active Reefer Containers</h3>
+          <p class="text-xs text-[#B4C6D9] leading-relaxed">Genset-backed marine reefers plugged continuously aboard vessel and during quayside customs hold.</p>
+        </article>
+        <article class="bg-[#152233] border border-[#2B415E] rounded-xl p-5 space-y-3 min-w-0">
+          <div class="aspect-[3/2] overflow-hidden rounded-lg"><img src="assets/img_03.jpg" alt="Container ship in the Port of Vigo" class="w-full h-full object-cover" /></div>
+          <span class="f-mono inline-block text-xs font-semibold text-[#2DD4BF]">PORT GANTRY TRANSFER</span>
+          <h3 class="text-lg font-bold text-[#F1F5F9]">Priority Berth-to-Rail Handoff</h3>
+          <p class="text-xs text-[#B4C6D9] leading-relaxed">Direct vessel-to-intermodal-train transfers minimizing ambient dwell times at congested terminals.</p>
+        </article>
+        <article class="bg-[#152233] border border-[#2B415E] rounded-xl p-5 space-y-3 min-w-0">
+          <div class="aspect-[3/2] overflow-hidden rounded-lg"><img src="assets/img_04.jpg" alt="View of Port of Los Angeles with container ships" class="w-full h-full object-cover" /></div>
+          <span class="f-mono inline-block text-xs font-semibold text-[#2DD4BF]">CONTINUOUS TELEMETRY</span>
+          <h3 class="text-lg font-bold text-[#F1F5F9]">Satellite &amp; Cellular Loggers</h3>
+          <p class="text-xs text-[#B4C6D9] leading-relaxed">Real-time probe readings, door-open tamper alarms, and automated GDP batch release PDFs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#2B415E]">
+      <div class="mb-6 min-w-0">
+        <p class="f-mono text-xs font-semibold uppercase tracking-widest text-[#2DD4BF]">QUALIFIED LANE MATRIX</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#F1F5F9] mt-1">GDP-validated maritime &amp; intermodal corridors</h2>
+      </div>
+      <div class="w-full overflow-x-auto bg-[#152233] border border-[#2B415E] rounded-xl">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[540px]">
+          <thead class="bg-[#1C2D42] text-[#F1F5F9]">
+            <tr><th class="py-3 px-4 border-b border-[#2B415E]">Corridor</th><th class="py-3 px-4 border-b border-[#2B415E]">Temp Band</th><th class="py-3 px-4 border-b border-[#2B415E]">Equipment</th><th class="py-3 px-4 border-b border-[#2B415E]">Holdover</th></tr>
+          </thead>
+          <tbody class="divide-y divide-[#2B415E] text-[#B4C6D9]">
+            <tr><td class="py-3 px-4 font-semibold text-[#F1F5F9]">Los Angeles → Rotterdam</td><td class="py-3 px-4 f-mono text-[#2DD4BF]">2°C to 8°C</td><td class="py-3 px-4">40ft Controlled-Atmosphere Reefer</td><td class="py-3 px-4">72h Genset</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#F1F5F9]">Miami → Genoa SECH</td><td class="py-3 px-4 f-mono text-[#2DD4BF]">15°C to 25°C</td><td class="py-3 px-4">Insulated Active Pallet Shipper</td><td class="py-3 px-4">96h Battery</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#F1F5F9]">Vigo → Algeciras Hub</td><td class="py-3 px-4 f-mono text-[#2DD4BF]">-25°C to -15°C</td><td class="py-3 px-4">Dual-Compressor Marine Reefer</td><td class="py-3 px-4">48h Shore Plug</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#2B415E]">
+      <div class="mb-6 min-w-0">
+        <p class="f-mono text-xs font-semibold uppercase tracking-widest text-[#2DD4BF]">PORT TERMINAL INFRASTRUCTURE</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#F1F5F9] mt-1">Strategic maritime gateway hubs</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="bg-[#152233] border border-[#2B415E] rounded-xl overflow-hidden grid sm:grid-cols-2 min-w-0">
+          <figure class="min-w-0"><img src="assets/img_05.jpg" alt="Aerial photograph of the Port of Miami Container Port" class="w-full h-full min-h-[180px] object-cover" /></figure>
+          <div class="p-5 space-y-2 min-w-0">
+            <h3 class="text-lg font-bold text-[#F1F5F9]">Atlantic Container Gateway</h3>
+            <p class="text-xs text-[#B4C6D9] leading-relaxed">480 electrified reefer gantry slots with automated shore-power fault telemetry and customs inspection bays.</p>
+            <a href="warehousing.html" class="inline-block text-xs font-semibold text-[#2DD4BF] underline underline-offset-4 pt-1">Inspect Cold Chambers →</a>
+          </div>
+        </article>
+        <article class="bg-[#152233] border border-[#2B415E] rounded-xl overflow-hidden grid sm:grid-cols-2 min-w-0">
+          <figure class="min-w-0"><img src="assets/img_06.jpg" alt="UASC container ship at Genoa - SECH" class="w-full h-full min-h-[180px] object-cover" /></figure>
+          <div class="p-5 space-y-2 min-w-0">
+            <h3 class="text-lg font-bold text-[#F1F5F9]">Mediterranean Intermodal Hub</h3>
+            <p class="text-xs text-[#B4C6D9] leading-relaxed">Direct berth-to-rail reefer transfers feeding Southern European pharmaceutical distribution centers.</p>
+            <a href="gdp-compliance.html" class="inline-block text-xs font-semibold text-[#2DD4BF] underline underline-offset-4 pt-1">Review GDP Protocol →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+      <div class="bg-[#152233] border border-[#2B415E] rounded-xl p-6 sm:p-8 min-w-0">
+        <h2 class="text-2xl font-bold text-[#F1F5F9]">Quick Cold-Chain Dispatch Telemetry Request</h2>
+        <p class="text-xs text-[#B4C6D9] mt-1">Reserve a validated thermal container and dual-probe logger kit.</p>
+        <form id="homeCryoForm" class="mt-5 space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="min-w-0">
+              <label for="hcContact" class="block text-xs font-semibold text-[#F1F5F9] mb-1">QA / Logistics Lead *</label>
+              <input id="hcContact" name="contact" type="text" required pattern=".*\S.*" placeholder="Dr. Elena Vance" class="w-full rounded border border-[#2B415E] bg-[#0D1520] px-3 py-2 text-xs text-[#F1F5F9]" />
+            </div>
+            <div class="min-w-0">
+              <label for="hcEmail" class="block text-xs font-semibold text-[#F1F5F9] mb-1">Work Email *</label>
+              <input id="hcEmail" name="email" type="email" required placeholder="qa@biopharma-example.com" class="w-full rounded border border-[#2B415E] bg-[#0D1520] px-3 py-2 text-xs text-[#F1F5F9]" />
+            </div>
+          </div>
+          <div class="min-w-0">
+            <label for="hcBand" class="block text-xs font-semibold text-[#F1F5F9] mb-1">Required Temperature Band *</label>
+            <select id="hcBand" name="band" required class="w-full rounded border border-[#2B415E] bg-[#0D1520] px-3 py-2 text-xs text-[#F1F5F9]">
+              <option value="">Select band...</option>
+              <option value="-70c">-70°C Ultra-Low Cryo</option>
+              <option value="2-8c">2°C to 8°C Chilled Biologics</option>
+              <option value="15-25c">15°C to 25°C Controlled Room Temp</option>
+            </select>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="min-w-0">
+              <label for="hcDate" class="block text-xs font-semibold text-[#F1F5F9] mb-1">Target Uplift Date *</label>
+              <input id="hcDate" name="date" type="date" required class="w-full rounded border border-[#2B415E] bg-[#0D1520] px-3 py-2 text-xs text-[#F1F5F9]" />
+            </div>
+            <div class="min-w-0">
+              <label for="hcUnits" class="block text-xs font-semibold text-[#F1F5F9] mb-1">Container / Shipper Qty *</label>
+              <input id="hcUnits" name="qty" type="number" required placeholder="2" class="w-full rounded border border-[#2B415E] bg-[#0D1520] px-3 py-2 text-xs text-[#F1F5F9]" />
+            </div>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded bg-[#2DD4BF] text-[#07201E] text-xs font-bold uppercase tracking-wider hover:bg-[#5EEAD4]">Log Telemetry Dispatch →</button>
+          <div data-form-status role="status" aria-live="polite" class="text-xs font-semibold text-[#2DD4BF]"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#080E16] text-[#F1F5F9] py-10 mt-auto border-t border-[#2B415E]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-4 mb-6 border-b border-[#1C2D42] flex flex-wrap justify-between gap-2 f-mono text-[11px] text-[#2DD4BF]">
+      <span>EU GDP 2013/C 343/01 · 21 CFR PART 11 TELEMETRY</span>
+      <span>24/7 CRYO WATCHTOWER ACTIVE</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-2 pb-8 border-b border-[#1C2D42]">
+      <div class="min-w-0 space-y-2">
+        <p class="f-disp text-lg font-extrabold text-[#F1F5F9]">Vektor Cold-Chain Logistics (Sample)</p>
+        <p class="text-xs text-[#B4C6D9] leading-relaxed">Illustrative maritime reefer, GDP pharmaceutical cold-chain, and intermodal telemetry template. Lane specs and thermal windows are sample copy.</p>
+        <p class="f-mono text-xs text-[#2DD4BF]">+1 555-0142 · cryo@vektor-demo.example · Pier 9 Logistics Park</p>
+      </div>
+      <div class="min-w-0">
+        <p class="f-mono text-xs uppercase tracking-widest text-[#B4C6D9] mb-3">Cold-Chain Sections</p>
+        <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-[#F1F5F9]">
+          <li><a href="index.html" class="hover:text-[#2DD4BF]">Console</a></li>
+          <li><a href="cold-corridors.html" class="hover:text-[#2DD4BF]">Cold Corridors</a></li>
+          <li><a href="gdp-compliance.html" class="hover:text-[#2DD4BF]">GDP Compliance</a></li>
+          <li><a href="warehousing.html" class="hover:text-[#2DD4BF]">Warehousing</a></li>
+          <li><a href="fleet-telemetry.html" class="hover:text-[#2DD4BF]">Telemetry</a></li>
+          <li><a href="dispatch.html" class="hover:text-[#2DD4BF]">Dispatch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#B4C6D9]">
+      <span>Vektor Cold-Chain Logistics (Sample) · Template ENTIU-LOGISTICS-002</span>
+      <span>Cryo Slate, Ice Mint &amp; Telemetry Charcoal · 6 Pages</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isHidden = mainNav.classList.contains('hidden');
+          if (isHidden) {
+            mainNav.classList.remove('hidden');
+            mainNav.classList.add('flex');
+            navToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mainNav.classList.add('hidden');
+            mainNav.classList.remove('flex');
+            navToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      var bandData = {
+        cryo: {
+          title: 'ACTIVE PROFILE: -70°C ULTRA-LOW CRYO',
+          desc: 'Dry-ice & Stirling cryo-shippers with 120-hour autonomous holdover, dual NIST-traceable probes, and priority port crane release.',
+          meta: 'Deviation Alert Threshold: ±1.5°C · Sampling: 60s'
+        },
+        chilled: {
+          title: 'ACTIVE PROFILE: 2–8°C CHILLED BIOLOGICS',
+          desc: 'Active genset-backed marine reefers and phase-change air containers maintaining tight 2°C to 8°C stability across multi-week sailings.',
+          meta: 'Deviation Alert Threshold: ±0.5°C · Sampling: 120s'
+        },
+        crt: {
+          title: 'ACTIVE PROFILE: 15–25°C CONTROLLED ROOM TEMP',
+          desc: 'Thermal-blanketed containers with active HVAC buffering protecting small-molecule pharmaceuticals against port tarmac heat spikes.',
+          meta: 'Deviation Alert Threshold: ±2.0°C · Sampling: 300s'
+        }
+      };
+      var bandBtns = document.querySelectorAll('[data-band]');
+      var readout = document.getElementById('corridorReadout');
+      bandBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var key = b.getAttribute('data-band');
+          var d = bandData[key] || bandData.cryo;
+          bandBtns.forEach(function (x) {
+            x.className = 'px-3.5 py-2 rounded border border-[#2B415E] bg-[#1C2D42] text-[#F1F5F9] f-mono text-xs font-bold';
+          });
+          b.className = 'px-3.5 py-2 rounded bg-[#2DD4BF] text-[#07201E] f-mono text-xs font-bold';
+          if (readout) {
+            readout.innerHTML = '<p class="f-mono text-[#2DD4BF] font-bold">' + d.title + '</p><p class="text-[#F1F5F9] leading-relaxed">' + d.desc + '</p><p class="text-[#B4C6D9] f-mono">' + d.meta + '</p>';
+          }
+        });
+      });
+
+      var f = document.getElementById('homeCryoForm');
+      if (f) {
+        f.querySelectorAll('input[type="text"], textarea').forEach(function (el) {
+          el.addEventListener('input', function () {
+            if (el.hasAttribute('required') && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-empty value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+        });
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          f.querySelectorAll('input[type="text"], textarea').forEach(function (el) {
+            if (el.hasAttribute('required') && !el.value.trim()) {
+              el.setCustomValidity('Please enter a non-empty value.');
+            } else {
+              el.setCustomValidity('');
+            }
+          });
+          if (!f.checkValidity()) {
+            f.reportValidity();
+            return;
+          }
+          var st = f.querySelector('[data-form-status]');
+          if (st) {
+            st.textContent = "Telemetry dispatch request validated locally (sample preview \u2014 connect a live QA dispatch API before production launch).";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

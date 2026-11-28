@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-EVENTS-001",
+  "version": "4.0.0",
+  "industry": "Architectural Weddings & Private Events",
+  "creative_direction": "Silk Ivory, Sage Moss & Deep Charcoal (Romantic Editorial Light)",
+  "pages": [
+    "index.html",
+    "weddings.html",
+    "florals-tablescape.html",
+    "venues.html",
+    "portfolio.html",
+    "consultation.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Marquee & Co. Weddings (Sample)"
+}

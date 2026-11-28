@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-VET-001",
+  "version": "4.0.0",
+  "industry": "Veterinary Clinics & Companion Animal Care",
+  "creative_direction": "Warm Meadow Sage, Linen & Slate",
+  "pages": [
+    "index.html",
+    "clinical-services.html",
+    "preventive-care.html",
+    "our-vets.html",
+    "pet-plans.html",
+    "register-pet.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Cloverfield Veterinary Practice (Sample)"
+}

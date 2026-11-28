@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile-First &amp; WCAG AA Accessibility Checklist for Small Business Websites — ENTIU Guides</title>
+  <meta name="description" content="Practical frontend engineering standards for zero horizontal overflow from 320px to 1440px, WCAG 2.2 AA contrast in light and dark palettes, semantic landmarks, and reduced motion." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://entiu.store/blog/wcag-accessibility-mobile-first-business-websites.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ENTIU" />
+  <meta property="og:title" content="Mobile-First &amp; WCAG AA Accessibility Checklist for Small Business Websites" />
+  <meta property="og:description" content="Practical frontend engineering standards for zero horizontal overflow from 320px to 1440px, WCAG 2.2 AA contrast in light and dark palettes, semantic landmarks, and reduced motion." />
+  <meta property="og:url" content="https://entiu.store/blog/wcag-accessibility-mobile-first-business-websites.html" />
+  <meta property="og:image" content="https://entiu.store/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Mobile-First & WCAG AA Accessibility Checklist for Small Business Websites",
+    "description": "Practical frontend engineering standards for zero horizontal overflow from 320px to 1440px, WCAG 2.2 AA contrast in light and dark palettes, semantic landmarks, and reduced motion.",
+    "image": "https://entiu.store/og-cover.png",
+    "datePublished": "2026-11-27",
+    "dateModified": "2026-11-27",
+    "author": {
+      "@type": "Organization",
+      "name": "ENTIU Editorial Team",
+      "url": "https://entiu.store/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ENTIU",
+      "url": "https://entiu.store/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://entiu.store/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://entiu.store/blog/wcag-accessibility-mobile-first-business-websites.html"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #f6f6f7; color: #111113; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f6f6f7] text-[#111113]">
+  <header class="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5">
+      <div class="flex items-center gap-6 min-w-0">
+        <a href="../index.html" class="flex items-center gap-2 shrink-0">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 font-display text-xs font-extrabold text-white">ES</span>
+          <span class="font-display text-[15px] font-extrabold text-zinc-950">ENTIU<span class="text-zinc-600 font-semibold">.store</span></span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-5 text-xs font-semibold text-zinc-700">
+          <a href="../index.html" class="hover:text-zinc-950">Home</a>
+          <a href="../marketplace.html" class="hover:text-zinc-950">Marketplace V4</a>
+          <a href="index.html" class="font-bold text-zinc-950">Guides</a>
+          <a href="../about.html" class="hover:text-zinc-950">About</a>
+          <a href="../help.html" class="hover:text-zinc-950">Help Center</a>
+          <a href="../portal.html" class="hover:text-zinc-950">Client Portal</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-2 min-w-0">
+        <label class="sr-only" for="blogCurrencySelect">Currency</label>
+        <select id="blogCurrencySelect" aria-label="Currency" class="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-900 focus:border-zinc-950 focus:outline-none">
+          <option value="GBP">GBP</option>
+        </select>
+        <a href="index.html" class="rounded-full bg-zinc-950 px-3.5 sm:px-4 py-1.5 text-xs font-bold text-white hover:bg-zinc-800 whitespace-nowrap">← All Guides</a>
+      </div>
+    </div>
+    <nav aria-label="Mobile navigation" class="flex md:hidden flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700">
+      <a href="../index.html" class="hover:text-zinc-950">Home</a>
+      <a href="../marketplace.html" class="hover:text-zinc-950">Marketplace V4</a>
+      <a href="index.html" class="font-bold text-zinc-950">Guides</a>
+      <a href="../about.html" class="hover:text-zinc-950">About</a>
+      <a href="../help.html" class="hover:text-zinc-950">Help</a>
+      <a href="../portal.html" class="hover:text-zinc-950">Portal</a>
+    </nav>
+  </header>
+
+  <section class="border-b border-zinc-800 bg-[#090b10] text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-5 py-10 sm:py-14">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
+        <a href="index.html" class="font-semibold text-emerald-300 hover:underline">Guides</a>
+        <span aria-hidden="true">/</span>
+        <span>Accessibility &amp; UX</span>
+        <span aria-hidden="true">·</span>
+        <span>6 min read</span>
+        <span aria-hidden="true">·</span>
+        <time datetime="2026-11-27">2026-11-27</time>
+      </div>
+      <h1 class="mt-4 max-w-4xl font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white break-words">
+        Mobile-First &amp; WCAG AA Accessibility Checklist for Small Business Websites
+      </h1>
+      <p class="mt-4 max-w-3xl text-sm sm:text-base text-zinc-300 leading-relaxed">
+        Readable typography, predictable mobile wrapping, keyboard navigation, and verified color contrast turn a small business site into an accessible storefront across narrow smartphones and wide desktop monitors alike.
+      </p>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-5 py-10 flex-1 w-full">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <article class="lg:col-span-8 space-y-8 min-w-0">
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:p-6">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Engineering Standard</div>
+          <p class="mt-2 text-sm text-zinc-800 leading-relaxed">
+            Every ENTIU 4.0 template is tested across <code class="font-mono text-xs text-emerald-900">320px</code>, <code class="font-mono text-xs text-emerald-900">375px</code>, <code class="font-mono text-xs text-emerald-900">768px</code>, and <code class="font-mono text-xs text-emerald-900">1440px</code> viewports for zero horizontal overflow (<code class="font-mono text-xs text-emerald-900">scrollWidth &lt;= innerWidth</code>) and WCAG AA contrast ratios (<code class="font-mono text-xs text-emerald-900">&gt;= 4.5:1</code> for body copy, <code class="font-mono text-xs text-emerald-900">&gt;= 3.0:1</code> for large headings).
+          </p>
+        </div>
+
+        <section id="sec-overflow" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">1. Eliminating Horizontal Overflow from 320px to 1440px</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Most mobile layout failures occur on <code class="font-mono text-xs text-zinc-900">320px</code> and <code class="font-mono text-xs text-zinc-900">375px</code> screens when fixed-width elements resist shrinking inside CSS Grid or Flexbox tracks. Four rules prevent sideways scrolling:
+          </p>
+          <ul class="space-y-2 text-sm text-zinc-700 list-disc pl-5">
+            <li><strong class="text-zinc-950">Apply <code class="font-mono text-xs">min-w-0</code> on grid and flex children:</strong> Grid items default to <code class="font-mono text-xs">min-width: auto</code>, which lets wide code blocks or long words push past the viewport edge unless constrained.</li>
+            <li><strong class="text-zinc-950">Wrap navigation links cleanly:</strong> Use <code class="font-mono text-xs">flex-wrap</code> on compact mobile navigation bars so primary links remain reachable without off-canvas clipping.</li>
+            <li><strong class="text-zinc-950">Wrap wide tables and code blocks:</strong> Place every comparison <code class="font-mono text-xs">&lt;table&gt;</code> and <code class="font-mono text-xs">&lt;pre&gt;</code> inside an <code class="font-mono text-xs">overflow-x-auto</code> container so scrolling stays local to the component.</li>
+            <li><strong class="text-zinc-950">Constrain media fluidly:</strong> Set <code class="font-mono text-xs">max-width: 100%; height: auto;</code> on every image and use <code class="font-mono text-xs">break-words</code> on display headings containing long compound terms.</li>
+          </ul>
+        </section>
+
+        <section id="sec-contrast" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">2. WCAG 2.2 AA Contrast in Light and Dark Palettes</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            A common visual trap in modern UI kits is pairing pale mid-grays (such as <code class="font-mono text-xs text-zinc-900">#a1a1aa</code>) or bright emerald accents on white or <code class="font-mono text-xs text-zinc-900">#f6f6f7</code> cards. On light backgrounds, muted grays often drop below the <code class="font-mono text-xs text-zinc-900">4.5:1</code> contrast threshold required for normal body copy and labels.
+          </p>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Instead, pair light surfaces (<code class="font-mono text-xs text-zinc-900">#ffffff</code> / <code class="font-mono text-xs text-zinc-900">#f6f6f7</code>) with dark slate-zinc ink (<code class="font-mono text-xs text-zinc-900">#09090b</code>, <code class="font-mono text-xs text-zinc-900">#3f3f46</code>, <code class="font-mono text-xs text-zinc-900">#52525b</code>) and deep emerald (<code class="font-mono text-xs text-zinc-900">#047857</code> / <code class="font-mono text-xs text-zinc-900">#065f46</code>), while reserving lighter zinc and mint tones strictly for deep charcoal surfaces such as <code class="font-mono text-xs text-zinc-900">#090b10</code>. Inspect how both light editorial and dark contrast themes handle this balance across <a href="../products/ENTIU-BEAUTY-001.html" class="font-bold text-emerald-800 underline">ENTIU-BEAUTY-001</a>, <a href="../products/ENTIU-AUTO-001.html" class="font-bold text-emerald-800 underline">ENTIU-AUTO-001</a>, and <a href="../products/ENTIU-PHOTO-001.html" class="font-bold text-emerald-800 underline">ENTIU-PHOTO-001</a>.
+          </p>
+        </section>
+
+        <section id="sec-landmarks" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">3. Semantic Landmarks, Headings, and Motion Preferences</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Screen readers and keyboard users rely on predictable document structure rather than visual styling alone:
+          </p>
+          <div class="overflow-x-auto rounded-xl border border-zinc-200 bg-zinc-950 p-4 text-zinc-200">
+            <pre class="text-xs font-mono leading-relaxed">@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}</pre>
+          </div>
+          <ul class="space-y-2 text-sm text-zinc-700 list-disc pl-5">
+            <li>Use semantic <code class="font-mono text-xs">&lt;header&gt;</code>, <code class="font-mono text-xs">&lt;nav aria-label="..."&gt;</code>, <code class="font-mono text-xs">&lt;main&gt;</code>, and <code class="font-mono text-xs">&lt;footer&gt;</code> landmarks on every page.</li>
+            <li>Maintain a single primary <code class="font-mono text-xs">&lt;h1&gt;</code> per page and step cleanly through <code class="font-mono text-xs">&lt;h2&gt;</code> and <code class="font-mono text-xs">&lt;h3&gt;</code> without skipping levels for font size.</li>
+            <li>Associate every <code class="font-mono text-xs">&lt;input&gt;</code> and <code class="font-mono text-xs">&lt;select&gt;</code> with a visible or <code class="font-mono text-xs">sr-only</code> <code class="font-mono text-xs">&lt;label&gt;</code>, and preserve visible focus outlines.</li>
+          </ul>
+        </section>
+
+        <section id="sec-checklist" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">4. Pre-Launch 8-Point Accessibility Verification Table</h2>
+          <div class="overflow-x-auto rounded-2xl border border-zinc-200 bg-white">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[540px]">
+              <thead class="bg-zinc-50 border-b border-zinc-200">
+                <tr>
+                  <th class="p-3.5 font-extrabold text-zinc-950">#</th>
+                  <th class="p-3.5 font-extrabold text-zinc-950">Audit Check</th>
+                  <th class="p-3.5 font-extrabold text-zinc-950">Pass Criterion</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200 text-zinc-700">
+                <tr><td class="p-3 font-bold text-zinc-950">1</td><td class="p-3 font-semibold">Viewport 320px &amp; 375px</td><td class="p-3">Zero horizontal scrollbar; nav links and CTAs wrap cleanly.</td></tr>
+                <tr><td class="p-3 font-bold text-zinc-950">2</td><td class="p-3 font-semibold">Normal Text Contrast</td><td class="p-3">Contrast ratio &gt;= 4.5:1 on both light cards and dark hero bands.</td></tr>
+                <tr><td class="p-3 font-bold text-zinc-950">3</td><td class="p-3 font-semibold">Large Display Contrast</td><td class="p-3">Headings &gt;= 24px (or &gt;= 18.66px bold) achieve &gt;= 3.0:1.</td></tr>
+                <tr><td class="p-3 font-bold text-zinc-950">4</td><td class="p-3 font-semibold">Heading Hierarchy</td><td class="p-3">Exactly one H1 per page followed by ordered H2/H3 sections.</td></tr>
+                <tr><td class="p-3 font-bold text-zinc-950">5</td><td class="p-3 font-semibold">Image Alt Text</td><td class="p-3">Descriptive alt text on content photos; empty alt on decorative layers.</td></tr>
+                <tr><td class="p-3 font-bold text-zinc-950">6</td><td class="p-3 font-semibold">Form Labels &amp; Controls</td><td class="p-3">Every select, search box, and button has an accessible name.</td></tr>
+                <tr><td class="p-3 font-bold text-zinc-950">7</td><td class="p-3 font-semibold">Keyboard Tab Order</td><td class="p-3">All links, filter buttons, and consent controls reachable via Tab/Enter.</td></tr>
+                <tr><td class="p-3 font-bold text-zinc-950">8</td><td class="p-3 font-semibold">Reduced Motion</td><td class="p-3">No forced animations when <code class="font-mono text-xs">prefers-reduced-motion: reduce</code> is active.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Learn more about how ENTIU verifies every template before publication on our <a href="../about.html" class="font-bold text-emerald-800 underline">About page</a> or inspect live templates in the <a href="../marketplace.html" class="font-bold text-emerald-800 underline">V4 Marketplace</a>.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="../marketplace.html" class="rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white hover:bg-zinc-800">Inspect Quality-Gated Templates →</a>
+            <a href="schema-org-structured-data-and-image-licensing.html" class="rounded-full border border-zinc-300 bg-white px-5 py-2.5 text-xs font-bold text-zinc-900 hover:border-zinc-950">Next: Schema.org &amp; Image Licensing →</a>
+          </div>
+        </section>
+      </article>
+
+      <aside class="lg:col-span-4 space-y-6 min-w-0">
+        <div class="lg:sticky lg:top-24 space-y-6">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-5 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-zinc-950">On This Page</div>
+            <ul class="space-y-2 text-xs font-semibold text-zinc-700">
+              <li><a href="#sec-overflow" class="hover:text-zinc-950 hover:underline">1. Eliminating Horizontal Overflow</a></li>
+              <li><a href="#sec-contrast" class="hover:text-zinc-950 hover:underline">2. WCAG 2.2 AA Contrast</a></li>
+              <li><a href="#sec-landmarks" class="hover:text-zinc-950 hover:underline">3. Landmarks &amp; Reduced Motion</a></li>
+              <li><a href="#sec-checklist" class="hover:text-zinc-950 hover:underline">4. 8-Point Pre-Launch Table</a></li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-zinc-800 bg-[#090b10] p-5 text-white space-y-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">QUALITY-GATED TEMPLATES</div>
+            <div class="flex items-baseline justify-between border-b border-white/15 pb-2 text-xs">
+              <span class="text-zinc-300">Template ZIP</span>
+              <strong class="text-base font-extrabold text-white" data-price-gbp="15">£15</strong>
+            </div>
+            <div class="flex items-baseline justify-between border-b border-white/15 pb-2 text-xs">
+              <span class="text-zinc-300">Turnkey Launch</span>
+              <strong class="text-base font-extrabold text-white"><span data-price-gbp="60">£60</span>/yr</strong>
+            </div>
+            <div class="text-xs text-emerald-300 font-semibold">
+              WELCOME10 (-10%): <span data-price-gbp="13.5">£13.50</span> / <span data-price-gbp="54">£54</span>
+            </div>
+            <a href="../marketplace.html" class="block w-full rounded-full bg-emerald-400 py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Explore V4 Marketplace →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white py-8 text-xs text-zinc-700">
+    <div class="mx-auto max-w-7xl px-4 sm:px-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <span class="font-medium text-zinc-700">© 2026 ENTIU · entiu.store</span>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-medium text-zinc-700">
+        <a href="../index.html" class="hover:text-zinc-950 hover:underline">Home</a>
+        <a href="../marketplace.html" class="hover:text-zinc-950 hover:underline">Marketplace V4</a>
+        <a href="index.html" class="hover:text-zinc-950 hover:underline">Guides</a>
+        <a href="../about.html" class="hover:text-zinc-950 hover:underline">About</a>
+        <a href="../help.html" class="hover:text-zinc-950 hover:underline">Help Center</a>
+        <a href="../portal.html" class="hover:text-zinc-950 hover:underline">Client Portal</a>
+        <a href="../legal/terms.html" class="hover:text-zinc-950 hover:underline">Terms</a>
+        <a href="../legal/privacy.html" class="hover:text-zinc-950 hover:underline">Privacy</a>
+        <a href="../legal/cookies.html" class="hover:text-zinc-950 hover:underline">Cookies</a>
+        <a href="../legal/refunds.html" class="hover:text-zinc-950 hover:underline">Refunds</a>
+        <a href="../legal/license.html" class="hover:text-zinc-950 hover:underline">License</a>
+        <a href="../legal/company.html" class="hover:text-zinc-950 hover:underline">Company Info</a>
+        <button type="button" onclick="if(window.EntiuConsent)window.EntiuConsent.open()" class="font-medium text-zinc-700 hover:text-zinc-950 hover:underline cursor-pointer">Cookie Settings</button>
+      </div>
+      <span>Contact: <a href="mailto:hello@entiu.store" class="font-semibold text-zinc-950 hover:underline">hello@entiu.store</a></span>
+    </div>
+  </footer>
+
+  <script src="../js/global-matrix.js?v=1"></script>
+  <script src="../js/consent.js?v=1"></script>
+  <script>
+    (function () {
+      "use strict";
+      const GM = window.EntiuGlobalMatrix;
+      const sel = document.getElementById("blogCurrencySelect");
+      function updatePrices(ccy) {
+        if (!GM) return;
+        document.querySelectorAll("[data-price-gbp]").forEach((el) => {
+          const gbp = Number(el.dataset.priceGbp);
+          const conv = GM.convertFromGbp(gbp, ccy);
+          el.textContent = (ccy === "GBP" && !Number.isInteger(gbp)) ? `£${gbp.toFixed(2)}` : conv.formatted;
+        });
+      }
+      if (GM && sel) {
+        const prefs = GM.getPrefs();
+        sel.innerHTML = Object.keys(GM.CURRENCIES).map((c) => `<option value="${c}" ${c === prefs.currency ? "selected" : ""}>${c}</option>`).join("");
+        updatePrices(prefs.currency || "GBP");
+        sel.addEventListener("change", () => {
+          GM.setPrefs({ currency: sel.value });
+          updatePrices(sel.value);
+        });
+        window.addEventListener("entiu:prefs", (ev) => {
+          const next = ev.detail && ev.detail.currency;
+          if (next && GM.CURRENCIES[next]) {
+            sel.value = next;
+            updatePrices(next);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

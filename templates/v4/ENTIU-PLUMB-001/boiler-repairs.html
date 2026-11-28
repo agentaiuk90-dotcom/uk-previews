@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boiler Repairs &amp; Fault Diagnostics — Thames &amp; Iron Heating (Sample)</title>
+  <meta name="description" content="Condensing boiler repair specifications, combustion test tolerances, and interactive fault diagnostic guide." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #F4F6F8;
+      --surface: #FFFFFF;
+      --alt: #E8EDF2;
+      --border: #C7D2DE;
+      --text: #0F1B2B;
+      --muted: #415368;
+      --accent: #B43E1A;
+      --accent-fg: #FFFFFF;
+      --footer-bg: #0F1B2B;
+      --footer-fg: #F4F6F8;
+      --footer-muted: #B9C7D8;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Public Sans', sans-serif;
+    }
+    h1, h2, .f-disp {
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+    .f-mono { font-family: 'JetBrains Mono', monospace; } .hazard-stripe { background-image: repeating-linear-gradient(-45deg, #E8EDF2, #E8EDF2 10px, #F4F6F8 10px, #F4F6F8 20px); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#C7D2DE] bg-[#FFFFFF]">
+    <div class="bg-[#0F1B2B] text-[#F4F6F8] text-xs font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-PLUMB-001) — Thames &amp; Iron Heating (Sample). Illustrative emergency boiler &amp; plumbing engineering showcase.
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#0F1B2B] min-w-0 font-bold">
+        Thames &amp; Iron Heating <span class="text-[#B43E1A] text-xs font-semibold uppercase tracking-wider">(Sample)</span>
+      </a>
+      <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center px-3 py-1.5 rounded border border-[#0F1B2B] text-xs font-semibold text-[#0F1B2B] bg-[#FFFFFF]">
+        Menu
+      </button>
+      <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-semibold">
+        <a href="index.html" class="px-3 py-1.5 rounded text-[#0F1B2B] hover:bg-[#E8EDF2] whitespace-nowrap">Dispatch Home</a>
+          <a href="emergency-callouts.html" class="px-3 py-1.5 rounded text-[#0F1B2B] hover:bg-[#E8EDF2] whitespace-nowrap">Emergency Callouts</a>
+          <a href="boiler-repairs.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#B43E1A] text-[#FFFFFF] whitespace-nowrap">Boiler Repairs</a>
+          <a href="pipework-diagnostics.html" class="px-3 py-1.5 rounded text-[#0F1B2B] hover:bg-[#E8EDF2] whitespace-nowrap">Pipework &amp; Leak Lab</a>
+          <a href="service-plans.html" class="px-3 py-1.5 rounded text-[#0F1B2B] hover:bg-[#E8EDF2] whitespace-nowrap">Service Plans</a>
+          <a href="dispatch.html" class="px-3 py-1.5 rounded text-[#0F1B2B] hover:bg-[#E8EDF2] whitespace-nowrap">Book Engineer</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="bg-[#E8EDF2] border-b border-[#C7D2DE] py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-3">
+        <h1 class="text-4xl sm:text-5xl font-bold uppercase text-[#0F1B2B]">Boiler Fault <span class="text-[#B43E1A]">Specifications</span></h1>
+        <p class="text-sm text-[#415368] max-w-2xl">Component-level diagnostics for system, regular, and combi condensing boilers with calibrated flue gas verification.</p>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-6">
+        <img src="assets/img_06.jpg" alt="Ruang Boiler I Rumah Atsiri Indonesia" class="w-full max-h-[380px] object-cover rounded-xl border border-[#C7D2DE]" />
+      </div>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#C7D2DE] space-y-5">
+      <div><h2 class="text-3xl font-bold uppercase text-[#0F1B2B]">Common Boiler Fault <span class="text-[#B43E1A]">Matrix</span></h2></div>
+      <div class="overflow-x-auto max-w-full bg-[#FFFFFF] border border-[#C7D2DE] rounded-xl">
+        <table class="w-full text-left text-sm border-collapse min-w-[540px]">
+          <thead class="bg-[#E8EDF2] text-[#0F1B2B]">
+            <tr><th class="py-3 px-4 border-b border-[#C7D2DE]">Symptom</th><th class="py-3 px-4 border-b border-[#C7D2DE]">Primary Component</th><th class="py-3 px-4 border-b border-[#C7D2DE]">Diagnostic Action</th></tr>
+          </thead>
+          <tbody class="divide-y divide-[#C7D2DE] text-[#415368]">
+            <tr><td class="py-3 px-4 font-semibold text-[#0F1B2B]">Pressure drop to 0 bar</td><td class="py-3 px-4">Expansion vessel / PRV</td><td class="py-3 px-4">Isolate vessel, nitrogen/air pre-charge to 1.0 bar</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#0F1B2B]">Hot water tepid on draw</td><td class="py-3 px-4">Plate heat exchanger / diverter</td><td class="py-3 px-4">Differential ΔT check and acid descale or cartridge swap</td></tr>
+            <tr><td class="py-3 px-4 font-semibold text-[#0F1B2B]">Ignition lockout after 3 tries</td><td class="py-3 px-4">Flame rectification / gas valve</td><td class="py-3 px-4">Micro-amp flame current reading and burner seal check</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#C7D2DE] grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 min-w-0 bg-[#FFFFFF] border border-[#C7D2DE] rounded-xl p-6 space-y-4">
+        <h2 class="text-2xl font-bold uppercase text-[#0F1B2B]">Interactive Fault Symptom <span class="text-[#B43E1A]">Checker</span></h2>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-fault="pressure" class="px-3.5 py-2 rounded bg-[#B43E1A] text-[#FFFFFF] text-xs font-semibold">Low Pressure</button>
+          <button type="button" data-fault="kettle" class="px-3.5 py-2 rounded border border-[#C7D2DE] bg-[#F4F6F8] text-[#0F1B2B] text-xs font-semibold">Kettling Noise</button>
+          <button type="button" data-fault="condensate" class="px-3.5 py-2 rounded border border-[#C7D2DE] bg-[#F4F6F8] text-[#0F1B2B] text-xs font-semibold">Frozen Condensate</button>
+        </div>
+        <p id="faultOut" aria-live="polite" class="text-sm text-[#0F1B2B] bg-[#E8EDF2] p-4 rounded-lg">Select a fault symptom to preview the engineer inspection step (illustrative sample).</p>
+      </div>
+      <aside class="lg:col-span-5 min-w-0 bg-[#FFFFFF] border border-[#C7D2DE] rounded-xl p-6 space-y-4">
+        <div><h3 class="text-lg font-bold text-[#0F1B2B]">Calibration Tolerances</h3></div>
+        <div class="text-xs text-[#415368] space-y-2">
+          <p>CO/CO₂ Ratio Target: &lt; 0.0040 (manufacturer spec)</p>
+          <p>Static Inlet Gas Pressure: 20 mbar ± 2 mbar</p>
+          <p>System Cold Fill Pressure: 1.0 – 1.5 bar</p>
+        </div>
+      </aside>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-wrap justify-between items-center gap-4">
+      <div class="min-w-0"><p class="text-sm font-semibold text-[#0F1B2B]">Book a same-day boiler diagnostic visit in London.</p></div>
+      <a href="dispatch.html" class="px-5 py-3 rounded bg-[#B43E1A] text-[#FFFFFF] text-sm font-semibold">Schedule Boiler Engineer →</a>
+    </section>
+  </main>
+  <footer class="bg-[#0F1B2B] text-[#F4F6F8] py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#C7D2DE]/30">
+      <div class="min-w-0 space-y-2">
+        <p class="f-disp text-xl font-bold">Thames &amp; Iron Heating (Sample)</p>
+        <p class="text-xs text-[#B9C7D8] leading-relaxed">24/7 emergency boiler diagnostics, copper pipework repairs, and unvented cylinder servicing across Greater London. Illustrative sample demo copy.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#B9C7D8] mb-3">Site Navigation</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="text-[#F4F6F8] hover:underline">Dispatch Home</a></li>
+            <li><a href="emergency-callouts.html" class="text-[#F4F6F8] hover:underline">Emergency Callouts</a></li>
+            <li><a href="boiler-repairs.html" class="text-[#F4F6F8] hover:underline">Boiler Repairs</a></li>
+            <li><a href="pipework-diagnostics.html" class="text-[#F4F6F8] hover:underline">Pipework &amp; Leak Lab</a></li>
+            <li><a href="service-plans.html" class="text-[#F4F6F8] hover:underline">Service Plans</a></li>
+            <li><a href="dispatch.html" class="text-[#F4F6F8] hover:underline">Book Engineer</a></li>
+        </ul>
+      </div>
+      <div class="min-w-0 text-xs space-y-1.5 text-[#B9C7D8]">
+        <p class="font-semibold uppercase tracking-widest text-[#F4F6F8] mb-2">Service Desk (Illustrative)</p>
+        <p>18 Wharfside Lane, Deptford, London</p>
+        <p>Tel: +44 20 7946 0411</p>
+        <p>Email: dispatch@thamesiron-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#B9C7D8]">
+      <span>Thames &amp; Iron Heating (Sample) · Template ENTIU-PLUMB-001</span>
+      <span>Emergency Brass, Slate &amp; Steel Utility · 6 Business Pages</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-2 text-xs text-[#B9C7D8]">
+      <span>Reference Demo notice: Figures, callout SLAs, and tariffs are illustrative sample content.</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var out = document.getElementById('faultOut');
+      var msgs = {
+        pressure: 'Low Pressure: Check external filling loop shutoff, inspect PRV discharge pipe outside, and re-pressurise expansion vessel.',
+        kettle: 'Kettling Noise: Measure return flow rate, flush magnetite sludge from primary heat exchanger, and dose inhibitor.',
+        condensate: 'Frozen Condensate: Thaw external 21.5mm pipe run, upgrade to 32mm lagged termination, and reset lockout.'
+      };
+      document.querySelectorAll('[data-fault]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          out.textContent = msgs[btn.getAttribute('data-fault')] || '';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

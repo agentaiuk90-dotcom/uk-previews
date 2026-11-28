@@ -1,0 +1,16 @@
+{
+  "template_id": "ENTIU-LOGISTICS-001",
+  "version": "4.0.0",
+  "industry": "Maritime & Container Freight Forwarding",
+  "creative_direction": "Harbor Navy, Signal Orange & Manifest White",
+  "pages": [
+    "index.html",
+    "ocean-freight.html",
+    "air-charter.html",
+    "customs.html",
+    "fleet.html",
+    "quote.html"
+  ],
+  "unique_images": 8,
+  "demo_brand": "Northport Freight Lines (Sample)"
+}

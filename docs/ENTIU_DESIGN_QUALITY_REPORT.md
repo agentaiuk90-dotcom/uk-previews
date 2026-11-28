@@ -2,12 +2,21 @@
 
 | Template ID | Pages | Distinct Subpage DOMs | Unique Images | JS Errors | Score | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `ENTIU-ACADEMY-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-ACADEMY-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-ACADEMY-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-AGENCY-001` | 6 | 5 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-AGENCY-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-AGENCY-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-AUTO-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-AUTO-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-AUTO-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-BAKERY-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-BAKERY-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-BAKERY-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-BARBER-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-BARBER-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-BARBER-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-BEAUTY-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-BEAUTY-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-BEAUTY-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
@@ -20,6 +29,15 @@
 | `ENTIU-ESTATE-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-ESTATE-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-ESTATE-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-EVENTS-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-EVENTS-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-EVENTS-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-FINANCE-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-FINANCE-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-FINANCE-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-FITNESS-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-FITNESS-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-FITNESS-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-GASTRO-001` | 6 | 5 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-GASTRO-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-GASTRO-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
@@ -29,7 +47,19 @@
 | `ENTIU-LAW-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-LAW-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-LAW-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-LOGISTICS-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-LOGISTICS-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-LOGISTICS-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-PHOTO-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-PHOTO-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 | `ENTIU-PHOTO-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-PLUMB-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-PLUMB-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-PLUMB-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-SOLAR-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-SOLAR-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-SOLAR-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-VET-001` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-VET-002` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
+| `ENTIU-VET-003` | 6 | 6 | 8 | 0 | **100/100** | **APPROVED** |
 

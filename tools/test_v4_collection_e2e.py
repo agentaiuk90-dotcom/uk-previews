@@ -60,14 +60,25 @@ DIST_ZIPS_DIR = ROOT / "dist" / "zips"
 JS_DIR = ROOT / "js"
 TOOLS_DIR = ROOT / "tools"
 
-INDUSTRIES: Tuple[str, ...] = (
+ORIGINAL_10_INDUSTRIES: Tuple[str, ...] = (
     "AUTO", "GASTRO", "BUILD", "HOTEL", "BEAUTY",
     "ESTATE", "PHOTO", "LAW", "CLINIC", "AGENCY",
 )
+INDUSTRIES: Tuple[str, ...] = (
+    "AUTO", "GASTRO", "BUILD", "HOTEL", "BEAUTY",
+    "ESTATE", "PHOTO", "LAW", "CLINIC", "AGENCY",
+    "PLUMB", "SOLAR", "BARBER", "VET", "FINANCE",
+    "LOGISTICS", "FITNESS", "ACADEMY", "BAKERY", "EVENTS",
+)
 CONCEPTS: Tuple[str, ...] = ("001", "002", "003")
 TID_REGEX = re.compile(
-    r"^ENTIU-(AUTO|GASTRO|BUILD|HOTEL|BEAUTY|ESTATE|PHOTO|LAW|CLINIC|AGENCY)-00[1-3]$"
+    r"^ENTIU-(AUTO|GASTRO|BUILD|HOTEL|BEAUTY|ESTATE|PHOTO|LAW|CLINIC|AGENCY|PLUMB|SOLAR|BARBER|VET|FINANCE|LOGISTICS|FITNESS|ACADEMY|BAKERY|EVENTS)-00[1-3]$"
 )
+
+
+def is_unsplash_baseline(tid: str) -> bool:
+    parts = tid.split("-")
+    return len(parts) == 3 and parts[1] in ORIGINAL_10_INDUSTRIES and parts[2] == "001"
 SEMVER_REGEX = re.compile(r"^\d+\.\d+\.\d+$")
 
 EXCLUDED_PAGES: Set[str] = {
@@ -128,6 +139,16 @@ INDUSTRY_MANIFEST_KEYWORDS: Dict[str, Tuple[str, ...]] = {
     "LAW": ("law", "legal", "counsel", "chambers", "litigation", "attorney", "solicitor", "barrister"),
     "CLINIC": ("clinic", "dental", "medical", "orthodontic", "dermatology", "health", "longevity", "medspa", "implant"),
     "AGENCY": ("agency", "creative", "digital", "brand", "design", "studio", "interactive", "product"),
+    "PLUMB": ("plumb", "heating", "boiler", "hydronic", "bathroom", "brassware", "heat pump"),
+    "SOLAR": ("solar", "pv", "energy", "microgrid", "storage", "thermal", "off-grid"),
+    "BARBER": ("barber", "barbershop", "shave", "fade", "grooming"),
+    "VET": ("vet", "veterinary", "animal", "rehabilitation", "emergency"),
+    "FINANCE": ("finance", "accounting", "audit", "tax", "cfo", "advisory", "structuring"),
+    "LOGISTICS": ("logistics", "freight", "container", "cold-chain", "haulage", "pallet"),
+    "FITNESS": ("fitness", "strength", "barbell", "gym", "pilates", "hiit", "conditioning"),
+    "ACADEMY": ("academy", "language", "training", "school", "fluency", "leadership"),
+    "BAKERY": ("bakery", "sourdough", "patisserie", "entremets", "rye", "fika"),
+    "EVENTS": ("events", "event", "wedding", "summits", "galas", "production"),
 }
 
 BINARY_ZIP_EXTS: Set[str] = {
@@ -479,22 +500,21 @@ def is_reserved_fictional_phone(raw_phone: str) -> bool:
 
 def is_next_session_m4_updated(txt: str) -> Tuple[bool, str]:
     low = txt.lower()
-    if "session 2 complete" in low:
-        return False, "still states 'Session 2 Complete'"
+    if "session 2 complete" in low or "session 3 / m4 complete" in low:
+        return False, "still states pre-M5 session completion"
     if re.search(
         r"(?:^\s*\d+\.|-\s*\[\s*\])\s*\*{0,2}Complete Full 30-Template Reference Collection",
         txt,
         re.I | re.M,
     ):
         return False, "still lists 'Complete Full 30-Template Reference Collection' as pending"
-    has_30 = ("30/30" in txt) or bool(re.search(r"\b30\s+(?:templates?|projects?|cards?)\b", txt, re.I))
+    has_60 = ("60/60" in txt) or bool(re.search(r"\b60\s+(?:templates?|projects?|cards?)\b", txt, re.I))
     has_done = (
         "APPROVED" in txt
-        or bool(re.search(r"\[x\][^\n]*(?:30|T-009|Reference Collection)", txt, re.I))
-        or bool(re.search(r"\bSession\s+3[^\n]*(?:Complete|Done|Verified)\b", txt, re.I))
+        or bool(re.search(r"\[x\][^\n]*(?:60|T-009|Reference Collection|M5)", txt, re.I))
     )
-    if not (has_30 and "180" in txt and "240" in txt and has_done):
-        return False, "missing M4 30/180/240 completion metrics or APPROVED/completed status"
+    if not (has_60 and "360" in txt and "480" in txt and has_done):
+        return False, "missing M5 60/360/480 completion metrics or APPROVED/completed status"
     return True, "OK"
 
 
@@ -534,7 +554,7 @@ class AuditContext:
         self.expected_tids: List[str] = [
             f"ENTIU-{ind}-{c}" for ind in self.expected_industries for c in self.expected_concepts
         ]
-        self.all_30_tids: List[str] = [
+        self.all_60_tids: List[str] = [
             f"ENTIU-{ind}-{c}" for ind in INDUSTRIES for c in CONCEPTS
         ]
 
@@ -632,7 +652,7 @@ class AuditContext:
             tdir = V4_DIR / tid
             info: Dict[str, Any] = {
                 "exists": tdir.is_dir(),
-                "is_baseline": tid.endswith("-001"),
+                "is_baseline": is_unsplash_baseline(tid),
                 "all_htmls": [],
                 "business_htmls": [],
                 "excluded_htmls": [],
@@ -734,7 +754,7 @@ class AuditContext:
                     )
                     ov_320: Optional[Dict[str, Any]] = None
                     ov_768: Optional[Dict[str, Any]] = None
-                    if not tid.endswith("-001") and status == 200:
+                    if status == 200:
                         page.set_viewport_size({"width": 320, "height": 700})
                         page.wait_for_timeout(100)
                         ov_320 = page.evaluate(
@@ -793,13 +813,9 @@ class AuditContext:
                         "scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth })"
                     )
                     vp_map[w] = m
-                    if tid.endswith("-001") and m["overflow"] and w in (320, 768):
-                        res["baseline_warnings"].append(
-                            f"{tid} baseline overflow at {w}px (scrollWidth={m['scrollWidth']} > {m['innerWidth']})"
-                        )
                 res["by_tid"][tid] = vp_map
                 res["pages_by_tid"][tid] = {"index.html": {320: vp_map[320], 768: vp_map[768]}}
-                if not tid.endswith("-001"):
+                if True:
                     sweep_pages = (self._browser_sweep_cache or {}).get("templates", {}).get(tid, {}).get("pages", {})
                     for hf in fs[tid]["business_htmls"]:
                         if hf == "index.html":
@@ -885,7 +901,7 @@ class AuditContext:
                 for ind in INDUSTRIES:
                     if key == ind or re.search(rf"\b{ind}\b", key):
                         ind_ctrls[ind] = c
-            if len(ind_ctrls) == 10 and all_ctrl is not None:
+            if len(ind_ctrls) == len(INDUSTRIES) and all_ctrl is not None:
                 for ind in INDUSTRIES:
                     idx = ind_ctrls[ind]["idx"]
                     page.locator("button, [role='tab'], a[data-filter], a[data-industry]").nth(idx).click()
@@ -923,7 +939,7 @@ class AuditContext:
                     ind_ctrls = sel_ind_ctrls
                 if sel_all is not None:
                     all_ctrl = {"value": sel_all}
-                if len(select_ind_values) == 10 and sel_all is not None:
+                if len(select_ind_values) == len(INDUSTRIES) and sel_all is not None:
                     filter_mode = "select"
                     sel_loc = page.locator("select").first
                     for ind in INDUSTRIES:
@@ -1293,15 +1309,15 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
             return "SKIP", f"baseline-only: {reason}", []
         return None
 
-    # --- F1: 10 Core Industries & Naming ---
+    # --- F1: 20 Core Industries & Naming ---
     def t1_f01_01():
-        if s := skip_if_baseline("30-template count requires M2 (-002/-003)"):
+        if s := skip_if_baseline("60-template count requires M2 (-002/-003)"):
             return s
         dirs = [d.name for d in V4_DIR.iterdir() if d.is_dir()] if V4_DIR.is_dir() else []
-        missing = [t for t in ctx.all_30_tids if t not in dirs]
-        if len(dirs) != 30 or missing:
+        missing = [t for t in ctx.all_60_tids if t not in dirs]
+        if len(dirs) != 60 or missing:
             return "FAIL", f"found {len(dirs)} dirs; missing={missing[:5]}", []
-        return "PASS", "30/30 template folders present", []
+        return "PASS", "60/60 template folders present", []
 
     def t1_f01_02():
         bad = [t for t in ctx.expected_tids if not TID_REGEX.match(t) or not fs[t]["exists"]]
@@ -1323,15 +1339,15 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         return ("FAIL", f"missing -001: {miss}", []) if miss else ("PASS", f"{len(ctx.expected_industries)} -001 baselines exist", [])
 
     def t1_f01_06():
-        if s := skip_if_baseline("20 -002/-003 concept folders require M2"):
+        if s := skip_if_baseline("40 -002/-003 concept folders require M2"):
             return s
         miss = [f"ENTIU-{i}-{c}" for i in ctx.expected_industries for c in ("002", "003") if not fs[f"ENTIU-{i}-{c}"]["exists"]]
-        return ("FAIL", f"missing -002/-003: {miss[:6]}", []) if miss else ("PASS", "20/20 -002/-003 folders present", [])
+        return ("FAIL", f"missing -002/-003: {miss[:6]}", []) if miss else ("PASS", "40/40 -002/-003 folders present", [])
 
     for tid_case, title, fn in (
-        ("T1-F01-01", "30 template folders exist in templates/v4/", t1_f01_01),
+        ("T1-F01-01", "60 template folders exist in templates/v4/", t1_f01_01),
         ("T1-F01-02", "All active template IDs match ENTIU-<IND>-00{1,2,3}", t1_f01_02),
-        ("T1-F01-03", "All 10 core industries represented", t1_f01_03),
+        ("T1-F01-03", "All 20 core industries represented", t1_f01_03),
         ("T1-F01-04", "3 concepts (-001,-002,-003) per industry", t1_f01_04),
         ("T1-F01-05", "Concept #1 (-001) baseline directories intact", t1_f01_05),
         ("T1-F01-06", "Concept #2 & #3 (-002/-003) directories present", t1_f01_06),
@@ -1384,7 +1400,7 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
 
     # --- F3: Concepts #2 & #3 Design Systems ---
     def t1_f03_01():
-        if s := skip_if_baseline("20 -002/-003 design systems require M2"):
+        if s := skip_if_baseline("40 -002/-003 design systems require M2"):
             return s
         miss = [t for t in ctx.expected_tids if not t.endswith("-001") and (not fs[t]["exists"] or "index.html" not in fs[t]["business_htmls"])]
         return ("FAIL", f"missing -002/-003 index.html: {miss}", []) if miss else ("PASS", "All -002/-003 index.html exist", [])
@@ -1439,7 +1455,7 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         return "PASS", f"theme luminance range [{min(lums):.2f}..{max(lums):.2f}]", []
 
     for cid, title, fn in (
-        ("T1-F03-01", "20 -002/-003 design systems exist with index.html", t1_f03_01),
+        ("T1-F03-01", "40 -002/-003 design systems exist with index.html", t1_f03_01),
         ("T1-F03-02", "Google Fonts stylesheets loaded", t1_f03_02),
         ("T1-F03-03", "Computed heading & body typography rendered", t1_f03_03),
         ("T1-F03-04", "Distinct palette/font systems within each industry", t1_f03_04),
@@ -1459,7 +1475,7 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
 
     def t1_f04_03():
         total = sum(len(fs[t]["business_htmls"]) for t in ctx.expected_tids)
-        target = (60 if ctx.baseline_only else 180) if not ctx.industry_filter else (6 if ctx.baseline_only else 18)
+        target = (120 if ctx.baseline_only else 360) if not ctx.industry_filter else (6 if ctx.baseline_only else 18)
         return ("FAIL", f"total business pages {total} < {target}", []) if total < target else ("PASS", f"{total} total real business pages", [])
 
     def t1_f04_04():
@@ -1493,7 +1509,7 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
     for cid, title, fn in (
         ("T1-F04-01", "Every template includes index.html", t1_f04_01),
         ("T1-F04-02", "Every template has >=6 real business HTML pages", t1_f04_02),
-        ("T1-F04-03", "Total real business pages meets 180 (60 baseline) floor", t1_f04_03),
+        ("T1-F04-03", "Total real business pages meets 360 (120 baseline) floor", t1_f04_03),
         ("T1-F04-04", "Every business page has >=150 chars visible copy", t1_f04_04),
         ("T1-F04-05", "Every business page loads HTTP 200", t1_f04_05),
         ("T1-F04-06", "Every template includes >=5 dedicated non-index subpages", t1_f04_06),
@@ -1627,14 +1643,14 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         if not ctx.baseline_only and not ctx.industry_filter:
             missing_el = [k for k, v in used.items() if v == 0]
             if missing_el:
-                return "FAIL", f"unused structural elements in 30-collection: {missing_el}", []
+                return "FAIL", f"unused structural elements in 60-collection: {missing_el}", []
         return "PASS", f"structural element totals: {used}", []
 
     def t1_f06_05():
         bad = []
         for t in ctx.expected_tids:
             cnt = sweep["templates"].get(t, {}).get("pages", {}).get("index.html", {}).get("dom_1440", {}).get("tagsCount", 0)
-            min_nodes = 6 if t.endswith("-001") else 8
+            min_nodes = 6 if is_unsplash_baseline(t) else 8
             if cnt < min_nodes:
                 bad.append(f"{t}({cnt}<{min_nodes})")
         return ("FAIL", f"low DOM complexity: {bad[:6]}", []) if bad else ("PASS", "All index.html meet structural DOM node floor", [])
@@ -1650,12 +1666,8 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
 
     # --- F7: Typography, Palette, A11y, Responsiveness & JS ---
     def t1_f07_01():
-        if s := skip_if_baseline("320px strict zero-overflow enforced on -002/-003"):
-            return s
         bad = []
         for t in ctx.expected_tids:
-            if t.endswith("-001"):
-                continue
             pages_vp = extra_vp["pages_by_tid"].get(t, {})
             if not pages_vp:
                 bad.append(f"{t}:missing")
@@ -1663,31 +1675,22 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
             for hf, vp_map in pages_vp.items():
                 if vp_map.get(320, {}).get("overflow", True):
                     bad.append(f"{t}/{hf}")
-        return ("FAIL", f"320px overflow: {bad[:6]}", []) if bad else ("PASS", "0 overflow at 320px across all -002/-003 pages", extra_vp["baseline_warnings"])
+        return ("FAIL", f"320px overflow: {bad[:6]}", []) if bad else ("PASS", "0 overflow at 320px across all active pages", [])
 
     def t1_f07_02():
         bad = []
-        warns = []
         for t in ctx.expected_tids:
             pages = sweep["templates"].get(t, {}).get("pages", {})
             if not pages:
                 bad.append(f"{t}:missing")
             for hf, pd in pages.items():
                 if pd.get("ov_375", {}).get("overflow", True):
-                    if t.endswith("-001") and hf != "index.html":
-                        ov = pd.get("ov_375", {})
-                        warns.append(f"{t}/{hf} baseline 375px subpage overflow ({ov.get('scrollWidth')} > {ov.get('innerWidth')})")
-                    else:
-                        bad.append(f"{t}/{hf}")
-        return ("FAIL", f"375px overflow: {bad[:6]}", warns) if bad else ("PASS", "0 overflow at 375px on all index.html & -002/-003 pages", warns)
+                    bad.append(f"{t}/{hf}")
+        return ("FAIL", f"375px overflow: {bad[:6]}", []) if bad else ("PASS", "0 overflow at 375px across all active pages", [])
 
     def t1_f07_03():
-        if s := skip_if_baseline("768px strict zero-overflow enforced on -002/-003"):
-            return s
         bad = []
         for t in ctx.expected_tids:
-            if t.endswith("-001"):
-                continue
             pages_vp = extra_vp["pages_by_tid"].get(t, {})
             if not pages_vp:
                 bad.append(f"{t}:missing")
@@ -1695,7 +1698,7 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
             for hf, vp_map in pages_vp.items():
                 if vp_map.get(768, {}).get("overflow", True):
                     bad.append(f"{t}/{hf}")
-        return ("FAIL", f"768px overflow: {bad[:6]}", []) if bad else ("PASS", "0 overflow at 768px across all -002/-003 pages", extra_vp["baseline_warnings"])
+        return ("FAIL", f"768px overflow: {bad[:6]}", []) if bad else ("PASS", "0 overflow at 768px across all active pages", [])
 
     def t1_f07_04():
         bad = []
@@ -1706,18 +1709,16 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
             for hf, pd in pages.items():
                 if pd.get("dom_1440", {}).get("overflow", True):
                     bad.append(f"{t}/{hf}@1440")
-            if not t.endswith("-001") and extra_vp["by_tid"].get(t, {}).get(1280, {}).get("overflow", True):
+            if extra_vp["by_tid"].get(t, {}).get(1280, {}).get("overflow", True):
                 bad.append(f"{t}@1280")
         return ("FAIL", f"1280/1440px overflow: {bad[:6]}", []) if bad else ("PASS", "0 overflow at 1280/1440px", [])
 
     def t1_f07_05():
-        if s := skip_if_baseline("1920px viewport sweep enforced on -002/-003"):
-            return s
         bad = [
             t for t in ctx.expected_tids
-            if not t.endswith("-001") and extra_vp["by_tid"].get(t, {}).get(1920, {}).get("overflow", True)
+            if extra_vp["by_tid"].get(t, {}).get(1920, {}).get("overflow", True)
         ]
-        return ("FAIL", f"1920px overflow: {bad}", []) if bad else ("PASS", "0 overflow at 1920px on -002/-003", [])
+        return ("FAIL", f"1920px overflow: {bad}", []) if bad else ("PASS", "0 overflow at 1920px across all active templates", [])
 
     def t1_f07_06():
         bad = []
@@ -1727,11 +1728,11 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         return ("FAIL", f"missing prefers-reduced-motion: {bad[:6]}", []) if bad else ("PASS", "prefers-reduced-motion CSS present", [])
 
     for cid, title, fn in (
-        ("T1-F07-01", "Zero horizontal overflow at 320px (-002/-003)", t1_f07_01),
+        ("T1-F07-01", "Zero horizontal overflow at 320px (all templates)", t1_f07_01),
         ("T1-F07-02", "Zero horizontal overflow at 375px (all templates)", t1_f07_02),
-        ("T1-F07-03", "Zero horizontal overflow at 768px (-002/-003)", t1_f07_03),
+        ("T1-F07-03", "Zero horizontal overflow at 768px (all templates)", t1_f07_03),
         ("T1-F07-04", "Zero horizontal overflow at 1280px & 1440px", t1_f07_04),
-        ("T1-F07-05", "Zero horizontal overflow at 1920px (-002/-003)", t1_f07_05),
+        ("T1-F07-05", "Zero horizontal overflow at 1920px (all templates)", t1_f07_05),
         ("T1-F07-06", "@media (prefers-reduced-motion: reduce) present", t1_f07_06),
     ):
         run_case(results, cid, 1, "F7", title, fn, ctx.verbose)
@@ -1834,9 +1835,12 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         if not rob.is_file() or not smap.is_file():
             return "FAIL", "missing robots.txt or sitemap.xml", []
         locs = re.findall(r"<loc>([^<]+)</loc>", smap.read_text(encoding="utf-8", errors="replace"))
-        if len(locs) > 20 or not locs:
-            return "FAIL", f"unexpected sitemap URL count: {len(locs)}", []
-        return "PASS", f"robots.txt present & clean sitemap.xml ({len(locs)} URLs)", []
+        prod_locs = [u for u in locs if "/products/ENTIU-" in u]
+        blog_locs = [u for u in locs if "/blog/" in u]
+        seo_locs = [u for u in locs if "/seo/" in u]
+        if len(locs) < 70 or len(prod_locs) != 60 or "https://entiu.store/blog/index.html" not in locs or len(blog_locs) < 6 or seo_locs:
+            return "FAIL", f"sitemap mismatch: total={len(locs)}, prods={len(prod_locs)}, blog={len(blog_locs)}, seo={len(seo_locs)}", []
+        return "PASS", f"robots.txt present & clean sitemap.xml ({len(locs)} URLs, 60 products, {len(blog_locs)} blog URLs)", []
 
     def t1_f08_06():
         hits = []
@@ -1855,7 +1859,7 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
     ):
         run_case(results, cid, 1, "F8", title, fn, ctx.verbose)
 
-    # --- F9: 160 New Unique Images (240 Total) & Ledger ---
+    # --- F9: 400 Local Unique Images (480 Total) & Ledger ---
     def t1_f09_01():
         rp = DOCS_DIR / "asset_registry.json"
         if not rp.is_file():
@@ -1863,7 +1867,7 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         reg = json.loads(rp.read_text(encoding="utf-8"))
         total = reg.get("total_unique_assets", -1)
         entries = reg.get("registry", {})
-        exp = 80 if ctx.baseline_only else 240
+        exp = 80 if ctx.baseline_only else 480
         if total != exp or len(entries) != exp:
             return "FAIL", f"expected {exp} entries, got total={total}, len={len(entries)}", []
         return "PASS", f"asset_registry.json has {exp} unique entries", []
@@ -1875,9 +1879,9 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         if not sp.is_file():
             return "FAIL", "missing docs/asset_sources_v4.json", []
         src = json.loads(sp.read_text(encoding="utf-8"))
-        new_tids = [t for t in ctx.expected_tids if not t.endswith("-001")]
+        new_tids = [t for t in ctx.expected_tids if not is_unsplash_baseline(t)]
         bad = [t for t in new_tids if not isinstance(src.get(t), list) or len(src[t]) != 8]
-        return ("FAIL", f"incomplete asset_sources_v4.json for: {bad[:6]}", []) if bad else ("PASS", f"{len(new_tids)}x8=160 provenance records present", [])
+        return ("FAIL", f"incomplete asset_sources_v4.json for: {bad[:6]}", []) if bad else ("PASS", f"{len(new_tids)}x8={len(new_tids)*8} provenance records present", [])
 
     def t1_f09_03():
         if s := skip_if_baseline("local assets/img_01..08.* check requires M1/M2"):
@@ -1889,7 +1893,7 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         src = json.loads(sp.read_text(encoding="utf-8"))
         reg = json.loads(rp.read_text(encoding="utf-8")).get("registry", {})
         bad = []
-        for t in [x for x in ctx.expected_tids if not x.endswith("-001")]:
+        for t in [x for x in ctx.expected_tids if not is_unsplash_baseline(x)]:
             loc = {a["rel"]: a["sha256"] for a in fs[t]["local_assets"]}
             if len(loc) < 8:
                 bad.append(f"{t}:count={len(loc)}")
@@ -1905,7 +1909,7 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         if s := skip_if_baseline("local assets magic-byte check requires M1/M2"):
             return s
         bad = []
-        for t in [x for x in ctx.expected_tids if not x.endswith("-001")]:
+        for t in [x for x in ctx.expected_tids if not is_unsplash_baseline(x)]:
             if len(fs[t]["local_assets"]) < 8:
                 bad.append(f"{t}:<8")
             for a in fs[t]["local_assets"]:
@@ -1921,7 +1925,7 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
             return "FAIL", "missing docs/asset_sources_v4.json", []
         src = json.loads(sp.read_text(encoding="utf-8"))
         bad = []
-        for t in [x for x in ctx.expected_tids if not x.endswith("-001")]:
+        for t in [x for x in ctx.expected_tids if not is_unsplash_baseline(x)]:
             for rec in src.get(t, []):
                 if not ASSET_SOURCE_KEYS.issubset(rec.keys()):
                     bad.append(f"{t}:missing-keys")
@@ -1949,15 +1953,15 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
 
     for cid, title, fn in (
         ("T1-F09-01", "docs/asset_registry.json valid with expected asset count", t1_f09_01),
-        ("T1-F09-02", "docs/asset_sources_v4.json contains 160 provenance records", t1_f09_02),
-        ("T1-F09-03", "160 local assets exist & match SHA-256 in both JSONs", t1_f09_03),
-        ("T1-F09-04", "160 local assets pass magic-byte & non-zero dimension check", t1_f09_04),
+        ("T1-F09-02", "docs/asset_sources_v4.json contains 400 provenance records", t1_f09_02),
+        ("T1-F09-03", "400 local assets exist & match SHA-256 in both JSONs", t1_f09_03),
+        ("T1-F09-04", "400 local assets pass magic-byte & non-zero dimension check", t1_f09_04),
         ("T1-F09-05", "All provenance licenses are commercial-compatible", t1_f09_05),
         ("T1-F09-06", "Every <img> across all pages renders naturalWidth > 0", t1_f09_06),
     ):
         run_case(results, cid, 1, "F9", title, fn, ctx.verbose)
 
-    # --- F10: package_v4_zips.py & 30 ZIPs ---
+    # --- F10: package_v4_zips.py & 60 ZIPs ---
     def t1_f10_01():
         if s := skip_if_baseline("tools/package_v4_zips.py requires M3"):
             return s
@@ -1994,16 +1998,16 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
     def t1_f10_06():
         if s := skip_if_baseline("ZIP local assets require M3"):
             return s
-        bad = [t for t, ze in zips["by_tid"].items() if not t.endswith("-001") and len(ze["assets_sha256"]) < 8]
-        return ("FAIL", f"-002/-003 ZIP missing 8 assets: {bad[:6]}", []) if bad else ("PASS", "All -002/-003 ZIPs contain >=8 local assets", [])
+        bad = [t for t, ze in zips["by_tid"].items() if not is_unsplash_baseline(t) and len(ze["assets_sha256"]) < 8]
+        return ("FAIL", f"local-asset ZIP missing 8 assets: {bad[:6]}", []) if bad else ("PASS", "All 50 local-asset ZIPs contain >=8 local assets", [])
 
     for cid, title, fn in (
         ("T1-F10-01", "tools/package_v4_zips.py exists & valid Python", t1_f10_01),
-        ("T1-F10-02", "30 ZIP files exist in dist/zips/", t1_f10_02),
+        ("T1-F10-02", "60 ZIP files exist in dist/zips/", t1_f10_02),
         ("T1-F10-03", "All ZIPs pass CRC integrity (testzip() is None)", t1_f10_03),
         ("T1-F10-04", "All ZIPs contain root index.html + >=5 business HTMLs", t1_f10_04),
         ("T1-F10-05", "All ZIPs contain root manifest.json & README.md", t1_f10_05),
-        ("T1-F10-06", "All -002/-003 ZIPs bundle assets/img_01..08.*", t1_f10_06),
+        ("T1-F10-06", "All 50 local-asset ZIPs bundle assets/img_01..08.*", t1_f10_06),
     ):
         run_case(results, cid, 1, "F10", title, fn, ctx.verbose)
 
@@ -2055,8 +2059,8 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
             rm_low = fs[t]["readme"].lower()
             if t.lower() not in rm_low:
                 bad.append(f"{t}:no-tid")
-            if not t.endswith("-001"):
-                # Enhanced 5-section check for -002/-003
+            if not is_unsplash_baseline(t):
+                # Enhanced 5-section check for all 50 local-asset templates
                 checks_5 = (
                     any(k in rm_low for k in ("install", "deploy", "host")),
                     any(k in rm_low for k in ("customiz", "customis", "palette", "font", "color", "colour")),
@@ -2182,14 +2186,14 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
     ):
         run_case(results, cid, 1, "F13", title, fn, ctx.verbose)
 
-    # --- F14: reference-gallery.html 30 Cards + Filter ---
+    # --- F14: reference-gallery.html 60 Cards + Filter ---
     def t1_f14_01():
         return ("PASS", "reference-gallery.html HTTP 200", []) if gallery["status"] == 200 else ("FAIL", f"status={gallery['status']}", [])
 
     def t1_f14_02():
         cards = gallery["data"]["cards"]
         tids = {c["tid"] for c in cards if c["tid"]}
-        exp = 10 if ctx.baseline_only else 30
+        exp = 20 if ctx.baseline_only else 60
         return ("FAIL", f"expected {exp} gallery cards, got {len(cards)} ({len(tids)} unique TIDs)", []) if len(cards) != exp or len(tids) != exp else ("PASS", f"{exp} template cards rendered", [])
 
     def t1_f14_03():
@@ -2216,15 +2220,15 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         return ("FAIL", f"broken gallery card links: {bad[:5]}", []) if bad else ("PASS", f"All {len(cards)} gallery links return HTTP 200", [])
 
     def t1_f14_05():
-        if s := skip_if_baseline("10-industry gallery filter controls added in M4"):
+        if s := skip_if_baseline("20-industry gallery filter controls added in M5"):
             return s
         miss = [i for i in INDUSTRIES if i not in gallery["ind_controls_found"]]
         if miss or not gallery["has_all_control"]:
             return "FAIL", f"missing filter controls: ind={miss}, has_all={gallery['has_all_control']}", []
-        return "PASS", "All + 10 industry filter controls present", []
+        return "PASS", "All + 20 industry filter controls present", []
 
     def t1_f14_06():
-        if s := skip_if_baseline("30-card filter behavior requires M4"):
+        if s := skip_if_baseline("60-card filter behavior requires M5"):
             return s
         fr = gallery["filter_results"]
         if not fr:
@@ -2234,17 +2238,17 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
             vis = fr.get(ind, [])
             if len(vis) != 3 or any(not v.startswith(f"ENTIU-{ind}-") for v in vis):
                 bad.append(f"{ind}:{vis}")
-        if fr.get("ALL_COUNT") != 30:
+        if fr.get("ALL_COUNT") != 60:
             bad.append(f"ALL:{fr.get('ALL_COUNT')}")
-        return ("FAIL", f"filter mismatch: {bad[:5]}", []) if bad else ("PASS", "All 10 industry filters show 3 cards & All restores 30", [])
+        return ("FAIL", f"filter mismatch: {bad[:5]}", []) if bad else ("PASS", "All 20 industry filters show 3 cards & All restores 60", [])
 
     for cid, title, fn in (
         ("T1-F14-01", "reference-gallery.html loads HTTP 200", t1_f14_01),
-        ("T1-F14-02", "reference-gallery.html renders 30 cards (10 baseline)", t1_f14_02),
+        ("T1-F14-02", "reference-gallery.html renders 60 cards (20 baseline)", t1_f14_02),
         ("T1-F14-03", "All gallery preview screenshots load naturalWidth > 0", t1_f14_03),
         ("T1-F14-04", "All gallery card links resolve HTTP 200", t1_f14_04),
-        ("T1-F14-05", "Interactive All + 10-industry filter controls present", t1_f14_05),
-        ("T1-F14-06", "Filter shows 3 cards per industry & All restores 30", t1_f14_06),
+        ("T1-F14-05", "Interactive All + 20-industry filter controls present", t1_f14_05),
+        ("T1-F14-06", "Filter shows 3 cards per industry & All restores 60", t1_f14_06),
     ):
         run_case(results, cid, 1, "F14", title, fn, ctx.verbose)
 
@@ -2255,22 +2259,22 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
             return "FAIL", "missing ENTIU_DESIGN_QUALITY_REPORT.md", []
         txt = rp.read_text(encoding="utf-8", errors="replace")
         rows = re.findall(r"`(ENTIU-[A-Z]+-\d{3})`.*?(\d+)/100.*?(APPROVED|REJECTED)", txt)
-        exp = 10 if ctx.baseline_only else 30
+        exp = 20 if ctx.baseline_only else 60
         approved_tids = {r[0] for r in rows if r[2] == "APPROVED" and int(r[1]) >= 90}
-        exp_tids = {f"ENTIU-{ind}-001" for ind in INDUSTRIES} if ctx.baseline_only else set(ctx.all_30_tids)
+        exp_tids = {f"ENTIU-{ind}-001" for ind in INDUSTRIES} if ctx.baseline_only else set(ctx.all_60_tids)
         missing_tids = sorted(exp_tids - approved_tids)
         if len(approved_tids) < exp or missing_tids:
             return "FAIL", f"expected {exp} unique APPROVED >=90/100 rows, got {len(approved_tids)} (missing={missing_tids[:5]})", []
         return "PASS", f"{len(approved_tids)} unique APPROVED >=90/100 rows in quality report", []
 
     def t1_f15_02():
-        if s := skip_if_baseline("30-template inventory report updated in M4"):
+        if s := skip_if_baseline("60-template inventory report updated in M5"):
             return s
         txt = (DOCS_DIR / "ENTIU_TEMPLATE_INVENTORY.md").read_text(encoding="utf-8", errors="replace")
-        miss = [t for t in ctx.all_30_tids if t not in txt]
-        if miss or "180" not in txt or "240" not in txt:
-            return "FAIL", f"inventory incomplete: miss_tids={len(miss)}, has_180={'180' in txt}, has_240={'240' in txt}", []
-        return "PASS", "ENTIU_TEMPLATE_INVENTORY.md documents 30/180/240", []
+        miss = [t for t in ctx.all_60_tids if t not in txt]
+        if miss or "360" not in txt or "480" not in txt:
+            return "FAIL", f"inventory incomplete: miss_tids={len(miss)}, has_360={'360' in txt}, has_480={'480' in txt}", []
+        return "PASS", "ENTIU_TEMPLATE_INVENTORY.md documents 60/360/480", []
 
     def t1_f15_03():
         rp = DOCS_DIR / "ENTIU_TEST_REPORT.md"
@@ -2279,12 +2283,12 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         txt = rp.read_text(encoding="utf-8", errors="replace")
         if "**FAIL**" in txt:
             return "FAIL", "ENTIU_TEST_REPORT.md contains FAIL entries", []
-        if not ctx.baseline_only and ("30/30" not in txt and not re.search(r"\b30\s+(?:templates?|projects?|cards?)\b", txt, re.I)):
-            return "FAIL", "ENTIU_TEST_REPORT.md not updated for 30-template gallery", []
+        if not ctx.baseline_only and ("60/60" not in txt and not re.search(r"\b60\s+(?:templates?|projects?|cards?)\b", txt, re.I)):
+            return "FAIL", "ENTIU_TEST_REPORT.md not updated for 60-template gallery", []
         return "PASS", "ENTIU_TEST_REPORT.md clean PASS", []
 
     def t1_f15_04():
-        if s := skip_if_baseline("ENTIU_TASKS.md T-009 updated in M4"):
+        if s := skip_if_baseline("ENTIU_TASKS.md T-009 updated in M4/M5"):
             return s
         txt = (DOCS_DIR / "ENTIU_TASKS.md").read_text(encoding="utf-8", errors="replace")
         if not re.search(r"T-009.*?(?:COMPLETED|TESTING|DONE)", txt, re.I):
@@ -2292,13 +2296,13 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         return "PASS", "ENTIU_TASKS.md reflects T-009 completion", []
 
     def t1_f15_05():
-        if s := skip_if_baseline("ENTIU_NEXT_SESSION.md updated in M4"):
+        if s := skip_if_baseline("ENTIU_NEXT_SESSION.md updated in M5"):
             return s
         txt = (DOCS_DIR / "ENTIU_NEXT_SESSION.md").read_text(encoding="utf-8", errors="replace")
         ok, msg = is_next_session_m4_updated(txt)
         if not ok:
-            return "FAIL", f"ENTIU_NEXT_SESSION.md not updated for M4: {msg}", []
-        return "PASS", "ENTIU_NEXT_SESSION.md reflects M4 30/180/240 completion", []
+            return "FAIL", f"ENTIU_NEXT_SESSION.md not updated for M5: {msg}", []
+        return "PASS", "ENTIU_NEXT_SESSION.md reflects M5 60/360/480 completion", []
 
     def t1_f15_06():
         qg = TOOLS_DIR / "entiu_quality_gate.py"
@@ -2309,10 +2313,10 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
 
     for cid, title, fn in (
         ("T1-F15-01", "ENTIU_DESIGN_QUALITY_REPORT.md APPROVED rows", t1_f15_01),
-        ("T1-F15-02", "ENTIU_TEMPLATE_INVENTORY.md 30/180/240 counts", t1_f15_02),
+        ("T1-F15-02", "ENTIU_TEMPLATE_INVENTORY.md 60/360/480 counts", t1_f15_02),
         ("T1-F15-03", "ENTIU_TEST_REPORT.md all PASS", t1_f15_03),
         ("T1-F15-04", "ENTIU_TASKS.md T-009 status updated", t1_f15_04),
-        ("T1-F15-05", "ENTIU_NEXT_SESSION.md updated for 30/240", t1_f15_05),
+        ("T1-F15-05", "ENTIU_NEXT_SESSION.md updated for 60/480", t1_f15_05),
         ("T1-F15-06", "tools/entiu_quality_gate.py present & valid", t1_f15_06),
     ):
         run_case(results, cid, 1, "F15", title, fn, ctx.verbose)
@@ -2343,12 +2347,12 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         return ("FAIL", f"legal page issues: {bad}", []) if bad else ("PASS", "All 6 legal draft pages HTTP 200 with DRAFT notice", [])
 
     def t1_f16_06():
-        if s := skip_if_baseline("30-template gallery assertion in test_storefront_e2e.py updated in M4"):
+        if s := skip_if_baseline("60-template gallery assertion in test_storefront_e2e.py updated in M5"):
             return s
         txt = (TOOLS_DIR / "test_storefront_e2e.py").read_text(encoding="utf-8")
-        if "30" not in txt or "== 10" in txt:
-            return "FAIL", "test_storefront_e2e.py still uses 10-card gallery check", []
-        return "PASS", "test_storefront_e2e.py updated for 30-template gallery", []
+        if "60" not in txt or "== 10" in txt or "== 30" in txt:
+            return "FAIL", "test_storefront_e2e.py does not use 60-card gallery check", []
+        return "PASS", "test_storefront_e2e.py updated for 60-template gallery", []
 
     for cid, title, fn in (
         ("T1-F16-01", "tools/test_storefront_e2e.py exists & valid syntax", t1_f16_01),
@@ -2356,7 +2360,7 @@ def run_tier_1(ctx: AuditContext, results: List[CaseResult]) -> None:
         ("T1-F16-03", "Cookie Consent Reject Optional blocks optional categories", t1_f16_03),
         ("T1-F16-04", "Client Portal registration activates WELCOME10", t1_f16_04),
         ("T1-F16-05", "All 6 legal/*.html pages load HTTP 200 with DRAFT", t1_f16_05),
-        ("T1-F16-06", "test_storefront_e2e.py covers 30-template gallery", t1_f16_06),
+        ("T1-F16-06", "test_storefront_e2e.py covers 60-template gallery", t1_f16_06),
     ):
         run_case(results, cid, 1, "F16", title, fn, ctx.verbose)
 
@@ -2463,18 +2467,13 @@ def run_tier_2(ctx: AuditContext, results: List[CaseResult]) -> None:
 
     def t2_f02_03():
         bad = []
-        warns = []
         for t in base_tids:
             for hf, pd in sweep["templates"].get(t, {}).get("pages", {}).items():
                 if pd.get("dom_1440", {}).get("overflow"):
                     bad.append(f"{t}/{hf}@1440")
                 if pd.get("ov_375", {}).get("overflow"):
-                    if hf == "index.html":
-                        bad.append(f"{t}/{hf}@375")
-                    else:
-                        ov = pd.get("ov_375", {})
-                        warns.append(f"{t}/{hf} baseline 375px subpage overflow ({ov.get('scrollWidth')} > {ov.get('innerWidth')})")
-        return ("FAIL", f"-001 375/1440 overflow: {bad}", warns) if bad else ("PASS", "0 overflow at 1440px (all -001) & 375px (-001 index.html)", warns)
+                    bad.append(f"{t}/{hf}@375")
+        return ("FAIL", f"-001 375/1440 overflow: {bad}", []) if bad else ("PASS", "0 overflow at 1440px & 375px across all -001 pages", [])
 
     def t2_f02_04():
         bad = [t for t in base_tids if not fs[t]["readme_exists"] or fs[t]["manifest_err"]]
@@ -2483,7 +2482,7 @@ def run_tier_2(ctx: AuditContext, results: List[CaseResult]) -> None:
     def t2_f02_05():
         seen: Dict[str, str] = {}
         dups = []
-        for t in base_tids:
+        for t in [x for x in base_tids if is_unsplash_baseline(x)]:
             urls = set()
             for pd in sweep["templates"].get(t, {}).get("pages", {}).values():
                 for im in pd.get("dom_1440", {}).get("imgs", []):
@@ -2541,7 +2540,7 @@ def run_tier_2(ctx: AuditContext, results: List[CaseResult]) -> None:
             return s
         seen: Dict[str, str] = {}
         dups = []
-        for t in [x for x in ctx.expected_tids if not x.endswith("-001")]:
+        for t in [x for x in ctx.expected_tids if not is_unsplash_baseline(x)]:
             txt = fs[t]["html_texts"].get("index.html", "")
             styles = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", txt, re.I | re.S)).strip()
             if styles:
@@ -2749,18 +2748,11 @@ def run_tier_2(ctx: AuditContext, results: List[CaseResult]) -> None:
 
     def t2_f07_03():
         strict_fails = []
-        warns = []
         for t in ctx.expected_tids:
             for hf, pd in sweep["templates"].get(t, {}).get("pages", {}).items():
                 for ci in pd.get("dom_1440", {}).get("contrastIssues", []):
-                    if t.endswith("-001"):
-                        if ci["ratio"] < 3.0:
-                            strict_fails.append(f"{t}/{hf}:{ci}")
-                        else:
-                            warns.append(f"{t}/{hf} baseline {ci['tag']} '{ci['text']}' ratio={ci['ratio']}")
-                    else:
-                        strict_fails.append(f"{t}/{hf}:{ci['tag']} '{ci['text']}' {ci['ratio']}<{ci['minRatio']}")
-        return ("FAIL", f"WCAG AA contrast failures: {strict_fails[:4]}", warns[:5]) if strict_fails else ("PASS", "WCAG contrast checks passed", warns[:5])
+                    strict_fails.append(f"{t}/{hf}:{ci['tag']} '{ci['text']}' {ci['ratio']}<{ci['minRatio']}")
+        return ("FAIL", f"WCAG AA contrast failures: {strict_fails[:4]}", []) if strict_fails else ("PASS", "WCAG contrast checks passed", [])
 
     def t2_f07_04():
         bad = []
@@ -2948,10 +2940,10 @@ def run_tier_2(ctx: AuditContext, results: List[CaseResult]) -> None:
             return "FAIL", "missing asset_registry.json or asset_sources_v4.json", []
         reg = json.loads(rp.read_text(encoding="utf-8")).get("registry", {})
         src = json.loads(sp.read_text(encoding="utf-8"))
-        base_hashes = {h for h, owner in reg.items() if owner.endswith("-001")}
+        base_hashes = {h for h, owner in reg.items() if is_unsplash_baseline(owner)}
         new_hashes = {rec["sha256"] for t, arr in src.items() for rec in arr}
         overlap = base_hashes & new_hashes
-        return ("FAIL", f"overlap between baseline & new hashes: {list(overlap)[:5]}", []) if overlap else ("PASS", "0 hash overlap between 80 baseline & 160 new assets", [])
+        return ("FAIL", f"overlap between baseline & new hashes: {list(overlap)[:5]}", []) if overlap else ("PASS", "0 hash overlap between 80 baseline & 400 local assets", [])
 
     def t2_f09_04():
         if s := skip_if_baseline("NC/ND license check requires M1 asset_sources_v4.json"):
@@ -2982,7 +2974,7 @@ def run_tier_2(ctx: AuditContext, results: List[CaseResult]) -> None:
             return s
         bad = [
             f"{t}/{a['rel']}:{a['magic_err']}"
-            for t in [x for x in ctx.expected_tids if not x.endswith("-001")]
+            for t in [x for x in ctx.expected_tids if not is_unsplash_baseline(x)]
             for a in fs[t]["local_assets"]
             if not a["magic_ok"]
         ]
@@ -2991,7 +2983,7 @@ def run_tier_2(ctx: AuditContext, results: List[CaseResult]) -> None:
     for cid, title, fn in (
         ("T2-F09-01", "0 SHA-256 asset collisions", t2_f09_01),
         ("T2-F09-02", "0 duplicate Unsplash photo-<id> (even with query tricks)", t2_f09_02),
-        ("T2-F09-03", "0 overlap between 80 baseline & 160 new hashes", t2_f09_03),
+        ("T2-F09-03", "0 overlap between 80 baseline & 400 local hashes", t2_f09_03),
         ("T2-F09-04", "0 NC/ND/non-commercial licenses in asset_sources_v4.json", t2_f09_04),
         ("T2-F09-05", "0 broken <img> elements (naturalWidth == 0)", t2_f09_05),
         ("T2-F09-06", "0 HTML error pages disguised as .jpg/.png/.webp", t2_f09_06),
@@ -3066,27 +3058,27 @@ def run_tier_2(ctx: AuditContext, results: List[CaseResult]) -> None:
     def t2_f11_04():
         bad = []
         for t in ctx.expected_tids:
-            min_len = 50 if t.endswith("-001") else 150
+            min_len = 50 if is_unsplash_baseline(t) else 150
             if len(fs[t]["readme"].strip()) < min_len:
                 bad.append(f"{t}({len(fs[t]['readme'].strip())}B)")
         return ("FAIL", f"stub README.md: {bad[:5]}", []) if bad else ("PASS", "0 stub/empty README.md files", [])
 
     def t2_f11_05():
-        if s := skip_if_baseline("-002/-003 README license & form check requires M2"):
+        if s := skip_if_baseline("50 local-asset README license & form check requires M2"):
             return s
         bad = []
-        for t in [x for x in ctx.expected_tids if not x.endswith("-001")]:
+        for t in [x for x in ctx.expected_tids if not is_unsplash_baseline(x)]:
             low = fs[t]["readme"].lower()
             if not any(k in low for k in ("licen", "attribut", "cc")) or not any(k in low for k in ("form", "backend", "email")):
                 bad.append(t)
-        return ("FAIL", f"-002/-003 README missing license/form section: {bad[:5]}", []) if bad else ("PASS", "All -002/-003 READMEs document license & form setup", [])
+        return ("FAIL", f"README missing license/form section: {bad[:5]}", []) if bad else ("PASS", "All 50 local-asset READMEs document license & form setup", [])
 
     for cid, title, fn in (
         ("T2-F11-01", "0 manifests missing required keys or unique_images<8", t2_f11_01),
         ("T2-F11-02", "0 manifests listing non-existent or excluded pages", t2_f11_02),
         ("T2-F11-03", "0 manifests missing (Sample) in demo_brand", t2_f11_03),
         ("T2-F11-04", "0 empty/stub README.md files", t2_f11_04),
-        ("T2-F11-05", "0 -002/-003 READMEs omitting license or form setup", t2_f11_05),
+        ("T2-F11-05", "0 local-asset READMEs omitting license or form setup", t2_f11_05),
     ):
         run_case(results, cid, 2, "F11", title, fn, ctx.verbose)
 
@@ -3211,14 +3203,14 @@ def run_tier_2(ctx: AuditContext, results: List[CaseResult]) -> None:
             other = [v for v in vis if not v.startswith(f"ENTIU-{ind}-")]
             if not vis or other:
                 leaks.append(f"{ind}:{other or 'empty'}")
-        return ("FAIL", f"filter leaked non-matching industries: {leaks}", []) if leaks else ("PASS", "Each industry filter hides all 9 other industries", [])
+        return ("FAIL", f"filter leaked non-matching industries: {leaks}", []) if leaks else ("PASS", "Each industry filter hides all 19 other industries", [])
 
     for cid, title, fn in (
         ("T2-F14-01", "0 broken <img> tags in reference-gallery.html", t2_f14_01),
         ("T2-F14-02", "0 JS/HTTP errors on reference-gallery.html", t2_f14_02),
         ("T2-F14-03", "0 horizontal overflow on gallery at 375px & 1440px", t2_f14_03),
         ("T2-F14-04", "0 duplicate <TID> cards in reference-gallery.html", t2_f14_04),
-        ("T2-F14-05", "Industry filter hides cards from other 9 industries", t2_f14_05),
+        ("T2-F14-05", "Industry filter hides cards from other 19 industries", t2_f14_05),
     ):
         run_case(results, cid, 2, "F14", title, fn, ctx.verbose)
 
@@ -3234,24 +3226,24 @@ def run_tier_2(ctx: AuditContext, results: List[CaseResult]) -> None:
         return ("FAIL", f"scores < 90 in report: {low}", []) if low else ("PASS", "0 scores < 90 in quality report", [])
 
     def t2_f15_03():
-        if s := skip_if_baseline("stale-total doc check runs after M4 doc updates"):
+        if s := skip_if_baseline("stale-total doc check runs after M5 doc updates"):
             return s
         stale = []
         for fn in ("ENTIU_TEMPLATE_INVENTORY.md", "ENTIU_TEST_REPORT.md", "ENTIU_NEXT_SESSION.md"):
             txt = (DOCS_DIR / fn).read_text(encoding="utf-8", errors="replace")
-            if re.search(r"10/10 template previews|all 10 template|10/10 APPROVED", txt, re.I):
+            if re.search(r"10/10 template previews|all 10 template|10/10 APPROVED|30/30 template previews|all 30 template|30/30 APPROVED", txt, re.I):
                 stale.append(fn)
-        return ("FAIL", f"stale 10-template totals in docs: {stale}", []) if stale else ("PASS", "0 stale 10/10 collection claims in updated docs", [])
+        return ("FAIL", f"stale 10/30-template totals in docs: {stale}", []) if stale else ("PASS", "0 stale 10/10 or 30/30 collection claims in updated docs", [])
 
     def t2_f15_04():
-        if s := skip_if_baseline("240-count reconciliation requires M4"):
+        if s := skip_if_baseline("480-count reconciliation requires M5"):
             return s
         reg = json.loads((DOCS_DIR / "asset_registry.json").read_text(encoding="utf-8"))
         inv = (DOCS_DIR / "ENTIU_TEMPLATE_INVENTORY.md").read_text(encoding="utf-8", errors="replace")
         cnt = reg.get("total_unique_assets")
-        if cnt != 240 or "240" not in inv:
-            return "FAIL", f"mismatch: registry={cnt}, 240_in_inv={'240' in inv}", []
-        return "PASS", "asset_registry.json (240) matches inventory doc", []
+        if cnt != 480 or "480" not in inv:
+            return "FAIL", f"mismatch: registry={cnt}, 480_in_inv={'480' in inv}", []
+        return "PASS", "asset_registry.json (480) matches inventory doc", []
 
     def t2_f15_05():
         req = list(REQUIRED_DOCS) + ([] if ctx.baseline_only else ["asset_sources_v4.json"])
@@ -3261,7 +3253,7 @@ def run_tier_2(ctx: AuditContext, results: List[CaseResult]) -> None:
     for cid, title, fn in (
         ("T2-F15-01", "0 REJECTED templates in ENTIU_DESIGN_QUALITY_REPORT.md", t2_f15_01),
         ("T2-F15-02", "0 scores < 90 in ENTIU_DESIGN_QUALITY_REPORT.md", t2_f15_02),
-        ("T2-F15-03", "0 stale 10/10 totals in updated docs/*.md", t2_f15_03),
+        ("T2-F15-03", "0 stale 10/10 or 30/30 totals in updated docs/*.md", t2_f15_03),
         ("T2-F15-04", "asset_registry.json count matches inventory doc", t2_f15_04),
         ("T2-F15-05", "0 missing required docs/ files", t2_f15_05),
     ):
@@ -3293,19 +3285,19 @@ def run_tier_2(ctx: AuditContext, results: List[CaseResult]) -> None:
         return "PASS", "catalogue.html & preview.html HTTP 200 with 0 JS errors", []
 
     def t2_f16_05():
-        if s := skip_if_baseline("test_storefront_e2e.py == 10 update happens in M4"):
+        if s := skip_if_baseline("test_storefront_e2e.py == 60 update happens in M5"):
             return s
         txt = (TOOLS_DIR / "test_storefront_e2e.py").read_text(encoding="utf-8")
-        if re.search(r'gal_stats\["total"\]\s*==\s*10', txt):
-            return "FAIL", "test_storefront_e2e.py still hardcodes gal_stats['total'] == 10", []
-        return "PASS", "test_storefront_e2e.py does not hardcode == 10 gallery limit", []
+        if re.search(r'gal_stats\["total"\]\s*==\s*(?:10|30)', txt):
+            return "FAIL", "test_storefront_e2e.py still hardcodes gal_stats['total'] == 10 or 30", []
+        return "PASS", "test_storefront_e2e.py does not hardcode == 10/30 gallery limit", []
 
     for cid, title, fn in (
         ("T2-F16-01", "Short password & bad email rejected in Portal/Newsletter", t2_f16_01),
         ("T2-F16-02", "0 LocalWeb leaks across pl/de/es/ar storefront", t2_f16_02),
         ("T2-F16-03", "0 JS pageerrors across storefront interactions", t2_f16_03),
         ("T2-F16-04", "catalogue.html & preview.html HTTP 200 & 0 JS errors", t2_f16_04),
-        ("T2-F16-05", "test_storefront_e2e.py does not hardcode == 10 limit", t2_f16_05),
+        ("T2-F16-05", "test_storefront_e2e.py does not hardcode == 10/30 limit", t2_f16_05),
     ):
         run_case(results, cid, 2, "F16", title, fn, ctx.verbose)
 
@@ -3384,10 +3376,10 @@ def run_tier_3(ctx: AuditContext, results: List[CaseResult]) -> None:
         return ("FAIL", f"DOM collisions: {dups}", []) if dups or len(sigs) < len(ctx.expected_tids) else ("PASS", f"{len(sigs)} unique index DOMs (0 collisions with -001)", [])
 
     def t3_03():
-        if s := skip_if_baseline("F3 x F7 (-002/-003 fonts + 6 viewports + WCAG AA) requires M2"):
+        if s := skip_if_baseline("F3 x F7 (fonts + 6 viewports + WCAG AA) requires M2"):
             return s
         bad = []
-        for t in [x for x in ctx.expected_tids if not x.endswith("-001")]:
+        for t in ctx.expected_tids:
             dom = sweep["templates"].get(t, {}).get("pages", {}).get("index.html", {}).get("dom_1440", {})
             if not dom.get("gfontLinks") or dom.get("contrastIssues"):
                 bad.append(f"{t}:font/contrast")
@@ -3403,7 +3395,7 @@ def run_tier_3(ctx: AuditContext, results: List[CaseResult]) -> None:
                 for w in (320, 768):
                     if vp_map.get(w, {}).get("overflow", True):
                         bad.append(f"{t}/{hf}@{w}")
-        return ("FAIL", f"F3xF7 issues: {bad[:6]}", []) if bad else ("PASS", "All -002/-003 font/contrast systems pass 6 viewports across pages", [])
+        return ("FAIL", f"F3xF7 issues: {bad[:6]}", []) if bad else ("PASS", "All 60 font/contrast systems pass 6 viewports across pages", [])
 
     def t3_04():
         # F4 x F5: every real page has bidirectional nav + unique title/meta/h1
@@ -3445,7 +3437,7 @@ def run_tier_3(ctx: AuditContext, results: List[CaseResult]) -> None:
                 bgs.add(dom.get("bodyBg", ""))
             if len(sigs) < 3 or len(fonts) < 2 or len(bgs) < 2:
                 bad.append(f"{ind}(sigs={len(sigs)},fonts={len(fonts)},bgs={len(bgs)})")
-        return ("FAIL", f"insufficient per-industry concept differentiation: {bad}", []) if bad else ("PASS", "All 10 industries differentiate DOM/font/palette across 3 concepts", [])
+        return ("FAIL", f"insufficient per-industry concept differentiation: {bad}", []) if bad else ("PASS", "All 20 industries differentiate DOM/font/palette across 3 concepts", [])
 
     def t3_07():
         # F8 x F11: manifest demo_brand aligns with rendered HTML demo disclosure
@@ -3458,7 +3450,7 @@ def run_tier_3(ctx: AuditContext, results: List[CaseResult]) -> None:
         return ("FAIL", f"F8xF11 mismatch: {bad[:6]}", []) if bad else ("PASS", "manifest demo_brand aligns with HTML demo disclosures", [])
 
     def t3_08():
-        if s := skip_if_baseline("F9 x F2 160 new vs 80 baseline asset non-overlap requires M1"):
+        if s := skip_if_baseline("F9 x F2 400 local vs 80 baseline asset non-overlap requires M1"):
             return s
         rp = DOCS_DIR / "asset_registry.json"
         sp = DOCS_DIR / "asset_sources_v4.json"
@@ -3466,11 +3458,11 @@ def run_tier_3(ctx: AuditContext, results: List[CaseResult]) -> None:
             return "FAIL", "missing asset JSON ledgers", []
         reg = json.loads(rp.read_text(encoding="utf-8")).get("registry", {})
         src = json.loads(sp.read_text(encoding="utf-8"))
-        base_h = {h for h, o in reg.items() if o.endswith("-001")}
+        base_h = {h for h, o in reg.items() if is_unsplash_baseline(o)}
         new_h = {r["sha256"] for arr in src.values() for r in arr}
-        if base_h & new_h or len(base_h) != 80 or len(new_h) != 160:
+        if base_h & new_h or len(base_h) != 80 or len(new_h) != 400:
             return "FAIL", f"overlap={len(base_h & new_h)}, base={len(base_h)}, new={len(new_h)}", []
-        return "PASS", "160 new local assets have 0 overlap with 80 baseline assets", []
+        return "PASS", "400 local assets have 0 overlap with 80 baseline assets", []
 
     def t3_09():
         # F9 x F5: every rendered <img> matches registered asset, naturalWidth>0, non-empty alt
@@ -3498,7 +3490,7 @@ def run_tier_3(ctx: AuditContext, results: List[CaseResult]) -> None:
             return "FAIL", "missing asset_sources_v4.json", []
         src = json.loads(sp.read_text(encoding="utf-8"))
         bad = []
-        for t in [x for x in ctx.expected_tids if not x.endswith("-001")]:
+        for t in [x for x in ctx.expected_tids if not is_unsplash_baseline(x)]:
             m = fs[t]["manifest"] or {}
             rm = fs[t]["readme"].lower()
             recs = src.get(t, [])
@@ -3525,12 +3517,12 @@ def run_tier_3(ctx: AuditContext, results: List[CaseResult]) -> None:
         if s := skip_if_baseline("F10 x F9 ZIP local asset SHA match requires M3"):
             return s
         bad = []
-        for t in [x for x in ctx.expected_tids if not x.endswith("-001")]:
+        for t in [x for x in ctx.expected_tids if not is_unsplash_baseline(x)]:
             disk_h = {a["rel"]: a["sha256"] for a in fs[t]["local_assets"]}
             zip_h = zips["by_tid"].get(t, {}).get("assets_sha256", {})
             if len(disk_h) < 8 or disk_h != zip_h:
                 bad.append(t)
-        return ("FAIL", f"ZIP vs disk asset SHA mismatch: {bad[:5]}", []) if bad else ("PASS", "All -002/-003 ZIP assets match disk SHA-256", [])
+        return ("FAIL", f"ZIP vs disk asset SHA mismatch: {bad[:5]}", []) if bad else ("PASS", "All 50 local-asset ZIPs match disk SHA-256", [])
 
     def t3_13():
         if s := skip_if_baseline("F10 x F11 ZIP manifest pages == root HTMLs requires M3"):
@@ -3567,11 +3559,11 @@ def run_tier_3(ctx: AuditContext, results: List[CaseResult]) -> None:
         return "PASS", "Gallery <-> storefront navigation & base pricing intact", []
 
     def t3_17():
-        if s := skip_if_baseline("F14 x F1 10-industry gallery filter mapping requires M4"):
+        if s := skip_if_baseline("F14 x F1 20-industry gallery filter mapping requires M5"):
             return s
         fr = gallery["filter_results"]
         bad = [i for i in INDUSTRIES if sorted(fr.get(i, [])) != [f"ENTIU-{i}-001", f"ENTIU-{i}-002", f"ENTIU-{i}-003"]]
-        return ("FAIL", f"filter <-> industry mapping failed: {bad}", []) if bad else ("PASS", "All 10 gallery filters map 1-to-1 to -001/-002/-003", [])
+        return ("FAIL", f"filter <-> industry mapping failed: {bad}", []) if bad else ("PASS", "All 20 gallery filters map 1-to-1 to -001/-002/-003", [])
 
     def t3_18():
         # F14 x F15: every APPROVED template in quality report has working screenshot in gallery
@@ -3583,7 +3575,7 @@ def run_tier_3(ctx: AuditContext, results: List[CaseResult]) -> None:
         return ("FAIL", f"APPROVED templates missing loaded gallery card: {miss}", []) if miss else ("PASS", f"All {len(approved)} APPROVED templates loaded in gallery", [])
 
     def t3_19():
-        if s := skip_if_baseline("F15 x F9 4-way doc/registry reconciliation requires M4"):
+        if s := skip_if_baseline("F15 x F9 4-way doc/registry reconciliation requires M5"):
             return s
         reg = json.loads((DOCS_DIR / "asset_registry.json").read_text(encoding="utf-8"))
         src = json.loads((DOCS_DIR / "asset_sources_v4.json").read_text(encoding="utf-8"))
@@ -3591,19 +3583,19 @@ def run_tier_3(ctx: AuditContext, results: List[CaseResult]) -> None:
         inv = (DOCS_DIR / "ENTIU_TEMPLATE_INVENTORY.md").read_text(encoding="utf-8", errors="replace")
         src_cnt = sum(len(v) for v in src.values())
         qg_rows = len(set(re.findall(r"`(ENTIU-[A-Z]+-\d{3})`.*?APPROVED", qg)))
-        if reg.get("total_unique_assets") != 240 or src_cnt != 160 or qg_rows != 30 or "240" not in inv or "180" not in inv:
+        if reg.get("total_unique_assets") != 480 or src_cnt != 400 or qg_rows != 60 or "480" not in inv or "360" not in inv:
             return "FAIL", f"reconciliation mismatch: reg={reg.get('total_unique_assets')}, src={src_cnt}, qg={qg_rows}", []
-        return "PASS", "All 4 asset/quality/inventory ledgers reconcile (30/180/240)", []
+        return "PASS", "All 4 asset/quality/inventory ledgers reconcile (60/360/480)", []
 
     def t3_20():
-        if s := skip_if_baseline("F15 x F16 quality gate & storefront E2E alignment requires M4"):
+        if s := skip_if_baseline("F15 x F16 quality gate & storefront E2E alignment requires M5"):
             return s
         qg_txt = (TOOLS_DIR / "entiu_quality_gate.py").read_text(encoding="utf-8")
         se_txt = (TOOLS_DIR / "test_storefront_e2e.py").read_text(encoding="utf-8")
         ast.parse(qg_txt)
         ast.parse(se_txt)
-        if 'gal_stats["total"] == 10' in se_txt or "ENTIU_TEST_REPORT.md" not in se_txt:
-            return "FAIL", "test_storefront_e2e.py not reconciled with M4 30-card gallery", []
+        if 'gal_stats["total"] == 10' in se_txt or 'gal_stats["total"] == 30' in se_txt or "ENTIU_TEST_REPORT.md" not in se_txt:
+            return "FAIL", "test_storefront_e2e.py not reconciled with M5 60-card gallery", []
         return "PASS", "Quality gate & storefront E2E scripts aligned and valid", []
 
     def t3_21():
@@ -3635,23 +3627,23 @@ def run_tier_3(ctx: AuditContext, results: List[CaseResult]) -> None:
     cases = [
         ("T3-01", "F1xF4: Industries & concepts map to >=6 real business pages", t3_01),
         ("T3-02", "F2xF6: Active index.html DOMs have 0 collisions against -001", t3_02),
-        ("T3-03", "F3xF7: -002/-003 font & color systems pass 6 viewports & WCAG AA", t3_03),
+        ("T3-03", "F3xF7: All font & color systems pass 6 viewports & WCAG AA", t3_03),
         ("T3-04", "F4xF5: All business pages combine bidirectional nav & unique SEO", t3_04),
         ("T3-05", "F5xF8: Demo labeling + 0 Lorem + 0 LocalWeb across all pages", t3_05),
         ("T3-06", "F6xF3: Per-industry -001/-002/-003 DOM/font/palette differentiation", t3_06),
         ("T3-07", "F8xF11: manifest demo_brand aligns with HTML demo notices", t3_07),
-        ("T3-08", "F9xF2: 160 new local assets have 0 overlap with 80 baseline assets", t3_08),
+        ("T3-08", "F9xF2: 400 local assets have 0 overlap with 80 baseline assets", t3_08),
         ("T3-09", "F9xF5: Every rendered <img> registered, loaded & alt-tagged", t3_09),
         ("T3-10", "F9xF11: Asset provenance licenses align with README & manifest", t3_10),
         ("T3-11", "F10xF4: Extracted ZIPs serve all 6 pages over isolated HTTP", t3_11),
-        ("T3-12", "F10xF9: Extracted -002/-003 ZIP assets match disk SHA-256", t3_12),
+        ("T3-12", "F10xF9: Extracted local-asset ZIPs match disk SHA-256", t3_12),
         ("T3-13", "F10xF11: ZIP manifest.pages matches root HTMLs + README", t3_13),
         ("T3-14", "F10xF12: ZIP packaging into gitignored dist/zips/ with 0 secrets", t3_14),
         ("T3-15", "F13xF16: WELCOME10 portal->catalogue cart checkout integration", t3_15),
         ("T3-16", "F13xF14: Gallery <-> storefront navigation & base pricing intact", t3_16),
-        ("T3-17", "F14xF1: Gallery 10-industry filter maps 1-to-1 to -001..-003", t3_17),
+        ("T3-17", "F14xF1: Gallery 20-industry filter maps 1-to-1 to -001..-003", t3_17),
         ("T3-18", "F14xF15: Every APPROVED template has loaded screenshot in gallery", t3_18),
-        ("T3-19", "F15xF9: All 4 asset/quality/inventory ledgers reconcile (30/180/240)", t3_19),
+        ("T3-19", "F15xF9: All 4 asset/quality/inventory ledgers reconcile (60/360/480)", t3_19),
         ("T3-20", "F15xF16: Quality gate & storefront E2E scripts aligned", t3_20),
         ("T3-21", "F12xF17: .gitignore + clean git status + 0 tracked dist/", t3_21),
         ("T3-22", "F16xF7: Storefront & gallery pass 1440/375px + Arabic RTL", t3_22),
@@ -3813,7 +3805,6 @@ def run_tier_4(ctx: AuditContext, results: List[CaseResult]) -> None:
     def t4_06():
         # Full multi-template x multi-page x multi-viewport sweep
         bad = []
-        warns = list(extra_vp["baseline_warnings"])
         total_pages = 0
         for t in ctx.expected_tids:
             td = sweep["templates"].get(t, {})
@@ -3824,25 +3815,20 @@ def run_tier_4(ctx: AuditContext, results: List[CaseResult]) -> None:
                 if pd.get("status") != 200 or pd.get("dom_1440", {}).get("overflow"):
                     bad.append(f"{t}/{hf}:1440/status")
                 if pd.get("ov_375", {}).get("overflow"):
-                    if t.endswith("-001") and hf != "index.html":
-                        ov = pd.get("ov_375", {})
-                        warns.append(f"{t}/{hf} baseline 375px subpage overflow ({ov.get('scrollWidth')} > {ov.get('innerWidth')})")
-                    else:
-                        bad.append(f"{t}/{hf}:375ov")
+                    bad.append(f"{t}/{hf}:375ov")
                 if any(not i["complete"] or i["naturalWidth"] == 0 for i in pd.get("dom_1440", {}).get("imgs", [])):
                     bad.append(f"{t}/{hf}:broken-img")
-            if not t.endswith("-001"):
-                for w in (1280, 1920):
-                    if extra_vp["by_tid"].get(t, {}).get(w, {}).get("overflow", True):
-                        bad.append(f"{t}@{w}")
-                pages_vp = extra_vp["pages_by_tid"].get(t, {})
-                if not pages_vp:
-                    bad.append(f"{t}:missing-vp")
-                for hf, vp_map in pages_vp.items():
-                    for w in (320, 768):
-                        if vp_map.get(w, {}).get("overflow", True):
-                            bad.append(f"{t}/{hf}@{w}")
-        return ("FAIL", f"sweep failures: {bad[:6]}", warns[:5]) if bad else ("PASS", f"Swept {len(ctx.expected_tids)} templates / {total_pages} pages cleanly", warns[:5])
+            for w in (1280, 1920):
+                if extra_vp["by_tid"].get(t, {}).get(w, {}).get("overflow", True):
+                    bad.append(f"{t}@{w}")
+            pages_vp = extra_vp["pages_by_tid"].get(t, {})
+            if not pages_vp:
+                bad.append(f"{t}:missing-vp")
+            for hf, vp_map in pages_vp.items():
+                for w in (320, 768):
+                    if vp_map.get(w, {}).get("overflow", True):
+                        bad.append(f"{t}/{hf}@{w}")
+        return ("FAIL", f"sweep failures: {bad[:6]}", []) if bad else ("PASS", f"Swept {len(ctx.expected_tids)} templates / {total_pages} pages cleanly", [])
 
     def t4_07():
         # End-to-End Asset Provenance, Magic-Byte & Hash Zero-Reuse Audit
@@ -3850,7 +3836,7 @@ def run_tier_4(ctx: AuditContext, results: List[CaseResult]) -> None:
         if not rp.is_file():
             return "FAIL", "missing docs/asset_registry.json", []
         reg = json.loads(rp.read_text(encoding="utf-8"))
-        exp_reg = 80 if ctx.baseline_only else 240
+        exp_reg = 80 if ctx.baseline_only else 480
         if reg.get("total_unique_assets") != exp_reg or len(reg.get("registry", {})) != exp_reg:
             return "FAIL", f"registry count {reg.get('total_unique_assets')} != {exp_reg}", []
         if not ctx.baseline_only:
@@ -3859,7 +3845,7 @@ def run_tier_4(ctx: AuditContext, results: List[CaseResult]) -> None:
                 return "FAIL", "missing docs/asset_sources_v4.json", []
             src = json.loads(sp.read_text(encoding="utf-8"))
             all_new_hashes = set()
-            for t in [x for x in ctx.expected_tids if not x.endswith("-001")]:
+            for t in [x for x in ctx.expected_tids if not is_unsplash_baseline(x)]:
                 loc = {a["rel"]: a for a in fs[t]["local_assets"]}
                 if len(loc) < 8 or len(src.get(t, [])) != 8:
                     return "FAIL", f"{t}: incomplete local assets or provenance", []
@@ -3903,7 +3889,7 @@ def run_tier_4(ctx: AuditContext, results: List[CaseResult]) -> None:
 
     def t4_09():
         # Docs & Inventory Reconciliation
-        if s := skip_if_baseline("30/180/240 full doc reconciliation requires M4"):
+        if s := skip_if_baseline("60/360/480 full doc reconciliation requires M5"):
             return s
         reg = json.loads((DOCS_DIR / "asset_registry.json").read_text(encoding="utf-8"))
         qg = (DOCS_DIR / "ENTIU_DESIGN_QUALITY_REPORT.md").read_text(encoding="utf-8", errors="replace")
@@ -3913,12 +3899,12 @@ def run_tier_4(ctx: AuditContext, results: List[CaseResult]) -> None:
         ns = (DOCS_DIR / "ENTIU_NEXT_SESSION.md").read_text(encoding="utf-8", errors="replace")
         qg_app = len(set(re.findall(r"`(ENTIU-[A-Z]+-\d{3})`.*?APPROVED", qg)))
         ns_ok, ns_msg = is_next_session_m4_updated(ns)
-        if reg.get("total_unique_assets") != 240 or qg_app != 30 or "180" not in inv or "**FAIL**" in tr or "T-009" not in tasks or not ns_ok:
+        if reg.get("total_unique_assets") != 480 or qg_app != 60 or "360" not in inv or "**FAIL**" in tr or "T-009" not in tasks or not ns_ok:
             return "FAIL", f"docs reconciliation failed: reg={reg.get('total_unique_assets')}, qg_app={qg_app}, next_session={ns_msg}", []
-        return "PASS", "All docs reports & asset registry reconcile on 30/180/240", []
+        return "PASS", "All docs reports & asset registry reconcile on 60/360/480", []
 
     def t4_10():
-        if s := skip_if_baseline("10-industry 3-concept differentiation audit requires M2"):
+        if s := skip_if_baseline("20-industry 3-concept differentiation audit requires M2"):
             return s
         bad = []
         for ind in ctx.expected_industries:
@@ -3944,8 +3930,8 @@ def run_tier_4(ctx: AuditContext, results: List[CaseResult]) -> None:
         ("T4-06", "Full Template x Multi-Page x Multi-Viewport Playwright Sweep", t4_06),
         ("T4-07", "End-to-End Asset Provenance, Magic-Byte & Zero-Reuse Hash Audit", t4_07),
         ("T4-08", "Packaging Pipeline, Secret Scan, .gitignore & Git Branch Isolation", t4_08),
-        ("T4-09", "Documentation, Quality Gate & Inventory Reconciliation (30/180/240)", t4_09),
-        ("T4-10", "10-Industry Cross-Concept Differentiation Audit (-001 vs -002 vs -003)", t4_10),
+        ("T4-09", "Documentation, Quality Gate & Inventory Reconciliation (60/360/480)", t4_09),
+        ("T4-10", "20-Industry Cross-Concept Differentiation Audit (-001 vs -002 vs -003)", t4_10),
     ]
     for cid, title, fn in scenarios:
         run_case(results, cid, 4, "E2E", title, fn, ctx.verbose)
@@ -3975,7 +3961,7 @@ def run_tier_5(ctx: AuditContext, results: List[CaseResult]) -> None:
         env1 = dict(os.environ, PYTHONHASHSEED="1")
         cp_qg1 = subprocess.run(
             [sys.executable, "-B", str(TOOLS_DIR / "entiu_quality_gate.py")],
-            cwd=str(ROOT), env=env1, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240,
+            cwd=str(ROOT), env=env1, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600,
         )
         if cp_qg1.returncode != 0:
             return "FAIL", f"entiu_quality_gate.py (PYTHONHASHSEED=1) exited {cp_qg1.returncode}: {cp_qg1.stderr[-300:]}", []
@@ -3987,7 +3973,7 @@ def run_tier_5(ctx: AuditContext, results: List[CaseResult]) -> None:
         env2 = dict(os.environ, PYTHONHASHSEED="42")
         cp_qg2 = subprocess.run(
             [sys.executable, "-B", str(TOOLS_DIR / "entiu_quality_gate.py")],
-            cwd=str(ROOT), env=env2, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240,
+            cwd=str(ROOT), env=env2, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600,
         )
         if cp_qg2.returncode != 0:
             return "FAIL", f"entiu_quality_gate.py (PYTHONHASHSEED=42) exited {cp_qg2.returncode}: {cp_qg2.stderr[-300:]}", []
@@ -4000,7 +3986,7 @@ def run_tier_5(ctx: AuditContext, results: List[CaseResult]) -> None:
 
         cp_se = subprocess.run(
             [sys.executable, "-B", str(TOOLS_DIR / "test_storefront_e2e.py")],
-            cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
+            cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240,
         )
         if cp_se.returncode != 0:
             return "FAIL", f"test_storefront_e2e.py exited {cp_se.returncode}: {cp_se.stdout[-300:]} {cp_se.stderr[-300:]}", []
@@ -4010,7 +3996,7 @@ def run_tier_5(ctx: AuditContext, results: List[CaseResult]) -> None:
 
         cp_zp = subprocess.run(
             [sys.executable, "-B", str(TOOLS_DIR / "package_v4_zips.py"), "--verify-only"],
-            cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
+            cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240,
         )
         if cp_zp.returncode != 0:
             return "FAIL", f"package_v4_zips.py --verify-only exited {cp_zp.returncode}: {cp_zp.stderr[-300:]}", []
@@ -4066,12 +4052,11 @@ def run_tier_5(ctx: AuditContext, results: List[CaseResult]) -> None:
             shutil.rmtree(tmp_dir, ignore_errors=True)
 
     def t5_03():
-        # Exhaustive 30/30 ZIP clean-room extraction & isolated HTTP render across all 180 pages
-        if s := skip_if_baseline("exhaustive 30/30 ZIP clean-room verification requires M3"):
+        # Exhaustive 60/60 ZIP clean-room extraction & isolated HTTP render across all 360 pages
+        if s := skip_if_baseline("exhaustive 60/60 ZIP clean-room verification requires M3"):
             return s
         _, browser = ctx.ensure_server_and_browser()
         failures: List[str] = []
-        warns: List[str] = []
         pages_rendered = 0
         zips_tested = 0
 
@@ -4115,10 +4100,7 @@ def run_tier_5(ctx: AuditContext, results: List[CaseResult]) -> None:
                     page.wait_for_timeout(80)
                     ov375 = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 2")
                     if ov375:
-                        if tid.endswith("-001") and hf != "index.html":
-                            warns.append(f"{tid}/{hf} baseline 375px subpage overflow in extracted ZIP")
-                        else:
-                            failures.append(f"{tid}/{hf}: 375px overflow")
+                        failures.append(f"{tid}/{hf}: 375px overflow")
                 zips_tested += 1
             finally:
                 if page is not None:
@@ -4135,8 +4117,8 @@ def run_tier_5(ctx: AuditContext, results: List[CaseResult]) -> None:
                 shutil.rmtree(tmp_dir, ignore_errors=True)
 
         if failures:
-            return "FAIL", f"30/30 ZIP clean-room failures ({len(failures)}): {failures[:5]}", warns[:5]
-        return "PASS", f"Exhaustive {zips_tested}/{len(ctx.expected_tids)} ZIPs ({pages_rendered} pages) clean-room HTTP OK", warns[:5]
+            return "FAIL", f"60/60 ZIP clean-room failures ({len(failures)}): {failures[:5]}", []
+        return "PASS", f"Exhaustive {zips_tested}/{len(ctx.expected_tids)} ZIPs ({pages_rendered} pages) clean-room HTTP OK", []
 
     def goto_dom(page_obj: Page, url: str) -> Tuple[Optional[int], List[str], List[str], List[Tuple[int, str]]]:
         pe: List[str] = []
@@ -4215,7 +4197,7 @@ def run_tier_5(ctx: AuditContext, results: List[CaseResult]) -> None:
         return "PASS", f"0 duplicate IDs & 0 broken #fragments across {checked_pages} HTMLs", []
 
     def t5_05():
-        # Exhaustive ALL-forms test across ALL <form> elements (57 forms across 180 HTMLs)
+        # Exhaustive ALL-forms test across ALL <form> elements (117 forms across 360 HTMLs)
         base, browser = ctx.ensure_server_and_browser()
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         failures: List[str] = []
@@ -4308,7 +4290,7 @@ def run_tier_5(ctx: AuditContext, results: List[CaseResult]) -> None:
         finally:
             page.close()
 
-        expected_min = 57 if (not ctx.baseline_only and not ctx.industry_filter) else len(ctx.expected_tids)
+        expected_min = 117 if (not ctx.baseline_only and not ctx.industry_filter) else len(ctx.expected_tids)
         if not failures and forms_tested < expected_min:
             failures.append(f"expected >= {expected_min} forms tested, got {forms_tested}")
         if failures:
@@ -4316,7 +4298,7 @@ def run_tier_5(ctx: AuditContext, results: List[CaseResult]) -> None:
         return "PASS", f"All {forms_tested} <form> elements validated (required rejection + valid confirmation + 0 reload/errors)", []
 
     def t5_06():
-        # 375px mobile nav toggle/drawer check across all 30 templates + non-submit interactive button click check
+        # 375px mobile nav toggle/drawer check across all 60 templates + non-submit interactive button click check
         base, browser = ctx.ensure_server_and_browser()
         page = browser.new_page(viewport={"width": 375, "height": 812})
         failures: List[str] = []
@@ -4444,9 +4426,9 @@ def run_tier_5(ctx: AuditContext, results: List[CaseResult]) -> None:
     cases = [
         ("T5-01", "Clean-run determinism & PYTHONHASHSEED invariance across QA/E2E/ZIP tools", t5_01),
         ("T5-02", "package_v4_zips.cleanup_stale_zips live-PID & <300s safety regression", t5_02),
-        ("T5-03", "Exhaustive 30/30 ZIP clean-room extraction & 180-page isolated HTTP render", t5_03),
+        ("T5-03", "Exhaustive 60/60 ZIP clean-room extraction & 360-page isolated HTTP render", t5_03),
         ("T5-04", "#fragment anchor target & zero-duplicate-id check across all active HTMLs", t5_04),
-        ("T5-05", "Exhaustive ALL-forms validation & submission across all 57 <form> elements", t5_05),
+        ("T5-05", "Exhaustive ALL-forms validation & submission across all 117 <form> elements", t5_05),
         ("T5-06", "375px mobile nav toggle/drawer & interactive button JS safety across all templates", t5_06),
         ("T5-07", "Post-execution git status --porcelain empty verification", t5_07),
     ]
@@ -4519,7 +4501,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         verbose=args.verbose,
     )
     results: List[CaseResult] = []
-    mode_lbl = "BASELINE-ONLY (-001)" if args.baseline_only else "FULL COLLECTION (30/180/240)"
+    mode_lbl = "BASELINE-ONLY (-001)" if args.baseline_only else "FULL COLLECTION (60/360/480)"
     print(f"=== ENTIU GLOBAL 4.0 E2E SUITE | Mode: {mode_lbl} | Tiers: {selected_tiers} ===")
 
     try:

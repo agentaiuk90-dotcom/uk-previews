@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deploying a Static HTML5 Business Website: DNS, TLS, and Edge Hosting Checklist — ENTIU Guides</title>
+  <meta name="description" content="Practical deployment checklist for static HTML5 business websites: ZIP package verification, edge hosting setup, DNS records, Full (strict) TLS, and form endpoints." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://entiu.store/blog/static-html-deployment-dns-tls-checklist.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ENTIU" />
+  <meta property="og:title" content="Deploying a Static HTML5 Business Website: DNS, TLS, and Edge Hosting Checklist" />
+  <meta property="og:description" content="Practical deployment checklist for static HTML5 business websites: ZIP package verification, edge hosting setup, DNS records, Full (strict) TLS, and form endpoints." />
+  <meta property="og:url" content="https://entiu.store/blog/static-html-deployment-dns-tls-checklist.html" />
+  <meta property="og:image" content="https://entiu.store/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Deploying a Static HTML5 Business Website: DNS, TLS, and Edge Hosting Checklist",
+    "description": "Practical deployment checklist for static HTML5 business websites: ZIP package verification, edge hosting setup, DNS records, Full (strict) TLS, and form endpoints.",
+    "image": "https://entiu.store/og-cover.png",
+    "datePublished": "2026-11-27",
+    "dateModified": "2026-11-27",
+    "author": {
+      "@type": "Organization",
+      "name": "ENTIU Editorial Team",
+      "url": "https://entiu.store/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ENTIU",
+      "url": "https://entiu.store/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://entiu.store/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://entiu.store/blog/static-html-deployment-dns-tls-checklist.html"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #f6f6f7; color: #111113; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f6f6f7] text-[#111113]">
+  <header class="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5">
+      <div class="flex items-center gap-6 min-w-0">
+        <a href="../index.html" class="flex items-center gap-2 shrink-0">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 font-display text-xs font-extrabold text-white">ES</span>
+          <span class="font-display text-[15px] font-extrabold text-zinc-950">ENTIU<span class="text-zinc-600 font-semibold">.store</span></span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-5 text-xs font-semibold text-zinc-700">
+          <a href="../index.html" class="hover:text-zinc-950">Home</a>
+          <a href="../marketplace.html" class="hover:text-zinc-950">Marketplace V4</a>
+          <a href="index.html" class="font-bold text-zinc-950">Guides</a>
+          <a href="../about.html" class="hover:text-zinc-950">About</a>
+          <a href="../help.html" class="hover:text-zinc-950">Help Center</a>
+          <a href="../portal.html" class="hover:text-zinc-950">Client Portal</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-2 min-w-0">
+        <label class="sr-only" for="blogCurrencySelect">Currency</label>
+        <select id="blogCurrencySelect" aria-label="Currency" class="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-900 focus:border-zinc-950 focus:outline-none">
+          <option value="GBP">GBP</option>
+        </select>
+        <a href="index.html" class="rounded-full bg-zinc-950 px-3.5 sm:px-4 py-1.5 text-xs font-bold text-white hover:bg-zinc-800 whitespace-nowrap">← All Guides</a>
+      </div>
+    </div>
+    <nav aria-label="Mobile navigation" class="flex md:hidden flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700">
+      <a href="../index.html" class="hover:text-zinc-950">Home</a>
+      <a href="../marketplace.html" class="hover:text-zinc-950">Marketplace V4</a>
+      <a href="index.html" class="font-bold text-zinc-950">Guides</a>
+      <a href="../about.html" class="hover:text-zinc-950">About</a>
+      <a href="../help.html" class="hover:text-zinc-950">Help</a>
+      <a href="../portal.html" class="hover:text-zinc-950">Portal</a>
+    </nav>
+  </header>
+
+  <section class="border-b border-zinc-800 bg-[#090b10] text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-5 py-10 sm:py-14">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
+        <a href="index.html" class="font-semibold text-emerald-300 hover:underline">Guides</a>
+        <span aria-hidden="true">/</span>
+        <span>Web Engineering</span>
+        <span aria-hidden="true">·</span>
+        <span>7 min read</span>
+        <span aria-hidden="true">·</span>
+        <time datetime="2026-11-27">2026-11-27</time>
+      </div>
+      <h1 class="mt-4 max-w-4xl font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white break-words">
+        Deploying a Static HTML5 Business Website: DNS, TLS, and Edge Hosting Checklist
+      </h1>
+      <p class="mt-4 max-w-3xl text-sm sm:text-base text-zinc-300 leading-relaxed">
+        A self-contained static HTML5 website needs no PHP runtime, database server, or build pipeline. Follow this four-part operational checklist to inspect your template package, deploy to an edge host, configure DNS and HTTPS cleanly, and connect your lead forms before going live.
+      </p>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-5 py-10 flex-1 w-full">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <article class="lg:col-span-8 space-y-8 min-w-0">
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:p-6">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Pre-Launch Summary</div>
+          <p class="mt-2 text-sm text-zinc-800 leading-relaxed">
+            Vanilla HTML5 templates deploy directly as static files. Your entire launch checklist comes down to four predictable steps: verifying local relative asset paths, uploading the folder to an edge host, enforcing canonical <code class="font-mono text-xs text-emerald-900">https://</code> DNS routing, and wiring form submissions to an active endpoint.
+          </p>
+        </div>
+
+        <section id="sec-preflight" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">1. Pre-Flight Package Inspection</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            After extracting a static website ZIP—such as <a href="../products/ENTIU-AGENCY-001.html" class="font-bold text-emerald-800 underline">ENTIU-AGENCY-001</a> or <a href="../products/ENTIU-BUILD-001.html" class="font-bold text-emerald-800 underline">ENTIU-BUILD-001</a>—confirm that the extracted root directory contains <code class="font-mono text-xs text-zinc-900">index.html</code> directly at the top level rather than nested inside an extra wrapper folder.
+          </p>
+          <div class="overflow-x-auto rounded-xl border border-zinc-200 bg-zinc-950 p-4 text-zinc-200">
+            <pre class="text-xs font-mono leading-relaxed">site-root/
+├── index.html          # Homepage (must sit at deploy root)
+├── about.html          # Industry subpages (5 additional HTML5 pages)
+├── services.html
+├── projects.html
+├── project-detail.html
+├── quote.html
+├── assets/             # Local licensed JPEG imagery (img_01.jpg .. img_08.jpg)
+├── manifest.json       # Template metadata and declared page list
+└── README.md           # Deployment instructions and image attribution table</pre>
+          </div>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Verify that internal links and image paths use relative references (for example <code class="font-mono text-xs text-zinc-900">assets/img_01.jpg</code> instead of machine-specific paths) and add a root <code class="font-mono text-xs text-zinc-900">robots.txt</code> and <code class="font-mono text-xs text-zinc-900">sitemap.xml</code> listing your production domain URLs.
+          </p>
+        </section>
+
+        <section id="sec-edge" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">2. Static Edge Hosting Setup</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Static HTML5 sites run cleanly on Cloudflare Pages, Netlify, GitHub Pages, or traditional cPanel/Nginx document roots without a Node.js build step. When configuring a modern static edge host:
+          </p>
+          <ol class="space-y-2.5 text-sm text-zinc-700 list-decimal pl-5">
+            <li><strong class="text-zinc-950">Build command:</strong> Leave empty (no bundler or compilation step required).</li>
+            <li><strong class="text-zinc-950">Publish / output directory:</strong> Set to <code class="font-mono text-xs">.</code> (or the folder containing <code class="font-mono text-xs">index.html</code> and <code class="font-mono text-xs">assets/</code>).</li>
+            <li><strong class="text-zinc-950">Local smoke test first:</strong> Preview locally over HTTP (for example <code class="font-mono text-xs">python -m http.server 8080</code>) rather than opening <code class="font-mono text-xs">file://</code> directly, so relative links and browser console output match production hosting.</li>
+          </ol>
+        </section>
+
+        <section id="sec-dns" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">3. DNS Records and TLS/HTTPS Cutover</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Misconfigured apex vs. <code class="font-mono text-xs text-zinc-900">www</code> records and partial TLS modes are the most common causes of redirect loops or browser certificate warnings. Use this verification table before announcing your domain:
+          </p>
+          <div class="overflow-x-auto rounded-2xl border border-zinc-200 bg-white">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[540px]">
+              <thead class="bg-zinc-50 border-b border-zinc-200">
+                <tr>
+                  <th class="p-3.5 font-extrabold text-zinc-950">Layer</th>
+                  <th class="p-3.5 font-extrabold text-zinc-950">Recommended Setting</th>
+                  <th class="p-3.5 font-extrabold text-zinc-950">Verification Check</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200 text-zinc-700">
+                <tr>
+                  <td class="p-3.5 font-bold text-zinc-950">Apex Domain (<code class="font-mono text-xs">@</code>)</td>
+                  <td class="p-3.5"><code class="font-mono text-xs">CNAME</code> flattening / <code class="font-mono text-xs">ALIAS</code> (or provider <code class="font-mono text-xs">A</code> records)</td>
+                  <td class="p-3.5">Resolves cleanly without NXDOMAIN or stale registrar parking IPs.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-zinc-950">Subdomain (<code class="font-mono text-xs">www</code>)</td>
+                  <td class="p-3.5"><code class="font-mono text-xs">CNAME</code> pointing to the edge host + single canonical 301 redirect</td>
+                  <td class="p-3.5">Pick one canonical host (apex or <code class="font-mono text-xs">www</code>) and 301-redirect the other.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-zinc-950">TLS Encryption Mode</td>
+                  <td class="p-3.5"><strong class="text-zinc-950">Full (strict)</strong> with edge-managed valid certificate</td>
+                  <td class="p-3.5">Browser shows valid lock icon; avoid <code class="font-mono text-xs">Flexible</code> mode to prevent redirect loops.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-zinc-950">HTTPS Enforcement</td>
+                  <td class="p-3.5">Automatic HTTP-to-HTTPS redirect + HSTS header once verified</td>
+                  <td class="p-3.5"><code class="font-mono text-xs">http://</code> returns <code class="font-mono text-xs">301</code> or <code class="font-mono text-xs">308</code> to <code class="font-mono text-xs">https://</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sec-forms" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">4. Static Form and Lead Handling</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Be transparent with yourself and your team about how static HTML forms work: client-side attributes (<code class="font-mono text-xs text-zinc-900">required</code>, <code class="font-mono text-xs text-zinc-900">type="email"</code>) validate fields in the browser, but static HTML alone cannot send an email without a form endpoint.
+          </p>
+          <ul class="space-y-2 text-sm text-zinc-700 list-disc pl-5">
+            <li>Connect your contact or booking form <code class="font-mono text-xs">action</code> to a static form processor (such as FormSubmit, a Cloudflare Worker endpoint, or a verified <code class="font-mono text-xs">mailto:</code> fallback) and submit a live test enquiry before launch.</li>
+            <li>Prefer not to configure DNS, TLS, and customisations yourself? Choose the <strong class="text-zinc-950">Turnkey Launch (<span data-price-gbp="60">£60</span>/yr)</strong> instead of the <strong class="text-zinc-950">Template ZIP (<span data-price-gbp="15">£15</span>)</strong>, or review details in the <a href="../help.html" class="font-bold text-emerald-800 underline">ENTIU Help Center</a>.</li>
+          </ul>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="../marketplace.html" class="rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white hover:bg-zinc-800">Choose a Template →</a>
+            <a href="multilingual-multi-currency-ux-for-global-smbs.html" class="rounded-full border border-zinc-300 bg-white px-5 py-2.5 text-xs font-bold text-zinc-900 hover:border-zinc-950">Next: Multilingual &amp; Multi-Currency UX →</a>
+          </div>
+        </section>
+      </article>
+
+      <aside class="lg:col-span-4 space-y-6 min-w-0">
+        <div class="lg:sticky lg:top-24 space-y-6">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-5 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-zinc-950">On This Page</div>
+            <ul class="space-y-2 text-xs font-semibold text-zinc-700">
+              <li><a href="#sec-preflight" class="hover:text-zinc-950 hover:underline">1. Pre-Flight Package Inspection</a></li>
+              <li><a href="#sec-edge" class="hover:text-zinc-950 hover:underline">2. Static Edge Hosting Setup</a></li>
+              <li><a href="#sec-dns" class="hover:text-zinc-950 hover:underline">3. DNS Records &amp; TLS Cutover</a></li>
+              <li><a href="#sec-forms" class="hover:text-zinc-950 hover:underline">4. Static Form &amp; Lead Handling</a></li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-800 bg-[#090b10] p-5 text-white space-y-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">DIY ZIP OR TURNKEY</div>
+            <div class="flex items-baseline justify-between border-b border-white/15 pb-2 text-xs">
+              <span class="text-zinc-300">Template ZIP</span>
+              <strong class="text-base font-extrabold text-white" data-price-gbp="15">£15</strong>
+            </div>
+            <div class="flex items-baseline justify-between border-b border-white/15 pb-2 text-xs">
+              <span class="text-zinc-300">Turnkey + Domain + Hosting</span>
+              <strong class="text-base font-extrabold text-white"><span data-price-gbp="60">£60</span>/yr</strong>
+            </div>
+            <div class="text-xs text-emerald-300 font-semibold">
+              WELCOME10 (-10%): <span data-price-gbp="13.5">£13.50</span> / <span data-price-gbp="54">£54</span>
+            </div>
+            <a href="../portal.html" class="block w-full rounded-full bg-emerald-400 py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Open Client Portal →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white py-8 text-xs text-zinc-700">
+    <div class="mx-auto max-w-7xl px-4 sm:px-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <span class="font-medium text-zinc-700">© 2026 ENTIU · entiu.store</span>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-medium text-zinc-700">
+        <a href="../index.html" class="hover:text-zinc-950 hover:underline">Home</a>
+        <a href="../marketplace.html" class="hover:text-zinc-950 hover:underline">Marketplace V4</a>
+        <a href="index.html" class="hover:text-zinc-950 hover:underline">Guides</a>
+        <a href="../about.html" class="hover:text-zinc-950 hover:underline">About</a>
+        <a href="../help.html" class="hover:text-zinc-950 hover:underline">Help Center</a>
+        <a href="../portal.html" class="hover:text-zinc-950 hover:underline">Client Portal</a>
+        <a href="../legal/terms.html" class="hover:text-zinc-950 hover:underline">Terms</a>
+        <a href="../legal/privacy.html" class="hover:text-zinc-950 hover:underline">Privacy</a>
+        <a href="../legal/cookies.html" class="hover:text-zinc-950 hover:underline">Cookies</a>
+        <a href="../legal/refunds.html" class="hover:text-zinc-950 hover:underline">Refunds</a>
+        <a href="../legal/license.html" class="hover:text-zinc-950 hover:underline">License</a>
+        <a href="../legal/company.html" class="hover:text-zinc-950 hover:underline">Company Info</a>
+        <button type="button" onclick="if(window.EntiuConsent)window.EntiuConsent.open()" class="font-medium text-zinc-700 hover:text-zinc-950 hover:underline cursor-pointer">Cookie Settings</button>
+      </div>
+      <span>Contact: <a href="mailto:hello@entiu.store" class="font-semibold text-zinc-950 hover:underline">hello@entiu.store</a></span>
+    </div>
+  </footer>
+
+  <script src="../js/global-matrix.js?v=1"></script>
+  <script src="../js/consent.js?v=1"></script>
+  <script>
+    (function () {
+      "use strict";
+      const GM = window.EntiuGlobalMatrix;
+      const sel = document.getElementById("blogCurrencySelect");
+      function updatePrices(ccy) {
+        if (!GM) return;
+        document.querySelectorAll("[data-price-gbp]").forEach((el) => {
+          const gbp = Number(el.dataset.priceGbp);
+          const conv = GM.convertFromGbp(gbp, ccy);
+          el.textContent = (ccy === "GBP" && !Number.isInteger(gbp)) ? `£${gbp.toFixed(2)}` : conv.formatted;
+        });
+      }
+      if (GM && sel) {
+        const prefs = GM.getPrefs();
+        sel.innerHTML = Object.keys(GM.CURRENCIES).map((c) => `<option value="${c}" ${c === prefs.currency ? "selected" : ""}>${c}</option>`).join("");
+        updatePrices(prefs.currency || "GBP");
+        sel.addEventListener("change", () => {
+          GM.setPrefs({ currency: sel.value });
+          updatePrices(sel.value);
+        });
+        window.addEventListener("entiu:prefs", (ev) => {
+          const next = ev.detail && ev.detail.currency;
+          if (next && GM.CURRENCIES[next]) {
+            sel.value = next;
+            updatePrices(next);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partners &amp; Leadership — Whitmore &amp; Sterling LLP (Sample)</title>
+  <meta name="description" content="Filter our illustrative partner desk by specialist division below." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --ws-bg: #F6F7F9;
+      --ws-surface: #FFFFFF;
+      --ws-alt: #E9ECF2;
+      --ws-border: #CBD2DF;
+      --ws-text: #101B2E;
+      --ws-muted: #445169;
+      --ws-accent: #1E3A6E;
+    }
+    body { background-color: var(--ws-bg); color: var(--ws-text); font-family: 'Figtree', sans-serif; }
+    h1, h2, .f-disp { font-family: 'Libre Baskerville', serif; }
+    .ws-card { background-color: var(--ws-surface); border: 1px solid var(--ws-border); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 border-b border-[#CBD2DF] bg-[#FFFFFF]">
+    <div class="bg-[#101B2E] text-[#F6F7F9] text-[11px] font-medium py-1.5 px-4 text-center">
+      ENTIU 4.0 Reference Demo (ENTIU-FINANCE-001) — Whitmore &amp; Sterling LLP (Sample). Illustrative statutory audit &amp; corporate tax firm.
+    </div>
+    <div class="bg-[#FFFFFF]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="f-disp text-xl sm:text-2xl tracking-tight text-[#101B2E] min-w-0">
+          Whitmore &amp; Sterling <span class="text-[#1E3A6E] text-xs font-sans font-semibold">(Sample)</span>
+        </a>
+        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" class="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded border border-[#101B2E] text-xs font-semibold text-[#101B2E] bg-[#FFFFFF]">
+          Menu
+        </button>
+        <nav id="mainNav" aria-label="Primary" class="hidden lg:flex w-full lg:w-auto flex-col lg:flex-row lg:items-center gap-1.5 pt-2 lg:pt-0 text-xs font-semibold">
+          <a href="index.html" class="px-3 py-1.5 rounded text-[#101B2E] hover:bg-[#E9ECF2]">Firm</a>
+          <a href="audit-assurance.html" class="px-3 py-1.5 rounded text-[#101B2E] hover:bg-[#E9ECF2]">Audit</a>
+          <a href="corporate-tax.html" class="px-3 py-1.5 rounded text-[#101B2E] hover:bg-[#E9ECF2]">Corp Tax</a>
+          <a href="partners.html" aria-current="page" class="px-3 py-1.5 rounded bg-[#1E3A6E] text-[#FFFFFF]">Partners</a>
+          <a href="insights-briefs.html" class="px-3 py-1.5 rounded text-[#101B2E] hover:bg-[#E9ECF2]">Insights</a>
+          <a href="engagement.html" class="px-3 py-1.5 rounded text-[#101B2E] hover:bg-[#E9ECF2]">Engage</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#CBD2DF] space-y-5">
+      <div class="max-w-3xl space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#1E3A6E]">Senior Leadership (Sample)</span>
+        <h1 class="text-[clamp(2rem,4vw,3.1rem)] leading-[1.08] text-[#101B2E]">Partner-led continuity on every <span class="text-[#1E3A6E]">audit &amp; tax mandate</span></h1>
+        <p class="text-base text-[#445169]">Filter our illustrative partner desk by specialist division below.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Category filter">
+                <button type="button" data-filter="all" aria-pressed="true" class="f-btn px-4 py-2 rounded text-xs font-semibold bg-[#1E3A6E] text-[#FFFFFF]">All Partners (3)</button>
+        <button type="button" data-filter="audit" aria-pressed="false" class="f-btn px-4 py-2 rounded text-xs font-semibold bg-[#FFFFFF] border border-[#CBD2DF] text-[#101B2E]">Audit &amp; Assurance</button>
+        <button type="button" data-filter="tax" aria-pressed="false" class="f-btn px-4 py-2 rounded text-xs font-semibold bg-[#FFFFFF] border border-[#CBD2DF] text-[#101B2E]">Corporate Tax</button>
+        <button type="button" data-filter="advisory" aria-pressed="false" class="f-btn px-4 py-2 rounded text-xs font-semibold bg-[#FFFFFF] border border-[#CBD2DF] text-[#101B2E]">Transaction Advisory</button>
+      </div>
+      <p id="filterStatus" aria-live="polite" class="text-xs font-medium text-[#445169]">Showing all 3 illustrative profiles.</p>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-b border-[#CBD2DF] space-y-6">
+      <h2 class="text-3xl text-[#101B2E]"><span class="block text-xs font-sans font-bold uppercase tracking-widest text-[#1E3A6E] mb-1">Curated Profiles</span>Selected showcase</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article data-cat="audit" class="f-card bg-[#FFFFFF] border border-[#CBD2DF] rounded-xl overflow-hidden flex flex-col min-w-0">
+          <img src="assets/img_02.jpg" alt="Well-designed and modern conference room interior" class="w-full aspect-[4/3] object-cover" />
+          <div class="p-5 space-y-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1E3A6E]">Managing Partner · Audit</span>
+            <h3 class="text-lg font-semibold text-[#101B2E]">Arthur Whitmore, FCA (Sample)</h3>
+          </div>
+          <div class="px-5 pb-5 text-sm text-[#445169] leading-relaxed">
+            22 years leading statutory audits for UK manufacturing, logistics, and FCA-regulated groups.
+          </div>
+        </article>
+        <article data-cat="tax" class="f-card bg-[#FFFFFF] border border-[#CBD2DF] rounded-xl overflow-hidden flex flex-col min-w-0">
+          <img src="assets/img_06.jpg" alt="Frankfurt Stock Exchange (Ank Kumar)" class="w-full aspect-[4/3] object-cover" />
+          <div class="p-5 space-y-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1E3A6E]">Senior Tax Partner</span>
+            <h3 class="text-lg font-semibold text-[#101B2E]">Catherine Sterling, CTA (Sample)</h3>
+          </div>
+          <div class="px-5 pb-5 text-sm text-[#445169] leading-relaxed">
+            Specialises in group reorganisations, R&amp;D expenditure credits, and HMRC technical clearances.
+          </div>
+        </article>
+        <article data-cat="advisory" class="f-card bg-[#FFFFFF] border border-[#CBD2DF] rounded-xl overflow-hidden flex flex-col min-w-0">
+          <img src="assets/img_08.jpg" alt="Modern Meeting Room with Lightup sign" class="w-full aspect-[4/3] object-cover" />
+          <div class="p-5 space-y-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1E3A6E]">Head of Transaction Services</span>
+            <h3 class="text-lg font-semibold text-[#101B2E]">Julian Mercer, ACA (Sample)</h3>
+          </div>
+          <div class="px-5 pb-5 text-sm text-[#445169] leading-relaxed">
+            Advises founder-led businesses on financial due diligence, carve-outs, and debt refinancing.
+          </div>
+        </article>
+      </div>
+      <div class="pt-2">
+        <a href="engagement.html" class="inline-block px-5 py-3 rounded bg-[#1E3A6E] text-[#FFFFFF] text-sm font-semibold">Proceed to Intake Form</a>
+      </div>
+      <p class="text-xs text-[#445169]">Illustrative directory and structure examples for demo preview only.</p>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="bg-[#E9ECF2] border border-[#CBD2DF] rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm font-medium text-[#101B2E]">Need a tailored mandate brief across these specialist areas?</p>
+        <a href="insights-briefs.html" class="px-4 py-2 rounded border border-[#101B2E] bg-[#FFFFFF] text-xs font-semibold text-[#101B2E]">Review Fee &amp; Coverage Tiers</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#101B2E] text-[#F6F7F9] py-12 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-8 md:grid-cols-3 text-sm pb-8 border-b border-[#CBD2DF]">
+      <div class="min-w-0">
+        <p class="f-disp text-xl text-[#F6F7F9]">Whitmore &amp; Sterling LLP (Sample)</p>
+        <p class="mt-2 text-xs text-[#BFC9DB] leading-relaxed">Illustrative chartered accountancy, statutory audit, and UK corporate tax partnership. All figures and deadlines are sample reference copy.</p>
+      </div>
+      <div class="min-w-0">
+        <p class="font-semibold text-xs uppercase tracking-widest text-[#BFC9DB] mb-3">Practice Pages</p>
+        <ul class="grid grid-cols-2 gap-2 text-xs">
+          <li><a href="index.html" class="hover:underline text-[#F6F7F9]">Firm</a></li>
+          <li><a href="audit-assurance.html" class="hover:underline text-[#F6F7F9]">Audit</a></li>
+          <li><a href="corporate-tax.html" class="hover:underline text-[#F6F7F9]">Corp Tax</a></li>
+          <li><a href="partners.html" class="hover:underline text-[#F6F7F9]">Partners</a></li>
+          <li><a href="insights-briefs.html" class="hover:underline text-[#F6F7F9]">Insights</a></li>
+          <li><a href="engagement.html" class="hover:underline text-[#F6F7F9]">Engage</a></li>
+        </ul>
+      </div>
+      <div class="text-xs space-y-1.5 text-[#BFC9DB] min-w-0">
+        <p class="font-semibold uppercase tracking-widest mb-2 text-[#F6F7F9]">Illustrative Office</p>
+        <p>60 Bishopsgate Walk, London</p>
+        <p>Tel: <a href="tel:+442079460811" class="underline text-[#F6F7F9]">+44 20 7946 0811</a></p>
+        <p class="break-words">Email: audit@whitmoresterling-sample.example</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-[#CBD2DF] text-xs text-[#BFC9DB]">
+      <span>Reference Demo Notice: Statutory timelines and tax rates shown are illustrative examples for template demonstration.</span>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between gap-3 text-xs text-[#BFC9DB]">
+      <span>Whitmore &amp; Sterling LLP (Sample) · Template ENTIU-FINANCE-001</span>
+      <span>Institutional Navy, Alabaster &amp; Heritage Slate · 6 Business Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const navToggle = document.getElementById('navToggle');
+      const mainNav = document.getElementById('mainNav');
+      if (navToggle && mainNav) {
+        navToggle.addEventListener('click', function () {
+          const open = mainNav.classList.toggle('hidden') === false;
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+      const fBtns = document.querySelectorAll('.f-btn');
+      const fCards = document.querySelectorAll('.f-card');
+      const fStatus = document.getElementById('filterStatus');
+      fBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          const key = b.getAttribute('data-filter');
+          let visible = 0;
+          fBtns.forEach(function (x) {
+            const on = x === b;
+            x.setAttribute('aria-pressed', String(on));
+            x.className = on
+              ? 'f-btn px-4 py-2 rounded text-xs font-semibold bg-[#1E3A6E] text-[#FFFFFF]'
+              : 'f-btn px-4 py-2 rounded text-xs font-semibold bg-[#FFFFFF] border border-[#CBD2DF] text-[#101B2E]';
+          });
+          fCards.forEach(function (card) {
+            const show = (key === 'all' || card.getAttribute('data-cat') === key);
+            card.style.display = show ? 'flex' : 'none';
+            if (show) visible++;
+          });
+          if (fStatus) fStatus.textContent = 'Showing ' + visible + ' illustrative profile(s) for filter: ' + b.textContent.trim() + '.';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

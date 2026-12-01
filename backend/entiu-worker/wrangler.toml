@@ -11,10 +11,10 @@ binding = "DB"
 database_name = "entiu-db"
 database_id = "023bf764-258c-44d7-a0b7-5cf939da0cdd"
 
-# Optional Private R2 Bucket for Paid ZIPs (enable once R2 is activated on Cloudflare):
-# [[r2_buckets]]
-# binding = "ZIPS_BUCKET"
-# bucket_name = "entiu-private-zips"
+# Private R2 bucket (created and bound in production on 2026-12-01)
+[[r2_buckets]]
+binding = "ZIPS_BUCKET"
+bucket_name = "entiu-private-zips"
 
 # Required secrets (set via `wrangler secret put` — NEVER commit secrets!):
 # wrangler secret put STRIPE_SECRET_KEY

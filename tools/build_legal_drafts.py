@@ -1,7 +1,7 @@
 import os
 import html
 
-ROOT = r"C:\Users\Agatka\.gemini\antigravity\scratch\uk-previews"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEGAL_DIR = os.path.join(ROOT, "legal")
 os.makedirs(LEGAL_DIR, exist_ok=True)
 
@@ -15,7 +15,7 @@ DOCS = [
             ("1. Seller Identification & Contract Formation",
              "These Terms govern orders placed on entiu.store. The seller’s registered address is Flat 125, Pioneer Place, Pearl Drive, Birkenhead, CH42 1AE, United Kingdom. The seller’s legal name, company registration number, and VAT/tax status are pending confirmation. A binding contract forms only once Stripe confirms payment and ENTIU issues an order reference."),
             ("2. Distinct Product & Service Offerings",
-             "ENTIU offers two clearly separated options: (a) Template ZIP (£15 GBP baseline, one-time) — a static 6-page HTML5/CSS/JS archive delivered for self-hosting; and (b) Turnkey Website & Hosting (£60/year GBP baseline) — template customisation based on your submitted brief, eligible standard domain registration for 1 year, HTTPS SSL, and managed static hosting."),
+             "A Template ZIP is a one-time purchase of downloadable website files for self-hosting. Check the listing for the project, included pages, language and licence before payment. The Turnkey package is a separate website setup and hosting service with an annual price. Check the amount, currency, included services and billing frequency displayed before committing to an order. The digital-download rules apply to the ZIP; cancellation of services is addressed separately in the Refund Policy and Cancellation Instructions."),
             ("3. Authoritative Pricing, Display Currencies & Taxes",
              "Storefront prices may be previewed in 33 currencies for transparency using reference cross-rates against the GBP baseline. Final settlement currency, exchange rate, and any applicable VAT or sales tax are confirmed on the Stripe Checkout page prior to payment."),
             ("4. Customer Responsibilities & Lawful Content",
@@ -31,15 +31,15 @@ DOCS = [
         "summary": "Explains what personal data ENTIU collects, lawful bases under GDPR/UK GDPR, sub-processors (Stripe, Cloudflare), retention schedules, international transfers, and user data rights.",
         "sections": [
             ("1. Data Controller & Privacy Contact",
-             "Data Controller legal entity details are pending owner legal entity input prior to commercial launch. Privacy enquiries and Data Subject Access Requests (DSAR) may be directed to legal@entiu.store or submitted inside the authenticated Client Portal."),
+             "ENTIU handles enquiries about personal data at legal@entiu.store and by post at Flat 125, Pioneer Place, Pearl Drive, Birkenhead, CH42 1AE, United Kingdom. See Company Information for the identity of the seller and data controller; the legal name is still awaiting confirmation."),
             ("2. Categories of Personal Data Processed",
-             "We process account credentials (email address and PBKDF2-SHA256 salted password hash — never plaintext passwords), profile preferences (language, currency, business name, city, country), order records, business briefs submitted for Turnkey setup, support ticket messages, and security audit logs."),
+             "We use your email address and a password hash to operate your account. We also process the order, contact and billing details you provide, language and currency preferences, support messages, project briefs and security logs. A company name and tax identifier may be supplied for business billing."),
             ("3. Lawful Bases for Processing",
              "Contract performance (Article 6(1)(b)) for order fulfillment, ZIP token issuance, and hosting; Legal obligation (Article 6(1)(c)) for tax and accounting retention; Legitimate interests (Article 6(1)(f)) for fraud prevention and security auditing; Consent (Article 6(1)(a)) for optional cookies and marketing communications."),
             ("4. Sub-Processors & Infrastructure",
              "Payments are processed exclusively by Stripe (ENTIU never stores full payment card numbers). Authentication, order state, and private ZIP archives are hosted on Cloudflare Workers, Cloudflare D1, and Cloudflare R2."),
             ("5. Your GDPR Rights (Access, Portability, Erasure)",
-             "Authenticated customers can export their full JSON account archive via /api/gdpr/export and submit an Article 17 account deletion request via /api/gdpr/delete-request at any time, subject to statutory financial record-keeping duties."),
+             "You may ask for access, correction, erasure, restriction or portability of your data, object to processing based on legitimate interests, or withdraw optional consent. Email legal@entiu.store even if you cannot sign in. Account and support data are retained as needed to provide the service and resolve disputes; billing records are retained for applicable accounting and tax duties. You may complain to ENTIU and to the UK Information Commissioner or the relevant local supervisory authority."),
         ],
     },
     {
@@ -65,13 +65,13 @@ DOCS = [
         "summary": "Clarifies refund eligibility for digital ZIP downloads, Turnkey customisation orders, domain registration fees, and defective or non-conforming deliverables.",
         "sections": [
             ("1. Digital Template ZIP Packages",
-             "Because static HTML5 template ZIP archives are intangible digital content supplied via immediate download tokens, statutory cooling-off rights cease once you explicitly consent to immediate digital performance and download begins. If an archive is corrupt or materially fails to match its live demo, we will repair, replace, or refund it in full."),
+             "For UK and EU consumers the usual withdrawal period for a downloadable ZIP is 14 days from conclusion of the contract. Early supply affects that right only where the applicable conditions are met: you expressly request immediate supply, acknowledge the loss of the right once supply begins, supply actually begins, and the required contract confirmation is provided in a form you can keep. Payment or receipt of a link alone is not evidence of your agreement. If the file is faulty, incomplete or materially different from its description, contact support@entiu.store with the order reference and a description. Your statutory remedies remain available."),
             ("2. Turnkey Website Customisation Orders",
              "If you cancel before customisation work or domain registration begins, a full refund is issued. Once bespoke customisation has started, refunds are prorated fairly to reflect completed work unless the deliverable fails to conform to the agreed specification."),
             ("3. Third-Party Domain Registration Costs",
-             "Domain names registered specifically to your request with an ICANN or national registry are non-refundable once registered, as registries do not reverse completed registrations; however, you retain full ownership and transfer rights to the domain."),
+             "For a registered domain, contact support@entiu.store with your order reference so we can identify the registration and explain any transfer options and recoverable charges. Mandatory consumer rights continue to apply."),
             ("4. Refund Processing Timelines",
-             "Approved refunds are returned strictly to the original Stripe payment method within 5–10 business days depending on the issuing bank or payment network."),
+             "To withdraw, send a clear statement to legal@entiu.store or by post to the seller address on the Company Information page. Include enough information to identify the order. Where a statutory withdrawal applies, we reimburse using the original payment method within the applicable legal deadline, normally 14 days after notice. Your bank may take additional time to show the credit."),
         ],
     },
     {
@@ -209,7 +209,7 @@ DOCS = [
             ("1. Digital Content Conformity",
              "Digital templates must match their published live demos, include all advertised 6 real subpages, and be free from broken local assets or undisclosed technical defects."),
             ("2. 14-Day Statutory Withdrawal Right & Digital Content Exception",
-             "UK and EU consumers normally hold a 14-day right to withdraw from distance contracts. For immediate digital ZIP downloads, consumers are informed clearly prior to download that consenting to immediate performance waives the 14-day withdrawal right once delivery begins."),
+             "UK and EU consumers normally have 14 days to withdraw from a distance contract. For a ZIP, early supply affects that right only if the applicable consent, acknowledgement, supply and confirmation requirements are met. See the Refund Policy for the procedure. A claim for faulty or misdescribed content is separate from changing your mind."),
             ("3. Remedies for Non-Conformity",
              "If a delivered ZIP package or Turnkey site fails to conform to the contract, consumers are entitled to prompt repair/correction, price reduction, or refund in accordance with mandatory statutory remedies."),
             ("4. Non-Excludable Local Laws",
@@ -227,7 +227,7 @@ DOCS = [
             ("2. Cancelling Annual Turnkey Renewal",
              "Annual Turnkey renewals may be cancelled before the renewal billing date via Billing / Support. Cancellation prevents future charges without deleting your right to download your static source ZIP."),
             ("3. Model Withdrawal Statement (UK / EU Consumers)",
-             "To exercise a statutory withdrawal right where applicable, send an unambiguous statement to legal@entiu.store containing: your full name, email address, order reference, order date, and clear declaration of withdrawal."),
+             "To withdraw from a ZIP order, email legal@entiu.store or write to the seller address on the Company Information page. For example: “I withdraw from my contract for the following digital product.” Identify the product and give your name, order date and order reference if available. A clear statement is sufficient; you do not have to use a particular form."),
             ("4. Account Closure vs Order Cancellation",
              "Closing or requesting GDPR erasure of your Client Portal account does not automatically transfer an active third-party domain; please request your domain transfer code first if you wish to keep the domain."),
         ],
@@ -243,7 +243,7 @@ DOCS = [
             ("2. Expiring Signed Download Tokens",
              "Each paid template ZIP is issued a cryptographically random download token stored in Cloudflare D1 with a 7-day validity window and a maximum download cap (default 10 downloads) to prevent unauthorised link sharing."),
             ("3. ZIP Package Contents & Integrity",
-             "Every V4 template ZIP contains 6 semantic HTML5 subpages, local CSS/JS, verified local imagery, asset attribution notes, and a README setup guide, tested clean-room before packaging."),
+             "Check the product listing and licence for the contents of your ZIP and the rights granted. If a link is missing, an archive will not open or a file differs from its description, contact support@entiu.store with the order reference, project and language. Never send your password or payment card details."),
             ("4. Re-Issuing Expired Download Links",
              "Authenticated customers whose 7-day download link has expired may request a fresh token via the Client Portal or support@entiu.store after order ownership verification."),
         ],

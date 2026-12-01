@@ -9,6 +9,67 @@
  *  - Support Tickets, GDPR Data Export & Deletion Requests, Translation Overrides, and Admin Audit API
  */
 
+// Spacemail uses implicit TLS on port 465. Credentials are Worker secrets.
+async function sendAccountCode(env, recipient, code, kind, locale = "en") {
+  const sender = env.SPACEMAIL_USER;
+  const mailbox = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+$/;
+  if (!sender || !env.SPACEMAIL_PASSWORD || !mailbox.test(sender) || !mailbox.test(recipient)) return false;
+  const polish = /^pl(?:-|$)/i.test(locale);
+  const verify = kind === "verify";
+  const subject = verify ? (polish ? "Potwierdzenie konta ENTIU" : "Verify your ENTIU account") : (polish ? "Zmiana hasla ENTIU" : "Reset your ENTIU password");
+  const instruction = verify
+    ? (polish ? "W panelu klienta otwórz ustawienia konta i wpisz ten kod. Kod jest ważny przez 24 godziny." : "Open your account settings in the client portal and enter this code within 24 hours.")
+    : (polish ? "W formularzu zmiany hasła wpisz ten kod w ciągu godziny." : "Enter this code in the password reset form within one hour.");
+  let socket, timer;
+  try {
+    const { connect } = await import("cloudflare:sockets");
+    socket = connect({ hostname: "mail.spacemail.com", port: 465 }, { secureTransport: "on" });
+    timer = setTimeout(() => { socket.close().catch(() => {}); }, 10000);
+    const reader = socket.readable.getReader(), writer = socket.writable.getWriter();
+    const encoder = new TextEncoder(), decoder = new TextDecoder();
+    let buffer = "";
+    async function reply(expected) {
+      for (;;) {
+        let newline;
+        while ((newline = buffer.indexOf("\r\n")) !== -1) {
+          const line = buffer.slice(0, newline);
+          buffer = buffer.slice(newline + 2);
+          if (!line.startsWith(String(expected))) throw new Error("SMTP refused request");
+          if (line[3] === " ") return;
+          if (line[3] !== "-") throw new Error("Invalid SMTP response");
+        }
+        const { value, done } = await reader.read();
+        if (done || buffer.length > 16384) throw new Error("Incomplete SMTP response");
+        buffer += decoder.decode(value, {stream:true});
+      }
+    }
+    async function command(line, status) {
+      await writer.write(encoder.encode(line + "\r\n"));
+      await reply(status);
+    }
+    await reply(220);
+    await command("EHLO entiu.store", 250);
+    await command("AUTH LOGIN", 334);
+    const encoded = text => btoa(Array.from(encoder.encode(text), byte => String.fromCharCode(byte)).join(""));
+    await command(encoded(sender), 334);
+    await command(encoded(env.SPACEMAIL_PASSWORD), 235);
+    await command("MAIL FROM:<" + sender + ">", 250);
+    await command("RCPT TO:<" + recipient + ">", 250);
+    await command("DATA", 354);
+    const body = [instruction, "", code, "", "https://entiu.store/portal.html"].join("\r\n");
+    const mime = ["From: ENTIU <" + sender + ">", "To: <" + recipient + ">", "Date: " + new Date().toUTCString(),
+      "Message-ID: <" + crypto.randomUUID() + "@entiu.store>", "Subject: " + subject, "MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8",
+      "Content-Transfer-Encoding: base64", "", encoded(body).match(/.{1,76}/g).join("\r\n"), "."].join("\r\n");
+    await command(mime, 250);
+    return true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+    if (socket) await socket.close().catch(() => {});
+  }
+}
+
 const AUTHORITATIVE_GBP_PRICES_MINOR = {
   zip: 1500,      // £15.00
   turnkey: 6000,  // £60.00 / yr
@@ -290,6 +351,7 @@ export default {
 
         await writeAudit(env, uid, "user.register", "user", uid);
         const payload = { ok: true, user: { id: uid, email, full_name: fullName, role: "customer", email_verified: 0, mfa_enabled: 0 }, promo: "WELCOME10" };
+        payload.verification_email_sent = await sendAccountCode(env, email, verifyRaw, "verify", body.locale);
         if (env.ALLOW_TEST_TOKENS === "1") payload.verify_token = verifyRaw;
         return json(payload, 201, {
           ...cors,
@@ -414,9 +476,15 @@ export default {
         if (u) {
           const rawToken = randomHex(32);
           const tokenHash = await sha256Hex(rawToken);
-          await env.DB.prepare(
+          if (env.SPACEMAIL_USER && env.SPACEMAIL_PASSWORD) {
+            const issued = await env.DB.prepare(
+              "INSERT INTO password_resets (token_hash, user_id, expires_at) SELECT ?, ?, datetime('now', '+1 hour') WHERE NOT EXISTS (SELECT 1 FROM password_resets WHERE user_id = ? AND created_at > datetime('now', '-60 seconds'))"
+            ).bind(tokenHash, u.id, u.id).run();
+            if (!issued.meta?.changes) return json(resp, 200, cors);
+          } else await env.DB.prepare(
             "INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES (?, ?, datetime('now', '+1 hour'))"
           ).bind(tokenHash, u.id).run();
+          await sendAccountCode(env, email, rawToken, "reset", body.locale);
           await writeAudit(env, u.id, "auth.reset_requested", "user", u.id);
           if (env.ALLOW_TEST_TOKENS === "1") resp.reset_token = rawToken;
         }
@@ -466,9 +534,15 @@ export default {
           if (!user) return json({ error: "Unauthorized" }, 401, cors);
           const verifyRaw = randomHex(32);
           const verifyHash = await sha256Hex(verifyRaw);
-          await env.DB.prepare(
+          if (env.SPACEMAIL_USER && env.SPACEMAIL_PASSWORD) {
+            const issued = await env.DB.prepare(
+              "INSERT INTO email_verifications (token_hash, user_id, expires_at) SELECT ?, ?, datetime('now', '+24 hours') WHERE NOT EXISTS (SELECT 1 FROM email_verifications WHERE user_id = ? AND created_at > datetime('now', '-60 seconds'))"
+            ).bind(verifyHash, user.id, user.id).run();
+            if (!issued.meta?.changes) return json({ error: "Please wait a minute before requesting another code." }, 429, cors);
+          } else await env.DB.prepare(
             "INSERT INTO email_verifications (token_hash, user_id, expires_at) VALUES (?, ?, datetime('now', '+24 hours'))"
           ).bind(verifyHash, user.id).run();
+          if (!await sendAccountCode(env, user.email, verifyRaw, "verify", body.locale) && env.ALLOW_TEST_TOKENS !== "1") return json({error: "Email delivery is unavailable."}, 503, cors);
           await writeAudit(env, user.id, "auth.verify_email_sent", "user", user.id);
           const payload = { ok: true, message: "Verification token issued." };
           if (env.ALLOW_TEST_TOKENS === "1") payload.verify_token = verifyRaw;
@@ -685,6 +759,8 @@ export default {
         form.set("client_reference_id", orderId);
         form.set("locale", stripeLocale);
         form.set("billing_address_collection", "auto");
+        form.set("name_collection[business][enabled]", "true");
+        form.set("name_collection[business][optional]", "true");
         form.set("tax_id_collection[enabled]", "true");
         form.set("invoice_creation[enabled]", "true");
         form.set("invoice_creation[invoice_data][metadata][order_id]", orderId);

@@ -109,7 +109,7 @@
     if (mapCache[lc]) return Promise.resolve(mapCache[lc]);
     if (packCache[lc]) return packCache[lc];
 
-    const cacheKey = "entiu_tpl_pack_v43_preview1_" + lc;
+    const cacheKey = "entiu_tpl_pack_v43_admissions1_" + lc;
     packCache[lc] = Promise.all([
       loadSourceList(),
       (function () {
@@ -118,7 +118,7 @@
           const saved = cached && JSON.parse(cached);
           if (Array.isArray(saved) && saved.length) return Promise.resolve(saved);
         } catch (_) {}
-        return fetch(BASE + "locales/templates/" + lc + ".json?v=4.3-preview1")
+        return fetch(BASE + "locales/templates/" + lc + ".json?v=4.3-admissions1")
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr)) {

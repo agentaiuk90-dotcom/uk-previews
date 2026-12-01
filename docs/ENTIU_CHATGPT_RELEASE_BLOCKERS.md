@@ -9,3 +9,8 @@ Other remaining gates: final seller data/legal review, actual transactional mail
 ## Regional audit 2026-12-01
 - PL, DE and ES template packs contain 3,925 entries against 10,688 source entries (36.7% positional coverage, not linguistic accuracy). Missing 6,763 entries per checked locale. Do not mark language completeness or localized ZIP delivery as passed. Runtime marks partial packs and prevents stale async translation responses from replacing the latest language selection.
 - Browser checks must pass before main or production Worker deployment. Regional routes currently cover home, marketplace and portal; product/blog/legal translation and routing remain incomplete.
+
+### Verified browser regression run
+- Commit `10f46e58983716de564a764ed6943d0d2c221494`: 55/55 backend tests passed; all 102 home/catalog/portal routes loaded for 34 locales; mobile Polish/German/Spanish country, currency, language and dialog journey passed. CI: https://github.com/agentaiuk90-dotcom/uk-previews/actions/runs/46608267326.
+- Added eight checkout/recovery messages for all 34 locales (31 language groups) in a subsequent commit; new tests verify the keys and localized password/reset fields. This is not a full portal localization or a native-language review.
+- Run `python tools/audit_translation_coverage.py --strict` before any global catalog release. The report-only CI step must not be interpreted as passing the translation quality gate. Do not claim 96/100 or launch advertising while the gate is incomplete. Production main and Worker code were not changed during regional fixes.

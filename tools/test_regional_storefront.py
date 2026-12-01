@@ -123,6 +123,12 @@ try:
             assert page.locator("h1").inner_text()==json.loads((ROOT/"locales"/(loc+".json")).read_text(encoding="utf-8"))["mkt_h1"]
             page.goto(base+"/"+route+"/portal.html",wait_until="domcontentloaded")
             ready(page,loc)
+            for key in ["checkout_email_required","checkout_legacy_unavailable","checkout_unavailable","auth_password_min","auth_reset_token","auth_new_password","auth_confirm_new_password","auth_reset_intro"]:
+                value=page.evaluate("(key)=>window.EntiuLang.t(key)",key)
+                assert value and value!="["+key+"]",(loc,key)
+            assert page.locator("#regPassword").get_attribute("placeholder")==page.evaluate("window.EntiuLang.t('auth_password_min')")
+            assert page.locator("#resetTokenInput").get_attribute("placeholder")==page.evaluate("window.EntiuLang.t('auth_reset_token')")
+            assert not page.locator("#apiNotice").is_visible()
         print("PASS: all 34 locales loaded on home, marketplace and portal (102 browser routes)",flush=True)
         ctx.close()
         browser.close()

@@ -606,7 +606,7 @@
               <span class="h-9 w-9 shrink-0 rounded-lg border border-zinc-200 flex items-center justify-center text-[10px] font-extrabold" style="background:${escHtml(l.palette.bg)};color:${escHtml(l.palette.accent)};">${badgeText}</span>
               <div class="min-w-0">
                 <div class="truncate font-display text-xs font-extrabold text-zinc-950">${escHtml(l.code)} — ${escHtml(l.bizName)}</div>
-                <div class="truncate text-[11px] text-zinc-500">${escHtml(l.industry.name)} · ${escHtml(l.arch.name)}${tplLangBadge}</div>
+                <div class="truncate text-[11px] text-zinc-500"><span data-tpl-str="${escHtml(l.industry.name)}">${escHtml(l.industry.name)}</span> · <span data-tpl-str="${escHtml(l.arch.name)}">${escHtml(l.arch.name)}</span>${tplLangBadge}</div>
                 <div class="mt-1 flex flex-wrap items-center gap-1.5">
                   <button type="button" onclick="EntiuCart.setPlan(${pos}, 'zip')" class="rounded px-1.5 py-0.5 text-[10px] font-bold cursor-pointer ${isZip ? 'bg-zinc-950 text-white' : 'bg-zinc-100 text-zinc-600'}">ZIP ${escHtml(fmt(15))}</button>
                   <button type="button" onclick="EntiuCart.setPlan(${pos}, 'turnkey')" class="rounded px-1.5 py-0.5 text-[10px] font-bold cursor-pointer ${!isZip ? 'bg-zinc-950 text-white' : 'bg-zinc-100 text-zinc-600'}">${escHtml(tr("pkg_turnkey_name", null, "Turnkey"))} ${escHtml(fmt(60))}</button>
@@ -624,6 +624,10 @@
             </div>
           </div>`;
       }).join("");
+    }
+
+    if (cart.length && global.EntiuTplI18n && global.EntiuLang?.isReady()) {
+      global.EntiuTplI18n.apply(global.EntiuLang.getLocale());
     }
 
     const hasTurnkey = cart.some(i => i.plan === "turnkey");

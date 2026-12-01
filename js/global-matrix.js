@@ -197,6 +197,8 @@
     const prefs = loadPrefs();
     const locSel = document.getElementById("gmLocaleSelect");
     const ccySel = document.getElementById("gmCurrencySelect");
+    const countrySel = document.getElementById("gmCountrySelect");
+    if (countrySel && COUNTRY_DEFAULTS[prefs.country] && countrySel.value !== prefs.country) countrySel.value = prefs.country;
     if (locSel && locSel.value !== prefs.locale) locSel.value = prefs.locale;
     if (ccySel && ccySel.value !== prefs.currency) ccySel.value = prefs.currency;
   }
@@ -217,6 +219,20 @@
     } catch (_) {}
   }
 
+  const COUNTRY_DEFAULTS = {
+    PL:["pl","PLN"], GB:["en-gb","GBP"], US:["en-us","USD"], DE:["de","EUR"], AT:["de","EUR"], CH:["de","CHF"],
+    FR:["fr-fr","EUR"], CA:["en-us","CAD"], ES:["es-es","EUR"], MX:["es-mx","MXN"], IT:["it","EUR"],
+    PT:["pt-pt","EUR"], BR:["pt-br","BRL"], NL:["nl","EUR"], BE:["nl","EUR"], CZ:["cs","CZK"],
+    SK:["sk","EUR"], RO:["ro","RON"], HU:["hu","HUF"], SE:["sv","SEK"], NO:["nb","NOK"], DK:["da","DKK"],
+    FI:["fi","EUR"], GR:["el","EUR"], TR:["tr","TRY"], UA:["uk","UAH"], AE:["ar","AED"], SA:["ar","SAR"],
+    IL:["he","ILS"], IN:["hi","INR"], CN:["zh-cn","CNY"], HK:["zh-tw","HKD"], JP:["ja","JPY"], KR:["ko","KRW"],
+    ID:["id","IDR"], VN:["vi","VND"], TH:["th","THB"], AU:["en-gb","AUD"], NZ:["en-gb","NZD"],
+    ZA:["en-gb","ZAR"], SG:["en-gb","SGD"], MY:["en-gb","MYR"], PH:["en-us","PHP"], IE:["en-gb","EUR"]
+  };
+  function flag(country) { return String(country).replace(/[A-Z]/g, c => String.fromCodePoint(127397+c.charCodeAt(0))); }
+  function countryLabel(country, locale) {
+    try { return new Intl.DisplayNames([locale], {type:"region"}).of(country) || country; } catch { return country; }
+  }
   function mount(target) {
     const slot = typeof target === "string"
       ? document.getElementById(target)
@@ -226,6 +242,9 @@
     const prefs = loadPrefs();
     slot.innerHTML =
       `<div class="inline-flex items-center gap-1 min-w-0 max-w-full">` +
+      `<select id="gmCountrySelect" aria-label="Country / Region" class="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-1.5 text-[11px] font-semibold max-w-[92px] shrink-0">` +
+      Object.keys(COUNTRY_DEFAULTS).map(c => `<option value="${c}" ${c === prefs.country ? "selected" : ""}>${flag(c)} ${countryLabel(c,prefs.locale)}</option>`).join("") +
+      `</select>` +
       `<select id="gmLocaleSelect" aria-label="Language / Locale" class="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-1.5 text-[11px] font-semibold text-zinc-800 hover:border-zinc-400 focus:border-zinc-900 focus:outline-none cursor-pointer max-w-[100px] sm:max-w-[140px] truncate">` +
       LOCALES_34.map(l => `<option value="${l.code}" ${l.code === prefs.locale ? "selected" : ""}>${l.name}</option>`).join("") +
       `</select>` +
@@ -236,6 +255,15 @@
 
     const locSel = document.getElementById("gmLocaleSelect");
     const ccySel = document.getElementById("gmCurrencySelect");
+    const countrySel = document.getElementById("gmCountrySelect");
+    if (countrySel) countrySel.addEventListener("change", function () {
+      const country = countrySel.value;
+      const defaults = COUNTRY_DEFAULTS[country];
+      if (!defaults) return;
+      savePrefs({country, currency: defaults[1], explicitCurrency: false});
+      // Country and language are independent; only the currency defaults to the chosen country.
+      syncMountedSelectors(); applyPrices();
+    });
     if (locSel) {
       locSel.addEventListener("change", function () {
         // Switching language NEVER overwrites currency (strict independence!)

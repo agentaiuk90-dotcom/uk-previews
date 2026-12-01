@@ -52,7 +52,7 @@ function convertGbpMinorToCurrencyMinor(gbpMinor, currencyCode) {
 const ADMIN_ROLES = new Set(["owner", "super_admin", "admin", "support", "finance"]);
 const TRANSLATION_ADMIN_ROLES = new Set(["owner", "super_admin", "admin", "content_manager"]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TEMPLATE_CODE_RE = /^(?:ENTIU-[A-Z0-9]+-00[1-3]|UK-\d{5})$/;
+const TEMPLATE_CODE_RE = /^(?:ENTIU-[A-Z0-9]+-00[1-3]|UK-\d{5})$/; // historical downloads only
 const LOCALE_CODE_RE = /^[a-z]{2}(?:-[a-z]{2})?$/;
 const SUPPORTED_PROJECT_LOCALES = new Set([...Object.keys(STRIPE_LOCALE_MAP), "uk", "ar", "he", "hi"]);
 const CURRENT_TEMPLATE_CODE_RE = /^ENTIU-(?:AUTO|GASTRO|BUILD|HOTEL|BEAUTY|ESTATE|PHOTO|LAW|CLINIC|AGENCY|PLUMB|SOLAR|BARBER|VET|FINANCE|LOGISTICS|FITNESS|ACADEMY|BAKERY|EVENTS)-00[1-3]$/;
@@ -68,6 +68,11 @@ function asStr(v) {
 
 function isNonStringDefined(v) {
   return v !== undefined && v !== null && typeof v !== "string";
+}
+
+function zipObjectKey(tid, locale) {
+  if (!CURRENT_TEMPLATE_CODE_RE.test(tid) || !SUPPORTED_PROJECT_LOCALES.has(locale)) return null;
+  return locale === "en-gb" ? `zips/${tid}.zip` : `zips/${locale}/${tid}.zip`;
 }
 
 function sanitizeTemplateId(raw) {
@@ -587,19 +592,8 @@ export default {
             return json({ error: "Invalid plan" }, 400, cors);
           }
 
-          let templateId = "ENTIU-AUTO-001";
-          if (it.code !== undefined && it.code !== null) {
-            if (typeof it.code !== "string") {
-              return json({ error: "Invalid template code" }, 400, cors);
-            }
-            const cleanCode = it.code.trim().toUpperCase();
-            if (cleanCode !== "") {
-              if (!TEMPLATE_CODE_RE.test(cleanCode)) {
-                return json({ error: "Invalid template code" }, 400, cors);
-              }
-              templateId = cleanCode;
-            }
-          }
+          const templateId = asStr(it.code).trim().toUpperCase();
+          if (!CURRENT_TEMPLATE_CODE_RE.test(templateId)) return json({ error: "Invalid template code" }, 400, cors);
 
           let qty = 1;
           if (it.qty !== undefined && it.qty !== null) {
@@ -666,6 +660,17 @@ export default {
         const rawTplLocale = typeof body.template_locale === "string" ? body.template_locale.trim().toLowerCase() : safeLocale;
         const safeTplLocale = LOCALE_CODE_RE.test(rawTplLocale) ? rawTplLocale : safeLocale;
 
+        // A ZIP must exist in the exact requested language before Stripe can accept payment.
+        const zipItems = normalized.filter(it => it.pkg === "zip");
+        if (zipItems.length) {
+          if (!env.ZIPS_BUCKET || typeof env.ZIPS_BUCKET.head !== "function") return json({ error: "Digital downloads temporarily unavailable" }, 503, cors);
+          const keys = [...new Set(zipItems.map(it => zipObjectKey(it.template_id, it.project_locale)))];
+          if (keys.includes(null)) return json({ error: "Unsupported digital product" }, 400, cors);
+          for (const key of keys) {
+            if (!(await env.ZIPS_BUCKET.head(key))) return json({ error: "Requested language archive temporarily unavailable" }, 503, cors);
+          }
+        }
+
         const orderId = `ENT-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${randomHex(3).toUpperCase()}`;
 
         const form = new URLSearchParams();
@@ -701,16 +706,17 @@ export default {
           checkout_currency: checkoutCurrency,
         });
 
-        await env.DB.prepare(
+        const orderStatements = [env.DB.prepare(
           `INSERT INTO orders (id, user_id, customer_email, currency, subtotal_minor, discount_minor, total_minor, coupon_code, stripe_session_id, business_brief_json)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        ).bind(orderId, user?.id || null, email, checkoutCurrency, convSubtotal, convDiscount, convTotal, appliedCoupon, session.id, JSON.stringify(enrichedBrief)).run();
+        ).bind(orderId, user?.id || null, email, checkoutCurrency, convSubtotal, convDiscount, convTotal, appliedCoupon, session.id, JSON.stringify(enrichedBrief))];
 
         for (const it of normalized) {
-          await env.DB.prepare(
+          orderStatements.push(env.DB.prepare(
             `INSERT INTO order_items (id, order_id, template_id, package_type, unit_price_minor, quantity, project_locale) VALUES (?, ?, ?, ?, ?, ?, ?)`
-          ).bind("ITM-" + randomHex(6), orderId, it.template_id, it.pkg, it.unit, it.qty, it.project_locale).run();
+          ).bind("ITM-" + randomHex(6), orderId, it.template_id, it.pkg, it.unit, it.qty, it.project_locale));
         }
+        await env.DB.batch(orderStatements);
 
         return json({ ok: true, orderId, url: session.url, currency: checkoutCurrency, locale: stripeLocale }, 200, cors);
       }
@@ -749,13 +755,15 @@ export default {
             const statements = [];
             for (const it of items.results) {
               const safeTid = sanitizeTemplateId(it.template_id);
-              if (!safeTid || safeTid !== it.template_id) continue;
+              if (it.package_type !== "zip" || !safeTid || safeTid !== it.template_id) continue;
+              const objectKey = zipObjectKey(safeTid, it.project_locale);
+              if (!objectKey) continue;
               const dlTok = randomHex(24);
               statements.push(env.DB.prepare(
                 `INSERT INTO download_tokens (token, order_id, template_id, r2_object_key, expires_at)
                  SELECT ?, ?, ?, ?, datetime('now', '+7 days')
                  WHERE EXISTS (SELECT 1 FROM orders WHERE id = ? AND payment_status = 'pending_payment')`
-              ).bind(dlTok, order.id, safeTid, `zips/${safeTid}.zip`, order.id));
+              ).bind(dlTok, order.id, safeTid, objectKey, order.id));
             }
             statements.push(env.DB.prepare(
               `INSERT INTO audit_logs (id, actor_user_id, action, target_type, target_id, meta_json)
@@ -763,8 +771,8 @@ export default {
                WHERE EXISTS (SELECT 1 FROM orders WHERE id = ? AND payment_status = 'pending_payment')`
             ).bind("AUD-" + randomHex(8), order.id, JSON.stringify({stripe_event: ev.id}), order.id));
             statements.push(env.DB.prepare(
-              "UPDATE orders SET payment_status = 'payment_confirmed', fulfillment_status = 'ready', stripe_payment_intent = ?, updated_at = datetime('now') WHERE id = ? AND payment_status = 'pending_payment'"
-            ).bind(asStr(sess.payment_intent), order.id));
+              "UPDATE orders SET payment_status = 'payment_confirmed', fulfillment_status = ?, stripe_payment_intent = ?, updated_at = datetime('now') WHERE id = ? AND payment_status = 'pending_payment'"
+            ).bind(items.results.some(it => it.package_type !== "zip") ? "awaiting_information" : "ready", asStr(sess.payment_intent), order.id));
             statements.push(env.DB.prepare("INSERT OR IGNORE INTO stripe_events (event_id, event_type) VALUES (?, ?)").bind(ev.id, ev.type));
             await env.DB.batch(statements);
             return json({ received: true }, 200);
@@ -786,14 +794,18 @@ export default {
           return json({ error: "Unauthorized or expired download token." }, 403, cors);
         }
         const safeTid = sanitizeTemplateId(rec.template_id);
-        if (!safeTid) {
+        if (!safeTid || safeTid !== rec.template_id || !TEMPLATE_CODE_RE.test(safeTid)) {
           return json({ error: "Invalid template archive reference." }, 400, cors);
         }
+        const objectKey = asStr(rec.r2_object_key);
+        const validKey = objectKey === `zips/${safeTid}.zip` || [...SUPPORTED_PROJECT_LOCALES].some(l => objectKey === zipObjectKey(safeTid, l));
+        if (!validKey) return json({ error: "Invalid template archive reference." }, 400, cors);
         if (!env.ZIPS_BUCKET) return json({ error: "Private R2 storage not yet enabled." }, 503, cors);
-        const obj = await env.ZIPS_BUCKET.get(`zips/${safeTid}.zip`);
+        const obj = await env.ZIPS_BUCKET.get(objectKey);
         if (!obj) return json({ error: "Archive not found in private storage." }, 404, cors);
 
-        await env.DB.prepare("UPDATE download_tokens SET download_count = download_count + 1 WHERE token = ?").bind(tok).run();
+        const claimed = await env.DB.prepare("UPDATE download_tokens SET download_count = download_count + 1 WHERE token = ? AND download_count < max_downloads AND expires_at > datetime(\'now\') AND EXISTS (SELECT 1 FROM orders WHERE id = download_tokens.order_id AND payment_status = \'payment_confirmed\')").bind(tok).run();
+        if (claimed.meta?.changes !== 1) return json({ error: "Unauthorized or expired download token." }, 403, cors);
         return new Response(obj.body, {
           headers: {
             "Content-Type": "application/zip",

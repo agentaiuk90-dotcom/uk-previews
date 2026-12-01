@@ -64,17 +64,14 @@ describe('Stripe webhook fulfillment, R2 download tokens, and idempotency', () =
 
     const order = env.DB.sqlite.prepare('SELECT * FROM orders WHERE id = ?').get('ENT-20261127-IDEMP1');
     assert.equal(order.payment_status, 'payment_confirmed');
-    assert.equal(order.fulfillment_status, 'ready');
+    assert.equal(order.fulfillment_status, 'awaiting_information');
     assert.equal(order.stripe_payment_intent, 'pi_confirmed_100');
 
     const tokens = env.DB.sqlite
       .prepare("SELECT *, (julianday(expires_at) - julianday(created_at)) AS ttl_days FROM download_tokens WHERE order_id = ? ORDER BY template_id")
       .all('ENT-20261127-IDEMP1');
-    assert.equal(tokens.length, 2);
-    assert.deepEqual(
-      tokens.map((t) => t.template_id),
-      ['ENTIU-AUTO-001', 'ENTIU-LAW-001']
-    );
+    assert.equal(tokens.length, 1);
+    assert.deepEqual(tokens.map(t => t.template_id), ['ENTIU-AUTO-001']);
     for (const tok of tokens) {
       assert.match(tok.token, /^[a-f0-9]{48}$/);
       assert.equal(tok.r2_object_key, `zips/${tok.template_id}.zip`);
@@ -191,7 +188,7 @@ describe('Stripe webhook fulfillment, R2 download tokens, and idempotency', () =
     assert.equal((await send('evt_paid', 'checkout.session.async_payment_succeeded', {payment_status:'paid'})).status, 200);
     assert.equal(env.DB.sqlite.prepare('SELECT payment_status FROM orders').get().payment_status, 'payment_confirmed');
     const count = env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM download_tokens').get().c;
-    assert.equal(count, 2);
+    assert.equal(count, 1);
     assert.equal((await send('evt_paid_again', 'checkout.session.completed', {payment_status:'paid'})).status, 200);
     assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM download_tokens').get().c, count);
   });

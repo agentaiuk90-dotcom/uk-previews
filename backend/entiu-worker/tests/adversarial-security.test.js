@@ -35,6 +35,10 @@ describe('GAP-02: template_id validation & R2/Content-Disposition sanitization',
       'ENTIU-AUTO-999',
       'ENTIU-AUTO-004',
       'UK-123',
+      'UK-00001',
+      'ENTIU-BOGUS-001',
+      '',
+      undefined,
       12345,
       ['ENTIU-AUTO-001'],
       { id: 'ENTIU-AUTO-001' },
@@ -59,14 +63,12 @@ describe('GAP-02: template_id validation & R2/Content-Disposition sanitization',
     assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM order_items').get().c, itemsBefore);
   });
 
-  it('defaults omitted/empty code to ENTIU-AUTO-001 and accepts valid V4/UK codes', async () => {
+  it('accepts an explicitly supplied current V4 code', async () => {
     const env = createTestEnv();
     let idx = 0;
     for (const [rawCode, expected] of [
-      [undefined, 'ENTIU-AUTO-001'],
-      ['', 'ENTIU-AUTO-001'],
+      ['ENTIU-AUTO-001', 'ENTIU-AUTO-001'],
       ['entiu-plumb-002', 'ENTIU-PLUMB-002'],
-      ['UK-00001', 'UK-00001'],
     ]) {
       idx += 1;
       await mockFetch(makeStripeOkHandler(`cs_ok_${idx}_${expected}`), async (calls) => {
@@ -85,7 +87,7 @@ describe('GAP-02: template_id validation & R2/Content-Disposition sanitization',
     }
   });
 
-  it('sanitizes dirty template_id in /api/downloads/:tok before R2 lookup and Content-Disposition', async () => {
+  it('rejects dirty template_id instead of aliasing to another archive', async () => {
     const env = createTestEnv();
     env.ZIPS_BUCKET.store.set('zips/ENTIU-AUTO-001X-Evil1.zip', new Uint8Array([0x50, 0x4b, 0x03, 0x04]));
 
@@ -101,10 +103,8 @@ describe('GAP-02: template_id validation & R2/Content-Disposition sanitization',
     ).run(tok);
 
     const res = await worker.fetch(new Request(`https://entiu.store/api/downloads/${tok}`), env);
-    assert.equal(res.status, 200);
-    const cd = res.headers.get('Content-Disposition');
-    assert.equal(cd, 'attachment; filename="ENTIU-AUTO-001X-Evil1.zip"');
-    assert.ok(!cd.includes('\r') && !cd.includes('\n') && !cd.includes('..'));
+    assert.equal(res.status, 400);
+    assert.equal(res.headers.get('Content-Disposition'), null);
   });
 });
 

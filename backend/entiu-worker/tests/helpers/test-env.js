@@ -73,6 +73,7 @@ export function createR2Mock(initialEntries = {}) {
     async put(key, body) {
       store.set(key, body);
     },
+    async head(key) { return store.has(key) ? { key, size: store.get(key).length } : null; },
     async get(key) {
       if (!store.has(key)) return null;
       return { body: store.get(key) };
@@ -88,6 +89,9 @@ export function createTestEnv(overrides = {}) {
   const ZIPS_BUCKET = overrides.ZIPS_BUCKET || createR2Mock({
     'zips/ENTIU-AUTO-001.zip': new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0x14, 0x00]),
     'zips/ENTIU-LAW-001.zip': new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0x14, 0x00]),
+    'zips/ENTIU-PLUMB-002.zip': new Uint8Array([0x50,0x4b,3,4]),
+    'zips/pl/ENTIU-AGENCY-002.zip': new Uint8Array([0x50,0x4b,3,4]),
+    'zips/ja/ENTIU-AUTO-001.zip': new Uint8Array([0x50,0x4b,3,4]),
   });
   return {
     DB,

@@ -13,7 +13,7 @@ DOCS = [
         "summary": "Core commercial agreement governing the purchase of ENTIU 6-page HTML5 template ZIP packages and optional Turnkey website setup, domain registration, and managed static hosting.",
         "sections": [
             ("1. Seller Identification & Contract Formation",
-             "These Terms govern orders placed on entiu.store. Seller legal entity name, registered office address, company registration number, and VAT/Tax ID remain pending owner legal entity input prior to full commercial launch. A binding contract forms only once Stripe confirms payment and ENTIU issues an order reference."),
+             "These Terms govern orders placed on entiu.store. The seller’s registered address is Flat 125, Pioneer Place, Pearl Drive, Birkenhead, CH42 1AE, United Kingdom. The seller’s legal name, company registration number, and VAT/tax status are pending confirmation. A binding contract forms only once Stripe confirms payment and ENTIU issues an order reference."),
             ("2. Distinct Product & Service Offerings",
              "ENTIU offers two clearly separated options: (a) Template ZIP (£15 GBP baseline, one-time) — a static 6-page HTML5/CSS/JS archive delivered for self-hosting; and (b) Turnkey Website & Hosting (£60/year GBP baseline) — template customisation based on your submitted brief, eligible standard domain registration for 1 year, HTTPS SSL, and managed static hosting."),
             ("3. Authoritative Pricing, Display Currencies & Taxes",
@@ -193,7 +193,7 @@ DOCS = [
         "summary": "Mandatory statutory seller imprint and official contact directory — legal entity registration fields are explicitly marked pending owner completion prior to live commercial launch.",
         "sections": [
             ("1. Statutory Seller Details (Pending Owner Completion)",
-             "Brand & Storefront: ENTIU (entiu.store). Legal Entity Name: Pending owner legal entity input. Registered Address: Pending owner legal entity input. Company Registration Number: Pending owner legal entity input. Tax / VAT ID: Pending owner legal entity input."),
+             "Brand & Storefront: ENTIU (entiu.store). Legal Entity Name: Pending owner legal entity input. Registered Address: Flat 125, Pioneer Place, Pearl Drive, Birkenhead, CH42 1AE, United Kingdom. Company Registration Number: Pending owner legal entity input. Tax / VAT ID: Pending owner legal entity input."),
             ("2. Official ENTIU Contact Channels",
              "General Enquiries: hello@entiu.store · Technical & Order Support: support@entiu.store · Sales: sales@entiu.store · Billing: billing@entiu.store · Legal & Privacy: legal@entiu.store · Security: security@entiu.store."),
             ("3. Pre-Launch Compliance Gate",

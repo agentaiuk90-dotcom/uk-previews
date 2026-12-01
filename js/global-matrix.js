@@ -298,7 +298,7 @@
       applyPrices();
       if (ev && ev.detail && ev.detail.locale) {
         const loc = findLocale(ev.detail.locale);
-        document.documentElement.lang = loc.code;
+        document.documentElement.lang = global.EntiuLang?.LOCALE_META?.[loc.code]?.bcp47 || loc.code;
         document.documentElement.dir = loc.dir || "ltr";
       }
     } finally {

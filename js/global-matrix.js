@@ -235,7 +235,7 @@
   function flagImg(c){return el("img",{src:flagPath(c),alt:"",width:"24",height:"18",class:"er-flag"});}
   function syncMountedSelectors(){
     const p=loadPrefs(),t=document.querySelector("#globalMatrixSlot [data-region-trigger]");if(!t)return;
-    t.querySelector("img").src=flagPath(p.country);t.querySelector("[data-region-code]").textContent=p.country+" · "+p.currency;
+    t.querySelector("img").src=flagPath(p.country);t.querySelector("[data-region-code]").textContent=ui(p.locale)[2]+" · "+p.country+" · "+p.currency;
     t.title=countryLabel(p.country,p.locale)+" / "+findLocale(p.locale).name;
     t.setAttribute("aria-label",ui(p.locale)[0]+": "+countryLabel(p.country,p.locale)+", "+findLocale(p.locale).name+", "+p.currency);
   }
@@ -249,8 +249,8 @@
     if(!slot)return false;if(slot.querySelector("[data-region-trigger]")){syncMountedSelectors();return true;}
     if(!document.getElementById("entiu-region-css"))document.head.appendChild(el("link",{id:"entiu-region-css",rel:"stylesheet",href:"/css/entiu-region.css?v=1"}));
     const p=loadPrefs(),t=el("button",{type:"button",class:"er-trigger","data-region-trigger":"","aria-haspopup":"dialog","aria-expanded":"false"});
-    t.append(flagImg(p.country),el("span",{"data-region-code":""},p.country+" · "+p.currency),el("span",{"aria-hidden":"true"},"⌄"));
-    slot.replaceChildren(t);t.addEventListener("click",()=>openRegion(t));syncMountedSelectors();return true;
+    t.append(flagImg(p.country),el("span",{"data-region-code":""},ui(p.locale)[2]+" · "+p.country+" · "+p.currency),el("span",{"aria-hidden":"true"},"⌄"));
+    t.addEventListener("click",()=>{try{openRegion(t);}catch{global.location.assign("/language/");}});slot.replaceChildren(t);syncMountedSelectors();return true;
   }
   function openRegion(trigger){
     if(document.querySelector(".er-dialog[open]"))return;
@@ -290,7 +290,10 @@
     const params=new URLSearchParams(global.location.search),matched=detectPathLocale()||resolveLocaleFromParam(params.get("lang")),saved=readStored(),next={...loadPrefs()};
     if(matched)next.locale=matched.code;
     if(!saved&&matched){next.country=regionOfLocale(matched.code);next.currency=COUNTRY_DEFAULTS[next.country][1];next.templateLocale=matched.code;}
-    const c=String(params.get("currency")||"").toUpperCase();if(CURRENCIES_33[c]){next.currency=c;next.explicitCurrency=true;params.delete("currency");const u=new URL(global.location.href);u.search=params.toString();global.history.replaceState(null,"",u.href);}
+    const country=String(params.get("region")||"").toUpperCase();
+    if(COUNTRY_DEFAULTS[country]){next.country=country;next.currency=COUNTRY_DEFAULTS[country][1];next.explicitRegion=true;next.explicitCurrency=false;params.delete("region");}
+    const c=String(params.get("currency")||"").toUpperCase();if(CURRENCIES_33[c]){next.currency=c;next.explicitCurrency=true;params.delete("currency");}
+    if(country||c){const u=new URL(global.location.href);u.search=params.toString();try{global.history.replaceState(null,"",u.href);}catch{}}
     savePrefs(next);mount("globalMatrixSlot");applyLocaleToDom(next.locale);
     if(!saved&&!matched&&/^(\/|\/index\.html)$/.test(global.location.pathname))suggestGeo();
   }

@@ -53,7 +53,9 @@ try:
         assert (ROOT/"locales"/(loc+".json")).is_file()
     for flag in FLAGS:
         assert (ROOT/"assets/entiu-flags"/(flag+".svg")).is_file()
-    print("PASS: 102 regional paths and 46 local flag assets exist",flush=True)
+    assert (ROOT/"language/index.html").is_file()
+    assert "data-region-fallback" in (ROOT/"index.html").read_text(encoding="utf-8")
+    print("PASS: 102 regional paths, 46 local flag assets and static language directory exist",flush=True)
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
         ctx=browser.new_context(locale="pl-PL",viewport={"width":375,"height":812})

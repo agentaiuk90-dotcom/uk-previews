@@ -3,7 +3,8 @@
   "use strict";
 
   const VERSION = "4.2.0";
-  const CACHE_PREFIX = "entiu_dict_v42_";
+  const DICTIONARY_REVISION = "4.2-guides1";
+  const CACHE_PREFIX = "entiu_dict_" + DICTIONARY_REVISION + "_";
   const OVERRIDE_PREFIX = "entiu_dict_override_v42_";
   const memCache = Object.create(null);
   const listeners = [];
@@ -140,7 +141,7 @@
       }
     } catch {}
 
-    const url = resolveRootPrefix() + "locales/" + code + ".json?v=" + VERSION;
+    const url = resolveRootPrefix() + "locales/" + code + ".json?v=" + DICTIONARY_REVISION;
     const res = await fetch(url, { cache: "default" });
     if (!res.ok) throw new Error("Failed to load locale dictionary: " + code + " (HTTP " + res.status + ")");
     const data = await res.json();

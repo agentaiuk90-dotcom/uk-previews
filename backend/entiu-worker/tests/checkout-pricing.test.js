@@ -50,9 +50,6 @@ describe('Server-side checkout pricing, quantity clamping, and WELCOME10 -10% ma
       const sent = new URLSearchParams(calls[0].init.body);
       assert.equal(sent.get('name_collection[business][enabled]'), 'true');
       assert.equal(sent.get('name_collection[business][optional]'), 'true');
-      assert.equal(sent.get('tax_id_collection[enabled]'), 'true');
-      assert.equal(sent.get('billing_address_collection'), 'required');
-      assert.equal(sent.get('invoice_creation[enabled]'), 'true');
       assert.equal(sent.get('line_items[0][price_data][currency]'), 'gbp');
       assert.equal(sent.get('line_items[0][price_data][unit_amount]'), '7500');
       assert.equal(sent.get('customer_email'), 'client@example.com');

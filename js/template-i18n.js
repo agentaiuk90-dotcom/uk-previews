@@ -77,28 +77,29 @@
 
   const BASE = computeBasePrefix();
 
+  async function loadTemplateList(name, storageKey) {
+    try {
+      const response = await fetch(BASE + "locales/templates/" + name + ".json", {cache: "no-cache"});
+      if (!response.ok) throw new Error("Template dictionary unavailable");
+      const entries = await response.json();
+      if (!Array.isArray(entries) || !entries.length) throw new Error("Empty dictionary");
+      try { sessionStorage.setItem(storageKey, JSON.stringify(entries)); } catch (_) {}
+      return entries;
+    } catch (_) {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(storageKey));
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch (_) {}
+      return [];
+    }
+  }
+
   function loadSourceList() {
     if (!sourceListPromise) {
-      const cacheKey = "entiu_tpl_src_v43_preview1";
-      try {
-        const cached = sessionStorage.getItem(cacheKey);
-        const saved = cached && JSON.parse(cached);
-        if (Array.isArray(saved) && saved.length) {
-          sourceListPromise = Promise.resolve(saved);
-          return sourceListPromise;
-        }
-      } catch (_) {}
-      sourceListPromise = fetch(BASE + "locales/templates/source.json?v=4.3-preview1")
-        .then(r => (r.ok ? r.json() : []))
-        .then(arr => {
-          if (!Array.isArray(arr) || !arr.length) throw new Error("Empty template source");
-          try { sessionStorage.setItem(cacheKey, JSON.stringify(arr)); } catch (_) {}
-          return arr;
-        })
-        .catch(() => {
-          sourceListPromise = null;
-          return [];
-        });
+      sourceListPromise = loadTemplateList("source", "entiu_tpl_src_v43_preview1").then(entries => {
+        if (!entries.length) sourceListPromise = null;
+        return entries;
+      });
     }
     return sourceListPromise;
   }
@@ -112,22 +113,7 @@
     const cacheKey = "entiu_tpl_pack_v43_admissions1_" + lc;
     packCache[lc] = Promise.all([
       loadSourceList(),
-      (function () {
-        try {
-          const cached = sessionStorage.getItem(cacheKey);
-          const saved = cached && JSON.parse(cached);
-          if (Array.isArray(saved) && saved.length) return Promise.resolve(saved);
-        } catch (_) {}
-        return fetch(BASE + "locales/templates/" + lc + ".json?v=4.3-admissions1")
-          .then(r => (r.ok ? r.json() : null))
-          .then(arr => {
-            if (Array.isArray(arr)) {
-              try { sessionStorage.setItem(cacheKey, JSON.stringify(arr)); } catch (_) {}
-            }
-            return arr;
-          })
-          .catch(() => null);
-      })(),
+      loadTemplateList(lc, cacheKey),
     ]).then(([src, tgt]) => {
       if (!src.length || !Array.isArray(tgt) || !tgt.length) {
         delete packCache[lc];

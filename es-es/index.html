@@ -516,7 +516,8 @@
 
   <script src="js/v4-catalog-data.js"></script>
   <script src="js/lang-engine.js?v=4.3-region2"></script>
-  <script src="js/global-matrix.js?v=4.3-region2"></script>
+  <script src="js/global-matrix.js?v=4.3-preview1"></script>
+  <script src="/js/template-i18n.js?v=4.3-preview1"></script>
   <script src="js/cart.js?v=4.3-region2"></script>
   <script src="js/portal.js?v=4.3-region2"></script>
   <script src="js/consent.js?v=4.2"></script>
@@ -552,7 +553,9 @@
     function renderV4Showcase() {
       const navBadge = document.getElementById("v4NavCount");
       if (navBadge) navBadge.textContent = String(V4_CATALOG.length);
-      const locParam = window.EntiuLang && window.EntiuLang.getLocale ? ("?lang=" + window.EntiuLang.getLocale()) : "";
+      const locale = window.EntiuGlobalMatrix?.getPrefs?.().locale || window.EntiuLang?.getLocale?.() || "en-gb";
+      const locParam = "?lang=" + encodeURIComponent(locale);
+      const tplParam = "?tpl_lang=" + encodeURIComponent(locale);
 
       const inds = getCatalogIndustries();
       const pillsEl = document.getElementById("v4IndPills");
@@ -577,7 +580,7 @@
             <div class="min-w-0">
               <div class="font-mono text-[10px] font-bold ltr-keep ${c.id === active.id ? 'text-emerald-300' : 'text-emerald-700'}">${c.id} · ${c.pageCount}P</div>
               <div class="font-display text-sm font-extrabold truncate">${c.brand}</div>
-              <div class="text-[11px] truncate ${c.id === active.id ? 'text-zinc-300' : 'text-zinc-600'}">${c.style}</div>
+              <div class="text-[11px] truncate ${c.id === active.id ? 'text-zinc-300' : 'text-zinc-600'}"><span data-tpl-str="${escHtml(c.style)}">${escHtml(c.style)}</span></div>
             </div>
           </button>
         `).join("");
@@ -591,18 +594,19 @@
       const prodLink = document.getElementById("v4ProductLink");
 
       if (tidEl) tidEl.textContent = active.id;
-      if (metaEl) metaEl.textContent = `${active.brand} · ${active.style}`;
+      if (metaEl) {metaEl.textContent = active.brand + " · "; const style=document.createElement("span");style.dataset.tplStr=active.style;style.textContent=active.style;metaEl.append(style);}
       if (tabsEl) {
-        tabsEl.innerHTML = pages.map(p => `
-          <button type="button" onclick="selectShowcasePage('${p}')" class="rounded-full px-2.5 py-1 font-mono text-[10px] font-bold transition cursor-pointer ltr-keep ${v4State.page === p ? 'bg-emerald-400 text-zinc-950' : 'border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-900'}">${p}</button>
+        tabsEl.innerHTML = pages.map((p,i) => `
+          <button type="button" onclick="selectShowcasePage('${p}')" class="rounded-full px-2.5 py-1 font-mono text-[10px] font-bold transition cursor-pointer ltr-keep ${v4State.page === p ? 'bg-emerald-400 text-zinc-950' : 'border border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-900'}" aria-label="${escHtml(i===0?tr("nav_home",null,"Home"):tr("mkt_pages_badge",{count:i+1},String(i+1)))}">${i===0?escHtml(tr("nav_home",null,"Home")):new Intl.NumberFormat(locale).format(i+1)}</button>
         `).join("");
       }
-      const targetSrc = `templates/v4/${active.id}/${v4State.page}`;
+      const targetSrc = `/templates/v4/${active.id}/${v4State.page}${tplParam}`;
       if (frame && frame.getAttribute("src") !== targetSrc) {
         frame.setAttribute("src", targetSrc);
       }
-      if (demoLink) demoLink.setAttribute("href", `templates/v4/${active.id}/index.html`);
+      if (demoLink) demoLink.setAttribute("href", `/templates/v4/${active.id}/index.html${tplParam}`);
       if (prodLink) prodLink.setAttribute("href", (active.productUrl || `products/${active.id}.html`) + locParam);
+      window.EntiuTplI18n?.apply(locale);
 
       const indGrid = document.getElementById("v4IndustriesGrid");
       const metaTxt = tr("industries_concepts_meta", null, "3 concepts · 18 pages");
@@ -638,7 +642,7 @@
       if (btnD) btnD.className = v4State.viewport === "desktop" ? "rounded-full bg-zinc-950 text-white px-3 py-1 text-[11px] font-bold cursor-pointer" : "rounded-full border border-zinc-200 bg-white text-zinc-700 px-3 py-1 text-[11px] font-bold cursor-pointer";
       if (btnM) btnM.className = v4State.viewport === "mobile" ? "rounded-full bg-zinc-950 text-white px-3 py-1 text-[11px] font-bold cursor-pointer" : "rounded-full border border-zinc-200 bg-white text-zinc-700 px-3 py-1 text-[11px] font-bold cursor-pointer";
     }
-    function addActiveShowcase(plan) { if (window.EntiuCart) window.EntiuCart.addItem(v4State.tid, plan, plan === "turnkey"); }
+    function addActiveShowcase(plan) { if (window.EntiuCart) window.EntiuCart.addItem(v4State.tid, plan, plan === "turnkey", {templateLocale:window.EntiuGlobalMatrix?.getPrefs?.().locale || window.EntiuLang?.getLocale?.() || "en-gb"}); }
     function toggleMobileNav() { const d = document.getElementById("mobileNavDrawer"); if (d) d.classList.toggle("hidden"); }
     function openEnquiryModal(prefill) {
       const m = document.getElementById("enquiryModal");

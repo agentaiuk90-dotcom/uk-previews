@@ -167,8 +167,7 @@
     const isFractionalBase = !c.zeroDec && c.rate === 1 && (numGbp % 1 !== 0);
     const exact = numGbp * c.rate;
     const rounded = isFractionalBase ? Math.round(exact * 100) / 100 : Math.round(exact);
-    const formattedNum = isFractionalBase ? rounded.toFixed(2) : rounded.toLocaleString("en-US");
-    const formatted = c.pos === "pre" ? `${c.sym}${formattedNum}` : `${formattedNum}${c.sym}`;
+    const formatted = new Intl.NumberFormat(loadPrefs().locale,{style:"currency",currency:code,minimumFractionDigits:isFractionalBase?2:0,maximumFractionDigits:isFractionalBase?2:0}).format(rounded);
     return {
       baseGbp: numGbp,
       currency: code,
@@ -237,6 +236,7 @@
   function syncMountedSelectors(){
     const p=loadPrefs(),t=document.querySelector("#globalMatrixSlot [data-region-trigger]");if(!t)return;
     t.querySelector("img").src=flagPath(p.country);t.querySelector("[data-region-code]").textContent=p.country+" · "+p.currency;
+    t.title=countryLabel(p.country,p.locale)+" / "+findLocale(p.locale).name;
     t.setAttribute("aria-label",ui(p.locale)[0]+": "+countryLabel(p.country,p.locale)+", "+findLocale(p.locale).name+", "+p.currency);
   }
   function applyLocaleToDom(code){
@@ -248,11 +248,12 @@
     const slot=typeof target==="string"?document.getElementById(target):(target||document.getElementById("globalMatrixSlot"));
     if(!slot)return false;if(slot.querySelector("[data-region-trigger]")){syncMountedSelectors();return true;}
     if(!document.getElementById("entiu-region-css"))document.head.appendChild(el("link",{id:"entiu-region-css",rel:"stylesheet",href:"/css/entiu-region.css?v=1"}));
-    const p=loadPrefs(),t=el("button",{type:"button",class:"er-trigger","data-region-trigger":"","aria-haspopup":"dialog"});
+    const p=loadPrefs(),t=el("button",{type:"button",class:"er-trigger","data-region-trigger":"","aria-haspopup":"dialog","aria-expanded":"false"});
     t.append(flagImg(p.country),el("span",{"data-region-code":""},p.country+" · "+p.currency),el("span",{"aria-hidden":"true"},"⌄"));
     slot.replaceChildren(t);t.addEventListener("click",()=>openRegion(t));syncMountedSelectors();return true;
   }
   function openRegion(trigger){
+    if(document.querySelector(".er-dialog[open]"))return;
     const original=loadPrefs();let draft={...original},countryTouched=false;const labels=ui(original.locale);
     const d=el("dialog",{class:"er-dialog","aria-labelledby":"er-title"}),head=el("div",{class:"er-head"});
     head.append(el("h2",{id:"er-title"},labels[0]));const close=el("button",{type:"button",class:"er-close","aria-label":labels[6]},"×");head.append(close);
@@ -265,9 +266,13 @@
     search.addEventListener("input",draw);lang.addEventListener("change",()=>{draft.locale=lang.value;});ccy.addEventListener("change",()=>{draft.currency=ccy.value;draft.explicitCurrency=true;});
     const actions=el("div",{class:"er-actions"}),cancel=el("button",{type:"button"},labels[6]),apply=el("button",{type:"button",class:"er-apply"},labels[5]);actions.append(cancel,apply);
     d.append(head,search,list,fields,actions);document.body.append(d);draw();
-    close.addEventListener("click",()=>d.close());cancel.addEventListener("click",()=>d.close());d.addEventListener("close",()=>{d.remove();trigger.focus();});
+    const dismiss=()=>{if(d.open)d.close();};
+    // Search fields consume Escape natively in Chromium; handle it before their default action.
+    d.addEventListener("keydown",event=>{if(event.key==="Escape"&&!event.isComposing){event.preventDefault();event.stopPropagation();dismiss();}},true);
+    d.addEventListener("cancel",event=>{event.preventDefault();dismiss();});
+    close.addEventListener("click",dismiss);cancel.addEventListener("click",dismiss);d.addEventListener("close",()=>{d.remove();trigger.setAttribute("aria-expanded","false");trigger.focus();});
     apply.addEventListener("click",()=>{const p=savePrefs({...draft,explicitRegion:true});d.close();if(p.locale!==original.locale||countryTouched)navigateLocale(p.locale);else{syncMountedSelectors();applyPrices();}});
-    d.showModal();search.focus();
+    d.showModal();trigger.setAttribute("aria-expanded","true");search.focus();
   }
 
   function detectPathLocale() {
@@ -279,7 +284,7 @@
   }
 
   async function suggestGeo(){
-    try{const res=await fetch("https://entiu-global-api.agentaiuk90.workers.dev/api/geo",{credentials:"omit",cache:"no-store"});if(!res.ok)return;const data=await res.json(),c=String(data.country||"").toUpperCase();if(!COUNTRY_DEFAULTS[c]||loadPrefs().explicitRegion||detectPathLocale()||new URLSearchParams(global.location.search).has("lang"))return;const p=loadPrefs(),[locale,currency]=COUNTRY_DEFAULTS[c];savePrefs({country:c,locale,currency:p.explicitCurrency?p.currency:currency});applyLocaleToDom(locale);const slot=document.getElementById("globalMatrixSlot");if(slot){const b=el("button",{type:"button",class:"er-suggestion"},ui(locale)[7]+": "+countryLabel(c,locale)+" →");b.addEventListener("click",()=>navigateLocale(locale));slot.append(b);}}catch{}
+    try{const res=await fetch("https://entiu-global-api.agentaiuk90.workers.dev/api/geo",{credentials:"omit",cache:"no-store"});if(!res.ok)return;const data=await res.json(),c=String(data.country||"").toUpperCase();if(!COUNTRY_DEFAULTS[c]||loadPrefs().explicitRegion||document.querySelector(".er-dialog[open]")||detectPathLocale()||new URLSearchParams(global.location.search).has("lang"))return;const p=loadPrefs(),[locale,currency]=COUNTRY_DEFAULTS[c];savePrefs({country:c,locale,currency:p.explicitCurrency?p.currency:currency});applyLocaleToDom(locale);const slot=document.getElementById("globalMatrixSlot");if(slot){const b=el("button",{type:"button",class:"er-suggestion"},ui(locale)[7]+": "+countryLabel(c,locale)+" →");b.addEventListener("click",()=>navigateLocale(locale));slot.append(b);}}catch{}
   }
   function boot(){
     const params=new URLSearchParams(global.location.search),matched=detectPathLocale()||resolveLocaleFromParam(params.get("lang")),saved=readStored(),next={...loadPrefs()};

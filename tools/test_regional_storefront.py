@@ -22,6 +22,7 @@ def stored(page): return page.evaluate("window.EntiuGlobalMatrix.getPrefs()")
 def ready(page,locale):
     page.wait_for_function("(locale)=>window.EntiuLang?.isReady() && document.documentElement.dataset.locale===locale",arg=locale,timeout=15000)
     assert page.locator("[data-region-trigger]").count()==1
+    assert page.locator("[data-region-trigger] img").evaluate("(el)=>el.complete && el.naturalWidth>0") or page.locator("[data-region-trigger] img").evaluate("(el)=>new Promise(resolve=>{el.addEventListener('load',()=>resolve(true),{once:true});el.addEventListener('error',()=>resolve(false),{once:true});setTimeout(()=>resolve(el.naturalWidth>0),3000)})"
 def configure(ctx, country="PL"):
     def intercept(route):
         u=urlparse(route.request.url)
@@ -74,7 +75,9 @@ try:
         page.locator(".er-search").fill("Niemcy")
         assert page.locator('[data-country="DE"]').count()==1
         page.keyboard.press("Escape")
-        page.wait_for_function("!document.querySelector('dialog[open]')")
+        page.locator(".er-dialog").wait_for(state="detached",timeout=5000)
+        assert page.locator("[data-region-trigger]").get_attribute("aria-expanded")=="false"
+        assert page.locator("[data-region-trigger]").evaluate("(el)=>document.activeElement===el")
         url=page.url
         choose_currency(page,"EUR")
         assert page.url==url and stored(page)["locale"]=="pl" and stored(page)["currency"]=="EUR"
@@ -109,6 +112,7 @@ try:
         configure(ctx)
         page=ctx.new_page()
         for loc in LOCALES:
+            print("Checking locale:",loc,flush=True)
             route=route_for(loc)
             page.goto(base+"/"+route+"/",wait_until="domcontentloaded")
             ready(page,loc)

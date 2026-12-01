@@ -250,5 +250,10 @@
   "ind_FITNESS": "Spor Salonları ve Fitness",
   "ind_ACADEMY": "Eğitim ve Akademiler",
   "ind_BAKERY": "Fırınlar ve Kafeler",
-  "ind_EVENTS": "Etkinlikler ve Düğünler"
+  "ind_EVENTS": "Etkinlikler ve Düğünler",
+  "guide_multipage": "→ Altı sayfalı ve tek sayfalı sitelerin karşılaştırması",
+  "guide_hosting": "→ DNS, TLS ve uç sunucularla statik HTML5 sitelerini barındırma",
+  "guide_store": "→ Birden fazla dili ve para birimini destekleyen mağaza tasarımı",
+  "guide_accessibility": "→ WCAG 2.2 AA ile mobil erişilebilirlik",
+  "guide_images": "→ Schema.org yapılandırılmış verileri ve görsel lisansları"
 }

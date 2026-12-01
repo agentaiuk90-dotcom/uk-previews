@@ -250,5 +250,10 @@
   "ind_FITNESS": "Fitness & træningscentre",
   "ind_ACADEMY": "Uddannelse & akademier",
   "ind_BAKERY": "Håndværksbagerier & caféer",
-  "ind_EVENTS": "Events & bryllupper"
+  "ind_EVENTS": "Events & bryllupper",
+  "guide_multipage": "→ Websteder med seks sider sammenlignet med én side",
+  "guide_hosting": "→ Drift af statiske HTML5-websteder med DNS, TLS og kantservere",
+  "guide_store": "→ Design af webshops med flere sprog og valutaer",
+  "guide_accessibility": "→ Mobil tilgængelighed efter WCAG 2.2 AA",
+  "guide_images": "→ Strukturerede data fra Schema.org og billedlicenser"
 }

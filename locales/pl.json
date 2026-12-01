@@ -250,5 +250,10 @@
   "ind_FITNESS": "Fitness i siłownie",
   "ind_ACADEMY": "Edukacja i szkolenia",
   "ind_BAKERY": "Piekarnie i kawiarnie",
-  "ind_EVENTS": "Eventy i wesela"
+  "ind_EVENTS": "Eventy i wesela",
+  "guide_multipage": "→ Strona sześciostronicowa czy jednostronicowa?",
+  "guide_hosting": "→ Hosting statycznych stron HTML5, DNS, TLS i serwery brzegowe",
+  "guide_store": "→ Jak zaprojektować sklep z wieloma językami i walutami",
+  "guide_accessibility": "→ Dostępność mobilna zgodna z WCAG 2.2 AA",
+  "guide_images": "→ Dane strukturalne Schema.org i licencje na zdjęcia"
 }

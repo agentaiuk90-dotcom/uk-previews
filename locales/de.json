@@ -250,5 +250,10 @@
   "ind_FITNESS": "Fitness & Studios",
   "ind_ACADEMY": "Bildung & Akademien",
   "ind_BAKERY": "Handwerksbäckereien & Cafés",
-  "ind_EVENTS": "Events & Hochzeiten"
+  "ind_EVENTS": "Events & Hochzeiten",
+  "guide_multipage": "→ Sechsseitige Websites und Onepager im Vergleich",
+  "guide_hosting": "→ Statische HTML5-Websites mit DNS, TLS und Edge-Hosting bereitstellen",
+  "guide_store": "→ Mehrsprachige Shops mit mehreren Währungen gestalten",
+  "guide_accessibility": "→ Mobile Barrierefreiheit nach WCAG 2.2 AA",
+  "guide_images": "→ Strukturierte Daten mit Schema.org und Bildlizenzen"
 }

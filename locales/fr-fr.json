@@ -250,5 +250,10 @@
   "ind_FITNESS": "Remise en forme et salles de sport",
   "ind_ACADEMY": "Formation et académies",
   "ind_BAKERY": "Boulangeries artisanales et cafés",
-  "ind_EVENTS": "Événementiel et mariages"
+  "ind_EVENTS": "Événementiel et mariages",
+  "guide_multipage": "→ Site de six pages ou site à page unique ?",
+  "guide_hosting": "→ Hébergement de sites HTML5 statiques avec DNS, TLS et serveurs de périphérie",
+  "guide_store": "→ Concevoir une boutique multilingue et multidevise",
+  "guide_accessibility": "→ Accessibilité mobile selon les WCAG 2.2 AA",
+  "guide_images": "→ Données structurées Schema.org et licences des images"
 }

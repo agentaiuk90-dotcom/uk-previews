@@ -250,5 +250,10 @@
   "ind_FITNESS": "Kebugaran & Pusat Olahraga",
   "ind_ACADEMY": "Pendidikan & Akademi",
   "ind_BAKERY": "Toko Roti & Kafe",
-  "ind_EVENTS": "Acara & Pernikahan"
+  "ind_EVENTS": "Acara & Pernikahan",
+  "guide_multipage": "→ Perbandingan situs enam halaman dan situs satu halaman",
+  "guide_hosting": "→ Hosting situs HTML5 statis dengan DNS, TLS, dan server tepi",
+  "guide_store": "→ Merancang toko dengan berbagai bahasa dan mata uang",
+  "guide_accessibility": "→ Aksesibilitas seluler sesuai WCAG 2.2 AA",
+  "guide_images": "→ Data terstruktur Schema.org dan lisensi gambar"
 }

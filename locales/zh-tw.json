@@ -250,5 +250,10 @@
   "ind_FITNESS": "健身房與體能訓練",
   "ind_ACADEMY": "教育培訓與學院",
   "ind_BAKERY": "職人烘焙與咖啡館",
-  "ind_EVENTS": "活動策劃與婚禮顧問"
+  "ind_EVENTS": "活動策劃與婚禮顧問",
+  "guide_multipage": "→ 六頁網站與單頁網站的比較",
+  "guide_hosting": "→ 使用 DNS、TLS 與邊緣伺服器代管靜態 HTML5 網站",
+  "guide_store": "→ 多語言、多幣別商店設計",
+  "guide_accessibility": "→ 符合 WCAG 2.2 AA 的行動裝置無障礙設計",
+  "guide_images": "→ Schema.org 結構化資料與圖片授權"
 }

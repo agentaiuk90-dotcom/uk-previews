@@ -250,5 +250,10 @@
   "ind_FITNESS": "健身房与体能训练",
   "ind_ACADEMY": "教育培训与学院",
   "ind_BAKERY": "手工烘焙与咖啡馆",
-  "ind_EVENTS": "活动策划与婚礼服务"
+  "ind_EVENTS": "活动策划与婚礼服务",
+  "guide_multipage": "→ 六页网站与单页网站的比较",
+  "guide_hosting": "→ 使用 DNS、TLS 和边缘服务器托管静态 HTML5 网站",
+  "guide_store": "→ 多语言、多币种商城设计",
+  "guide_accessibility": "→ 符合 WCAG 2.2 AA 的移动端无障碍设计",
+  "guide_images": "→ Schema.org 结构化数据与图片授权"
 }

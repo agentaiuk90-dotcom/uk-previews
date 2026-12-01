@@ -250,5 +250,10 @@
   "ind_FITNESS": "Palestre e fitness",
   "ind_ACADEMY": "Formazione e accademie",
   "ind_BAKERY": "Panifici artigianali e caffetterie",
-  "ind_EVENTS": "Eventi e matrimoni"
+  "ind_EVENTS": "Eventi e matrimoni",
+  "guide_multipage": "→ Siti di sei pagine e siti a pagina singola a confronto",
+  "guide_hosting": "→ Pubblicare siti HTML5 statici con DNS, TLS e hosting edge",
+  "guide_store": "→ Progettare un negozio multilingue e multivaluta",
+  "guide_accessibility": "→ Accessibilità mobile secondo le WCAG 2.2 AA",
+  "guide_images": "→ Dati strutturati Schema.org e licenze delle immagini"
 }

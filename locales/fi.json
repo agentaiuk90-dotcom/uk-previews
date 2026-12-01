@@ -250,5 +250,10 @@
   "ind_FITNESS": "Kuntoilu ja kuntosalit",
   "ind_ACADEMY": "Koulutus ja akatemiat",
   "ind_BAKERY": "Käsityöleipomot ja kahvilat",
-  "ind_EVENTS": "Tapahtumat ja häät"
+  "ind_EVENTS": "Tapahtumat ja häät",
+  "guide_multipage": "→ Kuusisivuisten ja yksisivuisten sivustojen vertailu",
+  "guide_hosting": "→ Staattisten HTML5-sivustojen julkaisu DNS:n, TLS:n ja reunapalvelinten avulla",
+  "guide_store": "→ Monikielisen ja useita valuuttoja tukevan verkkokaupan suunnittelu",
+  "guide_accessibility": "→ Mobiilisaavutettavuus WCAG 2.2 AA -tason mukaan",
+  "guide_images": "→ Schema.org-rakenteinen tieto ja kuvien käyttöluvat"
 }

@@ -250,5 +250,10 @@
   "ind_FITNESS": "피트니스 및 헬스장",
   "ind_ACADEMY": "교육 및 아카데미",
   "ind_BAKERY": "베이커리 및 카페",
-  "ind_EVENTS": "이벤트 및 웨딩"
+  "ind_EVENTS": "이벤트 및 웨딩",
+  "guide_multipage": "→ 6페이지 웹사이트와 단일 페이지 웹사이트 비교",
+  "guide_hosting": "→ DNS, TLS 및 에지 서버를 활용한 정적 HTML5 사이트 호스팅",
+  "guide_store": "→ 다국어 및 다중 통화 쇼핑몰 설계",
+  "guide_accessibility": "→ WCAG 2.2 AA에 따른 모바일 접근성",
+  "guide_images": "→ Schema.org 구조화 데이터와 이미지 라이선스"
 }

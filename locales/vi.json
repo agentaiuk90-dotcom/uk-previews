@@ -250,5 +250,10 @@
   "ind_FITNESS": "Thể hình & Phòng tập",
   "ind_ACADEMY": "Giáo dục & Học viện",
   "ind_BAKERY": "Tiệm bánh thủ công & Quán cà phê",
-  "ind_EVENTS": "Sự kiện & Tiệc cưới"
+  "ind_EVENTS": "Sự kiện & Tiệc cưới",
+  "guide_multipage": "→ So sánh trang web sáu trang và trang web một trang",
+  "guide_hosting": "→ Lưu trữ trang HTML5 tĩnh với DNS, TLS và máy chủ biên",
+  "guide_store": "→ Thiết kế cửa hàng hỗ trợ nhiều ngôn ngữ và tiền tệ",
+  "guide_accessibility": "→ Khả năng tiếp cận trên thiết bị di động theo WCAG 2.2 AA",
+  "guide_images": "→ Dữ liệu có cấu trúc Schema.org và giấy phép hình ảnh"
 }

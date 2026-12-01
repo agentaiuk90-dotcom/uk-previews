@@ -250,5 +250,10 @@
   "ind_FITNESS": "Träning & gym",
   "ind_ACADEMY": "Utbildning & akademier",
   "ind_BAKERY": "Hantverksbagerier & kaféer",
-  "ind_EVENTS": "Event & bröllop"
+  "ind_EVENTS": "Event & bröllop",
+  "guide_multipage": "→ Webbplatser med sex sidor jämfört med en enda sida",
+  "guide_hosting": "→ Drift av statiska HTML5-webbplatser med DNS, TLS och kantservrar",
+  "guide_store": "→ Utforma en webbutik för flera språk och valutor",
+  "guide_accessibility": "→ Mobil tillgänglighet enligt WCAG 2.2 AA",
+  "guide_images": "→ Strukturerade data från Schema.org och bildlicenser"
 }

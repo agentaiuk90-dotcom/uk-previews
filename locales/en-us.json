@@ -250,5 +250,10 @@
   "ind_FITNESS": "Fitness & Gyms",
   "ind_ACADEMY": "Education & Academies",
   "ind_BAKERY": "Artisan Bakeries & Cafes",
-  "ind_EVENTS": "Events & Weddings"
+  "ind_EVENTS": "Events & Weddings",
+  "guide_multipage": "→ Six-page and single-page websites compared",
+  "guide_hosting": "→ Hosting static HTML5 sites with DNS, TLS and edge servers",
+  "guide_store": "→ Designing a multilingual, multi-currency store",
+  "guide_accessibility": "→ Mobile-first accessibility with WCAG 2.2 AA",
+  "guide_images": "→ Schema.org structured data and image licenses"
 }

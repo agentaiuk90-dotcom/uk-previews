@@ -53,7 +53,7 @@ describe('Stripe webhook fulfillment, R2 download tokens, and idempotency', () =
       data: {
         object: {
           id: 'cs_test_idemp_1',
-          payment_intent: 'pi_confirmed_100',
+          payment_intent: 'pi_confirmed_100', payment_status: 'paid', amount_total: 7500, currency: 'gbp',
         },
       },
     };
@@ -151,7 +151,7 @@ describe('Stripe webhook fulfillment, R2 download tokens, and idempotency', () =
     const firstEvent = {
       id: 'evt_dup_1',
       type: 'checkout.session.completed',
-      data: { object: { id: 'cs_test_idemp_1', payment_intent: 'pi_original' } },
+      data: { object: { id: 'cs_test_idemp_1', payment_intent: 'pi_original', payment_status: 'paid', amount_total: 7500, currency: 'gbp' } },
     };
     const res1 = await sendSignedWebhook(env, firstEvent);
     assert.equal(res1.status, 200);
@@ -175,6 +175,25 @@ describe('Stripe webhook fulfillment, R2 download tokens, and idempotency', () =
     assert.deepEqual(env.DB.sqlite.prepare('SELECT * FROM download_tokens ORDER BY token').all(), snapTokens);
     assert.deepEqual(env.DB.sqlite.prepare('SELECT * FROM audit_logs ORDER BY id').all(), snapAudits);
     assert.deepEqual(env.DB.sqlite.prepare('SELECT * FROM stripe_events ORDER BY event_id').all(), snapEvents);
+  });
+
+  it('never fulfills unpaid completion, rejects wrong amount/currency, then accepts async success exactly once', async () => {
+    const env = createTestEnv();
+    seedPendingOrder(env.DB);
+    const object = { id: 'cs_test_idemp_1', payment_intent: 'pi_async', amount_total: 7500, currency: 'gbp' };
+    const send = (id, type, patch) => sendSignedWebhook(env, { id, type, data: { object: {...object, ...patch} } });
+    assert.equal((await send('evt_wait', 'checkout.session.completed', {payment_status:'unpaid'})).status, 200);
+    assert.equal(env.DB.sqlite.prepare('SELECT payment_status FROM orders').get().payment_status, 'pending_payment');
+    assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM download_tokens').get().c, 0);
+    assert.equal((await send('evt_wrong_amount', 'checkout.session.async_payment_succeeded', {payment_status:'paid',amount_total:1})).status, 400);
+    assert.equal((await send('evt_wrong_currency', 'checkout.session.async_payment_succeeded', {payment_status:'paid',currency:'usd'})).status, 400);
+    assert.equal(env.DB.sqlite.prepare('SELECT payment_status FROM orders').get().payment_status, 'pending_payment');
+    assert.equal((await send('evt_paid', 'checkout.session.async_payment_succeeded', {payment_status:'paid'})).status, 200);
+    assert.equal(env.DB.sqlite.prepare('SELECT payment_status FROM orders').get().payment_status, 'payment_confirmed');
+    const count = env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM download_tokens').get().c;
+    assert.equal(count, 2);
+    assert.equal((await send('evt_paid_again', 'checkout.session.completed', {payment_status:'paid'})).status, 200);
+    assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM download_tokens').get().c, count);
   });
 
   it('handles non-checkout events and unknown sessions idempotently without creating tokens', async () => {

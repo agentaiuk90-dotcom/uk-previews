@@ -282,16 +282,19 @@
   }
 
   function detectInitialLocale() {
-    // Priority 1: Explicit URL ?lang= parameter
-    try {
-      const urlLang = new URLSearchParams(global.location.search).get("lang");
-      if (urlLang) return normalizeLocale(urlLang);
-    } catch {}
-    // Priority 2: Explicit URL regional path /<locale>/
+    // Priority 1: Explicit regional path; legacy query is only a fallback.
     try {
       const m = (global.location.pathname || "").match(/^\/([a-z]{2}(?:-[a-z]{2})?)(?:\/|$)/i);
       if (m && (LOCALE_META[m[1].toLowerCase()] || ALIASES[m[1].toLowerCase()])) {
         return normalizeLocale(m[1]);
+      }
+    } catch {}
+    // Priority 2: Explicit URL ?lang= parameter
+    try {
+      const urlLang = new URLSearchParams(global.location.search).get("lang");
+      if (urlLang) {
+        const key = String(urlLang).toLowerCase().replace(/_/g, "-");
+        if (LOCALE_META[key] || ALIASES[key]) return normalizeLocale(key);
       }
     } catch {}
     // Priority 3: User saved preference in localStorage

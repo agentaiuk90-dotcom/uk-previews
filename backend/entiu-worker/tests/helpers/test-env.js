@@ -36,6 +36,18 @@ export function createD1FromSchema() {
 
   return {
     sqlite,
+    async batch(statements) {
+      sqlite.exec("BEGIN");
+      try {
+        const results = [];
+        for (const statement of statements) results.push(await statement.run());
+        sqlite.exec("COMMIT");
+        return results;
+      } catch (error) {
+        sqlite.exec("ROLLBACK");
+        throw error;
+      }
+    },
     prepare(sql) {
       const stmt = sqlite.prepare(sql);
       return {

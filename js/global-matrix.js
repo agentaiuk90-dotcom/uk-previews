@@ -105,11 +105,25 @@
     return LOCALES_34.find(l => l.code === target) || null;
   }
 
+  function defaultPrefs() {
+    const languages = global.navigator?.languages || [global.navigator?.language];
+    let loc = null;
+    for (const language of languages) {
+      const raw = String(language || "").toLowerCase();
+      loc = resolveLocaleFromParam(raw) || resolveLocaleFromParam(raw.split("-")[0]);
+      if (loc) break;
+    }
+    loc = loc || findLocale("en-gb");
+    const country = (String(loc.code).split("-")[1] || loc.code).toUpperCase();
+    const mapping = { CS: "CZ", EL: "GR", NB: "NO", SV: "SE", DA: "DK", UK: "UA", HE: "IL", HI: "IN", JA: "JP", KO: "KR", AR: "AE", RU: "RU" };
+    return { country: mapping[country] || country, locale: loc.code, currency: loc.defaultCcy, templateLocale: loc.code, explicitCurrency: false };
+  }
+
   function loadPrefs() {
     try {
       const parsed = JSON.parse(localStorage.getItem(PREF_KEY) || "null");
       if (!parsed || typeof parsed !== "object") {
-        return { country: "GB", locale: "en-gb", currency: "GBP", templateLocale: "en-gb", explicitCurrency: false };
+        return defaultPrefs();
       }
       const locale = findLocale(parsed.locale).code;
       const rawCcy = String(parsed.currency || "GBP").trim().toUpperCase();
@@ -117,7 +131,7 @@
       const templateLocale = parsed.templateLocale ? findLocale(parsed.templateLocale).code : locale;
       return Object.assign({ country: "GB", explicitCurrency: false }, parsed, { locale, currency, templateLocale });
     } catch {
-      return { country: "GB", locale: "en-gb", currency: "GBP", templateLocale: "en-gb", explicitCurrency: false };
+      return defaultPrefs();
     }
   }
 
@@ -226,7 +240,18 @@
       locSel.addEventListener("change", function () {
         // Switching language NEVER overwrites currency (strict independence!)
         savePrefs({ locale: locSel.value });
-        applyLocaleToDom(locSel.value);
+        const selected = findLocale(locSel.value);
+        const pathLocale = detectPathLocale();
+        const url = new URL(global.location.href);
+        if (pathLocale && /^\/[a-z]{2}(?:-[a-z]{2})?\/(?:index\.html)?$/i.test(url.pathname)) {
+          url.pathname = selected.path;
+          url.searchParams.delete("lang");
+          global.location.assign(url.href);
+        } else {
+          url.searchParams.set("lang", selected.code);
+          global.history.replaceState(null, "", url.href);
+          applyLocaleToDom(selected.code);
+        }
       });
     }
     if (ccySel) {
@@ -255,12 +280,14 @@
   function boot() {
     const urlLang = new URLSearchParams(global.location.search).get("lang");
     const urlCcy = new URLSearchParams(global.location.search).get("currency");
-    const matched = resolveLocaleFromParam(urlLang) || detectPathLocale();
+    const matched = detectPathLocale() || resolveLocaleFromParam(urlLang);
     const prev = loadPrefs();
+    let hasSaved = false;
+    try { hasSaved = !!localStorage.getItem(PREF_KEY); } catch {}
     if (matched) {
       // Only adopt locale's default currency if user has NOT explicitly chosen a currency AND no ?currency= override
       const nextPatch = { locale: matched.code };
-      if (!prev.explicitCurrency && !urlCcy) {
+      if (!hasSaved && !prev.explicitCurrency && !urlCcy) {
         nextPatch.currency = matched.defaultCcy;
       }
       savePrefs(nextPatch);

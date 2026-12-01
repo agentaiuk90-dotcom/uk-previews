@@ -6,7 +6,7 @@
   const PROMO_KEY = "entiu_promo_v1";
   const VALID_PROMO_CODES = ["WELCOME10", "NEWS10", "START10", "FIRST10"];
   const GLOBAL_API_CHECKOUT_URL = "https://entiu-global-api.agentaiuk90.workers.dev/api/checkout";
-  const CHECKOUT_WORKER_URL = "https://entiu-checkout.agentaiuk90.workers.dev";
+  let checkoutPending = false;
   const PAY_LINKS = {
     zip: "https://buy.stripe.com/dRm8wO7fV9KGeicfuQ6oo00",
     turnkey: "https://buy.stripe.com/6oU14m43J1ea2zubeA6oo01",
@@ -17,6 +17,13 @@
     return String(plan || "").trim().toLowerCase() === "zip" ? "zip" : "turnkey";
   }
 
+  function normalizeProjectLocale(code) {
+    const clean = String(code || "").trim().toLowerCase();
+    const lang = global.EntiuLang;
+    if (lang && lang.LOCALE_META && Object.prototype.hasOwnProperty.call(lang.LOCALE_META, clean)) return clean;
+    return /^[a-z]{2}(?:-[a-z]{2})?$/.test(clean) ? clean : "en-gb";
+  }
+
   function sanitizeCartList(raw) {
     if (!Array.isArray(raw)) return [];
     const out = [];
@@ -25,7 +32,7 @@
       const plan = normalizePlan(item.plan);
       const rawQty = Number(item.qty);
       if (!Number.isFinite(rawQty) || rawQty <= 0) continue;
-      const qty = Math.min(99, Math.max(1, Math.floor(rawQty)));
+      const qty = Math.min(20, Math.max(1, Math.floor(rawQty)));
       if (isV4Item(item)) {
         const tid = String(item.tid || item.idx || "").trim().toUpperCase();
         if (!tid) continue;
@@ -36,7 +43,8 @@
           qty,
           brand: typeof item.brand === "string" ? item.brand : "",
           industry: typeof item.industry === "string" ? item.industry : "",
-          style: typeof item.style === "string" ? item.style : ""
+          style: typeof item.style === "string" ? item.style : "",
+          templateLocale: normalizeProjectLocale(item.templateLocale || "en-gb")
         });
       } else {
         const numIdx = Number(item.idx);
@@ -256,9 +264,10 @@
     if (isV4Id(idOrIdx)) {
       const tid = String(idOrIdx).trim().toUpperCase();
       const cat = findV4CatalogEntry(tid);
-      const existing = cart.find(i => isV4Item(i) && getItemId(i) === tid && i.plan === p);
+      const selectedLocale = normalizeProjectLocale((meta && meta.templateLocale) || (global.EntiuGlobalMatrix && global.EntiuGlobalMatrix.getPrefs().templateLocale) || "en-gb");
+      const existing = cart.find(i => isV4Item(i) && getItemId(i) === tid && i.plan === p && i.templateLocale === selectedLocale);
       if (existing) {
-        existing.qty = Math.min(99, (existing.qty || 1) + 1);
+        existing.qty = Math.min(20, (existing.qty || 1) + 1);
         if (cat) {
           existing.brand = cat.brand || existing.brand || "";
           existing.industry = cat.industry || existing.industry || "";
@@ -273,7 +282,7 @@
           brand: (cat && cat.brand) || (meta && meta.brand) || "",
           industry: (cat && cat.industry) || (meta && meta.industry) || "",
           style: (cat && cat.style) || (meta && meta.style) || "",
-          templateLocale: (meta && meta.templateLocale) || (global.EntiuGlobalMatrix && global.EntiuGlobalMatrix.getPrefs ? global.EntiuGlobalMatrix.getPrefs().templateLocale : "")
+          templateLocale: selectedLocale
         });
       }
       code = tid;
@@ -284,7 +293,7 @@
       if (!Number.isInteger(numIdx) || numIdx < 0) return;
       const existing = cart.find(i => !isV4Item(i) && Number(i.idx) === numIdx && i.plan === p);
       if (existing) {
-        existing.qty = Math.min(99, (existing.qty || 1) + 1);
+        existing.qty = Math.min(20, (existing.qty || 1) + 1);
       } else {
         cart.push({ idx: numIdx, plan: p, qty: 1 });
       }
@@ -316,7 +325,7 @@
     if (nextQty <= 0) {
       cart.splice(pos, 1);
     } else {
-      cart[pos].qty = Math.min(99, nextQty);
+      cart[pos].qty = Math.min(20, nextQty);
     }
     saveCart(cart);
     render();
@@ -668,7 +677,7 @@
 
   async function startSingleStripeCheckout(e) {
     if (e) e.preventDefault();
-    if (!cart.length) return;
+    if (!cart.length || checkoutPending) return;
     const payBtn = document.getElementById("revolutPayBtn") || document.getElementById("payStripeBtn");
     const statusEl = document.getElementById("briefSubmitStatus");
     const total = totalAmount();
@@ -679,18 +688,33 @@
     const itemsPayload = cart.map(i => ({
       code: resolveItem(i).code,
       plan: i.plan,
-      qty: i.qty || 1
+      qty: i.qty || 1,
+      template_locale: i.templateLocale || "en-gb"
     }));
     const refStr = itemsPayload.map(i => `${i.code}(${i.plan === "zip" ? "ZIP" : "60"}x${i.qty})`).join(",");
 
-    if (payBtn) payBtn.textContent = `Opening Stripe Checkout (${formatMoney(total, true)})...`;
+    const checkoutError = (key, fallback, pl) => tr(key, null, global.EntiuLang?.getLocale?.() === "pl" ? pl : fallback);
+    function reportError(message) {
+      if (statusEl) { statusEl.setAttribute("role", "alert"); statusEl.textContent = message; }
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(custEmail)) {
+      reportError(checkoutError("checkout_email_required", "Enter a valid email address before payment.", "Podaj poprawny adres e-mail przed płatnością."));
+      document.getElementById("drawerEmail")?.focus();
+      return;
+    }
+    if (cart.some(i => !isV4Item(i))) {
+      reportError(checkoutError("checkout_legacy_unavailable", "Archived templates cannot be purchased. Choose a current product.", "Projekt archiwalny nie jest dostępny w sprzedaży. Wybierz aktualny projekt."));
+      return;
+    }
+    checkoutPending = true;
+    if (payBtn) { payBtn.setAttribute("aria-disabled", "true"); payBtn.textContent = tr("btn_checkout", { total: formatMoney(total, true) }, "Stripe Checkout…"); }
     try {
       const activeLocale = (global.EntiuLang && typeof global.EntiuLang.getLocale === "function" && global.EntiuLang.getLocale())
         || (global.EntiuGlobal && global.EntiuGlobal.getState && global.EntiuGlobal.getState().locale) || "en-gb";
-      const activeTplLocale = (global.EntiuGlobal && global.EntiuGlobal.getState && global.EntiuGlobal.getState().templateLocale) || activeLocale;
-      const targetUrl = custEmail.includes("@") ? GLOBAL_API_CHECKOUT_URL : CHECKOUT_WORKER_URL;
-      const res = await fetch(targetUrl, {
+      const activeTplLocale = itemsPayload[0].template_locale;
+      const res = await fetch(GLOBAL_API_CHECKOUT_URL, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           items: itemsPayload,
@@ -706,17 +730,18 @@
         })
       });
       const data = await res.json();
-      if (res.ok && data.url) {
-        window.location.href = data.url;
+      if (res.ok && typeof data.url === "string") {
+        const target = new URL(data.url);
+        if (target.protocol !== "https:" || target.hostname !== "checkout.stripe.com") throw new Error("Invalid checkout destination");
+        window.location.assign(target.href);
         return;
       }
-      throw new Error(data.error || "Worker checkout fallback");
+      throw new Error("Checkout unavailable");
     } catch (err) {
-      // Fallback to static Stripe Payment Link if Worker secret isn't deployed yet
-      const onlyZip = cart.every(i => i.plan === "zip");
-      const fallbackUrl = (onlyZip ? PAY_LINKS.zip : PAY_LINKS.turnkey) + (custEmail ? `?prefilled_email=${encodeURIComponent(custEmail)}` : "");
-      if (statusEl) statusEl.innerHTML = `<span class="text-amber-700 text-[11px]">Redirecting to Stripe Checkout...</span>`;
-      window.open(fallbackUrl, "_blank", "noopener");
+      reportError(checkoutError("checkout_unavailable", "Checkout is temporarily unavailable. Your cart is saved; please try again later.", "Płatność jest chwilowo niedostępna. Koszyk został zachowany. Spróbuj ponownie później."));
+    } finally {
+      checkoutPending = false;
+      if (payBtn) payBtn.removeAttribute("aria-disabled");
       render();
     }
   }

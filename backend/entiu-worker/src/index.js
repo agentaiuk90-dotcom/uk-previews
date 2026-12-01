@@ -54,6 +54,8 @@ const TRANSLATION_ADMIN_ROLES = new Set(["owner", "super_admin", "admin", "conte
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TEMPLATE_CODE_RE = /^(?:ENTIU-[A-Z0-9]+-00[1-3]|UK-\d{5})$/;
 const LOCALE_CODE_RE = /^[a-z]{2}(?:-[a-z]{2})?$/;
+const SUPPORTED_PROJECT_LOCALES = new Set([...Object.keys(STRIPE_LOCALE_MAP), "uk", "ar", "he", "hi"]);
+const CURRENT_TEMPLATE_CODE_RE = /^ENTIU-(?:AUTO|GASTRO|BUILD|HOTEL|BEAUTY|ESTATE|PHOTO|LAW|CLINIC|AGENCY|PLUMB|SOLAR|BARBER|VET|FINANCE|LOGISTICS|FITNESS|ACADEMY|BAKERY|EVENTS)-00[1-3]$/;
 const CURRENCY_CODE_RE = /^[A-Z]{3}$/;
 const COUNTRY_CODE_RE = /^[A-Z]{2}$/;
 const TRANSLATION_KEY_RE = /^[a-zA-Z0-9_.-]{1,100}$/;
@@ -620,9 +622,12 @@ export default {
             }
           }
 
+          const requestedProjectLocale = it.template_locale ?? body.template_locale ?? body.locale ?? "en-gb";
+          const projectLocale = asStr(requestedProjectLocale).trim().toLowerCase();
+          if (!SUPPORTED_PROJECT_LOCALES.has(projectLocale)) return json({ error: "Unsupported project locale" }, 400, cors);
           const unit = AUTHORITATIVE_GBP_PRICES_MINOR[pkg];
           subtotal += unit * qty;
-          normalized.push({ template_id: templateId, pkg, qty, unit });
+          normalized.push({ template_id: templateId, pkg, qty, unit, project_locale: projectLocale });
         }
 
         const user = await getAuthUser(req, env);
@@ -703,8 +708,8 @@ export default {
 
         for (const it of normalized) {
           await env.DB.prepare(
-            `INSERT INTO order_items (id, order_id, template_id, package_type, unit_price_minor, quantity) VALUES (?, ?, ?, ?, ?, ?)`
-          ).bind("ITM-" + randomHex(6), orderId, it.template_id, it.pkg, it.unit, it.qty).run();
+            `INSERT INTO order_items (id, order_id, template_id, package_type, unit_price_minor, quantity, project_locale) VALUES (?, ?, ?, ?, ?, ?, ?)`
+          ).bind("ITM-" + randomHex(6), orderId, it.template_id, it.pkg, it.unit, it.qty, it.project_locale).run();
         }
 
         return json({ ok: true, orderId, url: session.url, currency: checkoutCurrency, locale: stripeLocale }, 200, cors);
@@ -725,35 +730,48 @@ export default {
         if (!ev || typeof ev !== "object" || Array.isArray(ev) || typeof ev.id !== "string" || !ev.id.trim() || typeof ev.type !== "string" || !ev.type.trim()) {
           return json({ error: "Invalid webhook event payload" }, 400);
         }
-        if (ev.type === "checkout.session.completed" && (!ev.data || typeof ev.data.object !== "object" || !ev.data.object || typeof ev.data.object.id !== "string" || !ev.data.object.id.trim())) {
+        const isCheckoutEvent = ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded";
+        if (isCheckoutEvent && (!ev.data || typeof ev.data.object !== "object" || !ev.data.object || typeof ev.data.object.id !== "string" || !ev.data.object.id.trim())) {
           return json({ error: "Invalid checkout.session.completed payload" }, 400);
         }
 
         const dup = await env.DB.prepare("SELECT event_id FROM stripe_events WHERE event_id = ?").bind(ev.id).first();
         if (dup) return json({ received: true, duplicate: true }, 200);
-        await env.DB.prepare("INSERT INTO stripe_events (event_id, event_type) VALUES (?, ?)").bind(ev.id, ev.type).run();
-
-        if (ev.type === "checkout.session.completed") {
+        if (isCheckoutEvent) {
           const sess = ev.data.object;
           const order = await env.DB.prepare("SELECT * FROM orders WHERE stripe_session_id = ?").bind(sess.id).first();
-          if (order) {
-            await env.DB.prepare(
-              "UPDATE orders SET payment_status = 'payment_confirmed', fulfillment_status = 'ready', stripe_payment_intent = ?, updated_at = datetime('now') WHERE id = ?"
-            ).bind(asStr(sess.payment_intent), order.id).run();
-
+          if (order && order.payment_status === "pending_payment" && sess.payment_status === "paid") {
+            if (!Number.isInteger(sess.amount_total) || sess.amount_total !== order.total_minor ||
+                asStr(sess.currency).toUpperCase() !== order.currency.toUpperCase()) {
+              return json({ error: "Stripe payment amount or currency mismatch" }, 400);
+            }
             const items = await env.DB.prepare("SELECT * FROM order_items WHERE order_id = ?").bind(order.id).all();
+            const statements = [];
             for (const it of items.results) {
               const safeTid = sanitizeTemplateId(it.template_id);
-              if (!safeTid) continue;
+              if (!safeTid || safeTid !== it.template_id) continue;
               const dlTok = randomHex(24);
-              await env.DB.prepare(
+              statements.push(env.DB.prepare(
                 `INSERT INTO download_tokens (token, order_id, template_id, r2_object_key, expires_at)
-                 VALUES (?, ?, ?, ?, datetime('now', '+7 days'))`
-              ).bind(dlTok, order.id, safeTid, `zips/${safeTid}.zip`).run();
+                 SELECT ?, ?, ?, ?, datetime('now', '+7 days')
+                 WHERE EXISTS (SELECT 1 FROM orders WHERE id = ? AND payment_status = 'pending_payment')`
+              ).bind(dlTok, order.id, safeTid, `zips/${safeTid}.zip`, order.id));
             }
-            await writeAudit(env, "stripe_webhook", "order.paid", "order", order.id, { stripe_event: ev.id });
+            statements.push(env.DB.prepare(
+              `INSERT INTO audit_logs (id, actor_user_id, action, target_type, target_id, meta_json)
+               SELECT ?, 'stripe_webhook', 'order.paid', 'order', ?, ?
+               WHERE EXISTS (SELECT 1 FROM orders WHERE id = ? AND payment_status = 'pending_payment')`
+            ).bind("AUD-" + randomHex(8), order.id, JSON.stringify({stripe_event: ev.id}), order.id));
+            statements.push(env.DB.prepare(
+              "UPDATE orders SET payment_status = 'payment_confirmed', fulfillment_status = 'ready', stripe_payment_intent = ?, updated_at = datetime('now') WHERE id = ? AND payment_status = 'pending_payment'"
+            ).bind(asStr(sess.payment_intent), order.id));
+            statements.push(env.DB.prepare("INSERT OR IGNORE INTO stripe_events (event_id, event_type) VALUES (?, ?)").bind(ev.id, ev.type));
+            await env.DB.batch(statements);
+            return json({ received: true }, 200);
           }
         }
+        // A completed checkout can still be unpaid. Its later async_payment_succeeded event has a distinct ID.
+        await env.DB.prepare("INSERT OR IGNORE INTO stripe_events (event_id, event_type) VALUES (?, ?)").bind(ev.id, ev.type).run();
         return json({ received: true }, 200);
       }
 

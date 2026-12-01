@@ -52,7 +52,7 @@
 
   const ALIASES = {
     "en": "en-gb", "en-au": "en-gb", "en-ca": "en-us",
-    "fr": "fr-fr", "es": "es-es", "pt": "pt-br",
+    "fr": "fr-fr", "es": "es-es", "pt": "pt-pt",
     "zh": "zh-cn", "zh-hans": "zh-cn", "zh-hant": "zh-tw",
     "no": "nb", "jp": "ja", "ua": "uk", "iw": "he"
   };
@@ -250,8 +250,8 @@
       const href = a.getAttribute("href");
       if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("http")) return;
       try {
-        const u = new URL(href, global.location.href);
-        u.searchParams.set("lang", activeLocale);
+        const u = global.EntiuGlobalMatrix?.regionalUrl ? global.EntiuGlobalMatrix.regionalUrl(href,activeLocale) : new URL(href,document.baseURI || global.location.href);
+        if(!global.EntiuGlobalMatrix?.regionalUrl)u.searchParams.set("lang",activeLocale);
         a.setAttribute("href", u.pathname + u.search + u.hash);
       } catch {}
     });

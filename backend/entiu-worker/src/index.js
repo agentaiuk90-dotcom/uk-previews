@@ -245,6 +245,12 @@ export default {
         return json({ ok: true, service: "entiu-global-4.2-api", time: new Date().toISOString() }, 200, cors);
       }
 
+      // Approximate country only: no GPS, no IP returned.
+      if (path === "/api/geo" && req.method === "GET") {
+        const candidate = asStr(req.cf?.country).toUpperCase();
+        return json({country: /^[A-Z]{2}$/.test(candidate) && !["XX","T1"].includes(candidate) ? candidate : null},200,cors);
+      }
+
       // 2. Auth: Register
       if (path === "/api/auth/register" && req.method === "POST") {
         const body = await readJson(req);

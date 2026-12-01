@@ -11,7 +11,7 @@
     { code: "pl",    name: "Polski", dir: "ltr", defaultCcy: "PLN", path: "/pl/" },
     { code: "de",    name: "Deutsch", dir: "ltr", defaultCcy: "EUR", path: "/de/" },
     { code: "fr-fr", name: "Français (France)", dir: "ltr", defaultCcy: "EUR", path: "/fr-fr/" },
-    { code: "es-es", name: "Español (España)", dir: "ltr", defaultCcy: "EUR", path: "/es-es/" },
+    { code: "es-es", name: "Español (España)", dir: "ltr", defaultCcy: "EUR", path: "/es/" },
     { code: "es-mx", name: "Español (México)", dir: "ltr", defaultCcy: "MXN", path: "/es-mx/" },
     { code: "it",    name: "Italiano", dir: "ltr", defaultCcy: "EUR", path: "/it/" },
     { code: "pt-pt", name: "Português (Portugal)", dir: "ltr", defaultCcy: "EUR", path: "/pt-pt/" },
@@ -82,10 +82,11 @@
 
   const PREF_KEY = "entiu_global_prefs_v4";
   let _syncingPrefs = false;
+  let memoryPrefs = null;
 
   const ALIASES = {
     "en": "en-gb", "en-au": "en-gb", "en-ca": "en-us",
-    "fr": "fr-fr", "es": "es-es", "pt": "pt-br",
+    "fr": "fr-fr", "es": "es-es", "pt": "pt-pt",
     "zh": "zh-cn", "no": "nb", "jp": "ja", "ua": "uk", "iw": "he"
   };
 
@@ -105,55 +106,56 @@
     return LOCALES_34.find(l => l.code === target) || null;
   }
 
-  function defaultPrefs() {
-    const languages = global.navigator?.languages || [global.navigator?.language];
-    let loc = null;
-    for (const language of languages) {
-      const raw = String(language || "").toLowerCase();
-      loc = resolveLocaleFromParam(raw) || resolveLocaleFromParam(raw.split("-")[0]);
-      if (loc) break;
+  function regionOfLocale(code){return LOCALE_COUNTRY[findLocale(code).code]||"GB";}
+  function defaultPrefs(){
+    let loc=null,country=null;
+    for(const l of (global.navigator?.languages||[global.navigator?.language])){
+      const raw=String(l||"").toLowerCase();
+      loc=resolveLocaleFromParam(raw)||resolveLocaleFromParam(raw.split("-")[0]);
+      try{country=new Intl.Locale(raw).region||null;}catch{}
+      if(loc)break;
     }
-    loc = loc || findLocale("en-gb");
-    const country = (String(loc.code).split("-")[1] || loc.code).toUpperCase();
-    const mapping = { CS: "CZ", EL: "GR", NB: "NO", SV: "SE", DA: "DK", UK: "UA", HE: "IL", HI: "IN", JA: "JP", KO: "KR", AR: "AE", RU: "RU" };
-    return { country: mapping[country] || country, locale: loc.code, currency: loc.defaultCcy, templateLocale: loc.code, explicitCurrency: false };
+    loc=loc||findLocale("en-gb");country=COUNTRY_DEFAULTS[country]?country:regionOfLocale(loc.code);
+    const explicit=detectPathLocale()||resolveLocaleFromParam(new URLSearchParams(global.location.search).get("lang"));
+    if(explicit){loc=explicit;country=regionOfLocale(loc.code);}
+    return {country,locale:loc.code,currency:COUNTRY_DEFAULTS[country][1],templateLocale:loc.code,explicitCurrency:false,explicitRegion:false};
   }
-
-  function loadPrefs() {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(PREF_KEY) || "null");
-      if (!parsed || typeof parsed !== "object") {
-        return defaultPrefs();
-      }
-      const locale = findLocale(parsed.locale).code;
-      const rawCcy = String(parsed.currency || "GBP").trim().toUpperCase();
-      const currency = CURRENCIES_33[rawCcy] ? rawCcy : "GBP";
-      const templateLocale = parsed.templateLocale ? findLocale(parsed.templateLocale).code : locale;
-      return Object.assign({ country: "GB", explicitCurrency: false }, parsed, { locale, currency, templateLocale });
-    } catch {
-      return defaultPrefs();
-    }
+  function readStored(){
+    if(memoryPrefs)return memoryPrefs;
+    try{const p=JSON.parse(global.localStorage.getItem(PREF_KEY)||"null");if(p&&typeof p==="object"&&!Array.isArray(p))return p;}catch{}
+    return null;
   }
-
-  function savePrefs(p) {
-    const prev = loadPrefs();
-    const patch = p && typeof p === "object" ? Object.assign({}, p) : {};
-    if (patch.locale !== undefined) {
-      patch.locale = findLocale(patch.locale).code;
-    }
-    if (patch.templateLocale !== undefined) {
-      patch.templateLocale = findLocale(patch.templateLocale).code;
-    }
-    if (patch.currency !== undefined) {
-      const rawCcy = String(patch.currency || "").trim().toUpperCase();
-      patch.currency = CURRENCIES_33[rawCcy] ? rawCcy : "GBP";
-    }
-    const next = Object.assign({}, prev, patch);
-    next.locale = findLocale(next.locale).code;
-    if (!CURRENCIES_33[next.currency]) next.currency = "GBP";
-    try { localStorage.setItem(PREF_KEY, JSON.stringify(next)); } catch {}
-    global.dispatchEvent(new CustomEvent("entiu:prefs", { detail: next }));
-    return next;
+  function loadPrefs(){
+    const p=readStored();if(!p)return defaultPrefs();
+    const locale=findLocale(p.locale).code,country=COUNTRY_DEFAULTS[p.country]?p.country:regionOfLocale(locale);
+    const ccy=String(p.currency||"").toUpperCase();
+    return {country,locale,currency:CURRENCIES_33[ccy]?ccy:COUNTRY_DEFAULTS[country][1],templateLocale:findLocale(p.templateLocale||locale).code,explicitCurrency:p.explicitCurrency===true,explicitRegion:p.explicitRegion===true};
+  }
+  function savePrefs(p){
+    const next={...loadPrefs()};p=p||{};
+    if(COUNTRY_DEFAULTS[p.country])next.country=p.country;
+    if(resolveLocaleFromParam(p.locale))next.locale=findLocale(p.locale).code;
+    if(resolveLocaleFromParam(p.templateLocale))next.templateLocale=findLocale(p.templateLocale).code;
+    if(CURRENCIES_33[String(p.currency).toUpperCase()])next.currency=String(p.currency).toUpperCase();
+    for(const k of ["explicitCurrency","explicitRegion"])if(typeof p[k]==="boolean")next[k]=p[k];
+    memoryPrefs=next;try{global.localStorage.setItem(PREF_KEY,JSON.stringify(next));}catch{}
+    global.dispatchEvent(new CustomEvent("entiu:prefs",{detail:next}));return next;
+  }
+  function regionalUrl(input,locale){
+    const u=new URL(input,document.baseURI||global.location.href);
+    if(u.origin!==global.location.origin)return u;
+    const loc=findLocale(locale),parts=u.pathname.split("/").filter(Boolean);
+    if(parts.length&&resolveLocaleFromParam(parts[0]))parts.shift();
+    const rest=parts.join("/");
+    if(!rest||rest==="index.html"){u.pathname=loc.path;u.searchParams.delete("lang");}
+    else if(rest==="marketplace.html"||rest==="portal.html"){u.pathname=loc.path+rest;u.searchParams.delete("lang");}
+    else{u.pathname="/"+rest+(u.pathname.endsWith("/")?"/":"");u.searchParams.set("lang",loc.code);}
+    return u;
+  }
+  function navigateLocale(locale){
+    const loc=findLocale(locale);savePrefs({locale:loc.code,explicitRegion:true});
+    const u=regionalUrl(global.location.href,loc.code);
+    if(u.href!==global.location.href)global.location.assign(u.href);else applyLocaleToDom(loc.code);
   }
 
   function convertFromGbp(gbpAmount, ccyCode) {
@@ -193,108 +195,79 @@
     });
   }
 
-  function syncMountedSelectors() {
-    const prefs = loadPrefs();
-    const locSel = document.getElementById("gmLocaleSelect");
-    const ccySel = document.getElementById("gmCurrencySelect");
-    const countrySel = document.getElementById("gmCountrySelect");
-    if (countrySel && COUNTRY_DEFAULTS[prefs.country] && countrySel.value !== prefs.country) countrySel.value = prefs.country;
-    if (locSel && locSel.value !== prefs.locale) locSel.value = prefs.locale;
-    if (ccySel && ccySel.value !== prefs.currency) ccySel.value = prefs.currency;
+  const COUNTRY_DEFAULTS={PL:["pl","PLN"],GB:["en-gb","GBP"],US:["en-us","USD"],DE:["de","EUR"],AT:["de","EUR"],CH:["de","CHF"],FR:["fr-fr","EUR"],CA:["en-us","CAD"],ES:["es-es","EUR"],MX:["es-mx","MXN"],IT:["it","EUR"],PT:["pt-pt","EUR"],BR:["pt-br","BRL"],NL:["nl","EUR"],BE:["nl","EUR"],CZ:["cs","CZK"],SK:["sk","EUR"],RO:["ro","RON"],HU:["hu","HUF"],SE:["sv","SEK"],NO:["nb","NOK"],DK:["da","DKK"],FI:["fi","EUR"],GR:["el","EUR"],TR:["tr","TRY"],UA:["uk","UAH"],AE:["ar","AED"],SA:["ar","SAR"],IL:["he","ILS"],IN:["hi","INR"],CN:["zh-cn","CNY"],HK:["zh-tw","HKD"],TW:["zh-tw","HKD"],JP:["ja","JPY"],KR:["ko","KRW"],ID:["id","IDR"],VN:["vi","VND"],TH:["th","THB"],AU:["en-gb","AUD"],NZ:["en-gb","NZD"],ZA:["en-gb","ZAR"],SG:["en-gb","SGD"],MY:["en-gb","MYR"],PH:["en-us","PHP"],IE:["en-gb","EUR"],RU:["ru","USD"]};
+  const LOCALE_COUNTRY={"en-us":"US","en-gb":"GB",pl:"PL",de:"DE","fr-fr":"FR","fr-ca":"CA","es-es":"ES","es-mx":"MX",it:"IT","pt-pt":"PT","pt-br":"BR",nl:"NL",cs:"CZ",sk:"SK",ro:"RO",hu:"HU",sv:"SE",nb:"NO",da:"DK",fi:"FI",el:"GR",tr:"TR",uk:"UA",ru:"RU",ar:"AE",he:"IL",hi:"IN","zh-cn":"CN","zh-tw":"TW",ja:"JP",ko:"KR",id:"ID",vi:"VN",th:"TH"};
+  const GROUPS=[["Europe",["PL","GB","DE","AT","CH","FR","ES","IT","PT","NL","BE","CZ","SK","RO","HU","SE","NO","DK","FI","GR","UA","IE","RU"]],["Americas",["US","CA","MX","BR"]],["Asia",["IN","CN","HK","TW","JP","KR","ID","VN","TH","SG","MY","PH"]],["Middle East",["TR","AE","SA","IL"]],["Oceania",["AU","NZ"]],["Africa",["ZA"]]];
+  const UI={
+  en:["Country and language","Country or region","Language","Currency","Search country","Apply","Cancel","Suggested region"],
+  pl:["Kraj i język","Kraj lub region","Język","Waluta","Szukaj kraju","Zastosuj","Anuluj","Sugerowany region"],
+  de:["Land und Sprache","Land oder Region","Sprache","Währung","Land suchen","Übernehmen","Abbrechen","Vorgeschlagene Region"],
+  es:["País e idioma","País o región","Idioma","Moneda","Buscar país","Aplicar","Cancelar","Región sugerida"],
+  fr:["Pays et langue","Pays ou région","Langue","Devise","Rechercher un pays","Appliquer","Annuler","Région suggérée"],
+  it:["Paese e lingua","Paese o regione","Lingua","Valuta","Cerca paese","Applica","Annulla","Regione suggerita"],
+  pt:["País e idioma","País ou região","Idioma","Moeda","Pesquisar país","Aplicar","Cancelar","Região sugerida"],
+  nl:["Land en taal","Land of regio","Taal","Valuta","Zoek land","Toepassen","Annuleren","Voorgestelde regio"],
+  cs:["Země a jazyk","Země nebo oblast","Jazyk","Měna","Hledat zemi","Použít","Zrušit","Navržená oblast"],
+  sk:["Krajina a jazyk","Krajina alebo región","Jazyk","Mena","Hľadať krajinu","Použiť","Zrušiť","Navrhovaný región"],
+  ro:["Țară și limbă","Țară sau regiune","Limbă","Monedă","Caută țara","Aplică","Anulează","Regiune sugerată"],
+  hu:["Ország és nyelv","Ország vagy régió","Nyelv","Pénznem","Ország keresése","Alkalmaz","Mégse","Javasolt régió"],
+  sv:["Land och språk","Land eller region","Språk","Valuta","Sök land","Tillämpa","Avbryt","Föreslagen region"],
+  nb:["Land og språk","Land eller region","Språk","Valuta","Søk land","Bruk","Avbryt","Foreslått region"],
+  da:["Land og sprog","Land eller region","Sprog","Valuta","Søg land","Anvend","Annuller","Foreslået region"],
+  fi:["Maa ja kieli","Maa tai alue","Kieli","Valuutta","Etsi maata","Käytä","Peruuta","Ehdotettu alue"],
+  el:["Χώρα και γλώσσα","Χώρα ή περιοχή","Γλώσσα","Νόμισμα","Αναζήτηση χώρας","Εφαρμογή","Ακύρωση","Προτεινόμενη περιοχή"],
+  tr:["Ülke ve dil","Ülke veya bölge","Dil","Para birimi","Ülke ara","Uygula","İptal","Önerilen bölge"],
+  uk:["Країна та мова","Країна або регіон","Мова","Валюта","Пошук країни","Застосувати","Скасувати","Рекомендований регіон"],
+  ru:["Страна и язык","Страна или регион","Язык","Валюта","Поиск страны","Применить","Отмена","Предлагаемый регион"],
+  ar:["البلد واللغة","البلد أو المنطقة","اللغة","العملة","ابحث عن بلد","تطبيق","إلغاء","المنطقة المقترحة"],
+  he:["מדינה ושפה","מדינה או אזור","שפה","מטבע","חיפוש מדינה","החל","ביטול","אזור מוצע"],
+  hi:["देश और भाषा","देश या क्षेत्र","भाषा","मुद्रा","देश खोजें","लागू करें","रद्द करें","सुझाया गया क्षेत्र"],
+  "zh-cn":["国家和语言","国家或地区","语言","货币","搜索国家","应用","取消","建议地区"],
+  "zh-tw":["國家和語言","國家或地區","語言","貨幣","搜尋國家","套用","取消","建議地區"],
+  ja:["国と言語","国または地域","言語","通貨","国を検索","適用","キャンセル","推奨地域"],
+  ko:["국가 및 언어","국가 또는 지역","언어","통화","국가 검색","적용","취소","추천 지역"],
+  id:["Negara dan bahasa","Negara atau wilayah","Bahasa","Mata uang","Cari negara","Terapkan","Batal","Wilayah yang disarankan"],
+  vi:["Quốc gia và ngôn ngữ","Quốc gia hoặc khu vực","Ngôn ngữ","Tiền tệ","Tìm quốc gia","Áp dụng","Hủy","Khu vực đề xuất"],
+  th:["ประเทศและภาษา","ประเทศหรือภูมิภาค","ภาษา","สกุลเงิน","ค้นหาประเทศ","ใช้","ยกเลิก","ภูมิภาคที่แนะนำ"]};
+  function ui(l){return UI[l]||UI[l.split("-")[0]]||UI.en;}
+  function flagPath(c){return "/assets/entiu-flags/"+c.toLowerCase()+".svg";}
+  function countryLabel(c,l){try{return new Intl.DisplayNames([l],{type:"region"}).of(c)||c;}catch{return c;}}
+  function el(tag,props={},text){const e=document.createElement(tag);for(const [k,v] of Object.entries(props)){if(k==="class")e.className=v;else e.setAttribute(k,v);}if(text!==undefined)e.textContent=text;return e;}
+  function flagImg(c){return el("img",{src:flagPath(c),alt:"",width:"24",height:"18",class:"er-flag"});}
+  function syncMountedSelectors(){
+    const p=loadPrefs(),t=document.querySelector("#globalMatrixSlot [data-region-trigger]");if(!t)return;
+    t.querySelector("img").src=flagPath(p.country);t.querySelector("[data-region-code]").textContent=p.country+" · "+p.currency;
+    t.setAttribute("aria-label",ui(p.locale)[0]+": "+countryLabel(p.country,p.locale)+", "+findLocale(p.locale).name+", "+p.currency);
   }
-
-  function applyLocaleToDom(localeCode) {
-    const loc = findLocale(localeCode);
-    document.documentElement.lang = loc.code;
-    document.documentElement.dir = loc.dir || "ltr";
-    if (global.EntiuLang && typeof global.EntiuLang.setLocale === "function") {
-      global.EntiuLang.setLocale(loc.code);
-    }
-    syncMountedSelectors();
-    applyPrices();
-    try {
-      if (global.EntiuCart && typeof global.EntiuCart.render === "function") {
-        global.EntiuCart.render();
-      }
-    } catch (_) {}
+  function applyLocaleToDom(code){
+    const l=findLocale(code);document.documentElement.lang=global.EntiuLang?.LOCALE_META?.[l.code]?.bcp47||l.code;document.documentElement.dir=l.dir;
+    if(global.EntiuLang?.setLocale)global.EntiuLang.setLocale(l.code).catch(()=>{});
+    syncMountedSelectors();applyPrices();try{global.EntiuCart?.render?.();}catch{}
   }
-
-  const COUNTRY_DEFAULTS = {
-    PL:["pl","PLN"], GB:["en-gb","GBP"], US:["en-us","USD"], DE:["de","EUR"], AT:["de","EUR"], CH:["de","CHF"],
-    FR:["fr-fr","EUR"], CA:["en-us","CAD"], ES:["es-es","EUR"], MX:["es-mx","MXN"], IT:["it","EUR"],
-    PT:["pt-pt","EUR"], BR:["pt-br","BRL"], NL:["nl","EUR"], BE:["nl","EUR"], CZ:["cs","CZK"],
-    SK:["sk","EUR"], RO:["ro","RON"], HU:["hu","HUF"], SE:["sv","SEK"], NO:["nb","NOK"], DK:["da","DKK"],
-    FI:["fi","EUR"], GR:["el","EUR"], TR:["tr","TRY"], UA:["uk","UAH"], AE:["ar","AED"], SA:["ar","SAR"],
-    IL:["he","ILS"], IN:["hi","INR"], CN:["zh-cn","CNY"], HK:["zh-tw","HKD"], JP:["ja","JPY"], KR:["ko","KRW"],
-    ID:["id","IDR"], VN:["vi","VND"], TH:["th","THB"], AU:["en-gb","AUD"], NZ:["en-gb","NZD"],
-    ZA:["en-gb","ZAR"], SG:["en-gb","SGD"], MY:["en-gb","MYR"], PH:["en-us","PHP"], IE:["en-gb","EUR"]
-  };
-  function flag(country) { return String(country).replace(/[A-Z]/g, c => String.fromCodePoint(127397+c.charCodeAt(0))); }
-  function countryLabel(country, locale) {
-    try { return new Intl.DisplayNames([locale], {type:"region"}).of(country) || country; } catch { return country; }
+  function mount(target){
+    const slot=typeof target==="string"?document.getElementById(target):(target||document.getElementById("globalMatrixSlot"));
+    if(!slot)return false;if(slot.querySelector("[data-region-trigger]")){syncMountedSelectors();return true;}
+    if(!document.getElementById("entiu-region-css"))document.head.appendChild(el("link",{id:"entiu-region-css",rel:"stylesheet",href:"/css/entiu-region.css?v=1"}));
+    const p=loadPrefs(),t=el("button",{type:"button",class:"er-trigger","data-region-trigger":"","aria-haspopup":"dialog"});
+    t.append(flagImg(p.country),el("span",{"data-region-code":""},p.country+" · "+p.currency),el("span",{"aria-hidden":"true"},"⌄"));
+    slot.replaceChildren(t);t.addEventListener("click",()=>openRegion(t));syncMountedSelectors();return true;
   }
-  function mount(target) {
-    const slot = typeof target === "string"
-      ? document.getElementById(target)
-      : (target || document.getElementById("globalMatrixSlot"));
-    if (!slot) return false;
-
-    const prefs = loadPrefs();
-    slot.innerHTML =
-      `<div class="inline-flex items-center gap-1 min-w-0 max-w-full">` +
-      `<select id="gmCountrySelect" aria-label="Country / Region" class="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-1.5 text-[11px] font-semibold max-w-[92px] shrink-0">` +
-      Object.keys(COUNTRY_DEFAULTS).map(c => `<option value="${c}" ${c === prefs.country ? "selected" : ""}>${flag(c)} ${countryLabel(c,prefs.locale)}</option>`).join("") +
-      `</select>` +
-      `<select id="gmLocaleSelect" aria-label="Language / Locale" class="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-1.5 text-[11px] font-semibold text-zinc-800 hover:border-zinc-400 focus:border-zinc-900 focus:outline-none cursor-pointer max-w-[100px] sm:max-w-[140px] truncate">` +
-      LOCALES_34.map(l => `<option value="${l.code}" ${l.code === prefs.locale ? "selected" : ""}>${l.name}</option>`).join("") +
-      `</select>` +
-      `<select id="gmCurrencySelect" aria-label="Currency" class="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-1.5 text-[11px] font-bold text-zinc-900 hover:border-zinc-400 focus:border-zinc-900 focus:outline-none cursor-pointer w-[62px] sm:w-[70px] shrink-0">` +
-      Object.keys(CURRENCIES_33).map(c => `<option value="${c}" ${c === prefs.currency ? "selected" : ""}>${c}</option>`).join("") +
-      `</select>` +
-      `</div>`;
-
-    const locSel = document.getElementById("gmLocaleSelect");
-    const ccySel = document.getElementById("gmCurrencySelect");
-    const countrySel = document.getElementById("gmCountrySelect");
-    if (countrySel) countrySel.addEventListener("change", function () {
-      const country = countrySel.value;
-      const defaults = COUNTRY_DEFAULTS[country];
-      if (!defaults) return;
-      savePrefs({country, currency: defaults[1], explicitCurrency: false});
-      // Country and language are independent; only the currency defaults to the chosen country.
-      syncMountedSelectors(); applyPrices();
-    });
-    if (locSel) {
-      locSel.addEventListener("change", function () {
-        // Switching language NEVER overwrites currency (strict independence!)
-        savePrefs({ locale: locSel.value });
-        const selected = findLocale(locSel.value);
-        const pathLocale = detectPathLocale();
-        const url = new URL(global.location.href);
-        if (pathLocale && /^\/[a-z]{2}(?:-[a-z]{2})?\/(?:index\.html)?$/i.test(url.pathname)) {
-          url.pathname = selected.path;
-          url.searchParams.delete("lang");
-          global.location.assign(url.href);
-        } else {
-          url.searchParams.set("lang", selected.code);
-          global.history.replaceState(null, "", url.href);
-          applyLocaleToDom(selected.code);
-        }
-      });
-    }
-    if (ccySel) {
-      ccySel.addEventListener("change", function () {
-        // Switching currency NEVER overwrites language (strict independence!)
-        savePrefs({ currency: ccySel.value, explicitCurrency: true });
-        applyPrices();
-        try {
-          if (global.EntiuCart && typeof global.EntiuCart.render === "function") {
-            global.EntiuCart.render();
-          }
-        } catch (_) {}
-      });
-    }
-    return true;
+  function openRegion(trigger){
+    const original=loadPrefs();let draft={...original};const labels=ui(original.locale);
+    const d=el("dialog",{class:"er-dialog","aria-labelledby":"er-title"}),head=el("div",{class:"er-head"});
+    head.append(el("h2",{id:"er-title"},labels[0]));const close=el("button",{type:"button",class:"er-close","aria-label":labels[6]},"×");head.append(close);
+    const search=el("input",{type:"search",class:"er-search",placeholder:labels[4],"aria-label":labels[4]}),list=el("div",{class:"er-list",role:"group","aria-label":labels[1]});
+    const lang=el("select",{id:"er-language"}),ccy=el("select",{id:"er-currency"});
+    for(const l of LOCALES_34)lang.append(el("option",{value:l.code},l.name));for(const c of Object.keys(CURRENCIES_33))ccy.append(el("option",{value:c},c));
+    lang.value=draft.locale;ccy.value=draft.currency;
+    const fields=el("div",{class:"er-fields"}),l1=el("label",{for:"er-language"},labels[2]),l2=el("label",{for:"er-currency"},labels[3]);l1.append(lang);l2.append(ccy);fields.append(l1,l2);
+    function draw(){list.replaceChildren();const q=search.value.trim().toLocaleLowerCase();for(const [group,cs] of GROUPS){const matches=cs.filter(c=>(countryLabel(c,original.locale)+" "+countryLabel(c,"en")+" "+c).toLocaleLowerCase().includes(q));if(!matches.length)continue;const section=el("div",{class:"er-group"});section.append(el("h3",{},group));for(const c of matches){const b=el("button",{type:"button",class:"er-country","data-country":c,"aria-pressed":String(draft.country===c)});b.append(flagImg(c),el("span",{},countryLabel(c,original.locale)),el("small",{},COUNTRY_DEFAULTS[c][1]));b.addEventListener("click",()=>{draft.country=c;draft.locale=COUNTRY_DEFAULTS[c][0];draft.currency=COUNTRY_DEFAULTS[c][1];draft.explicitCurrency=false;lang.value=draft.locale;ccy.value=draft.currency;list.querySelectorAll("[data-country]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.country===c)));});section.append(b);}list.append(section);}}
+    search.addEventListener("input",draw);lang.addEventListener("change",()=>{draft.locale=lang.value;});ccy.addEventListener("change",()=>{draft.currency=ccy.value;draft.explicitCurrency=true;});
+    const actions=el("div",{class:"er-actions"}),cancel=el("button",{type:"button"},labels[6]),apply=el("button",{type:"button",class:"er-apply"},labels[5]);actions.append(cancel,apply);
+    d.append(head,search,list,fields,actions);document.body.append(d);draw();
+    close.addEventListener("click",()=>d.close());cancel.addEventListener("click",()=>d.close());d.addEventListener("close",()=>{d.remove();trigger.focus();});
+    apply.addEventListener("click",()=>{const p=savePrefs({...draft,explicitRegion:true});d.close();if(p.locale!==original.locale||!detectPathLocale()&&/^(\/|\/index\.html)$/.test(global.location.pathname))navigateLocale(p.locale);else{syncMountedSelectors();applyPrices();}});
+    d.showModal();search.focus();
   }
 
   function detectPathLocale() {
@@ -305,27 +278,16 @@
     return null;
   }
 
-  function boot() {
-    const urlLang = new URLSearchParams(global.location.search).get("lang");
-    const urlCcy = new URLSearchParams(global.location.search).get("currency");
-    const matched = detectPathLocale() || resolveLocaleFromParam(urlLang);
-    const prev = loadPrefs();
-    let hasSaved = false;
-    try { hasSaved = !!localStorage.getItem(PREF_KEY); } catch {}
-    if (matched) {
-      // Only adopt locale's default currency if user has NOT explicitly chosen a currency AND no ?currency= override
-      const nextPatch = { locale: matched.code };
-      if (!hasSaved && !prev.explicitCurrency && !urlCcy) {
-        nextPatch.currency = matched.defaultCcy;
-      }
-      savePrefs(nextPatch);
-    }
-    if (urlCcy && CURRENCIES_33[urlCcy.toUpperCase()]) {
-      savePrefs({ currency: urlCcy.toUpperCase(), explicitCurrency: true });
-    }
-    mount("globalMatrixSlot");
-    const stored = loadPrefs();
-    applyLocaleToDom(stored.locale);
+  async function suggestGeo(){
+    try{const res=await fetch("https://entiu-global-api.agentaiuk90.workers.dev/api/geo",{credentials:"omit",cache:"no-store"});if(!res.ok)return;const data=await res.json(),c=String(data.country||"").toUpperCase();if(!COUNTRY_DEFAULTS[c]||loadPrefs().explicitRegion||detectPathLocale()||new URLSearchParams(global.location.search).has("lang"))return;const p=loadPrefs(),[locale,currency]=COUNTRY_DEFAULTS[c];savePrefs({country:c,locale,currency:p.explicitCurrency?p.currency:currency});applyLocaleToDom(locale);const slot=document.getElementById("globalMatrixSlot");if(slot){const b=el("button",{type:"button",class:"er-suggestion"},ui(locale)[7]+": "+countryLabel(c,locale)+" →");b.addEventListener("click",()=>navigateLocale(locale));slot.append(b);}}catch{}
+  }
+  function boot(){
+    const params=new URLSearchParams(global.location.search),matched=detectPathLocale()||resolveLocaleFromParam(params.get("lang")),saved=readStored(),next={...loadPrefs()};
+    if(matched)next.locale=matched.code;
+    if(!saved&&matched){next.country=regionOfLocale(matched.code);next.currency=COUNTRY_DEFAULTS[next.country][1];next.templateLocale=matched.code;}
+    const c=String(params.get("currency")||"").toUpperCase();if(CURRENCIES_33[c]){next.currency=c;next.explicitCurrency=true;}
+    savePrefs(next);mount("globalMatrixSlot");applyLocaleToDom(next.locale);
+    if(!saved&&!matched&&/^(\/|\/index\.html)$/.test(global.location.pathname))suggestGeo();
   }
 
   global.addEventListener("entiu:prefs", function (ev) {
@@ -361,6 +323,9 @@
     findLocale,
     applyPrices,
     applyLocaleToDom,
-    mount
+    mount,
+    regionalUrl,
+    navigateLocale,
+    COUNTRY_DEFAULTS
   };
 })(window);

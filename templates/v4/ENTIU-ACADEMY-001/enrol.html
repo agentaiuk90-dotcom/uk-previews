@@ -57,7 +57,7 @@
         <p class="text-xs font-bold uppercase tracking-widest text-[#8B1E2B]">Admissions Desk (Demo)</p>
         <h1 class="mt-1 text-[clamp(1.75rem,3.6vw,2.75rem)] font-semibold text-[#1A1816]">Term Enrolment &amp; Placement Application</h1>
         <p class="mt-2 text-xs text-[#524C44]">Complete all required fields to validate a sample application locally.</p>
-        <form id="enrolForm" class="mt-6 space-y-4" data-success-msg="Enrolment brief validated locally for Clarendon Language Institute (Sample). Connect a live admissions webhook before launch.">
+        <form id="enrolForm" class="mt-6 space-y-4">
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="min-w-0">
               <label for="eName" class="block text-xs font-semibold text-[#1A1816] mb-1">Full Name *</label>
@@ -170,11 +170,142 @@
         });
       }
 
+      const messages = {
+        "en": {
+          "blank": "Enter text other than spaces.",
+          "success": "The sample application was checked on this device. No application was sent."
+        },
+        "pl": {
+          "blank": "Wpisz tekst zawierający znaki inne niż spacje.",
+          "success": "Przykładowy formularz został sprawdzony na tym urządzeniu. Zgłoszenie nie zostało wysłane."
+        },
+        "de": {
+          "blank": "Geben Sie mehr als nur Leerzeichen ein.",
+          "success": "Das Musterformular wurde auf diesem Gerät geprüft. Es wurde keine Anmeldung versendet."
+        },
+        "fr": {
+          "blank": "Saisissez du texte, pas seulement des espaces.",
+          "success": "Le formulaire de démonstration a été vérifié sur cet appareil. Aucune demande n’a été envoyée."
+        },
+        "es": {
+          "blank": "Escribe algo más que espacios.",
+          "success": "El formulario de ejemplo se ha comprobado en este dispositivo. No se ha enviado ninguna solicitud."
+        },
+        "pt": {
+          "blank": "Introduza texto além de espaços.",
+          "success": "O formulário de exemplo foi verificado neste dispositivo. Nenhum pedido foi enviado."
+        },
+        "pt-br": {
+          "blank": "Digite algum texto além de espaços.",
+          "success": "O formulário de exemplo foi verificado neste dispositivo. Nenhuma solicitação foi enviada."
+        },
+        "it": {
+          "blank": "Inserisci del testo oltre agli spazi.",
+          "success": "Il modulo di esempio è stato verificato su questo dispositivo. Nessuna domanda è stata inviata."
+        },
+        "nl": {
+          "blank": "Vul meer in dan alleen spaties.",
+          "success": "Het voorbeeldformulier is op dit apparaat gecontroleerd. Er is geen aanvraag verstuurd."
+        },
+        "cs": {
+          "blank": "Zadejte i jiné znaky než mezery.",
+          "success": "Ukázková přihláška byla zkontrolována na tomto zařízení. Žádná přihláška nebyla odeslána."
+        },
+        "sk": {
+          "blank": "Zadajte aj iné znaky ako medzery.",
+          "success": "Ukážková prihláška bola skontrolovaná na tomto zariadení. Žiadna prihláška nebola odoslaná."
+        },
+        "ro": {
+          "blank": "Introduceți și alte caractere decât spații.",
+          "success": "Formularul demonstrativ a fost verificat pe acest dispozitiv. Nu s-a trimis nicio cerere."
+        },
+        "hu": {
+          "blank": "Ne csak szóközöket írjon be.",
+          "success": "A mintaűrlap ellenőrzése ezen az eszközön megtörtént. A rendszer nem küldött el jelentkezést."
+        },
+        "sv": {
+          "blank": "Skriv något mer än bara blanksteg.",
+          "success": "Exempelformuläret har kontrollerats på den här enheten. Ingen ansökan har skickats."
+        },
+        "nb": {
+          "blank": "Skriv inn mer enn bare mellomrom.",
+          "success": "Eksempelskjemaet er kontrollert på denne enheten. Ingen søknad er sendt."
+        },
+        "da": {
+          "blank": "Skriv mere end blot mellemrum.",
+          "success": "Eksempelformularen er kontrolleret på denne enhed. Der er ikke sendt nogen ansøgning."
+        },
+        "fi": {
+          "blank": "Kirjoita muutakin kuin välilyöntejä.",
+          "success": "Esimerkkihakemus tarkistettiin tällä laitteella. Hakemusta ei lähetetty."
+        },
+        "el": {
+          "blank": "Πληκτρολογήστε κείμενο πέρα από κενά διαστήματα.",
+          "success": "Η ενδεικτική αίτηση ελέγχθηκε σε αυτή τη συσκευή. Δεν στάλθηκε αίτηση."
+        },
+        "tr": {
+          "blank": "Yalnızca boşluk yerine metin girin.",
+          "success": "Örnek form bu cihazda kontrol edildi. Başvuru gönderilmedi."
+        },
+        "uk": {
+          "blank": "Введіть текст, а не лише пробіли.",
+          "success": "Зразок заяви перевірено на цьому пристрої. Заяву не надіслано."
+        },
+        "ru": {
+          "blank": "Введите текст, а не только пробелы.",
+          "success": "Образец заявления проверен на этом устройстве. Заявление не отправлено."
+        },
+        "ar": {
+          "blank": "أدخل نصًا يتضمن أحرفًا غير المسافات.",
+          "success": "تم التحقق من النموذج على هذا الجهاز. لم يُرسل أي طلب."
+        },
+        "he": {
+          "blank": "יש להזין טקסט שאינו מורכב מרווחים בלבד.",
+          "success": "טופס הדוגמה נבדק במכשיר הזה. לא נשלחה בקשה."
+        },
+        "hi": {
+          "blank": "केवल खाली जगह छोड़ने के बजाय कुछ लिखें।",
+          "success": "नमूना आवेदन की जाँच इसी डिवाइस पर हुई। कोई आवेदन नहीं भेजा गया।"
+        },
+        "zh-cn": {
+          "blank": "请输入空格以外的字符。",
+          "success": "已在本设备上检查示例表单。未发送申请。"
+        },
+        "zh-tw": {
+          "blank": "請輸入空格以外的字元。",
+          "success": "已在此裝置上檢查範例表單。申請並未送出。"
+        },
+        "ja": {
+          "blank": "空白以外の文字を入力してください。",
+          "success": "この端末でサンプルの申請内容を確認しました。申請は送信されていません。"
+        },
+        "ko": {
+          "blank": "공백 이외의 문자를 입력해 주세요.",
+          "success": "이 기기에서 예시 신청서를 확인했습니다. 신청서는 전송되지 않았습니다."
+        },
+        "id": {
+          "blank": "Masukkan teks selain spasi.",
+          "success": "Formulir contoh telah diperiksa di perangkat ini. Tidak ada permohonan yang dikirim."
+        },
+        "vi": {
+          "blank": "Vui lòng nhập ký tự khác ngoài khoảng trắng.",
+          "success": "Đơn mẫu đã được kiểm tra trên thiết bị này. Không có đơn nào được gửi đi."
+        },
+        "th": {
+          "blank": "โปรดป้อนข้อความที่ไม่ใช่เพียงช่องว่าง",
+          "success": "ตรวจสอบแบบฟอร์มตัวอย่างบนอุปกรณ์นี้แล้ว ยังไม่ได้ส่งใบสมัคร"
+        }
+      };
+      function formMessage(key) {
+        const locale = (window.EntiuTplI18n?.getActiveLang() || document.documentElement.lang || "en").toLowerCase();
+        return (messages[locale] || messages[locale.split("-")[0]] || messages.en)[key];
+      }
+
       document.querySelectorAll('form').forEach(function (form) {
         form.querySelectorAll('input[type="text"][required], textarea[required]').forEach(function (el) {
           el.addEventListener('input', function () {
             if (el.value.length > 0 && !el.value.trim()) {
-              el.setCustomValidity('Please enter non-whitespace text.');
+              el.setCustomValidity(formMessage('blank'));
             } else {
               el.setCustomValidity('');
             }
@@ -185,7 +316,7 @@
           e.preventDefault();
           form.querySelectorAll('input[type="text"][required], textarea[required]').forEach(function (el) {
             if (!el.value.trim()) {
-              el.setCustomValidity('Please enter non-whitespace text.');
+              el.setCustomValidity(formMessage('blank'));
             } else {
               el.setCustomValidity('');
             }
@@ -196,7 +327,7 @@
           }
           var out = form.querySelector('[data-form-status]');
           if (out) {
-            out.textContent = form.getAttribute('data-success-msg') || 'Demo submission validated locally (illustrative preview — connect a live endpoint before launch).';
+            out.textContent = formMessage('success');
           }
         });
       });

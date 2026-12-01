@@ -381,7 +381,7 @@
     const lang = global.EntiuLang?.getLocale?.() || global.EntiuGlobalMatrix?.getPrefs?.().locale || "en-gb";
     url.searchParams.set("lang", lang);
     if (tab === "register" || tab === "reset" || tab === "login") url.searchParams.set("mode", tab);
-    global.location.assign(url.href);
+    global.location.assign((global.EntiuGlobalMatrix?.regionalUrl?.(url.href,lang)||url).href);
   }
   function submitAuth(event) { event?.preventDefault(); open("login"); }
   function saveProfile(event) { event?.preventDefault(); open(); }

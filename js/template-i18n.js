@@ -79,21 +79,26 @@
 
   function loadSourceList() {
     if (!sourceListPromise) {
-      const cacheKey = "entiu_tpl_src_v42";
+      const cacheKey = "entiu_tpl_src_v43_preview1";
       try {
         const cached = sessionStorage.getItem(cacheKey);
-        if (cached) {
-          sourceListPromise = Promise.resolve(JSON.parse(cached));
+        const saved = cached && JSON.parse(cached);
+        if (Array.isArray(saved) && saved.length) {
+          sourceListPromise = Promise.resolve(saved);
           return sourceListPromise;
         }
       } catch (_) {}
-      sourceListPromise = fetch(BASE + "locales/templates/source.json?v=4.2")
+      sourceListPromise = fetch(BASE + "locales/templates/source.json?v=4.3-preview1")
         .then(r => (r.ok ? r.json() : []))
         .then(arr => {
+          if (!Array.isArray(arr) || !arr.length) throw new Error("Empty template source");
           try { sessionStorage.setItem(cacheKey, JSON.stringify(arr)); } catch (_) {}
           return arr;
         })
-        .catch(() => []);
+        .catch(() => {
+          sourceListPromise = null;
+          return [];
+        });
     }
     return sourceListPromise;
   }
@@ -104,15 +109,16 @@
     if (mapCache[lc]) return Promise.resolve(mapCache[lc]);
     if (packCache[lc]) return packCache[lc];
 
-    const cacheKey = "entiu_tpl_pack_v42_" + lc;
+    const cacheKey = "entiu_tpl_pack_v43_preview1_" + lc;
     packCache[lc] = Promise.all([
       loadSourceList(),
       (function () {
         try {
           const cached = sessionStorage.getItem(cacheKey);
-          if (cached) return Promise.resolve(JSON.parse(cached));
+          const saved = cached && JSON.parse(cached);
+          if (Array.isArray(saved) && saved.length) return Promise.resolve(saved);
         } catch (_) {}
-        return fetch(BASE + "locales/templates/" + lc + ".json?v=4.2")
+        return fetch(BASE + "locales/templates/" + lc + ".json?v=4.3-preview1")
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr)) {
@@ -123,7 +129,10 @@
           .catch(() => null);
       })(),
     ]).then(([src, tgt]) => {
-      if (!Array.isArray(src) || !Array.isArray(tgt)) return null;
+      if (!src.length || !Array.isArray(tgt) || !tgt.length) {
+        delete packCache[lc];
+        return null;
+      }
       const m = new Map();
       const len = Math.min(src.length, tgt.length);
       // Report incomplete translations explicitly; never present partial packs as fully translated.
@@ -271,7 +280,7 @@
       translateDOM(dict);
       try {
         if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ type: "entiu:tpl_applied", lang: lc, count: dict ? dict.size : 0 }, "*");
+          window.parent.postMessage({ type: "entiu:tpl_applied", lang: lc, count: dict ? dict.size : 0 }, window.location.origin);
         }
       } catch (_) {}
     } else {
@@ -291,11 +300,14 @@
     const q = sp.get("tpl_lang") || sp.get("lang");
     if (q) return normLocale(q);
     try {
+      if(window.parent!==window && window.parent.location.origin===window.location.origin){const parentLocale=window.parent.EntiuGlobalMatrix?.getPrefs?.().locale || window.parent.EntiuLang?.getLocale?.();if(parentLocale)return normLocale(parentLocale);}
+    } catch (_) {}
+    try {
       const raw = localStorage.getItem("entiu_global_prefs_v4");
       if (raw) {
         const prefs = JSON.parse(raw);
-        if (prefs.templateLocale) return normLocale(prefs.templateLocale);
         if (prefs.locale) return normLocale(prefs.locale);
+        if (prefs.templateLocale) return normLocale(prefs.templateLocale);
       }
     } catch (_) {}
     try {

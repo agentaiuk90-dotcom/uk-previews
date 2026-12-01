@@ -134,8 +134,8 @@
   function savePrefs(p){
     const next={...loadPrefs()};p=p||{};
     if(COUNTRY_DEFAULTS[p.country])next.country=p.country;
-    if(resolveLocaleFromParam(p.locale))next.locale=findLocale(p.locale).code;
-    if(resolveLocaleFromParam(p.templateLocale))next.templateLocale=findLocale(p.templateLocale).code;
+    if(resolveLocaleFromParam(p.locale)){const loc=findLocale(p.locale).code;if(loc!==next.locale)next.templateLocale=loc;next.locale=loc;}
+    if(resolveLocaleFromParam(p.templateLocale)&&(!p.locale||findLocale(p.locale).code===findLocale(p.templateLocale).code||findLocale(p.locale).code===loadPrefs().locale))next.templateLocale=findLocale(p.templateLocale).code;
     if(CURRENCIES_33[String(p.currency).toUpperCase()])next.currency=String(p.currency).toUpperCase();
     for(const k of ["explicitCurrency","explicitRegion"])if(typeof p[k]==="boolean")next[k]=p[k];
     memoryPrefs=next;try{global.localStorage.setItem(PREF_KEY,JSON.stringify(next));}catch{}
@@ -153,7 +153,7 @@
     return u;
   }
   function navigateLocale(locale){
-    const loc=findLocale(locale);savePrefs({locale:loc.code,explicitRegion:true});
+    const loc=findLocale(locale);savePrefs({locale:loc.code,templateLocale:loc.code,explicitRegion:true});
     const u=regionalUrl(global.location.href,loc.code);
     if(u.href!==global.location.href)global.location.assign(u.href);else applyLocaleToDom(loc.code);
   }
@@ -271,7 +271,7 @@
     d.addEventListener("keydown",event=>{if(event.key==="Escape"&&!event.isComposing){event.preventDefault();event.stopPropagation();dismiss();}},true);
     d.addEventListener("cancel",event=>{event.preventDefault();dismiss();});
     close.addEventListener("click",dismiss);cancel.addEventListener("click",dismiss);d.addEventListener("close",()=>{d.remove();trigger.setAttribute("aria-expanded","false");trigger.focus();});
-    apply.addEventListener("click",()=>{const p=savePrefs({...draft,explicitRegion:true});d.close();if(p.locale!==original.locale||countryTouched)navigateLocale(p.locale);else{syncMountedSelectors();applyPrices();}});
+    apply.addEventListener("click",()=>{const p=savePrefs({...draft,templateLocale:draft.locale,explicitRegion:true});d.close();if(p.locale!==original.locale||countryTouched)navigateLocale(p.locale);else{syncMountedSelectors();applyPrices();}});
     d.showModal();trigger.setAttribute("aria-expanded","true");search.focus();
   }
 
@@ -284,11 +284,11 @@
   }
 
   async function suggestGeo(){
-    try{const res=await fetch("https://entiu-global-api.agentaiuk90.workers.dev/api/geo",{credentials:"omit",cache:"no-store"});if(!res.ok)return;const data=await res.json(),c=String(data.country||"").toUpperCase();if(!COUNTRY_DEFAULTS[c]||loadPrefs().explicitRegion||document.querySelector(".er-dialog[open]")||detectPathLocale()||new URLSearchParams(global.location.search).has("lang"))return;const p=loadPrefs(),[locale,currency]=COUNTRY_DEFAULTS[c];savePrefs({country:c,locale,currency:p.explicitCurrency?p.currency:currency});applyLocaleToDom(locale);const slot=document.getElementById("globalMatrixSlot");if(slot){const b=el("button",{type:"button",class:"er-suggestion"},ui(locale)[7]+": "+countryLabel(c,locale)+" →");b.addEventListener("click",()=>navigateLocale(locale));slot.append(b);}}catch{}
+    try{const res=await fetch("https://entiu-global-api.agentaiuk90.workers.dev/api/geo",{credentials:"omit",cache:"no-store"});if(!res.ok)return;const data=await res.json(),c=String(data.country||"").toUpperCase();if(!COUNTRY_DEFAULTS[c]||loadPrefs().explicitRegion||document.querySelector(".er-dialog[open]")||detectPathLocale()||new URLSearchParams(global.location.search).has("lang"))return;const p=loadPrefs(),[locale,currency]=COUNTRY_DEFAULTS[c];savePrefs({country:c,locale,templateLocale:locale,currency:p.explicitCurrency?p.currency:currency});applyLocaleToDom(locale);const slot=document.getElementById("globalMatrixSlot");if(slot){const b=el("button",{type:"button",class:"er-suggestion"},ui(locale)[7]+": "+countryLabel(c,locale)+" →");b.addEventListener("click",()=>navigateLocale(locale));slot.append(b);}}catch{}
   }
   function boot(){
     const params=new URLSearchParams(global.location.search),matched=detectPathLocale()||resolveLocaleFromParam(params.get("lang")),saved=readStored(),next={...loadPrefs()};
-    if(matched)next.locale=matched.code;
+    if(matched){if(next.locale!==matched.code)next.templateLocale=matched.code;next.locale=matched.code;}
     if(!saved&&matched){next.country=regionOfLocale(matched.code);next.currency=COUNTRY_DEFAULTS[next.country][1];next.templateLocale=matched.code;}
     const country=String(params.get("region")||"").toUpperCase();
     if(COUNTRY_DEFAULTS[country]){next.country=country;next.currency=COUNTRY_DEFAULTS[country][1];next.explicitRegion=true;next.explicitCurrency=false;params.delete("region");}

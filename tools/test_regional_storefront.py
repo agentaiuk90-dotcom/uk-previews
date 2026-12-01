@@ -65,6 +65,11 @@ try:
         ready(page,"pl")
         page.wait_for_function("window.EntiuGlobalMatrix.getPrefs().country==='PL'")
         assert stored(page)["currency"]=="PLN"
+        page.evaluate("window.EntiuGlobalMatrix.setPrefs({templateLocale:'en-gb'})")
+        page.evaluate("selectShowcaseIndustry('ACADEMY')")
+        page.locator("#v4PreviewFrame").scroll_into_view_if_needed()
+        assert "tpl_lang=pl" in page.locator("#v4PreviewFrame").get_attribute("src")
+        page.wait_for_function("(expected)=>document.querySelector('#v4PreviewFrame').contentDocument?.querySelector('h1')?.textContent.trim()===expected",arg="Strukturalna płynność seminariów dla naukowców, dyplomatów i profesjonalistów.",timeout=15000)
         choose_country(page,"PL")
         page.wait_for_url(base+"/pl/")
         ready(page,"pl")
@@ -119,6 +124,12 @@ try:
             page.goto(base+"/"+route+"/",wait_until="domcontentloaded")
             ready(page,loc)
             assert page.locator("[data-region-trigger]").is_visible()
+            assert "tpl_lang="+loc in page.locator("#v4PreviewFrame").get_attribute("src"),loc
+            expected={"pl":"Strukturalna płynność seminariów dla naukowców, dyplomatów i profesjonalistów.","de":"Strukturierte Seminar-Flüssigkeit für Akademiker, Diplomaten und Berufstätige.","es-es":"Fluidez en seminarios estructurados para académicos, diplomáticos y profesionales."}
+            if loc in expected:
+                page.evaluate("selectShowcaseIndustry('ACADEMY')")
+                page.locator("#v4PreviewFrame").scroll_into_view_if_needed()
+                page.wait_for_function("(expected)=>document.querySelector('#v4PreviewFrame').contentDocument?.querySelector('h1')?.textContent.trim()===expected[0]",arg=[expected[loc]],timeout=15000)
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1"),f"horizontal overflow: {loc}"
             page.goto(base+"/"+route+"/marketplace.html",wait_until="domcontentloaded")
             ready(page,loc)

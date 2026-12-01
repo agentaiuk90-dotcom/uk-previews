@@ -250,5 +250,10 @@
   "ind_FITNESS": "Fitnesz és edzőtermek",
   "ind_ACADEMY": "Oktatás és akadémiák",
   "ind_BAKERY": "Kézműves pékségek és kávézók",
-  "ind_EVENTS": "Rendezvények és esküvők"
+  "ind_EVENTS": "Rendezvények és esküvők",
+  "guide_multipage": "→ Hatoldalas és egyoldalas webhelyek összehasonlítása",
+  "guide_hosting": "→ Statikus HTML5-webhelyek üzemeltetése DNS, TLS és peremkiszolgálók használatával",
+  "guide_store": "→ Több nyelvet és pénznemet támogató webáruház tervezése",
+  "guide_accessibility": "→ Mobilos akadálymentesség a WCAG 2.2 AA szerint",
+  "guide_images": "→ Schema.org strukturált adatok és képlicencek"
 }

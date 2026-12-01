@@ -250,5 +250,10 @@
   "ind_FITNESS": "フィットネス・ジム",
   "ind_ACADEMY": "教育・スクール",
   "ind_BAKERY": "ベーカリー・カフェ",
-  "ind_EVENTS": "イベント・ウェディング"
+  "ind_EVENTS": "イベント・ウェディング",
+  "guide_multipage": "→ 6ページ構成のサイトと単一ページサイトの比較",
+  "guide_hosting": "→ DNS・TLS・エッジサーバーを使った静的HTML5サイトの公開",
+  "guide_store": "→ 多言語・多通貨に対応するストアの設計",
+  "guide_accessibility": "→ WCAG 2.2 AAに沿ったモバイルアクセシビリティ",
+  "guide_images": "→ Schema.orgの構造化データと画像ライセンス"
 }

@@ -250,5 +250,10 @@
   "ind_FITNESS": "Fitness și săli de sport",
   "ind_ACADEMY": "Educație și academii",
   "ind_BAKERY": "Brutării artizanale și cafenele",
-  "ind_EVENTS": "Evenimente și nunți"
+  "ind_EVENTS": "Evenimente și nunți",
+  "guide_multipage": "→ Site de șase pagini sau site cu o singură pagină?",
+  "guide_hosting": "→ Găzduirea site-urilor HTML5 statice cu DNS, TLS și servere periferice",
+  "guide_store": "→ Proiectarea unui magazin cu mai multe limbi și monede",
+  "guide_accessibility": "→ Accesibilitate pe mobil conform WCAG 2.2 AA",
+  "guide_images": "→ Date structurate Schema.org și licențe pentru imagini"
 }

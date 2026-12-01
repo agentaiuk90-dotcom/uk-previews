@@ -250,5 +250,10 @@
   "ind_FITNESS": "Trening og treningssentre",
   "ind_ACADEMY": "Utdanning og akademier",
   "ind_BAKERY": "Håndverksbakerier og kafeer",
-  "ind_EVENTS": "Arrangementer og bryllup"
+  "ind_EVENTS": "Arrangementer og bryllup",
+  "guide_multipage": "→ Nettsteder med seks sider sammenlignet med én side",
+  "guide_hosting": "→ Drift av statiske HTML5-nettsteder med DNS, TLS og kantservere",
+  "guide_store": "→ Utforming av nettbutikker med flere språk og valutaer",
+  "guide_accessibility": "→ Mobil tilgjengelighet etter WCAG 2.2 AA",
+  "guide_images": "→ Strukturerte data fra Schema.org og bildelisenser"
 }

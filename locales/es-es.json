@@ -250,5 +250,10 @@
   "ind_FITNESS": "Gimnasios y entrenamiento",
   "ind_ACADEMY": "Formación y academias",
   "ind_BAKERY": "Panaderías artesanales y cafeterías",
-  "ind_EVENTS": "Eventos y bodas"
+  "ind_EVENTS": "Eventos y bodas",
+  "guide_multipage": "→ Sitios de seis páginas frente a sitios de una sola página",
+  "guide_hosting": "→ Alojamiento de sitios HTML5 estáticos con DNS, TLS y servidores perimetrales",
+  "guide_store": "→ Diseño de tiendas en varios idiomas y monedas",
+  "guide_accessibility": "→ Accesibilidad móvil según las WCAG 2.2 AA",
+  "guide_images": "→ Datos estructurados de Schema.org y licencias de imágenes"
 }

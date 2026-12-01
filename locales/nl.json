@@ -250,5 +250,10 @@
   "ind_FITNESS": "Fitness & sportscholen",
   "ind_ACADEMY": "Opleiding & academies",
   "ind_BAKERY": "Ambachtelijke bakkerijen & cafés",
-  "ind_EVENTS": "Evenementen & bruiloften"
+  "ind_EVENTS": "Evenementen & bruiloften",
+  "guide_multipage": "→ Websites met zes pagina’s of één pagina vergeleken",
+  "guide_hosting": "→ Statische HTML5-sites hosten met DNS, TLS en edgeservers",
+  "guide_store": "→ Een webwinkel ontwerpen voor meerdere talen en valuta’s",
+  "guide_accessibility": "→ Mobiele toegankelijkheid volgens WCAG 2.2 AA",
+  "guide_images": "→ Gestructureerde gegevens van Schema.org en beeldlicenties"
 }

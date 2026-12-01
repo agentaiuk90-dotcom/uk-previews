@@ -250,5 +250,10 @@
   "ind_FITNESS": "Fitness a posilovny",
   "ind_ACADEMY": "Vzdělávání a akademie",
   "ind_BAKERY": "Řemeslné pekárny a kavárny",
-  "ind_EVENTS": "Akce a svatby"
+  "ind_EVENTS": "Akce a svatby",
+  "guide_multipage": "→ Srovnání šestistránkových a jednostránkových webů",
+  "guide_hosting": "→ Hosting statických webů HTML5 s DNS, TLS a okrajovými servery",
+  "guide_store": "→ Návrh obchodu s více jazyky a měnami",
+  "guide_accessibility": "→ Mobilní přístupnost podle WCAG 2.2 AA",
+  "guide_images": "→ Strukturovaná data Schema.org a licence k obrázkům"
 }

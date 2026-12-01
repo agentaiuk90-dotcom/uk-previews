@@ -250,5 +250,10 @@
   "ind_FITNESS": "Academias e fitness",
   "ind_ACADEMY": "Educação e cursos",
   "ind_BAKERY": "Padarias artesanais e cafés",
-  "ind_EVENTS": "Eventos e casamentos"
+  "ind_EVENTS": "Eventos e casamentos",
+  "guide_multipage": "→ Sites de seis páginas ou de página única?",
+  "guide_hosting": "→ Hospedagem de sites HTML5 estáticos com DNS, TLS e servidores de borda",
+  "guide_store": "→ Como criar uma loja com vários idiomas e moedas",
+  "guide_accessibility": "→ Acessibilidade móvel segundo as WCAG 2.2 AA",
+  "guide_images": "→ Dados estruturados Schema.org e licenças de imagens"
 }

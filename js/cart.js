@@ -198,8 +198,8 @@
     const ok = applyPromo(code);
     if (status) {
       status.innerHTML = ok
-        ? `<span class="font-bold text-emerald-700">✓ ${escHtml(code)} (-10%) applied!</span>`
-        : `<span class="text-rose-600 font-semibold">Invalid code. Try WELCOME10 (-10%).</span>`;
+        ? `<span class="font-bold text-emerald-700">✓ ${escHtml(tr("cart_promo_ok", {code, pct: 10}, code + " (-10%) applied!"))}</span>`
+        : `<span class="text-rose-600 font-semibold">${escHtml(tr("cart_promo_bad", null, "Invalid code. Try WELCOME10 (-10%)."))}</span>`;
     }
     return ok;
   }
@@ -246,7 +246,7 @@
       el.style.cssText = "position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);z-index:90;background:#111113;color:#fff;padding:12px 20px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 18px 45px rgba(0,0,0,0.28);opacity:0;transition:all .22s ease;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);";
       document.body.appendChild(el);
     }
-    el.innerHTML = `<span>${escHtml(msg)}</span><button onclick="EntiuCart.open()" style="background:#fff;color:#111113;border:none;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;">View Cart →</button>`;
+    el.innerHTML = `<span>${escHtml(msg)}</span><button onclick="EntiuCart.open()" style="background:#fff;color:#111113;border:none;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;">${escHtml(tr("cart_drawer_view", null, "View Cart →"))}</button>`;
     requestAnimationFrame(() => {
       el.style.opacity = "1";
       el.style.transform = "translateX(-50%) translateY(0)";
@@ -385,7 +385,7 @@
       if (box) {
         const refRow = document.createElement("div");
         refRow.className = "mt-2 flex items-center justify-between gap-2 text-[11px] text-zinc-400";
-        refRow.innerHTML = `<span>Order Ref:</span><code id="orderRef" class="font-bold text-emerald-400 break-all text-right">ENT-NEW</code>`;
+        refRow.innerHTML = `<span data-cart-label="cart_drawer_reference">Order Ref:</span><code id="orderRef" class="font-bold text-emerald-400 break-all text-right">ENT-NEW</code>`;
         box.appendChild(refRow);
       }
     }
@@ -424,21 +424,21 @@
       <div class="flex items-center justify-between border-b border-zinc-200 pb-4 gap-3">
         <div class="min-w-0">
           <div class="font-display text-lg font-extrabold text-zinc-950">Your Cart &amp; Website Brief</div>
-          <div class="text-xs text-zinc-500">Pick £15 ZIP or £60/yr Turnkey &amp; customise your launch</div>
+          <div class="text-xs text-zinc-500" data-cart-label="cart_drawer_subtitle">Pick £15 ZIP or £60/yr Turnkey &amp; customise your launch</div>
         </div>
         <button type="button" onclick="EntiuCart.close()" class="shrink-0 rounded-full border border-zinc-200 px-2.5 py-1 text-xs text-zinc-500 hover:text-zinc-950 cursor-pointer">✕</button>
       </div>
       <div class="mt-5 space-y-5">
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-600">Items in Cart</span>
-            <button type="button" onclick="EntiuCart.clear()" class="text-[11px] font-semibold text-zinc-600 hover:text-rose-600 cursor-pointer">Clear cart</button>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-600" data-cart-label="cart_drawer_items">Items in Cart</span>
+            <button type="button" onclick="EntiuCart.clear()" class="text-[11px] font-semibold text-zinc-600 hover:text-rose-600 cursor-pointer" data-cart-label="cart_drawer_clear">Clear cart</button>
           </div>
           <div id="cartItemsList" class="space-y-2"></div>
         </div>
 
         <div id="drawerDomainBlock">
-          <label class="text-xs font-semibold text-zinc-700">Desired Domain (.com / .pl / .de / .co.uk)</label>
+          <label class="text-xs font-semibold text-zinc-700" data-cart-label="cart_drawer_domain">Desired Domain (.com / .pl / .de / .co.uk)</label>
           <div class="mt-1.5 flex gap-2">
             <input id="drawerDomain" type="text" placeholder="yourbusiness.com" class="min-w-0 flex-1 rounded-xl border border-zinc-200 px-3 py-2.5 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
           </div>
@@ -446,52 +446,52 @@
         </div>
 
         <div class="rounded-2xl border border-zinc-200 bg-[#fafafa] p-4 space-y-3">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">What Should Go On Your Website?</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500" data-cart-label="cart_drawer_project">What Should Go On Your Website?</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="min-w-0">
-              <label class="text-[11px] font-semibold text-zinc-700">Business Name *</label>
+              <label class="text-[11px] font-semibold text-zinc-700" data-cart-label="cart_drawer_business">Business Name *</label>
               <input id="drawerBiz" type="text" placeholder="Apex Services Ltd" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
             </div>
             <div class="min-w-0">
-              <label class="text-[11px] font-semibold text-zinc-700">City &amp; Postal Code *</label>
+              <label class="text-[11px] font-semibold text-zinc-700" data-cart-label="cart_drawer_city">City &amp; Postal Code *</label>
               <input id="drawerCity" type="text" placeholder="City &amp; Postal Code" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="min-w-0">
-              <label class="text-[11px] font-semibold text-zinc-700">Phone / WhatsApp *</label>
+              <label class="text-[11px] font-semibold text-zinc-700" data-cart-label="cart_drawer_phone">Phone / WhatsApp *</label>
               <input id="drawerPhone" type="text" placeholder="+44 7700 900123" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
             </div>
             <div class="min-w-0">
-              <label class="text-[11px] font-semibold text-zinc-700">Your Email *</label>
+              <label class="text-[11px] font-semibold text-zinc-700" data-cart-label="cart_drawer_email">Your Email *</label>
               <input id="drawerEmail" type="email" placeholder="you@company.com" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="min-w-0">
-              <label class="text-[11px] font-semibold text-zinc-700">Street Address (for Map)</label>
-              <input id="drawerAddress" type="text" placeholder="42 King St" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
+              <label class="text-[11px] font-semibold text-zinc-700" data-cart-label="cart_drawer_address">Street Address (for Map)</label>
+              <input id="drawerAddress" type="text" data-cart-placeholder="cart_drawer_address_hint" placeholder="42 King St" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
             </div>
             <div class="min-w-0">
-              <label class="text-[11px] font-semibold text-zinc-700">Opening Hours</label>
-              <input id="drawerHours" type="text" placeholder="Mon–Sat 8am–6pm" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
+              <label class="text-[11px] font-semibold text-zinc-700" data-cart-label="cart_drawer_hours">Opening Hours</label>
+              <input id="drawerHours" type="text" data-cart-placeholder="cart_drawer_hours_hint" placeholder="Mon–Sat 8am–6pm" class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none" />
             </div>
           </div>
           <div>
-            <label class="text-[11px] font-semibold text-zinc-700">Services &amp; Specialisations</label>
-            <textarea id="drawerServices" rows="2" placeholder="List your core services..." class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none"></textarea>
+            <label class="text-[11px] font-semibold text-zinc-700" data-cart-label="cart_drawer_services">Services &amp; Specialisations</label>
+            <textarea id="drawerServices" rows="2" data-cart-placeholder="cart_drawer_services_hint" placeholder="List your core services..." class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none"></textarea>
           </div>
           <div>
-            <label class="text-[11px] font-semibold text-zinc-700">About Your Company</label>
-            <textarea id="drawerAbout" rows="2" placeholder="Experience, accreditations, areas covered..." class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none"></textarea>
+            <label class="text-[11px] font-semibold text-zinc-700" data-cart-label="cart_drawer_about">About Your Company</label>
+            <textarea id="drawerAbout" rows="2" data-cart-placeholder="cart_drawer_about_hint" placeholder="Experience, accreditations, areas covered..." class="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950 focus:border-zinc-900 focus:outline-none"></textarea>
           </div>
           <div>
-            <div class="text-[11px] font-semibold text-zinc-700 mb-1.5">Features Included:</div>
+            <div class="text-[11px] font-semibold text-zinc-700 mb-1.5" data-cart-label="cart_drawer_features">Features Included:</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-zinc-700">
-              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="feat-cb accent-zinc-950" value="Interactive Google Map" checked /> Google Map</label>
-              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="feat-cb accent-zinc-950" value="Click-to-Call & WhatsApp" checked /> Click-to-Call / WhatsApp</label>
-              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="feat-cb accent-zinc-950" value="Quote Form" checked /> Instant Quote Form</label>
-              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="feat-cb accent-zinc-950" value="Photo Gallery" /> Photo Gallery</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="feat-cb accent-zinc-950" value="Interactive Google Map" checked /> <span data-cart-label="cart_drawer_map">Google Map</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="feat-cb accent-zinc-950" value="Click-to-Call & WhatsApp" checked /> <span data-cart-label="cart_drawer_call">Click-to-Call / WhatsApp</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="feat-cb accent-zinc-950" value="Quote Form" checked /> <span data-cart-label="cart_drawer_quote">Instant Quote Form</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="feat-cb accent-zinc-950" value="Photo Gallery" /> <span data-cart-label="cart_drawer_gallery">Photo Gallery</span></label>
             </div>
           </div>
         </div>
@@ -507,7 +507,7 @@
         <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-xs space-y-2">
           <div class="flex items-center justify-between gap-2 text-zinc-600"><span id="drawerSummaryLabel" class="min-w-0">Cart Total</span><strong id="drawerPriceLabel" class="text-base text-zinc-950 shrink-0">£0.00</strong></div>
           <div id="drawerTotal" class="hidden">£0.00</div>
-          <div class="flex items-start justify-between gap-2 text-zinc-500"><span class="shrink-0">Order Reference:</span><code id="orderRef" class="font-bold text-emerald-700 break-all text-right">ENT-NEW</code></div>
+          <div class="flex items-start justify-between gap-2 text-zinc-500"><span class="shrink-0" data-cart-label="cart_drawer_reference">Order Reference:</span><code id="orderRef" class="font-bold text-emerald-700 break-all text-right">ENT-NEW</code></div>
         </div>
 
         <a id="revolutPayBtn" href="https://buy.stripe.com/6oU14m43J1ea2zubeA6oo01" target="_blank" rel="noopener" class="flex w-full items-center justify-center rounded-full bg-zinc-950 py-3.5 px-4 text-center text-sm font-bold text-white hover:bg-zinc-800 transition">
@@ -560,6 +560,13 @@
     // Localize static drawer headings/inputs live on language switch
     const dr = document.getElementById("orderDrawer");
     if (dr) {
+      for (const element of dr.querySelectorAll("[data-cart-label], [data-cart-placeholder]")) {
+        const placeholder = element.hasAttribute("data-cart-placeholder");
+        const property = placeholder ? "placeholder" : "textContent";
+        const key = placeholder ? element.dataset.cartPlaceholder : element.dataset.cartLabel;
+        if (!element.hasAttribute("data-cart-default")) element.dataset.cartDefault = element[property];
+        element[property] = tr(key, null, element.dataset.cartDefault);
+      }
       const hTitle = dr.querySelector(".font-display.text-lg");
       if (hTitle) hTitle.textContent = tr("cart_title", null, "Your Cart");
       const promoInpEl = document.getElementById("cartPromoInput");
@@ -755,11 +762,11 @@
     const phone = (document.getElementById("drawerPhone")?.value || "").trim();
 
     if (!cart.length) {
-      if (statusEl) statusEl.innerHTML = `<span class="text-rose-600 font-semibold">Please add at least 1 layout to your cart first.</span>`;
+      if (statusEl) statusEl.innerHTML = `<span class="text-rose-600 font-semibold">${escHtml(tr("cart_drawer_need_item", null, "Please add at least 1 layout to your cart first."))}</span>`;
       return;
     }
     if (!biz || !email) {
-      if (statusEl) statusEl.innerHTML = `<span class="text-rose-600 font-semibold">Please enter your Business Name and Email.</span>`;
+      if (statusEl) statusEl.innerHTML = `<span class="text-rose-600 font-semibold">${escHtml(tr("cart_drawer_need_contact", null, "Please enter your Business Name and Email."))}</span>`;
       return;
     }
 
@@ -787,8 +794,8 @@
       Requested_Features: features
     };
 
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending order brief..."; }
-    if (statusEl) statusEl.innerHTML = `<span class="text-zinc-600">Submitting your website brief...</span>`;
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = tr("cart_drawer_sending", null, "Sending order brief..."); }
+    if (statusEl) statusEl.innerHTML = `<span class="text-zinc-600">${escHtml(tr("cart_drawer_submitting", null, "Submitting your website brief..."))}</span>`;
 
     try {
       const apiBase = (global.EntiuGlobal && global.EntiuGlobal.API_BASE) || "https://entiu-global-api.agentaiuk90.workers.dev";
@@ -802,7 +809,7 @@
         })
       });
       if (res.ok) {
-        if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold">✓ Order brief received! Now click the Payment button above (${escHtml(formatGbpNumber(total, true))}) to activate launch.</span>`;
+        if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-bold">✓ ${escHtml(tr("cart_drawer_received", null, "Order brief received! Now click the Payment button above"))}</span>`;
       } else {
         throw new Error("Ticket API returned " + res.status);
       }
@@ -810,9 +817,9 @@
       const subj = encodeURIComponent(payload._subject);
       const body = encodeURIComponent(Object.entries(payload).filter(([k]) => !k.startsWith("_")).map(([k, v]) => `${k}: ${v}`).join("\n"));
       window.location.href = `mailto:hello@entiu.store?subject=${subj}&body=${body}`;
-      if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-semibold">Opened your email app with the pre-filled brief.</span>`;
+      if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700 font-semibold">${escHtml(tr("cart_drawer_mail_open", null, "Opened your email app with the pre-filled brief."))}</span>`;
     } finally {
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "✓ Submit Website Brief"; }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "✓ " + tr("cart_submit_brief", null, "Submit Website Brief"); }
     }
   }
 

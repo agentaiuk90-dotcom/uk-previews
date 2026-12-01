@@ -758,7 +758,7 @@ export default {
         form.set("customer_email", email);
         form.set("client_reference_id", orderId);
         form.set("locale", stripeLocale);
-        form.set("billing_address_collection", "required");
+        form.set("billing_address_collection", "auto");
         form.set("name_collection[business][enabled]", "true");
         form.set("name_collection[business][optional]", "true");
         form.set("tax_id_collection[enabled]", "true");

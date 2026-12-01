@@ -82,18 +82,23 @@
       const cacheKey = "entiu_tpl_src_v43_preview1";
       try {
         const cached = sessionStorage.getItem(cacheKey);
-        if (cached) {
-          sourceListPromise = Promise.resolve(JSON.parse(cached));
+        const saved = cached && JSON.parse(cached);
+        if (Array.isArray(saved) && saved.length) {
+          sourceListPromise = Promise.resolve(saved);
           return sourceListPromise;
         }
       } catch (_) {}
       sourceListPromise = fetch(BASE + "locales/templates/source.json?v=4.3-preview1")
         .then(r => (r.ok ? r.json() : []))
         .then(arr => {
+          if (!Array.isArray(arr) || !arr.length) throw new Error("Empty template source");
           try { sessionStorage.setItem(cacheKey, JSON.stringify(arr)); } catch (_) {}
           return arr;
         })
-        .catch(() => []);
+        .catch(() => {
+          sourceListPromise = null;
+          return [];
+        });
     }
     return sourceListPromise;
   }
@@ -110,7 +115,8 @@
       (function () {
         try {
           const cached = sessionStorage.getItem(cacheKey);
-          if (cached) return Promise.resolve(JSON.parse(cached));
+          const saved = cached && JSON.parse(cached);
+          if (Array.isArray(saved) && saved.length) return Promise.resolve(saved);
         } catch (_) {}
         return fetch(BASE + "locales/templates/" + lc + ".json?v=4.3-preview1")
           .then(r => (r.ok ? r.json() : null))
@@ -123,7 +129,10 @@
           .catch(() => null);
       })(),
     ]).then(([src, tgt]) => {
-      if (!Array.isArray(src) || !Array.isArray(tgt)) return null;
+      if (!src.length || !Array.isArray(tgt) || !tgt.length) {
+        delete packCache[lc];
+        return null;
+      }
       const m = new Map();
       const len = Math.min(src.length, tgt.length);
       // Report incomplete translations explicitly; never present partial packs as fully translated.

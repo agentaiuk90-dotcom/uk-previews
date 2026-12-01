@@ -300,7 +300,7 @@ describe('ENTIU 4.2 Auth Isolation, Session Lifecycle, Password Reset, Profile P
     const getBody = await getRes.json();
     assert.equal(getBody.overrides.nav_portal, 'Panel Klienta ENTIU');
 
-    // Admin with mfa_enabled = 1 requires MFA header
+    // Admin with mfa_enabled = 1 rejects unverified client-supplied MFA headers
     env.DB.sqlite.prepare('UPDATE users SET mfa_enabled = 1 WHERE id = ?').run(admin.userId);
     const noMfa = await worker.fetch(
       reqJson('PUT', '/api/admin/translations/pl', { key: 'nav_portal', value: 'Should Fail' }, { Cookie: admin.cookie }),
@@ -317,11 +317,15 @@ describe('ENTIU 4.2 Auth Isolation, Session Lifecycle, Password Reset, Profile P
       ),
       env
     );
-    assert.equal(withMfa.status, 200);
+    assert.equal(withMfa.status, 403);
+    const forged = await worker.fetch(new Request("https://entiu.store/api/admin/users", { headers: {Cookie: admin.cookie, "X-MFA-Verified":"1"} }),env);
+    assert.equal(forged.status,403);
+    // Use a non-enrolled administrator to independently test the data minimization guarantee.
+    const nonEnrolled = seedUserSession(env.DB,{role:"admin"});
 
     // Admin /api/admin/users never exposes password_hash or password_salt
     const usersRes = await worker.fetch(
-      new Request('https://entiu.store/api/admin/users', { headers: { Cookie: admin.cookie, 'X-MFA-Verified': '1' } }),
+      new Request('https://entiu.store/api/admin/users', { headers: { Cookie: nonEnrolled.cookie } }),
       env
     );
     assert.equal(usersRes.status, 200);

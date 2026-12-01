@@ -256,8 +256,8 @@
   function loadJsonObject(k) { const v = loadJSON(k, {}); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
   function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 
-  function getSession() { const v = loadJSON(SESSION_KEY, null); return v && typeof v === "object" && !Array.isArray(v) ? v : null; }
-  function setSession(u) { saveJSON(SESSION_KEY, u); syncCartProfile(u); renderHeaderBtn(); }
+  // The storefront must never authenticate against browser storage. The server portal is the only auth surface.
+  function getSession() { return null; }
   function getPromo() { const v = loadJSON(PROMO_KEY, null); return v && typeof v === "object" && !Array.isArray(v) ? v : null; }
   function getOrders() { return loadJsonArray(ORDERS_KEY); }
   function getSavedDesigns() { return loadJsonArray(SAVED_KEY); }
@@ -339,7 +339,7 @@
         </button>`;
     } else {
       slot.innerHTML = `
-        <button onclick="EntiuPortal.open('register')" class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold text-zinc-800 hover:border-zinc-900 hover:text-zinc-950 transition cursor-pointer">
+        <button onclick="EntiuPortal.open('login')" class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold text-zinc-800 hover:border-zinc-900 hover:text-zinc-950 transition cursor-pointer">
           <svg class="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
           <span class="hidden sm:inline">${s.btn_login}</span>
           <span class="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[9px] font-extrabold text-zinc-950">${s.badge_10}</span>
@@ -376,205 +376,36 @@
     if (st) st.innerHTML = `<span class="text-emerald-300 font-bold">${s.news_ok}</span>`;
   }
 
-  function ensureModal() {
-    if (document.getElementById("entiuPortalModal")) return;
-    const wrap = document.createElement("div");
-    wrap.id = "entiuPortalModal";
-    wrap.className = "fixed inset-0 z-[70] hidden items-center justify-center bg-black/55 p-4 backdrop-blur-xs";
-    wrap.addEventListener("click", (e) => { if (e.target === wrap) close(); });
-    document.body.appendChild(wrap);
-  }
-
-  let authTab = "register";
-
-  function renderModal() {
-    ensureModal();
-    const wrap = document.getElementById("entiuPortalModal");
-    const s = t();
-    const u = getSession();
-    const dir = (global.EntiuI18n && global.EntiuI18n.region().dir) || "ltr";
-
-    if (!u) {
-      wrap.innerHTML = `
-        <div dir="${dir}" class="w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-6 shadow-2xl">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <span class="inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">${s.modal_kicker}</span>
-              <h3 class="mt-2 font-display text-xl font-extrabold text-zinc-950">${s.modal_title_auth}</h3>
-              <p class="mt-1 text-xs text-zinc-500">${s.modal_sub_auth}</p>
-            </div>
-            <button onclick="EntiuPortal.close()" class="rounded-full border border-zinc-200 px-2.5 py-1 text-xs text-zinc-500 hover:text-zinc-950 cursor-pointer">✕</button>
-          </div>
-          <div class="mt-4 grid grid-cols-2 rounded-xl bg-zinc-100 p-1 text-xs font-bold">
-            <button onclick="EntiuPortal.setTab('login')" class="rounded-lg py-2 transition cursor-pointer ${authTab === 'login' ? 'bg-white text-zinc-950 shadow-2xs' : 'text-zinc-600'}">${s.tab_login}</button>
-            <button onclick="EntiuPortal.setTab('register')" class="rounded-lg py-2 transition cursor-pointer ${authTab === 'register' ? 'bg-white text-zinc-950 shadow-2xs' : 'text-zinc-600'}">${s.tab_register}</button>
-          </div>
-          <form onsubmit="EntiuPortal.submitAuth(event)" class="mt-4 space-y-3">
-            ${authTab === "register" ? `
-              <div>
-                <label class="text-[11px] font-bold text-zinc-700">${s.f_name}</label>
-                <input id="epName" type="text" required class="mt-1 w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-xs text-zinc-950 focus:border-zinc-950 focus:outline-none" />
-              </div>` : ""}
-            <div>
-              <label class="text-[11px] font-bold text-zinc-700">${s.f_email}</label>
-              <input id="epEmail" type="email" required class="mt-1 w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-xs text-zinc-950 focus:border-zinc-950 focus:outline-none" />
-            </div>
-            <div>
-              <label class="text-[11px] font-bold text-zinc-700">${s.f_pass}</label>
-              <input id="epPass" type="password" required minlength="4" class="mt-1 w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-xs text-zinc-950 focus:border-zinc-950 focus:outline-none" />
-            </div>
-            ${authTab === "register" ? `
-              <label class="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5 text-[11px] font-semibold text-emerald-950 cursor-pointer">
-                <input id="epNewsCb" type="checkbox" checked class="mt-0.5 accent-zinc-950" />
-                <span>${s.cb_news}</span>
-              </label>` : ""}
-            <button type="submit" class="w-full rounded-full bg-zinc-950 py-3 text-xs font-extrabold text-white hover:bg-zinc-800 transition cursor-pointer">
-              ${authTab === "register" ? s.btn_submit_reg : s.btn_submit_login}
-            </button>
-            <div id="epAuthStatus" class="text-center text-xs min-h-[16px]"></div>
-          </form>
-        </div>`;
-    } else {
-      const orders = getOrders();
-      const saved = getSavedDesigns();
-      const promoOn = getDiscountPercent() > 0;
-      wrap.innerHTML = `
-        <div dir="${dir}" class="w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-3xl border border-zinc-200 bg-white p-6 shadow-2xl space-y-5">
-          <div class="flex items-center justify-between border-b border-zinc-200 pb-4">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">${escHtml(s.welcome_hi)} ${escHtml(u.name || u.email)}</div>
-              <div class="font-display text-lg font-extrabold text-zinc-950">${escHtml(s.btn_portal)}</div>
-              <div class="text-[11px] text-zinc-600">${escHtml(u.email)}</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="EntiuPortal.logout()" class="rounded-full border border-zinc-200 px-3 py-1 text-[11px] font-bold text-zinc-600 hover:border-rose-300 hover:text-rose-600 cursor-pointer">${s.logout}</button>
-              <button onclick="EntiuPortal.close()" class="rounded-full border border-zinc-200 px-2.5 py-1 text-xs text-zinc-600 hover:text-zinc-950 cursor-pointer">✕</button>
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-extrabold text-emerald-950">${s.promo_box_t}</div>
-              <div class="text-[11px] text-emerald-800">${s.promo_box_s} <code class="rounded bg-white px-1.5 py-0.5 font-mono font-extrabold text-zinc-950">WELCOME10</code></div>
-            </div>
-            <button onclick="EntiuPortal.activatePromo('WELCOME10','portal');EntiuPortal.renderModal();" class="shrink-0 rounded-full ${promoOn ? 'bg-emerald-700 text-white' : 'bg-zinc-950 text-white'} px-3.5 py-1.5 text-[11px] font-extrabold cursor-pointer">
-              ${promoOn ? s.promo_applied : s.promo_apply}
-            </button>
-          </div>
-
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-2">${s.sec_orders} (${orders.length})</div>
-            ${orders.length ? `<div class="space-y-2">${orders.map(o => `
-              <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-3 flex items-center justify-between text-xs">
-                <div>
-                  <div class="font-bold text-zinc-950">${escHtml(o.id)} · ${escHtml(o.date)}</div>
-                  <div class="text-[11px] text-zinc-600">${escHtml(o.items || "")}</div>
-                </div>
-                <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800">${escHtml(o.total || "")}</span>
-              </div>`).join("")}</div>` : `<div class="rounded-xl border border-dashed border-zinc-200 p-3.5 text-xs text-zinc-600">${s.no_orders}</div>`}
-          </div>
-
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-2">${s.sec_saved} (${saved.length})</div>
-            ${saved.length ? `<div class="grid grid-cols-2 gap-2">${saved.map(d => `
-              <a href="preview.html?id=${encodeURIComponent(d.code || "")}" class="rounded-xl border border-zinc-200 bg-white p-2.5 text-xs hover:border-zinc-900 transition flex items-center justify-between">
-                <span class="font-bold text-zinc-900 truncate">${escHtml(d.code)}</span>
-                <span class="text-[10px] font-bold text-emerald-700">↗</span>
-              </a>`).join("")}</div>` : `<div class="rounded-xl border border-dashed border-zinc-200 p-3.5 text-xs text-zinc-600">${s.no_saved}</div>`}
-          </div>
-
-          <form onsubmit="EntiuPortal.saveProfile(event)" class="rounded-2xl border border-zinc-200 bg-[#fafafa] p-4 space-y-2.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-600">${s.sec_profile}</div>
-            <div class="grid grid-cols-2 gap-2">
-              <input id="epProfName" type="text" value="${escHtml(u.name || "")}" placeholder="${escHtml(s.f_name)}" class="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950" />
-              <input id="epProfCity" type="text" value="${escHtml(u.city || "")}" placeholder="${escHtml(s.f_city)}" class="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-950" />
-            </div>
-            <div class="flex items-center justify-between">
-              <button type="submit" class="rounded-full bg-zinc-950 px-4 py-1.5 text-[11px] font-extrabold text-white hover:bg-zinc-800 cursor-pointer">${s.btn_save_prof}</button>
-              <span id="epProfStatus" class="text-[11px] font-bold text-emerald-700"></span>
-            </div>
-          </form>
-        </div>`;
-    }
-  }
-
-  function submitAuth(e) {
-    if (e) e.preventDefault();
-    const s = t();
-    const email = (document.getElementById("epEmail")?.value || "").trim().toLowerCase();
-    const pass = (document.getElementById("epPass")?.value || "").trim();
-    const st = document.getElementById("epAuthStatus");
-    if (!email || !email.includes("@") || pass.length < 4) {
-      if (st) st.innerHTML = `<span class="text-rose-600 font-semibold">${s.err_fill}</span>`;
-      return;
-    }
-    const accounts = loadJsonObject(ACCOUNTS_KEY);
-    if (authTab === "register") {
-      if (accounts[email]) {
-        if (st) st.innerHTML = `<span class="text-rose-600 font-semibold">${s.err_exists}</span>`;
-        return;
-      }
-      const name = (document.getElementById("epName")?.value || "").trim();
-      const news = !!document.getElementById("epNewsCb")?.checked;
-      const user = { email, name, pass, city: "", newsletter: news, createdAt: Date.now() };
-      accounts[email] = user;
-      saveJSON(ACCOUNTS_KEY, accounts);
-      activatePromo("WELCOME10", "register");
-      setSession({ email, name, city: "" });
-      notifyOwner(`NEW CLIENT ACCOUNT (-10%) — ${name || email}`, { Name: name, Email: email, Newsletter: news ? "Yes" : "No", PromoCode: "WELCOME10" });
-      renderModal();
-    } else {
-      const acc = accounts[email];
-      if (!acc || typeof acc !== "object" || Array.isArray(acc) || acc.pass !== pass) {
-        if (st) st.innerHTML = `<span class="text-rose-600 font-semibold">${s.err_wrong}</span>`;
-        return;
-      }
-      setSession({ email: acc.email, name: acc.name, city: acc.city || "" });
-      renderModal();
-    }
-  }
-
-  function saveProfile(e) {
-    if (e) e.preventDefault();
-    const u = getSession();
-    if (!u) return;
-    const name = (document.getElementById("epProfName")?.value || "").trim();
-    const city = (document.getElementById("epProfCity")?.value || "").trim();
-    const accounts = loadJsonObject(ACCOUNTS_KEY);
-    if (typeof u.email === "string" && accounts[u.email] && typeof accounts[u.email] === "object" && !Array.isArray(accounts[u.email])) {
-      accounts[u.email].name = name;
-      accounts[u.email].city = city;
-      saveJSON(ACCOUNTS_KEY, accounts);
-    }
-    setSession({ email: u.email, name, city });
-    const st = document.getElementById("epProfStatus");
-    if (st) st.textContent = t().prof_saved;
-  }
-
-  function logout() {
-    localStorage.removeItem(SESSION_KEY);
-    renderHeaderBtn();
-    renderModal();
-  }
-
   function open(tab) {
-    if (tab) authTab = tab;
-    renderModal();
-    const wrap = document.getElementById("entiuPortalModal");
-    wrap.classList.remove("hidden");
-    wrap.classList.add("flex");
+    const url = new URL("/portal.html", global.location.origin);
+    const lang = global.EntiuLang?.getLocale?.() || global.EntiuGlobalMatrix?.getPrefs?.().locale || "en-gb";
+    url.searchParams.set("lang", lang);
+    if (tab === "register" || tab === "reset" || tab === "login") url.searchParams.set("mode", tab);
+    global.location.assign(url.href);
   }
-
-  function close() {
-    const wrap = document.getElementById("entiuPortalModal");
-    if (!wrap) return;
-    wrap.classList.add("hidden");
-    wrap.classList.remove("flex");
+  function submitAuth(event) { event?.preventDefault(); open("login"); }
+  function saveProfile(event) { event?.preventDefault(); open(); }
+  function logout() { open(); }
+  function close() {}
+  function setTab(tab) { open(tab); }
+  function renderModal() {}
+  function scrubLegacyCredentials() {
+    // Remove only insecure local demo credentials/session, not server accounts, orders or favorites.
+    try {
+      const accounts = loadJsonObject(ACCOUNTS_KEY);
+      let changed = false;
+      for (const account of Object.values(accounts)) {
+        if (account && typeof account === "object" && Object.prototype.hasOwnProperty.call(account,"pass")) {
+          delete account.pass; changed = true;
+        }
+      }
+      if (changed) saveJSON(ACCOUNTS_KEY, accounts);
+      localStorage.removeItem(SESSION_KEY);
+    } catch {}
   }
-
-  function setTab(tab) { authTab = tab; renderModal(); }
 
   function boot() {
+    scrubLegacyCredentials();
     renderHeaderBtn();
     applyNewsletterStrings();
     syncCartProfile(getSession());

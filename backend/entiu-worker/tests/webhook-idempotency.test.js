@@ -193,6 +193,19 @@ describe('Stripe webhook fulfillment, R2 download tokens, and idempotency', () =
     assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM download_tokens').get().c, count);
   });
 
+  it('revokes downloads on a verified full refund but not a partial refund', async () => {
+    const env=createTestEnv();
+    seedPendingOrder(env.DB);
+    await sendSignedWebhook(env,{id:'evt_paid_refund',type:'checkout.session.completed',data:{object:{id:'cs_test_idemp_1',payment_intent:'pi_refund',payment_status:'paid',amount_total:7500,currency:'gbp'}}});
+    const tok=env.DB.sqlite.prepare('SELECT token FROM download_tokens').get().token;
+    for(const [id,refunded,amount_refunded] of [['evt_partial',false,100],['evt_full',true,7500]]) {
+      const r=await sendSignedWebhook(env,{id,type:'charge.refunded',data:{object:{payment_intent:'pi_refund',refunded,amount_refunded,amount:7500,currency:'gbp'}}});
+      assert.equal(r.status,200);
+      assert.equal(env.DB.sqlite.prepare('SELECT payment_status FROM orders').get().payment_status,refunded?'refunded':'payment_confirmed');
+    }
+    const dl=await worker.fetch(new Request('https://entiu.store/api/downloads/'+tok),env);
+    assert.equal(dl.status,403);
+  });
   it('handles non-checkout events and unknown sessions idempotently without creating tokens', async () => {
     const env = createTestEnv();
 

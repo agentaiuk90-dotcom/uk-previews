@@ -121,7 +121,8 @@ function corsHeaders(req, env) {
     "Access-Control-Allow-Origin": allow,
     "Access-Control-Allow-Credentials": "true",
     "Access-Control-Allow-Methods": "GET, POST, PATCH, PUT, DELETE, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-MFA-Verified, X-MFA-Code",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Vary": "Origin",
   };
 }
 
@@ -214,11 +215,10 @@ async function getAuthUser(req, env) {
   return sess ? sess.user : null;
 }
 
-function checkMfaSatisfied(req, user) {
-  if (!user || Number(user.mfa_enabled) !== 1) return true;
-  const verifiedFlag = (req.headers.get("X-MFA-Verified") || "").trim().toLowerCase();
-  const code = (req.headers.get("X-MFA-Code") || "").trim();
-  return verifiedFlag === "1" || verifiedFlag === "true" || /^\d{6}$/.test(code);
+function checkMfaSatisfied(_req, user) {
+  // No server-verified MFA session is implemented yet. Fail closed for enrolled accounts;
+  // never allow an arbitrary client header or six-digit string to bypass MFA.
+  return Boolean(user) && Number(user.mfa_enabled) !== 1;
 }
 
 function clearSessionCookie() {
@@ -776,6 +776,21 @@ export default {
             statements.push(env.DB.prepare("INSERT OR IGNORE INTO stripe_events (event_id, event_type) VALUES (?, ?)").bind(ev.id, ev.type));
             await env.DB.batch(statements);
             return json({ received: true }, 200);
+          }
+        }
+        // Lifecycle updates must not overwrite already-paid orders, or revoke access on partial refunds.
+        if (ev.type === "checkout.session.expired" || ev.type === "checkout.session.async_payment_failed") {
+          const sid = asStr(ev.data?.object?.id);
+          if (sid) await env.DB.prepare("UPDATE orders SET payment_status = ?, fulfillment_status = ?, updated_at = datetime(\'now\') WHERE stripe_session_id = ? AND payment_status = \'pending_payment\'").bind(ev.type === "checkout.session.expired" ? "cancelled" : "failed", ev.type === "checkout.session.expired" ? "cancelled" : "failed", sid).run();
+        }
+        if (ev.type === "charge.refunded") {
+          const charge = ev.data?.object;
+          const pi = asStr(charge?.payment_intent);
+          if (pi && charge.refunded === true && Number.isInteger(charge.amount_refunded) && charge.amount_refunded === charge.amount) {
+            await env.DB.batch([
+              env.DB.prepare("UPDATE orders SET payment_status = \'refunded\', fulfillment_status = \'refunded\', updated_at = datetime(\'now\') WHERE stripe_payment_intent = ? AND payment_status = \'payment_confirmed\' AND total_minor = ? AND currency = ?").bind(pi, charge.amount, asStr(charge.currency).toUpperCase()),
+              env.DB.prepare("DELETE FROM download_tokens WHERE order_id IN (SELECT id FROM orders WHERE stripe_payment_intent = ? AND payment_status = \'refunded\')").bind(pi)
+            ]);
           }
         }
         // A completed checkout can still be unpaid. Its later async_payment_succeeded event has a distinct ID.

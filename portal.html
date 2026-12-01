@@ -458,7 +458,7 @@
           return;
         }
         fb.textContent = "";
-        await fetchMeAndMount();
+        if (!(await fetchMeAndMount())) fb.textContent = "Session unavailable. Your browser may block cross-site cookies; please contact support.";
       } catch {
         fb.textContent = "Unable to reach live API from this origin.";
         if (IS_LOCALHOST) document.getElementById("localFallbackBox").classList.remove("hidden");
@@ -697,6 +697,8 @@
       });
     }
 
+    const initialMode = new URLSearchParams(location.search).get("mode");
+    if (["login","register","reset"].includes(initialMode)) setAuthMode(initialMode);
     document.getElementById("statSaved").textContent = String(loadFavs().length);
     renderPricing();
 

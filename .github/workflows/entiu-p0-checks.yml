@@ -15,6 +15,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check js/cart.js && node --check js/global-matrix.js && node --check js/lang-engine.js && node --check backend/entiu-worker/src/index.js
+      - run: node --check js/portal.js && node --check js/cart.js && node --check js/global-matrix.js && node --check js/lang-engine.js && node --check backend/entiu-worker/src/index.js
       - run: npm test
         working-directory: backend/entiu-worker

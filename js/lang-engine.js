@@ -266,6 +266,7 @@
 
     activeLocale = norm;
     activeDict = dict;
+    document.documentElement.removeAttribute("data-locale-error");
     document.documentElement.lang = meta.bcp47;
     document.documentElement.setAttribute("data-locale", norm);
     document.documentElement.dir = meta.dir;

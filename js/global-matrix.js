@@ -241,7 +241,7 @@
   }
   function applyLocaleToDom(code){
     const l=findLocale(code);document.documentElement.lang=global.EntiuLang?.LOCALE_META?.[l.code]?.bcp47||l.code;document.documentElement.dir=l.dir;
-    if(global.EntiuLang?.setLocale)global.EntiuLang.setLocale(l.code).catch(()=>{});
+    if(global.EntiuLang?.setLocale)global.EntiuLang.setLocale(l.code).catch(()=>{document.documentElement.setAttribute("data-locale-error",l.code);});
     syncMountedSelectors();applyPrices();try{global.EntiuCart?.render?.();}catch{}
   }
   function mount(target){
@@ -285,7 +285,7 @@
     const params=new URLSearchParams(global.location.search),matched=detectPathLocale()||resolveLocaleFromParam(params.get("lang")),saved=readStored(),next={...loadPrefs()};
     if(matched)next.locale=matched.code;
     if(!saved&&matched){next.country=regionOfLocale(matched.code);next.currency=COUNTRY_DEFAULTS[next.country][1];next.templateLocale=matched.code;}
-    const c=String(params.get("currency")||"").toUpperCase();if(CURRENCIES_33[c]){next.currency=c;next.explicitCurrency=true;}
+    const c=String(params.get("currency")||"").toUpperCase();if(CURRENCIES_33[c]){next.currency=c;next.explicitCurrency=true;params.delete("currency");const u=new URL(global.location.href);u.search=params.toString();global.history.replaceState(null,"",u.href);}
     savePrefs(next);mount("globalMatrixSlot");applyLocaleToDom(next.locale);
     if(!saved&&!matched&&/^(\/|\/index\.html)$/.test(global.location.pathname))suggestGeo();
   }

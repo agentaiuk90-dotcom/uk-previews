@@ -17,7 +17,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs min-w-0 max-w-full">
         <div id="globalMatrixSlot" class="min-w-0 max-w-full"></div>
-        <a href="marketplace.html" data-t="nav_marketplace" class="rounded-full bg-zinc-950 px-3.5 sm:px-4 py-1.5 font-bold text-white hover:bg-zinc-800 whitespace-nowrap">Template Catalogue</a>
+        <a href="marketplace.html" data-preserve-lang="1" data-t="nav_marketplace" class="rounded-full bg-zinc-950 px-3.5 sm:px-4 py-1.5 font-bold text-white hover:bg-zinc-800 whitespace-nowrap">Template Catalogue</a>
         <button id="headerSignOutBtn" type="button" onclick="handleLogout()" data-t="auth_sign_out" class="hidden rounded-full border border-zinc-900 px-3.5 py-1.5 font-bold text-zinc-950 hover:bg-zinc-950 hover:text-white cursor-pointer whitespace-nowrap">Sign Out</button>
       </div>
     </div>
@@ -166,7 +166,7 @@
         <!-- Tab 2: My Websites -->
         <div id="tab-websites" class="pt-pane hidden rounded-2xl border border-zinc-200 bg-white p-6 space-y-3">
           <h2 class="text-lg font-extrabold text-zinc-950" data-t="portal_my_websites">My Websites</h2>
-          <div id="websitesList" class="text-xs text-zinc-700">No active websites provisioned on this account yet. Browse the <a href="marketplace.html" class="underline font-bold text-zinc-950">ENTIU Marketplace</a> to choose a 6-page template.</div>
+          <div id="websitesList" class="text-xs text-zinc-700">No active websites provisioned on this account yet. Browse the <a href="marketplace.html" data-preserve-lang="1" class="underline font-bold text-zinc-950">ENTIU Marketplace</a> to choose a 6-page template.</div>
         </div>
 
         <!-- Tab 3: Orders & Downloads -->
@@ -269,12 +269,12 @@
         · <span data-t="footer_contact">Contact:</span> <a href="mailto:support@entiu.store" class="font-bold text-zinc-950 underline">support@entiu.store</a>
       </div>
       <nav class="flex flex-wrap gap-3">
-        <a href="legal/terms.html" data-t="legal_terms" class="hover:text-zinc-950 underline">Terms</a>
-        <a href="legal/privacy.html" data-t="legal_privacy" class="hover:text-zinc-950 underline">Privacy Policy</a>
-        <a href="legal/cookies.html" data-t="legal_cookies" class="hover:text-zinc-950 underline">Cookies</a>
-        <a href="legal/refunds.html" data-t="legal_refunds" class="hover:text-zinc-950 underline">Refunds</a>
-        <a href="legal/license.html" data-t="legal_license" class="hover:text-zinc-950 underline">Licence</a>
-        <a href="legal/company.html" data-t="legal_company" class="hover:text-zinc-950 underline">Company Info</a>
+        <a href="legal/terms.html" data-preserve-lang="1" data-t="legal_terms" class="hover:text-zinc-950 underline">Terms</a>
+        <a href="legal/privacy.html" data-preserve-lang="1" data-t="legal_privacy" class="hover:text-zinc-950 underline">Privacy Policy</a>
+        <a href="legal/cookies.html" data-preserve-lang="1" data-t="legal_cookies" class="hover:text-zinc-950 underline">Cookies</a>
+        <a href="legal/refunds.html" data-preserve-lang="1" data-t="legal_refunds" class="hover:text-zinc-950 underline">Refunds</a>
+        <a href="legal/license.html" data-preserve-lang="1" data-t="legal_license" class="hover:text-zinc-950 underline">Licence</a>
+        <a href="legal/company.html" data-preserve-lang="1" data-t="legal_company" class="hover:text-zinc-950 underline">Company Info</a>
       </nav>
     </div>
   </footer>
@@ -531,8 +531,8 @@
         company_name: document.getElementById("profCompany").value.trim(),
         city: document.getElementById("profCity").value.trim(),
         country_code: (document.getElementById("profCountry").value.trim() || "GB").toUpperCase(),
-        locale: locSel.value,
-        currency: ccySel.value,
+        locale: GM.getPrefs().locale,
+        currency: GM.getPrefs().currency,
       };
       if (offlineDemoMode) {
         out.textContent = "Saved in local offline preview only.";

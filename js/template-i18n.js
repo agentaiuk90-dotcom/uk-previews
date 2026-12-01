@@ -41,6 +41,7 @@
   const packCache = Object.create(null);
   const mapCache = Object.create(null);
   let activeLang = "en-gb";
+  let applySeq = 0;
   const origTextMap = new WeakMap();
   const origAttrMap = new WeakMap();
   let origDocTitle = null;
@@ -125,6 +126,9 @@
       if (!Array.isArray(src) || !Array.isArray(tgt)) return null;
       const m = new Map();
       const len = Math.min(src.length, tgt.length);
+      // Report incomplete translations explicitly; never present partial packs as fully translated.
+      document.documentElement.dataset.tplTranslationCoverage = String(len) + "/" + String(src.length);
+      document.documentElement.dataset.tplTranslationStatus = len === src.length ? "complete-pack" : "partial-pack";
       for (let i = 0; i < len; i++) {
         const k = src[i];
         const v = tgt[i];
@@ -256,12 +260,14 @@
 
   async function applyTemplateLanguage(lang) {
     const lc = normLocale(lang);
+    const seq = ++applySeq;
     activeLang = lc;
     const isTemplatePage = (window.location.pathname || "").includes("/templates/v4/");
     if (isTemplatePage) {
       applyDirectionAndFont(lc);
       rewriteInternalLinks(lc);
       const dict = await loadLocaleMap(lc);
+      if(seq !== applySeq) return;
       translateDOM(dict);
       try {
         if (window.parent && window.parent !== window) {
@@ -271,6 +277,7 @@
     } else {
       // On storefront pages (products/*.html, marketplace.html), only translate [data-tpl-str] nodes
       const dict = await loadLocaleMap(lc);
+      if(seq !== applySeq) return;
       document.querySelectorAll("[data-tpl-str]").forEach(el => {
         const orig = el.getAttribute("data-tpl-str") || "";
         if (!orig) return;
@@ -299,7 +306,7 @@
   }
 
   window.addEventListener("message", ev => {
-    if (!ev || !ev.data || ev.data.type !== "entiu:tpl_lang") return;
+    if (!ev || ev.origin !== window.location.origin || ev.source !== window.parent || !ev.data || ev.data.type !== "entiu:tpl_lang") return;
     if (ev.data.lang) applyTemplateLanguage(ev.data.lang);
   });
 

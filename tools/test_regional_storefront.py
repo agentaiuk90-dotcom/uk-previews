@@ -22,7 +22,7 @@ def stored(page): return page.evaluate("window.EntiuGlobalMatrix.getPrefs()")
 def ready(page,locale):
     page.wait_for_function("(locale)=>window.EntiuLang?.isReady() && document.documentElement.dataset.locale===locale",arg=locale,timeout=15000)
     assert page.locator("[data-region-trigger]").count()==1
-    assert page.locator("[data-region-trigger] img").evaluate("(el)=>el.complete && el.naturalWidth>0") or page.locator("[data-region-trigger] img").evaluate("(el)=>new Promise(resolve=>{el.addEventListener('load',()=>resolve(true),{once:true});el.addEventListener('error',()=>resolve(false),{once:true});setTimeout(()=>resolve(el.naturalWidth>0),3000)})"
+    page.wait_for_function("() => {const img=document.querySelector('[data-region-trigger] img');return img && img.complete && img.naturalWidth>0}",timeout=5000)
 def configure(ctx, country="PL"):
     def intercept(route):
         u=urlparse(route.request.url)

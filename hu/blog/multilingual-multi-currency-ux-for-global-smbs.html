@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hu-HU" dir="ltr" data-locale="hu" data-entiu-route="blog-post">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Többnyelvű és több pénznemben használható kirakatok tervezése az elrendezés vagy a keresőoptimalizálás megsértése nélkül — ENTIU</title>
+  <meta name="description" content="Tervezési minták a nyelv és a pénznem szétválasztásához, a kétirányú hreflang és kanonikus címkék megvalósításához, valamint a jobbról balra (RTL) elrendezések tiszta támogatásához." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://entiu.store/hu/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="x-default" href="https://entiu.store/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="pl-PL" href="https://entiu.store/pl/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="de-DE" href="https://entiu.store/de/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="en-GB" href="https://entiu.store/en-gb/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="en-US" href="https://entiu.store/en-us/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="fr-FR" href="https://entiu.store/fr/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="fr-CA" href="https://entiu.store/fr-ca/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://entiu.store/es/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="es-MX" href="https://entiu.store/es-mx/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="it-IT" href="https://entiu.store/it/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="pt-PT" href="https://entiu.store/pt/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://entiu.store/pt-br/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="nl-NL" href="https://entiu.store/nl/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="cs-CZ" href="https://entiu.store/cs/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="sk-SK" href="https://entiu.store/sk/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="ro-RO" href="https://entiu.store/ro/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="hu-HU" href="https://entiu.store/hu/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="sv-SE" href="https://entiu.store/sv/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="nb-NO" href="https://entiu.store/no/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="da-DK" href="https://entiu.store/da/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="fi-FI" href="https://entiu.store/fi/blogi/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="el-GR" href="https://entiu.store/el/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="tr-TR" href="https://entiu.store/tr/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="uk-UA" href="https://entiu.store/uk/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="ru-RU" href="https://entiu.store/ru/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="ar-AE" href="https://entiu.store/ar/mudawwana/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="he-IL" href="https://entiu.store/he/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="hi-IN" href="https://entiu.store/hi/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://entiu.store/zh-cn/boke/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="zh-TW" href="https://entiu.store/zh-tw/buluoge/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="ja-JP" href="https://entiu.store/ja/burogu/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="ko-KR" href="https://entiu.store/ko/beullogeu/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="id-ID" href="https://entiu.store/id/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="vi-VN" href="https://entiu.store/vi/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="th-TH" href="https://entiu.store/th/blok/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ENTIU" />
+  <meta property="og:locale" content="hu_HU" />
+  <meta property="og:title" content="Többnyelvű és több pénznemben használható kirakatok tervezése az elrendezés vagy a keresőoptimalizálás megsértése nélkül — ENTIU" />
+  <meta property="og:description" content="Tervezési minták a nyelv és a pénznem szétválasztásához, a kétirányú hreflang és kanonikus címkék megvalósításához, valamint a jobbról balra (RTL) elrendezések tiszta támogatásához." />
+  <meta property="og:url" content="https://entiu.store/hu/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <meta property="og:image" content="https://entiu.store/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Többnyelvű és több pénznemben használható kirakatok tervezése az elrendezés vagy a keresőoptimalizálás megsértése nélkül — ENTIU" />
+  <meta name="twitter:description" content="Tervezési minták a nyelv és a pénznem szétválasztásához, a kétirányú hreflang és kanonikus címkék megvalósításához, valamint a jobbról balra (RTL) elrendezések tiszta támogatásához." />
+  <meta name="twitter:image" content="https://entiu.store/og-cover.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Többnyelvű és több pénznemben használható kirakatok tervezése az elrendezés vagy a keresőoptimalizálás megsértése nélkül",
+  "description": "Tervezési minták a nyelv és a pénznem szétválasztásához, a kétirányú hreflang és kanonikus címkék megvalósításához, valamint a jobbról balra (RTL) elrendezések tiszta támogatásához.",
+  "inLanguage": "hu-HU",
+  "image": "https://entiu.store/og-cover.png",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "ENTIU",
+    "url": "https://entiu.store/hu/rolunk/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ENTIU",
+    "url": "https://entiu.store/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://entiu.store/favicon.svg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://entiu.store/hu/blog/multilingual-multi-currency-ux-for-global-smbs.html"
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/entiu-tw.min.css?v=4.2" />
+  <style>body{background:#f6f6f7;color:#111113;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}.font-editorial{font-family:'Instrument Serif',serif;}.font-display{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+</head>
+<body class="min-h-screen overflow-x-hidden flex flex-col bg-[#f6f6f7] text-[#111113]">
+  <header class="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/95 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-[1400px] flex-wrap xl:flex-nowrap items-center justify-between gap-2.5 px-4 sm:px-5 py-2.5 min-w-0">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="../" class="flex items-center gap-2 shrink-0">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 font-display text-xs font-extrabold text-white">ES</span>
+          <span class="font-display text-[15px] font-extrabold tracking-tight text-zinc-950">Entiu<span class="text-zinc-600 font-semibold">.store</span></span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-4 text-[13px] font-medium text-zinc-600 min-w-0">
+          <a href="../" data-t="nav_home" class="hover:text-zinc-950 transition whitespace-nowrap">Kezdőlap</a>
+          <a href="../katalogus/" data-t="nav_marketplace" class="inline-flex items-center gap-1.5 font-bold text-emerald-700 hover:text-zinc-950 transition whitespace-nowrap">Sablonkatalógus</a>
+          <a href="../blog/" data-t="nav_blog" class="text-zinc-950 font-bold whitespace-nowrap">Blog és útmutatók</a>
+          <a href="../ugyfelkapu/" data-t="nav_portal" class="hover:text-zinc-950 transition whitespace-nowrap">Ügyfélportál</a>
+          <a href="../rolunk/" data-t="nav_about" class="hover:text-zinc-950 transition whitespace-nowrap hidden xl:inline">Rólunk</a>
+          <a href="../sugo/" data-t="nav_help" class="hover:text-zinc-950 transition whitespace-nowrap hidden xl:inline">Súgóközpont</a>
+        </nav>
+      </div>
+      <div class="flex flex-wrap xl:flex-nowrap items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
+        <div id="globalMatrixSlot" class="min-w-0 max-w-full"></div>
+        <div id="clientPortalSlot" class="min-w-0"></div>
+        
+        <button type="button" onclick="EntiuCart.open()" class="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold text-white hover:bg-zinc-800 transition cursor-pointer shrink-0 whitespace-nowrap">
+          <span data-t="nav_cart">Kosár</span>
+          <span id="bagCount" class="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[10px] font-extrabold text-zinc-950">0</span>
+        </button>
+        <button id="mobileNavBtn" type="button" data-t-aria="nav_menu_open" aria-label="Menü megnyitása" onclick="document.getElementById('mobileNavDrawer').classList.toggle('hidden')" class="md:hidden rounded-full border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-bold text-zinc-800 cursor-pointer shrink-0">☰</button>
+      </div>
+    </div>
+    <div id="mobileNavDrawer" class="hidden md:hidden border-t border-zinc-200 bg-white px-4 py-3 space-y-2 text-xs font-semibold text-zinc-700">
+      <div class="flex flex-wrap gap-2">
+        <a href="../" data-t="nav_home" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Kezdőlap</a>
+        <a href="../katalogus/" data-t="nav_marketplace" class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-emerald-800 font-bold">Sablonkatalógus</a>
+        <a href="../blog/" data-t="nav_blog" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Blog és útmutatók</a>
+        <a href="../ugyfelkapu/" data-t="nav_portal" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Ügyfélportál</a>
+        <a href="../rolunk/" data-t="nav_about" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Rólunk</a>
+        <a href="../sugo/" data-t="nav_help" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Súgóközpont</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="border-b border-zinc-800 bg-[#090b10] text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-5 py-10 sm:py-14">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
+        <a href="./" data-t="nav_blog" class="font-semibold text-emerald-300 hover:underline">Blog és útmutatók</a>
+        <span aria-hidden="true">/</span>
+        <span>Globális UX és i18n</span>
+        <span aria-hidden="true">·</span>
+        <span>6 min olvasni</span>
+        <span aria-hidden="true">·</span>
+        <time datetime="2026-11-27" class="ltr-keep">2026-11-27</time>
+      </div>
+      <h1 class="mt-4 max-w-4xl font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white break-words">Többnyelvű és több pénznemben használható kirakatok tervezése az elrendezés vagy a keresőoptimalizálás megsértése nélkül</h1>
+      <p class="mt-4 max-w-3xl text-sm sm:text-base text-zinc-300 leading-relaxed">A nemzetközi látogatók ritkán férnek bele a merev ország-egyenlő-nyelv feltételezésekbe. A nyelvválasztás és a pénznemmegjelenítés szétválasztása, a kölcsönös hreflang címkék implementálása és az elrendezésbiztos RTL szabályok írása lehetővé teszi a független vállalkozások számára a határokon átnyúló ügyfelek tiszta kiszolgálását.</p>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-5 py-10 flex-1 w-full">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <article class="lg:col-span-8 space-y-8 min-w-0">
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:p-6">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Kulcs elvitel</div>
+          <p class="mt-2 text-sm text-zinc-800 leading-relaxed">Az országot, a nyelvet és a megjelenítési pénznemet független tengelyként kezelje. Az angol nyelven böngésző utazó a EUR vagy a JPY árazást részesítheti előnyben, míg egy arabul beszélő londoni ügyfél egy RTL interfészt szeretne párosítani a GBP-val.</p>
+        </div>
+        <section id="sec-1" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">1. A területi beállítások leválasztása a pénznemtől és a formázási szabályoktól</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">Hard-coupling currency to language creates friction for expats, remote teams, and international buyers. Az árakat determinisztikusan újra kell számítani egy mérvadó kiszolgáló alapvonalától, a területi beállításokat figyelembe vevő számformázás és a nulla tizedes pénznemek, például JPY, KRW és VND megfelelő kezelésével.</p>
+        </section>
+        <section id="sec-2" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">2. Kölcsönös hreflang és kanonikus higiénia</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">Minden honosított kirakat előtagnak szüksége van egy önreferencia gyűjtő URL-re és teljes kölcsönös hreflang alternatív linkekre, valamint x-default-re, hogy a keresőmotorok a megfelelő regionális oldalt szolgálják ki ismétlődő tartalomjelzők nélkül.</p>
+          <p class="text-sm text-zinc-700 leading-relaxed">Soha ne kényszerítsen automatikus IP-alapú átirányítást, amely megakadályozza a keresőrobotokat vagy az utazókat abban, hogy egy másik nyelvi verziót érjenek el.</p>
+        </section>
+        <section id="sec-3" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">3. Jobbról balra (RTL) támogatás CSS-hibák nélkül</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">Languages such as Arabic and Hebrew mirror reading flow when dir=&#x27;rtl&#x27; is active. A CSS logikai tulajdonságainak (margin-inline-start, text-start) használata a fizikai bal/jobb eltolások helyett a navigációt, a kártyákat és az űrlapokat mindkét irányban kiegyensúlyozottan tartja.</p>
+        </section>
+        <section id="sec-4" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">4. Határokon átnyúló ipari alkalmazások</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">A vendéglátó-, ingatlan- és étkezési vállalkozások azonnal profitálnak a független nyelv- és pénznemszabályozásból, mivel a nemzetközi ügyfelek érkezés előtt értékelik a foglalásokat.</p>
+        </section>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="../katalogus/" data-t="nav_marketplace" class="rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white hover:bg-zinc-800">Sablonkatalógus →</a>
+          <a href="wcag-accessibility-mobile-first-business-websites.html" class="rounded-full border border-zinc-300 bg-white px-5 py-2.5 text-xs font-bold text-zinc-900 hover:border-zinc-950">Következő útmutató →</a>
+        </div>
+      </article>
+
+      <aside class="lg:col-span-4 space-y-6 min-w-0">
+        <div class="lg:sticky lg:top-24 space-y-6">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-5 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-zinc-950">Ezen az oldalon</div>
+            <ul class="space-y-2 text-xs font-semibold text-zinc-700">
+              <li><a href="#sec-1" class="hover:text-zinc-950 hover:underline">1. A területi beállítások leválasztása a pénznemtől és a formázási szabályoktól</a></li>
+              <li><a href="#sec-2" class="hover:text-zinc-950 hover:underline">2. Kölcsönös hreflang és kanonikus higiénia</a></li>
+              <li><a href="#sec-3" class="hover:text-zinc-950 hover:underline">3. Jobbról balra (RTL) támogatás CSS-hibák nélkül</a></li>
+              <li><a href="#sec-4" class="hover:text-zinc-950 hover:underline">4. Határokon átnyúló ipari alkalmazások</a></li>
+            </ul>
+            <div class="pt-2 border-t border-zinc-100">
+              <a href="./" class="text-xs font-bold text-emerald-800 hover:underline">← Minden útmutató</a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-800 bg-[#090b10] p-5 text-white space-y-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">ENTIU 4.2</div>
+            <div class="flex items-baseline justify-between border-b border-white/15 pb-2 text-xs">
+              <span data-t="pkg_zip_name" class="text-zinc-300">Sablon ZIP</span>
+              <strong class="text-base font-extrabold text-white ltr-keep" data-price-gbp="15">7,395 Ft</strong>
+            </div>
+            <div class="flex items-baseline justify-between border-b border-white/15 pb-2 text-xs">
+              <span data-t="pkg_turnkey_name" class="text-zinc-300">Kulcsrakész weboldal és tárhely</span>
+              <strong class="text-base font-extrabold text-white ltr-keep" data-price-gbp="60">29,580 Ft</strong>
+            </div>
+            <div class="text-xs text-emerald-300 font-semibold ltr-keep">WELCOME10 esetén (-10%): WELCOME10 (-10%)</div>
+            <a href="../katalogus/" data-t="cta_explore_marketplace" class="block w-full rounded-full bg-emerald-400 py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Sablonkatalógus megtekintése →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white py-8 text-xs text-zinc-600">
+    <div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-3 px-4 sm:px-5 sm:flex-row">
+      <span data-t="footer_copy">© 2026 ENTIU · entiu.store</span>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium text-zinc-600">
+        <a href="../" data-t="nav_home" class="hover:text-zinc-950 hover:underline">Kezdőlap</a>
+        <a href="../katalogus/" data-t="nav_marketplace" class="hover:text-zinc-950 hover:underline">Sablonkatalógus</a>
+        <a href="../blog/" data-t="nav_blog" class="hover:text-zinc-950 hover:underline">Blog és útmutatók</a>
+        <a href="../ugyfelkapu/" data-t="nav_portal" class="hover:text-zinc-950 hover:underline">Ügyfélportál</a>
+        <a href="../rolunk/" data-t="nav_about" class="hover:text-zinc-950 hover:underline">Rólunk</a>
+        <a href="../sugo/" data-t="nav_help" class="hover:text-zinc-950 hover:underline">Súgóközpont</a>
+        <a href="../../legal/terms.html" data-t="legal_terms" class="hover:text-zinc-950 hover:underline">ÁSZF</a>
+        <a href="../../legal/privacy.html" data-t="legal_privacy" class="hover:text-zinc-950 hover:underline">Adatvédelmi tájékoztató</a>
+        <a href="../../legal/cookies.html" data-t="legal_cookies" class="hover:text-zinc-950 hover:underline">Sütik</a>
+        <a href="../../legal/refunds.html" data-t="legal_refunds" class="hover:text-zinc-950 hover:underline">Visszatérítés</a>
+        <a href="../../legal/license.html" data-t="legal_license" class="hover:text-zinc-950 hover:underline">Licenc</a>
+        <a href="../../legal/company.html" data-t="legal_company" class="hover:text-zinc-950 hover:underline">Cégadatok</a>
+        <button type="button" onclick="if(window.EntiuConsent)window.EntiuConsent.open()" data-t="legal_cookie_settings" class="hover:text-zinc-950 hover:underline cursor-pointer">Sütibeállítások</button>
+      </div>
+      <span><span data-t="footer_contact">Kapcsolat:</span> <a href="mailto:hello@entiu.store" class="font-semibold text-zinc-900 hover:underline ltr-keep">hello@entiu.store</a></span>
+    </div>
+  </footer>
+
+  <script src="../../js/lang-engine.js?v=4.2"></script>
+  <script src="../../js/global-matrix.js?v=4.2"></script>
+  <script src="../../js/region-engine.js?v=4.2"></script>
+  <script src="../../js/cart.js?v=9"></script>
+  <script src="../../js/portal.js?v=3"></script>
+  <script src="../../js/consent.js?v=4.2"></script>
+</body>
+</html>

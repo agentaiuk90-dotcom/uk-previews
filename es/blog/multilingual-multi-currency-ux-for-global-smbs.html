@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es-ES" dir="ltr" data-locale="es" data-entiu-route="blog-post">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diseño de escaparates multilingües y multidivisa sin alterar el diseño ni el SEO — ENTIU</title>
+  <meta name="description" content="Patrones de ingeniería para desacoplar el lenguaje de la moneda, implementar etiquetas bidireccionales hreflang y canónicas, y admitir diseños de derecha a izquierda (RTL) de manera limpia." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://entiu.store/es/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="x-default" href="https://entiu.store/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="pl-PL" href="https://entiu.store/pl/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="de-DE" href="https://entiu.store/de/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="en-GB" href="https://entiu.store/en-gb/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="en-US" href="https://entiu.store/en-us/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="fr-FR" href="https://entiu.store/fr/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="fr-CA" href="https://entiu.store/fr-ca/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://entiu.store/es/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="es-MX" href="https://entiu.store/es-mx/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="it-IT" href="https://entiu.store/it/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="pt-PT" href="https://entiu.store/pt/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://entiu.store/pt-br/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="nl-NL" href="https://entiu.store/nl/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="cs-CZ" href="https://entiu.store/cs/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="sk-SK" href="https://entiu.store/sk/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="ro-RO" href="https://entiu.store/ro/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="hu-HU" href="https://entiu.store/hu/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="sv-SE" href="https://entiu.store/sv/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="nb-NO" href="https://entiu.store/no/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="da-DK" href="https://entiu.store/da/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="fi-FI" href="https://entiu.store/fi/blogi/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="el-GR" href="https://entiu.store/el/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="tr-TR" href="https://entiu.store/tr/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="uk-UA" href="https://entiu.store/uk/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="ru-RU" href="https://entiu.store/ru/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="ar-AE" href="https://entiu.store/ar/mudawwana/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="he-IL" href="https://entiu.store/he/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="hi-IN" href="https://entiu.store/hi/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://entiu.store/zh-cn/boke/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="zh-TW" href="https://entiu.store/zh-tw/buluoge/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="ja-JP" href="https://entiu.store/ja/burogu/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="ko-KR" href="https://entiu.store/ko/beullogeu/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="id-ID" href="https://entiu.store/id/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="vi-VN" href="https://entiu.store/vi/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="alternate" hreflang="th-TH" href="https://entiu.store/th/blok/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ENTIU" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Diseño de escaparates multilingües y multidivisa sin alterar el diseño ni el SEO — ENTIU" />
+  <meta property="og:description" content="Patrones de ingeniería para desacoplar el lenguaje de la moneda, implementar etiquetas bidireccionales hreflang y canónicas, y admitir diseños de derecha a izquierda (RTL) de manera limpia." />
+  <meta property="og:url" content="https://entiu.store/es/blog/multilingual-multi-currency-ux-for-global-smbs.html" />
+  <meta property="og:image" content="https://entiu.store/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Diseño de escaparates multilingües y multidivisa sin alterar el diseño ni el SEO — ENTIU" />
+  <meta name="twitter:description" content="Patrones de ingeniería para desacoplar el lenguaje de la moneda, implementar etiquetas bidireccionales hreflang y canónicas, y admitir diseños de derecha a izquierda (RTL) de manera limpia." />
+  <meta name="twitter:image" content="https://entiu.store/og-cover.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Diseño de escaparates multilingües y multidivisa sin alterar el diseño ni el SEO",
+  "description": "Patrones de ingeniería para desacoplar el lenguaje de la moneda, implementar etiquetas bidireccionales hreflang y canónicas, y admitir diseños de derecha a izquierda (RTL) de manera limpia.",
+  "inLanguage": "es-ES",
+  "image": "https://entiu.store/og-cover.png",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "ENTIU",
+    "url": "https://entiu.store/es/nosotros/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ENTIU",
+    "url": "https://entiu.store/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://entiu.store/favicon.svg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://entiu.store/es/blog/multilingual-multi-currency-ux-for-global-smbs.html"
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/entiu-tw.min.css?v=4.2" />
+  <style>body{background:#f6f6f7;color:#111113;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}.font-editorial{font-family:'Instrument Serif',serif;}.font-display{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+</head>
+<body class="min-h-screen overflow-x-hidden flex flex-col bg-[#f6f6f7] text-[#111113]">
+  <header class="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/95 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-[1400px] flex-wrap xl:flex-nowrap items-center justify-between gap-2.5 px-4 sm:px-5 py-2.5 min-w-0">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="../" class="flex items-center gap-2 shrink-0">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 font-display text-xs font-extrabold text-white">ES</span>
+          <span class="font-display text-[15px] font-extrabold tracking-tight text-zinc-950">Entiu<span class="text-zinc-600 font-semibold">.store</span></span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-4 text-[13px] font-medium text-zinc-600 min-w-0">
+          <a href="../" data-t="nav_home" class="hover:text-zinc-950 transition whitespace-nowrap">Inicio</a>
+          <a href="../catalogo/" data-t="nav_marketplace" class="inline-flex items-center gap-1.5 font-bold text-emerald-700 hover:text-zinc-950 transition whitespace-nowrap">Catálogo de plantillas</a>
+          <a href="../blog/" data-t="nav_blog" class="text-zinc-950 font-bold whitespace-nowrap">Blog y guías</a>
+          <a href="../portal/" data-t="nav_portal" class="hover:text-zinc-950 transition whitespace-nowrap">Portal de clientes</a>
+          <a href="../nosotros/" data-t="nav_about" class="hover:text-zinc-950 transition whitespace-nowrap hidden xl:inline">Nosotros</a>
+          <a href="../ayuda/" data-t="nav_help" class="hover:text-zinc-950 transition whitespace-nowrap hidden xl:inline">Centro de ayuda</a>
+        </nav>
+      </div>
+      <div class="flex flex-wrap xl:flex-nowrap items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
+        <div id="globalMatrixSlot" class="min-w-0 max-w-full"></div>
+        <div id="clientPortalSlot" class="min-w-0"></div>
+        
+        <button type="button" onclick="EntiuCart.open()" class="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold text-white hover:bg-zinc-800 transition cursor-pointer shrink-0 whitespace-nowrap">
+          <span data-t="nav_cart">Cesta</span>
+          <span id="bagCount" class="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[10px] font-extrabold text-zinc-950">0</span>
+        </button>
+        <button id="mobileNavBtn" type="button" data-t-aria="nav_menu_open" aria-label="Abrir menú" onclick="document.getElementById('mobileNavDrawer').classList.toggle('hidden')" class="md:hidden rounded-full border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-bold text-zinc-800 cursor-pointer shrink-0">☰</button>
+      </div>
+    </div>
+    <div id="mobileNavDrawer" class="hidden md:hidden border-t border-zinc-200 bg-white px-4 py-3 space-y-2 text-xs font-semibold text-zinc-700">
+      <div class="flex flex-wrap gap-2">
+        <a href="../" data-t="nav_home" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Inicio</a>
+        <a href="../catalogo/" data-t="nav_marketplace" class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-emerald-800 font-bold">Catálogo de plantillas</a>
+        <a href="../blog/" data-t="nav_blog" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Blog y guías</a>
+        <a href="../portal/" data-t="nav_portal" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Portal de clientes</a>
+        <a href="../nosotros/" data-t="nav_about" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Nosotros</a>
+        <a href="../ayuda/" data-t="nav_help" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Centro de ayuda</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="border-b border-zinc-800 bg-[#090b10] text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-5 py-10 sm:py-14">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
+        <a href="./" data-t="nav_blog" class="font-semibold text-emerald-300 hover:underline">Blog y guías</a>
+        <span aria-hidden="true">/</span>
+        <span>Experiencia de usuario global e i18n</span>
+        <span aria-hidden="true">·</span>
+        <span>6 lectura mínima</span>
+        <span aria-hidden="true">·</span>
+        <time datetime="2026-11-27" class="ltr-keep">2026-11-27</time>
+      </div>
+      <h1 class="mt-4 max-w-4xl font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white break-words">Diseño de escaparates multilingües y multidivisa sin alterar el diseño ni el SEO</h1>
+      <p class="mt-4 max-w-3xl text-sm sm:text-base text-zinc-300 leading-relaxed">Los visitantes internacionales rara vez encajan en el rígido supuesto de que el país es igual al idioma. Desacoplar la selección de idioma de la visualización de moneda, implementar etiquetas hreflang recíprocas y escribir reglas RTL de diseño seguro permiten a las empresas independientes atender a los clientes transfronterizos de manera limpia.</p>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-5 py-10 flex-1 w-full">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <article class="lg:col-span-8 space-y-8 min-w-0">
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:p-6">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Conclusión clave</div>
+          <p class="mt-2 text-sm text-zinc-800 leading-relaxed">Trate el país, el idioma y la moneda de visualización como ejes independientes. Un viajero que navega en inglés puede preferir los precios EUR o JPY, mientras que un cliente de habla árabe en Londres puede querer una interfaz RTL combinada con GBP.</p>
+        </div>
+        <section id="sec-1" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">1. Desacoplar la configuración regional de la moneda y las reglas de formato</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">La fuerte vinculación entre la moneda y el idioma crea fricciones para los expatriados, los equipos remotos y los compradores internacionales. Los precios deben recalcularse de manera determinista a partir de una base de servidor autorizada utilizando un formato numérico que tenga en cuenta la configuración regional y un manejo adecuado de monedas con cero decimales, como JPY, KRW y VND.</p>
+        </section>
+        <section id="sec-2" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">2. hreflang Recíproca y Higiene Canónica</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">Cada prefijo de escaparate localizado necesita una URL canónica de autorreferencia y enlaces alternativos recíprocos completos hreflang más x-default para que los motores de búsqueda muestren la página regional correcta sin indicadores de contenido duplicado.</p>
+          <p class="text-sm text-zinc-700 leading-relaxed">Nunca fuerces redireccionamientos IP automáticos que impidan que los robots de búsqueda o los viajeros accedan a la versión en otro idioma.</p>
+        </section>
+        <section id="sec-3" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">3. Compatible con derecha a izquierda (RTL) sin rotura de CSS</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">Idiomas como el árabe y el hebreo se leen en espejo cuando dir=&#x27;rtl&#x27; está activo. El uso de propiedades lógicas de CSS (margen-inicio-inicio, texto-inicio) en lugar de desplazamientos físicos izquierda/derecha mantiene la navegación, las tarjetas y los formularios equilibrados en ambas direcciones.</p>
+        </section>
+        <section id="sec-4" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">4. Aplicaciones industriales transfronterizas</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">Las empresas hoteleras, inmobiliarias y gastronómicas se benefician inmediatamente de controles independientes de idioma y moneda porque los clientes internacionales evalúan las reservas antes de su llegada.</p>
+        </section>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="../catalogo/" data-t="nav_marketplace" class="rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white hover:bg-zinc-800">Catálogo de plantillas →</a>
+          <a href="wcag-accessibility-mobile-first-business-websites.html" class="rounded-full border border-zinc-300 bg-white px-5 py-2.5 text-xs font-bold text-zinc-900 hover:border-zinc-950">Siguiente guía →</a>
+        </div>
+      </article>
+
+      <aside class="lg:col-span-4 space-y-6 min-w-0">
+        <div class="lg:sticky lg:top-24 space-y-6">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-5 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-zinc-950">En esta página</div>
+            <ul class="space-y-2 text-xs font-semibold text-zinc-700">
+              <li><a href="#sec-1" class="hover:text-zinc-950 hover:underline">1. Desacoplar la configuración regional de la moneda y las reglas de formato</a></li>
+              <li><a href="#sec-2" class="hover:text-zinc-950 hover:underline">2. hreflang Recíproca y Higiene Canónica</a></li>
+              <li><a href="#sec-3" class="hover:text-zinc-950 hover:underline">3. Compatible con derecha a izquierda (RTL) sin rotura de CSS</a></li>
+              <li><a href="#sec-4" class="hover:text-zinc-950 hover:underline">4. Aplicaciones industriales transfronterizas</a></li>
+            </ul>
+            <div class="pt-2 border-t border-zinc-100">
+              <a href="./" class="text-xs font-bold text-emerald-800 hover:underline">← Todas las guías</a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-800 bg-[#090b10] p-5 text-white space-y-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">ENTIU 4.2</div>
+            <div class="flex items-baseline justify-between border-b border-white/15 pb-2 text-xs">
+              <span data-t="pkg_zip_name" class="text-zinc-300">Plantilla ZIP</span>
+              <strong class="text-base font-extrabold text-white ltr-keep" data-price-gbp="15">€18</strong>
+            </div>
+            <div class="flex items-baseline justify-between border-b border-white/15 pb-2 text-xs">
+              <span data-t="pkg_turnkey_name" class="text-zinc-300">Web llave en mano y alojamiento</span>
+              <strong class="text-base font-extrabold text-white ltr-keep" data-price-gbp="60">€72</strong>
+            </div>
+            <div class="text-xs text-emerald-300 font-semibold ltr-keep">Con WELCOME10 (-10%): WELCOME10 (-10%)</div>
+            <a href="../catalogo/" data-t="cta_explore_marketplace" class="block w-full rounded-full bg-emerald-400 py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Explorar catálogo →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white py-8 text-xs text-zinc-600">
+    <div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-3 px-4 sm:px-5 sm:flex-row">
+      <span data-t="footer_copy">© 2026 ENTIU · entiu.store</span>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium text-zinc-600">
+        <a href="../" data-t="nav_home" class="hover:text-zinc-950 hover:underline">Inicio</a>
+        <a href="../catalogo/" data-t="nav_marketplace" class="hover:text-zinc-950 hover:underline">Catálogo de plantillas</a>
+        <a href="../blog/" data-t="nav_blog" class="hover:text-zinc-950 hover:underline">Blog y guías</a>
+        <a href="../portal/" data-t="nav_portal" class="hover:text-zinc-950 hover:underline">Portal de clientes</a>
+        <a href="../nosotros/" data-t="nav_about" class="hover:text-zinc-950 hover:underline">Nosotros</a>
+        <a href="../ayuda/" data-t="nav_help" class="hover:text-zinc-950 hover:underline">Centro de ayuda</a>
+        <a href="../../legal/terms.html" data-t="legal_terms" class="hover:text-zinc-950 hover:underline">Condiciones</a>
+        <a href="../../legal/privacy.html" data-t="legal_privacy" class="hover:text-zinc-950 hover:underline">Privacidad</a>
+        <a href="../../legal/cookies.html" data-t="legal_cookies" class="hover:text-zinc-950 hover:underline">Cookies</a>
+        <a href="../../legal/refunds.html" data-t="legal_refunds" class="hover:text-zinc-950 hover:underline">Devoluciones</a>
+        <a href="../../legal/license.html" data-t="legal_license" class="hover:text-zinc-950 hover:underline">Licencia</a>
+        <a href="../../legal/company.html" data-t="legal_company" class="hover:text-zinc-950 hover:underline">Aviso legal</a>
+        <button type="button" onclick="if(window.EntiuConsent)window.EntiuConsent.open()" data-t="legal_cookie_settings" class="hover:text-zinc-950 hover:underline cursor-pointer">Configurar cookies</button>
+      </div>
+      <span><span data-t="footer_contact">Contacto:</span> <a href="mailto:hello@entiu.store" class="font-semibold text-zinc-900 hover:underline ltr-keep">hello@entiu.store</a></span>
+    </div>
+  </footer>
+
+  <script src="../../js/lang-engine.js?v=4.2"></script>
+  <script src="../../js/global-matrix.js?v=4.2"></script>
+  <script src="../../js/region-engine.js?v=4.2"></script>
+  <script src="../../js/cart.js?v=9"></script>
+  <script src="../../js/portal.js?v=3"></script>
+  <script src="../../js/consent.js?v=4.2"></script>
+</body>
+</html>

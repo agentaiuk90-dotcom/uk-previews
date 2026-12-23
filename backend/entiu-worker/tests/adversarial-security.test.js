@@ -1,7 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import worker from '../src/index.js';
-import { createTestEnv, mockFetch, seedUserSession, signStripe } from './helpers/test-env.js';
+import { createD1FromSchema, createTestEnv, mockFetch, seedUserSession, signStripe } from './helpers/test-env.js';
 
 function postRaw(path, rawBody, headers = {}) {
   return new Request(`https://entiu.store${path}`, {
@@ -298,5 +299,281 @@ describe('R3-GAP-01: { toString: null } and { toString: "x" } object coercion 40
         assert.equal(tktRes.status, 400, `tickets ${field} poison returned ${tktRes.status}`);
       }
     }
+  });
+});
+
+function wrapAsyncDelayDb(db, delayMs = 8) {
+  const origPrepare = db.prepare.bind(db);
+  const pause = () => new Promise((r) => setTimeout(r, delayMs));
+  db.prepare = (sql) => {
+    const stmt = origPrepare(sql);
+    const wrapExec = (execObj) => ({
+      async first() {
+        await pause();
+        return execObj.first();
+      },
+      async all() {
+        await pause();
+        return execObj.all();
+      },
+      async run() {
+        await pause();
+        return execObj.run();
+      },
+    });
+    return {
+      bind: (...params) => wrapExec(stmt.bind(...params)),
+      first: () => wrapExec(stmt).first(),
+      all: () => wrapExec(stmt).all(),
+      run: () => wrapExec(stmt).run(),
+    };
+  };
+}
+
+describe('M5-T5 Concurrency & Strict Validation Hardening (GAP-02, GAP-03, GAP-04, GAP-08, GAP-09)', () => {
+  it('GAP-02: prevents concurrent /api/downloads/:token race from exceeding max_downloads', async () => {
+    const env = createTestEnv();
+    wrapAsyncDelayDb(env.DB, 10);
+
+    env.DB.sqlite.prepare(
+      `INSERT INTO orders (id, customer_email, subtotal_minor, discount_minor, total_minor, payment_status)
+       VALUES ('ENT-RACE-DL', 'racedl@entiu.store', 1500, 0, 1500, 'payment_confirmed')`
+    ).run();
+
+    const tok = 'd'.repeat(48);
+    env.DB.sqlite.prepare(
+      `INSERT INTO download_tokens (token, order_id, template_id, r2_object_key, expires_at, download_count, max_downloads)
+       VALUES (?, 'ENT-RACE-DL', 'ENTIU-AUTO-001', 'zips/ENTIU-AUTO-001.zip', datetime('now', '+7 days'), 9, 10)`
+    ).run(tok);
+
+    const [r1, r2] = await Promise.all([
+      worker.fetch(new Request(`https://entiu.store/api/downloads/${tok}`), env),
+      worker.fetch(new Request(`https://entiu.store/api/downloads/${tok}`), env),
+    ]);
+    const statuses = [r1.status, r2.status].sort((a, b) => a - b);
+    assert.deepEqual(statuses, [200, 410]);
+
+    const row = env.DB.sqlite.prepare('SELECT download_count FROM download_tokens WHERE token = ?').get(tok);
+    assert.equal(row.download_count, 10);
+  });
+
+  it('GAP-03: enforces atomic single-use password reset token under concurrent requests', async () => {
+    const env = createTestEnv({ ALLOW_TEST_TOKENS: '1' });
+    wrapAsyncDelayDb(env.DB, 10);
+
+    await worker.fetch(
+      postJson('/api/auth/register', { email: 'racereset@entiu.store', password: 'OldPassword123!' }),
+      env
+    );
+    const reqReset = await worker.fetch(
+      postJson('/api/auth/request-reset', { email: 'racereset@entiu.store' }),
+      env
+    );
+    const { reset_token: resetToken } = await reqReset.json();
+
+    const [r1, r2] = await Promise.all([
+      worker.fetch(postJson('/api/auth/reset-password', { token: resetToken, new_password: 'NewPassword123!' }), env),
+      worker.fetch(postJson('/api/auth/reset-password', { token: resetToken, new_password: 'OtherPassword123!' }), env),
+    ]);
+    const statuses = [r1.status, r2.status].sort((a, b) => a - b);
+    assert.deepEqual(statuses, [200, 400]);
+  });
+
+  it('GAP-04: claims stripe_events atomically under async DB delay so concurrent webhooks fulfill only once', async () => {
+    const env = createTestEnv();
+    wrapAsyncDelayDb(env.DB, 12);
+
+    env.DB.sqlite.prepare(
+      `INSERT INTO orders (id, customer_email, subtotal_minor, discount_minor, total_minor, stripe_session_id)
+       VALUES ('ENT-RACE-WH', 'racewh@entiu.store', 1500, 0, 1500, 'cs_race_wh_1')`
+    ).run();
+    env.DB.sqlite.prepare(
+      `INSERT INTO order_items (id, order_id, template_id, package_type, unit_price_minor, quantity)
+       VALUES ('ITM-RACE-1', 'ENT-RACE-WH', 'ENTIU-AUTO-001', 'zip', 1500, 1)`
+    ).run();
+
+    const event = {
+      id: 'evt_race_async_1',
+      type: 'checkout.session.completed',
+      data: { object: { id: 'cs_race_wh_1', payment_intent: 'pi_race_1' } },
+    };
+    const raw = JSON.stringify(event);
+    const sig = signStripe(raw, env.STRIPE_WEBHOOK_SECRET);
+
+    const [r1, r2] = await Promise.all([
+      worker.fetch(postRaw('/api/webhooks/stripe', raw, { 'Stripe-Signature': sig }), env),
+      worker.fetch(postRaw('/api/webhooks/stripe', raw, { 'Stripe-Signature': sig }), env),
+    ]);
+    assert.equal(r1.status, 200);
+    assert.equal(r2.status, 200);
+    const bodies = [await r1.json(), await r2.json()];
+    const dupCount = bodies.filter((b) => b.duplicate === true).length;
+    assert.equal(dupCount, 1);
+
+    const tokenCount = env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM download_tokens WHERE order_id = ?').get('ENT-RACE-WH').c;
+    assert.equal(tokenCount, 1);
+  });
+
+  it('GAP-08: blocks concurrent WELCOME10 first-order checkouts for the same email', async () => {
+    const env = createTestEnv();
+    wrapAsyncDelayDb(env.DB, 8);
+
+    await mockFetch(makeStripeOkHandler('cs_w10_race'), async (calls) => {
+      const payload = {
+        email: 'w10_race@entiu.store',
+        couponCode: 'WELCOME10',
+        items: [{ code: 'ENTIU-AUTO-001', plan: 'zip', qty: 1 }],
+      };
+      const [r1, r2] = await Promise.all([
+        worker.fetch(postJson('/api/checkout', payload), env),
+        worker.fetch(postJson('/api/checkout', payload), env),
+      ]);
+      const statuses = [r1.status, r2.status].sort((a, b) => a - b);
+      assert.deepEqual(statuses, [200, 400]);
+      assert.equal(calls.length, 1);
+
+      const orderCount = env.DB.sqlite.prepare(
+        "SELECT COUNT(*) AS c FROM orders WHERE customer_email = 'w10_race@entiu.store'"
+      ).get().c;
+      assert.equal(orderCount, 1);
+    });
+  });
+
+  it('GAP-09: strictly rejects 0, -5, "NaN", "abc", true, 1.5, and 999999 qty with 400 and 0 DB writes', async () => {
+    const env = createTestEnv();
+    const ordersBefore = env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM orders').get().c;
+
+    for (const badQty of [0, -5, 'NaN', 'abc', true, 1.5, 999999]) {
+      await mockFetch(makeStripeOkHandler('cs_bad_qty_adv'), async (calls) => {
+        const res = await worker.fetch(
+          postJson('/api/checkout', {
+            email: 'strictqty@entiu.store',
+            items: [{ code: 'ENTIU-AUTO-001', plan: 'zip', qty: badQty }],
+          }),
+          env
+        );
+        assert.equal(res.status, 400, `Expected 400 for qty=${JSON.stringify(badQty)}, got ${res.status}`);
+        assert.equal(calls.length, 0);
+      });
+    }
+
+    assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM orders').get().c, ordersBefore);
+  });
+
+  it('GAP-23: cancels stale >24h abandoned WELCOME10 pending_payment orders without orphaned Stripe calls and rejects active <=24h pending WELCOME10 with 0 Stripe calls', async () => {
+    const env = createTestEnv();
+
+    // 1. Stale -25h abandoned pending_payment WELCOME10 order -> cancelled cleanly, new checkout succeeds (1 Stripe call, 0 orphaned sessions)
+    env.DB.sqlite.prepare(
+      `INSERT INTO orders (id, customer_email, subtotal_minor, discount_minor, total_minor, coupon_code, stripe_session_id, payment_status, created_at)
+       VALUES ('ENT-STALE-W10', 'stalew10@entiu.store', 1500, 150, 1350, 'WELCOME10', 'cs_stale_w10', 'pending_payment', datetime('now', '-25 hours'))`
+    ).run();
+
+    await mockFetch(makeStripeOkHandler('cs_fresh_after_stale'), async (calls) => {
+      const res = await worker.fetch(
+        postJson('/api/checkout', {
+          email: 'stalew10@entiu.store',
+          couponCode: 'WELCOME10',
+          items: [{ code: 'ENTIU-AUTO-001', plan: 'zip', qty: 1 }],
+        }),
+        env
+      );
+      assert.equal(res.status, 200);
+      assert.equal(calls.length, 1);
+      const oldRow = env.DB.sqlite.prepare("SELECT payment_status, fulfillment_status FROM orders WHERE id = 'ENT-STALE-W10'").get();
+      assert.equal(oldRow.payment_status, 'cancelled');
+      assert.equal(oldRow.fulfillment_status, 'cancelled');
+    });
+
+    // 2. Active -1h pending_payment WELCOME10 order -> rejected with 400 and 0 Stripe calls
+    env.DB.sqlite.prepare(
+      `INSERT INTO orders (id, customer_email, subtotal_minor, discount_minor, total_minor, coupon_code, stripe_session_id, payment_status, created_at)
+       VALUES ('ENT-ACTIVE-W10', 'activew10@entiu.store', 1500, 150, 1350, 'WELCOME10', 'cs_active_w10', 'pending_payment', datetime('now', '-1 hour'))`
+    ).run();
+
+    await mockFetch(makeStripeOkHandler('cs_should_not_be_called'), async (calls) => {
+      const res = await worker.fetch(
+        postJson('/api/checkout', {
+          email: 'activew10@entiu.store',
+          couponCode: 'WELCOME10',
+          items: [{ code: 'ENTIU-AUTO-001', plan: 'zip', qty: 1 }],
+        }),
+        env
+      );
+      assert.equal(res.status, 400);
+      assert.deepEqual(await res.json(), { error: 'Coupon is valid for first orders only' });
+      assert.equal(calls.length, 0);
+    });
+  });
+
+  it('GAP-23 (D1 backward compatibility): cancels stale -25h pending_payment WELCOME10 order and returns 200 on exact pre-Phase-2 HEAD orders CHECK constraint + idx_orders_first_coupon_email', async () => {
+    const currentSchema = fs.readFileSync(new URL('../schema.sql', import.meta.url), 'utf8');
+    const prePhase2Schema = currentSchema.replace(
+      /CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_first_coupon_email[\s\S]*?;\s*$/,
+      ''
+    );
+    const db = createD1FromSchema(prePhase2Schema);
+    // Simulate re-applying current schema.sql onto existing pre-Phase-2 live D1 entiu-db
+    db.sqlite.exec(currentSchema);
+
+    const ordersDdl = db.sqlite.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'orders'").get()?.sql || '';
+    assert.ok(
+      ordersDdl.includes("CHECK (payment_status IN ('pending_payment','payment_confirmed','failed','refunded','cancelled'))"),
+      `Expected exact pre-Phase-2 orders payment_status CHECK constraint, got: ${ordersDdl}`
+    );
+    assert.equal(ordersDdl.includes('expired'), false);
+
+    const idxRow = db.sqlite.prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND name = 'idx_orders_first_coupon_email'").get();
+    assert.equal(idxRow?.name, 'idx_orders_first_coupon_email');
+
+    const env = createTestEnv({ DB: db });
+    db.sqlite.prepare(
+      `INSERT INTO orders (id, customer_email, subtotal_minor, discount_minor, total_minor, coupon_code, stripe_session_id, payment_status, fulfillment_status, created_at)
+       VALUES ('ENT-LIVE-STALE', 'live-stale@entiu.store', 1500, 150, 1350, 'WELCOME10', 'cs_live_stale', 'pending_payment', 'pending_payment', datetime('now', '-25 hours'))`
+    ).run();
+
+    await mockFetch(makeStripeOkHandler('cs_live_fresh'), async (calls) => {
+      const res = await worker.fetch(
+        postJson('/api/checkout', {
+          email: 'live-stale@entiu.store',
+          couponCode: 'WELCOME10',
+          items: [{ code: 'ENTIU-AUTO-001', plan: 'zip', qty: 1 }],
+        }),
+        env
+      );
+      assert.equal(res.status, 200);
+      assert.equal(calls.length, 1);
+
+      const oldRow = db.sqlite.prepare("SELECT payment_status, fulfillment_status FROM orders WHERE id = 'ENT-LIVE-STALE'").get();
+      assert.equal(oldRow.payment_status, 'cancelled');
+      assert.equal(oldRow.fulfillment_status, 'cancelled');
+
+      const activeCount = db.sqlite.prepare(
+        "SELECT COUNT(*) AS c FROM orders WHERE customer_email = 'live-stale@entiu.store' AND coupon_code = 'WELCOME10' AND payment_status = 'pending_payment'"
+      ).get().c;
+      assert.equal(activeCount, 1);
+    });
+  });
+
+  it('GAP-24: handles concurrent duplicate POST /api/auth/register with [201, 409] instead of 500', async () => {
+    const env = createTestEnv();
+    wrapAsyncDelayDb(env.DB, 10);
+
+    const reqPayload = {
+      email: 'concurrent-reg@entiu.store',
+      password: 'Password123!',
+      full_name: 'Concurrent User',
+    };
+    const [r1, r2] = await Promise.all([
+      worker.fetch(postJson('/api/auth/register', reqPayload), env),
+      worker.fetch(postJson('/api/auth/register', reqPayload), env),
+    ]);
+    const statuses = [r1.status, r2.status].sort((a, b) => a - b);
+    assert.deepEqual(statuses, [201, 409]);
+
+    const userCount = env.DB.sqlite.prepare(
+      "SELECT COUNT(*) AS c FROM users WHERE email = 'concurrent-reg@entiu.store'"
+    ).get().c;
+    assert.equal(userCount, 1);
   });
 });

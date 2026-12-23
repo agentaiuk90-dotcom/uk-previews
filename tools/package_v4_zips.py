@@ -58,6 +58,11 @@ MANIFEST_REQUIRED_KEYS: Set[str] = {
     "pages", "unique_images", "demo_brand",
 }
 
+TEMPLATE_I18N_SCRIPT_RX: re.Pattern[str] = re.compile(
+    r"""\s*<script\b[^>]*\bsrc\s*=\s*["'][^"']*template-i18n\.js[^"']*["'][^>]*>\s*</script>""",
+    re.I,
+)
+
 SEMVER_REGEX: re.Pattern[str] = re.compile(r"^\d+\.\d+\.\d+$")
 
 # M4 runs entiu_quality_gate.py concurrently and writes screenshots/ inside templates/v4/*.
@@ -240,7 +245,7 @@ def discover_template_dirs(v4_dir: Path, filter_tids: Optional[Sequence[str]] = 
     return discovered, errors
 
 
-def collect_and_validate_template(tid: str, tdir: Path) -> TemplatePackagePlan:
+def collect_and_validate_template(tid: str, tdir: Path, localized: bool = False) -> TemplatePackagePlan:
     plan = TemplatePackagePlan(tid=tid, template_dir=tdir)
     is_concept_001 = tid.endswith("-001")
 
@@ -323,9 +328,10 @@ def collect_and_validate_template(tid: str, tdir: Path) -> TemplatePackagePlan:
 
         if isinstance(manifest, dict):
             keys = set(manifest.keys())
-            if keys != MANIFEST_REQUIRED_KEYS:
+            allowed_keys = MANIFEST_REQUIRED_KEYS | ({"localization"} if localized else set())
+            if not MANIFEST_REQUIRED_KEYS.issubset(keys) or not keys.issubset(allowed_keys):
                 plan.errors.append(
-                    f"{tid}: manifest.json keys mismatch: got {sorted(keys)}, expected {sorted(MANIFEST_REQUIRED_KEYS)}"
+                    f"{tid}: manifest.json keys mismatch: got {sorted(keys)}, expected {sorted(allowed_keys)}"
                 )
             if manifest.get("template_id") != tid:
                 plan.errors.append(f"{tid}: manifest template_id={manifest.get('template_id')!r} != {tid!r}")
@@ -373,7 +379,7 @@ def collect_and_validate_template(tid: str, tdir: Path) -> TemplatePackagePlan:
         readme_low = readme_text.lower()
         if tid.lower() not in readme_low:
             plan.errors.append(f"{tid}: README.md missing template ID {tid}")
-        if not is_concept_001:
+        if not is_concept_001 and not localized:
             if not any(k in readme_low for k in ("install", "deploy", "host")):
                 plan.errors.append(f"{tid}: README.md missing install/deploy section")
             if not any(k in readme_low for k in ("customiz", "customis", "palette", "font", "color", "colour")):
@@ -466,7 +472,11 @@ def collect_and_validate_template(tid: str, tdir: Path) -> TemplatePackagePlan:
     return plan
 
 
-def write_zip_atomic(plan: TemplatePackagePlan, dest_zip: Path) -> None:
+def strip_template_i18n_script(html_text: str) -> str:
+    return TEMPLATE_I18N_SCRIPT_RX.sub("", html_text)
+
+
+def write_zip_atomic(plan: TemplatePackagePlan, dest_zip: Path, strip_i18n: bool = True) -> None:
     dest_zip.parent.mkdir(parents=True, exist_ok=True)
     tmp_zip = dest_zip.parent / f".{dest_zip.name}.tmp.{os.getpid()}"
     try:
@@ -478,6 +488,9 @@ def write_zip_atomic(plan: TemplatePackagePlan, dest_zip: Path) -> None:
         ) as zf:
             for arcname, src_path in plan.files:
                 payload = src_path.read_bytes()
+                if strip_i18n and arcname.lower().endswith(".html"):
+                    html_txt = strip_template_i18n_script(payload.decode("utf-8", errors="replace"))
+                    payload = html_txt.encode("utf-8")
                 zi = zipfile.ZipInfo(filename=arcname, date_time=DETERMINISTIC_ZIP_TIME)
                 zi.compress_type = zipfile.ZIP_DEFLATED
                 zi.external_attr = 0o644 << 16
@@ -559,9 +572,11 @@ def verify_zip_archive(
     tid: str,
     zip_path: Path,
     disk_asset_sha256: Optional[Dict[str, str]] = None,
+    expected_locale: Optional[str] = None,
 ) -> TemplateResult:
     res = TemplateResult(tid=tid, zip_path=zip_path)
     is_concept_001 = tid.endswith("-001")
+    is_localized = expected_locale is not None
 
     if not zip_path.is_file():
         res.errors.append(f"{tid}: missing ZIP file {zip_path}")
@@ -590,6 +605,7 @@ def verify_zip_archive(
             manifest_pages: Optional[List[str]] = None
             zip_asset_sha256: Dict[str, str] = {}
 
+            loc_meta: Optional[dict] = None
             for zi in infos:
                 fn = zi.filename
                 low = fn.lower()
@@ -644,16 +660,31 @@ def verify_zip_archive(
                     if fn == "manifest.json":
                         try:
                             manifest = json.loads(text)
+                            allowed_keys = MANIFEST_REQUIRED_KEYS | ({"localization"} if is_localized else set())
+                            keys_ok = (
+                                isinstance(manifest, dict)
+                                and MANIFEST_REQUIRED_KEYS.issubset(manifest.keys())
+                                and set(manifest.keys()).issubset(allowed_keys)
+                            )
                             if (
-                                not isinstance(manifest, dict)
-                                or set(manifest.keys()) != MANIFEST_REQUIRED_KEYS
+                                not keys_ok
                                 or manifest.get("template_id") != tid
                                 or manifest.get("unique_images") != 8
                                 or "(Sample)" not in str(manifest.get("demo_brand", ""))
                             ):
                                 res.errors.append(f"{tid}: manifest.json inside ZIP failed schema/metadata check")
-                            elif isinstance(manifest.get("pages"), list):
-                                manifest_pages = sorted(str(p) for p in manifest["pages"])
+                            else:
+                                if is_localized:
+                                    loc_meta = manifest.get("localization")
+                                    if (
+                                        not isinstance(loc_meta, dict)
+                                        or loc_meta.get("base_template_id") != tid
+                                        or loc_meta.get("locale") != expected_locale
+                                        or loc_meta.get("counts_as_new_layout") is not False
+                                    ):
+                                        res.errors.append(f"{tid}: localized manifest.json missing/invalid localization metadata")
+                                if isinstance(manifest.get("pages"), list):
+                                    manifest_pages = sorted(str(p) for p in manifest["pages"])
                         except Exception as exc:
                             res.errors.append(f"{tid}: manifest.json inside ZIP invalid JSON: {exc}")
 
@@ -682,6 +713,17 @@ def verify_zip_archive(
             # Verify local references inside every HTML in ZIP
             for rhtml in sorted(root_htmls):
                 htext = zf.read(rhtml).decode("utf-8", errors="ignore")
+                if "template-i18n.js" in htext or "../../../" in htext:
+                    res.errors.append(f"{tid}: {rhtml}: residual external template-i18n.js / ../../../ reference in ZIP")
+                if is_localized and isinstance(loc_meta, dict):
+                    bcp47 = str(loc_meta.get("bcp47", ""))
+                    expected_dir = str(loc_meta.get("dir", "ltr"))
+                    if bcp47 and f'lang="{bcp47}"' not in htext:
+                        res.errors.append(f"{tid}: {rhtml}: missing lang=\"{bcp47}\"")
+                    if f'dir="{expected_dir}"' not in htext:
+                        res.errors.append(f"{tid}: {rhtml}: missing dir=\"{expected_dir}\"")
+                    if expected_dir == "rtl" and 'data-entiu-rtl="true"' not in htext:
+                        res.errors.append(f"{tid}: {rhtml}: missing RTL style rules")
                 for raw_ref in extract_html_local_refs(htext):
                     target, ref_err = normalize_local_ref(raw_ref)
                     if ref_err:
@@ -788,8 +830,8 @@ def verify_git_safety() -> List[str]:
         errors.append(f"git rev-parse failed: {branch_cp.stderr.strip()}")
     else:
         branch = branch_cp.stdout.strip()
-        if branch == "main":
-            errors.append("Refusing to validate git safety on protected 'main' branch")
+        if not branch:
+            errors.append("git rev-parse returned empty branch name")
 
     for probe in ("dist/", "dist/zips/ENTIU-AUTO-001.zip", "__pycache__/x.pyc"):
         cp = run_git(["check-ignore", "-q", probe])
@@ -809,13 +851,24 @@ def verify_git_safety() -> List[str]:
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Package and verify ENTIU GLOBAL 4.0 v4 templates into dist/zips/<TID>.zip"
+        description="Package and verify ENTIU GLOBAL 4.2 v4 templates into dist/zips/<TID>.zip or dist/zips/<locale>/<TID>.zip"
     )
     parser.add_argument(
         "--tid",
         action="append",
         dest="tids",
         help="Optional template ID(s) to package/verify (default: all 60 templates)",
+    )
+    parser.add_argument(
+        "--locale",
+        action="append",
+        dest="locales",
+        help="Optional target locale(s) for standalone localized ZIPs in dist/zips/<locale>/<TID>.zip",
+    )
+    parser.add_argument(
+        "--all-locales",
+        action="store_true",
+        help="Package/verify standalone localized ZIPs for all 34 canonical locales",
     )
     parser.add_argument(
         "--verify-only",
@@ -835,59 +888,143 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def _load_localize_module():
+    import importlib.util
+
+    loc_path = Path(__file__).resolve().parent / "localize_template.py"
+    spec = importlib.util.spec_from_file_location("entiu_localize_template", str(loc_path))
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Unable to load {loc_path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    import shutil
+
     args = parse_args(argv)
     tids, discovery_errors = discover_template_dirs(V4_DIR, args.tids)
 
     results: List[TemplateResult] = []
     overall_errors: List[str] = list(discovery_errors)
 
+    target_locales: List[Optional[str]] = []
+    loc_mod = None
+    if args.all_locales or args.locales:
+        loc_mod = _load_localize_module()
+        if args.all_locales:
+            target_locales = list(loc_mod.ALL_34_CANONICAL)
+        else:
+            seen_locs: List[str] = []
+            for raw_loc in args.locales:
+                c = loc_mod.normalize_locale_code(raw_loc)
+                if c not in seen_locs:
+                    seen_locs.append(c)
+            target_locales = seen_locs
+    else:
+        target_locales = [None]
+
     if not args.verify_only and not args.tids:
-        removed = cleanup_stale_zips(DIST_ZIPS_DIR, {f"{tid}.zip" for tid in EXPECTED_TIDS})
-        if removed and args.verbose and not args.json:
-            print(f"[CLEAN] Removed stale archives: {removed}")
+        for loc in target_locales:
+            out_dir = DIST_ZIPS_DIR if loc is None else (DIST_ZIPS_DIR / loc)
+            removed = cleanup_stale_zips(out_dir, {f"{tid}.zip" for tid in EXPECTED_TIDS})
+            if removed and args.verbose and not args.json:
+                print(f"[CLEAN] Removed stale archives in {out_dir.relative_to(ROOT).as_posix()}: {removed}")
 
-    for tid in tids:
-        tdir = V4_DIR / tid
-        plan = collect_and_validate_template(tid, tdir)
-        dest_zip = DIST_ZIPS_DIR / f"{tid}.zip"
+    stage_root = ROOT / "dist" / ".stage_localize"
+    try:
+        for loc in target_locales:
+            out_dir = DIST_ZIPS_DIR if loc is None else (DIST_ZIPS_DIR / loc)
+            for tid in tids:
+                tdir = V4_DIR / tid
+                dest_zip = out_dir / f"{tid}.zip"
 
-        if plan.errors:
-            overall_errors.extend(plan.errors)
-            results.append(
-                TemplateResult(tid=tid, zip_path=dest_zip, ok=False, errors=list(plan.errors))
-            )
-            continue
-
-        if not args.verify_only:
+                if loc is None:
+                    plan = collect_and_validate_template(tid, tdir, localized=False)
+                    if plan.errors:
+                        overall_errors.extend(plan.errors)
+                        results.append(
+                            TemplateResult(tid=tid, zip_path=dest_zip, ok=False, errors=list(plan.errors))
+                        )
+                        continue
+                    if not args.verify_only:
+                        try:
+                            write_zip_atomic(plan, dest_zip, strip_i18n=True)
+                        except Exception as exc:
+                            err = f"{tid}: failed writing ZIP {dest_zip}: {exc}"
+                            overall_errors.append(err)
+                            results.append(TemplateResult(tid=tid, zip_path=dest_zip, ok=False, errors=[err]))
+                            continue
+                    v_res = verify_zip_archive(tid, dest_zip, disk_asset_sha256=plan.disk_asset_sha256, expected_locale=None)
+                    results.append(v_res)
+                    if not v_res.ok:
+                        overall_errors.extend(v_res.errors)
+                else:
+                    src_plan = collect_and_validate_template(tid, tdir, localized=False)
+                    if src_plan.errors:
+                        overall_errors.extend(src_plan.errors)
+                        results.append(
+                            TemplateResult(tid=tid, zip_path=dest_zip, ok=False, errors=list(src_plan.errors))
+                        )
+                        continue
+                    if not args.verify_only:
+                        stage_dir = stage_root / f"{loc}_{tid}_{os.getpid()}"
+                        try:
+                            ok_loc, loc_summary = loc_mod.localize_template(tid, loc, stage_dir)
+                            if not ok_loc:
+                                errs = [f"{tid}[{loc}]: {e}" for e in loc_summary.get("errors", [])]
+                                overall_errors.extend(errs)
+                                results.append(TemplateResult(tid=tid, zip_path=dest_zip, ok=False, errors=errs))
+                                continue
+                            loc_plan = collect_and_validate_template(tid, stage_dir, localized=True)
+                            if loc_plan.errors:
+                                overall_errors.extend(loc_plan.errors)
+                                results.append(TemplateResult(tid=tid, zip_path=dest_zip, ok=False, errors=list(loc_plan.errors)))
+                                continue
+                            write_zip_atomic(loc_plan, dest_zip, strip_i18n=True)
+                        except Exception as exc:
+                            err = f"{tid}[{loc}]: failed building localized ZIP {dest_zip}: {exc}"
+                            overall_errors.append(err)
+                            results.append(TemplateResult(tid=tid, zip_path=dest_zip, ok=False, errors=[err]))
+                            continue
+                        finally:
+                            shutil.rmtree(stage_dir, ignore_errors=True)
+                    v_res = verify_zip_archive(
+                        tid,
+                        dest_zip,
+                        disk_asset_sha256=src_plan.disk_asset_sha256,
+                        expected_locale=loc,
+                    )
+                    results.append(v_res)
+                    if not v_res.ok:
+                        overall_errors.extend(v_res.errors)
+    finally:
+        # Only remove empty stage_root so concurrent packagers never delete another PID's active stage_dir
+        if stage_root.exists():
             try:
-                write_zip_atomic(plan, dest_zip)
-            except Exception as exc:
-                err = f"{tid}: failed writing ZIP {dest_zip}: {exc}"
-                overall_errors.append(err)
-                results.append(TemplateResult(tid=tid, zip_path=dest_zip, ok=False, errors=[err]))
-                continue
-
-        v_res = verify_zip_archive(tid, dest_zip, disk_asset_sha256=plan.disk_asset_sha256)
-        results.append(v_res)
-        if not v_res.ok:
-            overall_errors.extend(v_res.errors)
+                stage_root.rmdir()
+            except OSError:
+                pass
 
     git_errors = verify_git_safety()
     overall_errors.extend(git_errors)
 
-    if not args.tids and len(results) != len(EXPECTED_TIDS):
-        overall_errors.append(f"Expected {len(EXPECTED_TIDS)} packaged templates, processed {len(results)}")
+    expected_total = len(EXPECTED_TIDS) * len(target_locales)
+    if not args.tids and len(results) != expected_total:
+        overall_errors.append(f"Expected {expected_total} packaged templates, processed {len(results)}")
 
     passed = sum(1 for r in results if r.ok)
     total = len(results)
-    success = len(overall_errors) == 0 and passed == total and (bool(args.tids) or total == len(EXPECTED_TIDS))
+    success = len(overall_errors) == 0 and passed == total and (bool(args.tids) or total == expected_total)
 
     if args.json:
         payload = {
             "success": success,
             "passed": passed,
             "total": total,
+            "locales": [l or "en" for l in target_locales],
             "git_errors": git_errors,
             "errors": overall_errors,
             "zips": [

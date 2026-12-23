@@ -10,9 +10,9 @@ const SCHEMA_SQL = fs.readFileSync(new URL('../../schema.sql', import.meta.url),
  * Supports both `.prepare(sql).bind(...params).first()/all()/run()` and direct
  * `.prepare(sql).first()/all()/run()` (used by /api/admin/overview).
  */
-export function createD1FromSchema() {
+export function createD1FromSchema(schemaSql = SCHEMA_SQL) {
   const sqlite = new DatabaseSync(':memory:');
-  sqlite.exec(SCHEMA_SQL);
+  sqlite.exec(schemaSql);
 
   const execWith = (stmt, params) => ({
     async first() {

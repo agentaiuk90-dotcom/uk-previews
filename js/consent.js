@@ -36,9 +36,22 @@
   }
 
   function resolveLegalPrefix() {
+    if (global.EntiuGlobal && typeof global.EntiuGlobal.resolveRootPrefix === "function") {
+      return global.EntiuGlobal.resolveRootPrefix();
+    }
+    if (global.EntiuLang && typeof global.EntiuLang.resolveRootPrefix === "function") {
+      return global.EntiuLang.resolveRootPrefix();
+    }
+    const scripts = document.getElementsByTagName("script");
+    for (let i = 0; i < scripts.length; i++) {
+      const src = scripts[i].getAttribute("src") || "";
+      const idx = src.indexOf("js/consent.js");
+      if (idx !== -1) return src.slice(0, idx);
+    }
     const p = (global.location && global.location.pathname) || "/";
-    if (/^\/(products|blog|legal|guides|uk-trades|[a-z]{2}(?:-[a-z]{2})?)\//.test(p)) return "../";
-    return "";
+    const segs = p.split("/").filter(Boolean);
+    const depth = p.endsWith("/") ? segs.length : Math.max(0, segs.length - 1);
+    return depth > 0 ? "../".repeat(depth) : "";
   }
 
   function renderBanner(forceOpen) {
@@ -50,7 +63,7 @@
       el.id = "entiuConsentBar";
       el.setAttribute("role", "dialog");
       el.setAttribute("aria-label", tr("cookie_title", "Privacy & Cookie Preferences (ENTIU)"));
-      el.style.cssText = "position:fixed;bottom:16px;left:16px;right:16px;max-width:560px;z-index:95;background:#111113;color:#f4f4f5;border:1px solid rgba(255,255,255,0.14);border-radius:18px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,0.4);font-family:Inter,sans-serif;font-size:12px;";
+      el.style.cssText = "position:fixed;bottom:16px;left:16px;right:16px;max-width:560px;z-index:80;background:#111113;color:#f4f4f5;border:1px solid rgba(255,255,255,0.14);border-radius:18px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,0.4);font-family:Inter,sans-serif;font-size:12px;";
       document.body.appendChild(el);
     }
     const c = existing || { functional: false, analytics: false, marketing: false };

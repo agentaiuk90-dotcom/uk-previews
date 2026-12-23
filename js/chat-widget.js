@@ -45,16 +45,50 @@
     return null;
   }
 
+  function tr(key, vars, fallback) {
+    if (window.EntiuLang && window.EntiuLang.isReady && window.EntiuLang.isReady()) {
+      const val = window.EntiuLang.t(key, vars);
+      if (val && val !== "[" + key + "]") return val;
+    }
+    return fallback;
+  }
+
+  function fmtPrice(gbp) {
+    if (window.EntiuGlobal && typeof window.EntiuGlobal.formatPrice === "function") {
+      return window.EntiuGlobal.formatPrice(gbp);
+    }
+    if (window.EntiuGlobalMatrix && typeof window.EntiuGlobalMatrix.convertFromGbp === "function") {
+      return window.EntiuGlobalMatrix.convertFromGbp(gbp).formatted;
+    }
+    return "£" + gbp;
+  }
+
+  function rootPrefix() {
+    if (window.EntiuGlobal && typeof window.EntiuGlobal.resolveRootPrefix === "function") {
+      return window.EntiuGlobal.resolveRootPrefix();
+    }
+    if (window.EntiuLang && typeof window.EntiuLang.resolveRootPrefix === "function") {
+      return window.EntiuLang.resolveRootPrefix();
+    }
+    return "";
+  }
+
   function extractDomain(text) {
-    const m = text.toLowerCase().match(/\b([a-z0-9-]{2,40}\.(?:co\.uk|uk|com|store|org\.uk))\b/);
+    const m = text.toLowerCase().match(/\b([a-z0-9-]{2,40}\.(?:co\.uk|uk|com|pl|de|fr|es|it|nl|eu|store|org))\b/);
     return m ? m[1] : null;
   }
 
   function isPolish(text) {
-    return /[ąćęłńóśźż]|cześć|hej|ile kosztuje|strona|domena|pomoc|dzień dobry|witam/i.test(text);
+    const active = (window.EntiuGlobal && window.EntiuGlobal.getState && window.EntiuGlobal.getState().locale) || "";
+    return active === "pl" || /[ąćęłńóśźż]|cześć|hej|ile kosztuje|strona|domena|pomoc|dzień dobry|witam/i.test(text);
   }
 
   function getSampleLayoutsForTrade(tradeId) {
+    const v4 = Array.isArray(window.ENTIU_V4_CATALOG) ? window.ENTIU_V4_CATALOG : [];
+    if (v4.length) {
+      const m = v4.filter(x => String(x.industryKey || "").toLowerCase().includes(tradeId.slice(0, 4)) || String(x.industry || "").toLowerCase().includes(tradeId)).slice(0, 3);
+      if (m.length) return m.map(x => ({ code: x.id, isV4: true, arch: { name: x.style }, palette: { name: x.brand }, productUrl: x.productUrl }));
+    }
     const E = window.UKLayoutEngine;
     if (!E) return [];
     const matches = [];
@@ -67,10 +101,12 @@
   }
 
   async function checkRdapLive(domain) {
-    let d = domain.toLowerCase();
-    if (!d.endsWith(".co.uk")) d = d.replace(/\.[^.]+$/, "") + ".co.uk";
+    const d = domain.toLowerCase();
+    const url = d.endsWith(".uk")
+      ? `https://rdap.nominet.uk/uk/domain/${encodeURIComponent(d)}`
+      : `https://rdap.org/domain/${encodeURIComponent(d)}`;
     try {
-      const r = await fetch(`https://rdap.nominet.uk/uk/domain/${encodeURIComponent(d)}`);
+      const r = await fetch(url);
       if (r.status === 404) return { ok: true, domain: d, available: true };
       if (r.status === 200) return { ok: true, domain: d, available: false };
       return { ok: false, domain: d };
@@ -99,43 +135,50 @@
         .ec-act-light { background:#fff; color:#111113; border:1px solid #d4d4d8; }
       </style>
 
-      <button id="entiuChatBtn" aria-label="Open live chat">
+      <button id="entiuChatBtn" type="button" aria-label="${escHtml(tr("chat_btn", null, "Live Chat · Concierge"))}">
         <span style="width:8px;height:8px;border-radius:99px;background:#10b981;display:inline-block;"></span>
-        <span data-i18n="chat_btn">Live Chat · Concierge</span>
+        <span data-t="chat_btn">${escHtml(tr("chat_btn", null, "Live Chat · Concierge"))}</span>
       </button>
 
-      <div id="entiuChatBox" role="dialog" aria-label="Entiu Store Smart Concierge">
+      <div id="entiuChatBox" role="dialog" aria-label="${escHtml(tr("chat_title", null, "ENTIU Assistant"))}">
         <div style="background:#111113;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;">
           <div>
-            <div style="font-size:13px;font-weight:800;">ENTIU Assistant</div>
-            <div style="font-size:11px;color:#a1a1aa;display:flex;align-items:center;gap:6px;"><span style="width:6px;height:6px;border-radius:99px;background:#10b981;"></span> Instant answers · Global domain &amp; design guide</div>
+            <div data-t="chat_title" style="font-size:13px;font-weight:800;">${escHtml(tr("chat_title", null, "ENTIU Assistant"))}</div>
+            <div style="font-size:11px;color:#a1a1aa;display:flex;align-items:center;gap:6px;"><span style="width:6px;height:6px;border-radius:99px;background:#10b981;"></span> <span data-t="chat_subtitle">${escHtml(tr("chat_subtitle", null, "Instant answers · Global domain & design guide"))}</span></div>
           </div>
-          <button id="entiuChatClose" style="background:none;border:none;color:#a1a1aa;font-size:15px;cursor:pointer;">✕</button>
+          <button id="entiuChatClose" type="button" style="background:none;border:none;color:#a1a1aa;font-size:15px;cursor:pointer;">✕</button>
         </div>
 
         <div id="entiuChatMessages" style="height:295px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#fafafa;">
-          <div class="ec-msg ec-bot">Hi! 👋 I'm your <strong>Entiu Store</strong> assistant. Tell me what trade or business you run (e.g. <em>"I'm a plumber in Leeds"</em>) or ask about any <strong>business industry or domain</strong> (.com, .pl, .de, .co.uk)!</div>
+          <div class="ec-msg ec-bot" data-t="chat_welcome">${escHtml(tr("chat_welcome", null, "Hi! Tell me your business industry or type a domain (.com, .pl, .de, .co.uk) to check availability."))}</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <button class="ec-chip" data-text="How much does it cost? £15 vs £60">£15 vs £60?</button>
-            <button class="ec-chip" data-text="I'm a plumber — show me designs">Plumber designs</button>
-            <button class="ec-chip" data-text="Can you add Google Maps, my logo and quote form?">Logo &amp; Map?</button>
-            <button class="ec-chip" data-text="How do I pay with Stripe or Apple Pay?">Stripe / Apple Pay</button>
+            <button type="button" class="ec-chip" data-text="How much does it cost?">${escHtml(fmtPrice(15))} vs ${escHtml(fmtPrice(60))}</button>
+            <button type="button" class="ec-chip" data-text="Show me plumbing designs" data-t="ind_PLUMB">${escHtml(tr("ind_PLUMB", null, "Plumbing & Heating"))}</button>
+            <button type="button" class="ec-chip" data-text="Can you add Google Maps, my logo and quote form?" data-t="cart_feat_map">${escHtml(tr("cart_feat_map", null, "Google Map"))}</button>
+            <button type="button" class="ec-chip" data-text="How do I pay with Stripe or Apple Pay?">Stripe / Apple Pay</button>
           </div>
         </div>
 
         <form id="entiuChatForm" style="border-top:1px solid #e4e4e7;padding:10px;background:#fff;display:flex;flex-direction:column;gap:6px;">
-          <input id="entiuChatEmail" type="email" placeholder="Optional email (if you'd like a personal follow-up)..." style="width:100%;border:1px solid #e4e4e7;border-radius:10px;padding:7px 10px;font-size:11px;outline:none;" />
+          <input id="entiuChatEmail" type="email" data-t-placeholder="chat_email_ph" placeholder="${escHtml(tr("chat_email_ph", null, "Optional email (for follow-up)..."))}" style="width:100%;border:1px solid #e4e4e7;border-radius:10px;padding:7px 10px;font-size:11px;outline:none;" />
           <div style="display:flex;gap:6px;">
-            <input id="entiuChatInput" type="text" placeholder="Ask anything or type your industry / domain..." required style="flex:1;border:1px solid #e4e4e7;border-radius:10px;padding:8px 10px;font-size:12px;outline:none;" />
-            <button type="submit" style="background:#111113;color:#fff;border:none;border-radius:10px;padding:0 14px;font-size:12px;font-weight:700;cursor:pointer;">Send</button>
+            <input id="entiuChatInput" type="text" data-t-placeholder="chat_input_ph" placeholder="${escHtml(tr("chat_input_ph", null, "Ask anything or type your industry / domain..."))}" required style="flex:1;border:1px solid #e4e4e7;border-radius:10px;padding:8px 10px;font-size:12px;outline:none;" />
+            <button type="submit" data-t="chat_send" style="background:#111113;color:#fff;border:none;border-radius:10px;padding:0 14px;font-size:12px;font-weight:700;cursor:pointer;">${escHtml(tr("chat_send", null, "Send"))}</button>
           </div>
         </form>
       </div>
     `;
     document.body.appendChild(root);
-    if (window.EntiuFullI18n && window.EntiuI18n) {
-      try { window.EntiuFullI18n.apply(window.EntiuI18n.get(), window.EntiuI18n.region()); } catch (_) {}
-    }
+    const applyTranslations = () => {
+      if (window.EntiuLang && window.EntiuLang.isReady && window.EntiuLang.isReady()) {
+        window.EntiuLang.applyDom(root);
+      }
+      const priceChip = root.querySelector(".ec-chip");
+      if (priceChip) priceChip.textContent = `${fmtPrice(15)} vs ${fmtPrice(60)}`;
+    };
+    applyTranslations();
+    window.addEventListener("entiu:lang", applyTranslations);
+    window.addEventListener("entiu:prefs", applyTranslations);
 
     const btn = document.getElementById("entiuChatBtn");
     const box = document.getElementById("entiuChatBox");
@@ -158,11 +201,13 @@
       const apiBase = (window.EntiuGlobal && window.EntiuGlobal.API_BASE) || "https://entiu-global-api.agentaiuk90.workers.dev";
       fetch(apiBase + "/api/tickets", {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           email: email || "visitor@entiu.store",
+          category: "chat_concierge",
           subject: `ENTIU.STORE CHAT — ${email || "Visitor"}`,
-          message: `${text}\n\nPage: ${window.location.href}`
+          description: `${text}\n\nPage: ${window.location.href}`
         })
       }).catch(() => {});
     }
@@ -173,52 +218,60 @@
       const email = (document.getElementById("entiuChatEmail")?.value || "").trim();
       addBubble(text, "usr");
 
-      const typing = addBubble("<em>Typing...</em>", "bot");
-      await new Promise(r => setTimeout(r, 320));
+      const typing = addBubble("<em>...</em>", "bot");
+      await new Promise(r => setTimeout(r, 240));
       typing.remove();
 
       const lower = text.toLowerCase();
       const pl = isPolish(text);
+      const pref = rootPrefix();
+      const zipPrice = fmtPrice(15);
+      const turnkeyPrice = fmtPrice(60);
 
-      // 1. Live .co.uk domain availability check right inside chat!
+      // 1. Live domain availability check right inside chat
       const foundDomain = extractDomain(text);
       if (foundDomain) {
-        const checking = addBubble(`Checking <strong>${escHtml(foundDomain)}</strong> live against the official Nominet UK registry...`, "bot");
+        const checking = addBubble(`RDAP · <strong>${escHtml(foundDomain)}</strong>...`, "bot");
         const res = await checkRdapLive(foundDomain);
         checking.remove();
         if (res.ok && res.available) {
           addBubble(
-            `✅ <strong>${escHtml(res.domain)} is AVAILABLE!</strong><br/>It's included FREE for 1 year in our £60/yr Turnkey package (domain + hosting + HTTPS SSL + custom logo).<br/>` +
-            `<button class="ec-act ec-act-dark" onclick="if(window.claimDomain){claimDomain('${escHtml(res.domain)}')}else{window.open('${STRIPE_TURNKEY}','_blank')}">Claim ${escHtml(res.domain)} (£60/yr) →</button>`,
+            `✅ <strong>${escHtml(res.domain)}</strong><br/>` +
+            `<button class="ec-act ec-act-dark" onclick="if(window.claimDomain){claimDomain('${escHtml(res.domain)}')}else if(window.EntiuCart){EntiuCart.open()}else{window.open('${STRIPE_TURNKEY}','_blank')}">${escHtml(res.domain)} (${escHtml(turnkeyPrice)}) →</button>`,
             "bot"
           );
         } else if (res.ok) {
-          addBubble(
-            `❌ <strong>${escHtml(res.domain)}</strong> is already registered.<br/>Try adding your UK city (e.g. <strong>${escHtml(res.domain.replace('.co.uk', 'uk.co.uk'))}</strong>) — type another domain here and I'll check it instantly!`,
-            "bot"
-          );
+          addBubble(`❌ <strong>${escHtml(res.domain)}</strong>`, "bot");
         } else {
-          addBubble(`Couldn't reach the Nominet registry right now — try again in a moment or use the checker at the top of the page.`, "bot");
+          addBubble(`${escHtml(foundDomain)} — support@entiu.store`, "bot");
         }
         return;
       }
 
-      // 2. Trade / Industry match -> recommend 3 live layouts + one-click preview & add to cart!
+      // 2. Trade / Industry match -> recommend up to 3 live layouts
       const trade = findTradeMatch(text);
       if (trade) {
         const samples = getSampleLayoutsForTrade(trade.id);
         if (samples.length) {
-          const cardsHtml = samples.map(l =>
-            `<div style="margin-top:6px;padding:7px 9px;background:#fff;border:1px solid #e4e4e7;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;">` +
-            `<div style="min-width:0;"><strong style="font-size:11px;">${escHtml(l.code)}</strong> · <span style="font-size:10px;color:#52525b;">${escHtml(l.arch.name)} (${escHtml(l.palette.name)})</span></div>` +
-            `<div style="display:flex;gap:4px;shrink:0;">` +
-            `<a href="/preview.html?id=${encodeURIComponent(l.code)}" style="font-size:10px;font-weight:700;color:#111;text-decoration:underline;">View</a>` +
-            `<button onclick="if(window.EntiuCart){EntiuCart.addItem(${Number(l.index)},'turnkey',false)}" style="background:#111;color:#fff;border:none;border-radius:6px;padding:3px 6px;font-size:10px;font-weight:700;cursor:pointer;">+Cart</button>` +
-            `</div></div>`
-          ).join("");
+          const cardsHtml = samples.map(l => {
+            const rawHref = l.productUrl ? (pref + l.productUrl) : (pref + "products/" + encodeURIComponent(l.code) + ".html");
+            const href = (window.EntiuGlobal && typeof window.EntiuGlobal.localizeInternalHref === "function")
+              ? window.EntiuGlobal.localizeInternalHref(rawHref)
+              : rawHref;
+            const addCall = l.isV4 ? `'${escHtml(l.code)}'` : Number(l.index);
+            return `<div style="margin-top:6px;padding:7px 9px;background:#fff;border:1px solid #e4e4e7;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;">` +
+              `<div style="min-width:0;"><strong style="font-size:11px;">${escHtml(l.code)}</strong> · <span style="font-size:10px;color:#52525b;">${escHtml(l.arch.name)} (${escHtml(l.palette.name)})</span></div>` +
+              `<div style="display:flex;gap:4px;shrink:0;">` +
+              `<a href="${escHtml(href)}" style="font-size:10px;font-weight:700;color:#111;text-decoration:underline;">${escHtml(tr("btn_details", null, "Details"))}</a>` +
+              `<button type="button" onclick="if(window.EntiuCart){EntiuCart.addItem(${addCall},'turnkey',false)}" style="background:#111;color:#fff;border:none;border-radius:6px;padding:3px 6px;font-size:10px;font-weight:700;cursor:pointer;">+</button>` +
+              `</div></div>`;
+          }).join("");
+          const mktHref = (window.EntiuGlobal && typeof window.EntiuGlobal.localizeInternalHref === "function")
+            ? window.EntiuGlobal.localizeInternalHref(pref + "marketplace.html")
+            : (pref + "marketplace.html");
           addBubble(
-            `We have <strong>576 exclusive, non-repeating ${escHtml(trade.label)} designs</strong>! Here are 3 popular editions you can preview or add to your cart right now:${cardsHtml}` +
-            `<button class="ec-act ec-act-dark" onclick="if(window.setIndustry){setIndustry('${escHtml(trade.id)}');document.getElementById('gallery')?.scrollIntoView({behavior:'smooth'});}">Filter All ${escHtml(trade.label)} →</button>`,
+            `<strong>60 × ${escHtml(trade.label)}</strong>:${cardsHtml}` +
+            `<a class="ec-act ec-act-dark" href="${escHtml(mktHref)}">${escHtml(tr("nav_marketplace", null, "Template Catalogue"))} →</a>`,
             "bot"
           );
           return;
@@ -229,10 +282,10 @@
       if (/price|cost|how much|£15|£60|15|60|pay|stripe|apple pay|card|revolut|koszt|cena|płatnoś/.test(lower)) {
         addBubble(
           (pl
-            ? `Mamy 2 proste opcje bez abonamentu miesięcznego:<br/>• <strong>£15 jednorazowo</strong> — sam plik ZIP z kodem strony.<br/>• <strong>£60/rok na gotowo</strong> — domena (<code>.pl</code> / <code>.com</code> / <code>.de</code>) + hosting + SSL + logo + Mapa Google (start w 24h).<br/>Płatność przez <strong>Stripe</strong> (Karta, Apple Pay, Klarna, Revolut Pay):`
-            : `Two transparent options — <strong>£0/month retainers</strong>:<br/>• <strong>£15 one-time</strong> — Instant Layout Source ZIP (host free anywhere).<br/>• <strong>£60/year all-in</strong> — Turnkey launch with your custom domain, 1-yr hosting, HTTPS SSL, logo &amp; Google Map in 24h.<br/>Pay securely via <strong>Stripe</strong> (Card, Apple Pay, Link, Klarna):`) +
-          `<br/><a class="ec-act ec-act-light" href="${STRIPE_ZIP}" target="_blank">Pay £15 ZIP →</a>` +
-          `<a class="ec-act ec-act-dark" href="${STRIPE_TURNKEY}" target="_blank">Pay £60 Turnkey →</a>`,
+            ? `2 przejrzyste pakiety bez abonamentu miesięcznego:<br/>• <strong>${escHtml(zipPrice)} jednorazowo</strong> — paczka ZIP z kodem strony.<br/>• <strong>${escHtml(turnkeyPrice)}/rok na gotowo</strong> — domena + hosting + SSL + logo + Mapa Google (start w 24h).<br/>Płatność przez <strong>Stripe</strong>:`
+            : `Two transparent options — <strong>0/month retainers</strong>:<br/>• <strong>${escHtml(zipPrice)} one-time</strong> — Instant Layout Source ZIP.<br/>• <strong>${escHtml(turnkeyPrice)}/year all-in</strong> — Turnkey launch with domain, hosting, HTTPS SSL, logo &amp; Google Map in 24h.<br/>Pay via <strong>Stripe</strong>:`) +
+          `<br/><a class="ec-act ec-act-light" href="${STRIPE_ZIP}" target="_blank">ZIP ${escHtml(zipPrice)} →</a>` +
+          `<a class="ec-act ec-act-dark" href="${STRIPE_TURNKEY}" target="_blank">Turnkey ${escHtml(turnkeyPrice)} →</a>`,
           "bot"
         );
         return;
@@ -241,8 +294,7 @@
       // 4. Customisation, Logo, Google Maps, Form, Brief
       if (/logo|map|custom|change|edit|phone|hours|specialis|whatsapp|form|brief|zmien|mapa/.test(lower)) {
         addBubble(
-          `Yes — every design is fully tailored for your business at <strong>no extra cost</strong>! In our Cart &amp; Website Brief you can include:<br/>• Interactive <strong>Google Map &amp; directions</strong><br/>• Your <strong>logo</strong>, phone/WhatsApp &amp; opening hours<br/>• Your exact services, prices &amp; 60-second quote form<br/>` +
-          `<button class="ec-act ec-act-dark" onclick="if(window.EntiuCart){EntiuCart.open()}">Open Cart &amp; Website Brief →</button>`,
+          `${escHtml(tr("cart_brief_heading", null, "What Should Go On Your Website?"))}<br/><button type="button" class="ec-act ec-act-dark" onclick="if(window.EntiuCart){EntiuCart.open()}">${escHtml(tr("cart_view_btn", null, "View Cart"))} →</button>`,
           "bot"
         );
         return;
@@ -251,7 +303,7 @@
       // 5. Speed / Turnaround / Hosting / SSL / Ownership
       if (/fast|long|time|when|24|hour|host|ssl|https|own|netlify|github|kiedy|czas/.test(lower)) {
         addBubble(
-          `• <strong>£15 ZIP:</strong> Delivered immediately after payment — you own 100% of the HTML5 code with a 60-second free hosting guide.<br/>• <strong>£60/yr Turnkey:</strong> Live on your custom domain with free HTTPS SSL within <strong>24 hours</strong>!`,
+          `• <strong>${escHtml(zipPrice)} ZIP:</strong> ${escHtml(tr("p_zip_desc", null, "Instant HTML5 ZIP package."))}<br/>• <strong>${escHtml(turnkeyPrice)}/yr Turnkey:</strong> ${escHtml(tr("trust_24h", null, "24-Hour Turnkey Setup"))}`,
           "bot"
         );
         return;
@@ -259,21 +311,14 @@
 
       // 6. Greetings
       if (/^(hi|hello|hey|good morning|good afternoon|yo|cześć|czesc|hej|witam|dzień dobry)\b/.test(lower)) {
-        addBubble(
-          pl
-            ? `Cześć! 👋 Napisz, w jakiej branży działasz (np. <em>hydraulik, elektryk, mechanik</em>) albo wpisz domenę (<code>.pl</code> / <code>.com</code>) do sprawdzenia — od razu dobiorę Ci gotowe projekty!`
-            : `Hello! 👋 What type of business do you run (e.g. <em>plumber, electrician, builder, mechanic</em>)? Tell me your trade or a domain (<code>.com</code>, <code>.pl</code>, <code>.de</code>, <code>.co.uk</code>) you'd like and I'll check it live!`,
-          "bot"
-        );
+        addBubble(escHtml(tr("chat_welcome", null, "Hi! Tell me your business industry or type a domain (.com, .pl, .de, .co.uk) to check availability.")), "bot");
         return;
       }
 
-      // 7. General / Custom enquiry -> intelligent helpful guidance + forward to owner!
+      // 7. General / Custom enquiry -> forward to owner
       forwardToOwner(text, email);
       addBubble(
-        `Got it! I've forwarded your note to the ENTIU support team${email ? ` (we'll reply to <strong>${escHtml(email)}</strong> shortly)` : " — add your email above if you'd like a direct reply"}.<br/><br/>In the meantime, you can add any layouts to your Cart &amp; fill out your exact Website Brief, or test a design live with your logo:` +
-        `<br/><button class="ec-act ec-act-dark" onclick="if(window.EntiuCart){EntiuCart.open()}">Open Cart &amp; Brief →</button>` +
-        `<a class="ec-act ec-act-light" href="/preview.html?id=UK-00018">Open Live Studio ↗</a>`,
+        `${escHtml(tr("portal_tkt_sent", { id: "CHAT" }, "Submitted."))}<br/><button type="button" class="ec-act ec-act-dark" onclick="if(window.EntiuCart){EntiuCart.open()}">${escHtml(tr("cart_view_btn", null, "View Cart"))} →</button>`,
         "bot"
       );
     }

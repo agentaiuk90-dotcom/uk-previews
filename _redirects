@@ -1,0 +1,61 @@
+# ENTIU GLOBAL 4.2 — Legacy URL Migration & Protected Endpoint Rules
+# Protected Endpoints (NEVER redirect to HTML; handled directly by entiu-global-api Worker & static origin):
+#   /api/*                    -> Cloudflare Worker API (GET /api/geo, /api/currencies, /api/auth/*, /api/checkout, /api/webhooks/stripe, /api/downloads/*, /api/me, /api/tickets, /api/gdpr/*, /api/admin/*)
+#   /portal.html              -> Preserved when Stripe Checkout callbacks (?order=...&status=paid&currency=..., ?checkout=..., ?session_id=...) or auth tokens (?token=..., ?verify=..., ?reset=...) are present; legacy ?lang=<loc> without protected params migrates cleanly via location.replace to /<loc>/<portal-slug>/
+#   /marketplace.html         -> Legacy ?lang=<loc> migrates cleanly via location.replace to /<loc>/<catalogue-slug>/ (preserving ?q=, ?industry=, ?currency=, ?tpl_lang=)
+#   /catalogue.html, /preview.html -> Legacy ?lang=<loc> migrates directly to /<loc>/<catalogue-slug>/ (or /marketplace.html if no valid lang)
+#   /googledf19aedd5e739935.html -> Preserved 200 OK for Google Search Console verification
+
+# Legacy regional alias prefixes -> 34 canonical R5 prefixes (301 Permanent)
+/fr-fr                      /fr/        301
+/fr-fr/                     /fr/        301
+/fr-fr/*                    /fr/:splat  301
+/es-es                      /es/        301
+/es-es/                     /es/        301
+/es-es/*                    /es/:splat  301
+/pt-pt                      /pt/        301
+/pt-pt/                     /pt/        301
+/pt-pt/*                    /pt/:splat  301
+/nb                         /no/        301
+/nb/                        /no/        301
+/nb/*                       /no/:splat  301
+
+# Legacy V1/V2 catalogue & preview URLs -> V4 Template Catalogue
+/catalogue.html             /marketplace.html 301
+/preview.html               /marketplace.html 301
+
+# Canonicalize /<lang>/index.html -> /<lang>/
+/pl/index.html              /pl/        301
+/de/index.html              /de/        301
+/en-gb/index.html           /en-gb/     301
+/en-us/index.html           /en-us/     301
+/fr/index.html              /fr/        301
+/fr-ca/index.html           /fr-ca/     301
+/es/index.html              /es/        301
+/es-mx/index.html           /es-mx/     301
+/it/index.html              /it/        301
+/pt/index.html              /pt/        301
+/pt-br/index.html           /pt-br/     301
+/nl/index.html              /nl/        301
+/cs/index.html              /cs/        301
+/sk/index.html              /sk/        301
+/ro/index.html              /ro/        301
+/hu/index.html              /hu/        301
+/sv/index.html              /sv/        301
+/no/index.html              /no/        301
+/da/index.html              /da/        301
+/fi/index.html              /fi/        301
+/el/index.html              /el/        301
+/tr/index.html              /tr/        301
+/uk/index.html              /uk/        301
+/ru/index.html              /ru/        301
+/ar/index.html              /ar/        301
+/he/index.html              /he/        301
+/hi/index.html              /hi/        301
+/zh-cn/index.html           /zh-cn/     301
+/zh-tw/index.html           /zh-tw/     301
+/ja/index.html              /ja/        301
+/ko/index.html              /ko/        301
+/id/index.html              /id/        301
+/vi/index.html              /vi/        301
+/th/index.html              /th/        301

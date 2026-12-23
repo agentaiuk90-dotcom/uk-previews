@@ -67,35 +67,39 @@ describe('Server-side checkout pricing, quantity clamping, and WELCOME10 -10% ma
     });
   });
 
-  it('clamps quantity to 1..20 for invalid, zero, negative, and oversized inputs', async () => {
+  it('rejects non-integer, zero, negative, boolean, string, and oversized (>20) qty with 400 while accepting integers 1..20', async () => {
     const env = createTestEnv();
 
-    const cases = [
-      { rawQty: 0, expectedQty: 1, expectedTotal: 1500 },
-      { rawQty: -5, expectedQty: 1, expectedTotal: 1500 },
-      { rawQty: 'abc', expectedQty: 1, expectedTotal: 1500 },
-      { rawQty: 99, expectedQty: 20, expectedTotal: 30000 },
-      { rawQty: 3, expectedQty: 3, expectedTotal: 4500 },
-    ];
-
-    let idx = 0;
-    for (const c of cases) {
-      idx += 1;
-      await mockFetch(makeStripeOkHandler(`cs_qty_${idx}`), async (calls) => {
+    for (const badQty of [0, -5, 'abc', 'NaN', true, null, 1.5, 99, 999999]) {
+      await mockFetch(makeStripeOkHandler('cs_qty_bad'), async (calls) => {
         const res = await worker.fetch(
           checkoutReq({
             email: 'qty@entiu.store',
-            items: [{ code: 'ENTIU-AUTO-001', plan: 'zip', qty: c.rawQty }],
+            items: [{ code: 'ENTIU-AUTO-001', plan: 'zip', qty: badQty }],
+          }),
+          env
+        );
+        assert.equal(res.status, 400, `Expected 400 for qty=${JSON.stringify(badQty)}, got ${res.status}`);
+        assert.equal(calls.length, 0);
+      });
+    }
+
+    for (const [goodQty, expectedTotal] of [[3, 4500], [20, 30000]]) {
+      await mockFetch(makeStripeOkHandler(`cs_qty_ok_${goodQty}`), async (calls) => {
+        const res = await worker.fetch(
+          checkoutReq({
+            email: 'qty@entiu.store',
+            items: [{ code: 'ENTIU-AUTO-001', plan: 'zip', qty: goodQty }],
           }),
           env
         );
         assert.equal(res.status, 200);
         const body = await res.json();
         const sent = new URLSearchParams(calls[0].init.body);
-        assert.equal(sent.get('line_items[0][price_data][unit_amount]'), String(c.expectedTotal));
+        assert.equal(sent.get('line_items[0][price_data][unit_amount]'), String(expectedTotal));
 
         const item = env.DB.sqlite.prepare('SELECT quantity FROM order_items WHERE order_id = ?').get(body.orderId);
-        assert.equal(item.quantity, c.expectedQty);
+        assert.equal(item.quantity, goodQty);
       });
     }
   });
@@ -134,7 +138,7 @@ describe('Server-side checkout pricing, quantity clamping, and WELCOME10 -10% ma
       idx += 1;
       await mockFetch(makeStripeOkHandler(`cs_welcome_${idx}`), async (calls) => {
         const res = await worker.fetch(
-          checkoutReq({ email: 'promo@entiu.store', coupon: c.coupon, items: c.items }),
+          checkoutReq({ email: `promo-${idx}@entiu.store`, coupon: c.coupon, items: c.items }),
           env
         );
         assert.equal(res.status, 200);
@@ -181,14 +185,14 @@ describe('Server-side checkout pricing, quantity clamping, and WELCOME10 -10% ma
     assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM order_items').get().c, itemsBefore);
   });
 
-  it('enforces WELCOME10 first_order_only=1 across customer_email and authenticated user_id after payment_confirmed', async () => {
+  it('enforces WELCOME10 first_order_only=1 across active discounted pending orders, customer_email, and user_id', async () => {
     const env = createTestEnv();
     const user = seedUserSession(env.DB, { id: 'USR-REPEAT1', email: 'repeat@entiu.store' });
 
-    // A prior pending_payment order does NOT block WELCOME10
+    // A prior pending_payment order WITHOUT coupon does NOT block WELCOME10
     env.DB.sqlite.prepare(
       `INSERT INTO orders (id, user_id, customer_email, subtotal_minor, discount_minor, total_minor, coupon_code, payment_status)
-       VALUES ('ENT-20261127-PEND1', ?, ?, 1500, 150, 1350, 'WELCOME10', 'pending_payment')`
+       VALUES ('ENT-20261127-PEND0', ?, ?, 1500, 0, 1500, NULL, 'pending_payment')`
     ).run(user.userId, user.email);
 
     await mockFetch(makeStripeOkHandler('cs_first_ok'), async (calls) => {
@@ -209,11 +213,26 @@ describe('Server-side checkout pricing, quantity clamping, and WELCOME10 -10% ma
       const order = env.DB.sqlite.prepare('SELECT * FROM orders WHERE id = ?').get(body.orderId);
       assert.equal(order.discount_minor, 150);
       assert.equal(order.total_minor, 1350);
+
+      // Active pending_payment order WITH WELCOME10 blocks a second WELCOME10 checkout immediately
+      const secondPending = await worker.fetch(
+        checkoutReq(
+          {
+            email: user.email,
+            coupon: 'WELCOME10',
+            items: [{ code: 'ENTIU-AUTO-001', plan: 'zip', qty: 1 }],
+          },
+          { Cookie: user.cookie }
+        ),
+        env
+      );
+      assert.equal(secondPending.status, 400);
+      assert.equal(calls.length, 1);
     });
 
     // Mark prior order as payment_confirmed -> subsequent WELCOME10 must be rejected with 400 and 0 Stripe calls
     env.DB.sqlite.prepare(
-      "UPDATE orders SET payment_status = 'payment_confirmed' WHERE id = 'ENT-20261127-PEND1'"
+      "UPDATE orders SET payment_status = 'payment_confirmed' WHERE id = 'ENT-20261127-PEND0'"
     ).run();
     const ordersBefore = env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM orders').get().c;
     const itemsBefore = env.DB.sqlite.prepare('SELECT COUNT(*) AS c FROM order_items').get().c;

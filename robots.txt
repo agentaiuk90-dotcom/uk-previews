@@ -1,3 +1,80 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /dist/
+
 Sitemap: https://entiu.store/sitemap.xml
+Sitemap: https://entiu.store/sitemap_index.xml

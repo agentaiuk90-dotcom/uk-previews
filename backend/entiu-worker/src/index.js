@@ -27,26 +27,329 @@ const STRIPE_FX_RATES = {
 };
 // True zero-decimal currencies in Stripe Checkout API
 const STRIPE_ZERO_DECIMAL = new Set(["JPY", "KRW", "VND"]);
-// Official Stripe Checkout UI locale mapping from ENTIU's 34 locales (unsupported fallback to "auto")
-const STRIPE_LOCALE_MAP = {
-  "en-us": "en", "en-gb": "en-GB", "pl": "pl", "de": "de",
-  "fr-fr": "fr", "es-es": "es", "es-mx": "es-419", "it": "it",
-  "pt-pt": "pt", "pt-br": "pt-BR", "nl": "nl", "fr-ca": "fr-CA",
+// Storefront display formats HUF & IDR as zero-decimal, while Stripe Checkout API requires * 100 minor units
+const DISPLAY_ZERO_DECIMAL = new Set(["JPY", "KRW", "VND", "HUF", "IDR"]);
+const STRIPE_SUPPORTED_CURRENCIES = new Set(Object.keys(STRIPE_FX_RATES));
+const FALLBACK_ALTERNATIVES = ["GBP", "EUR", "USD"];
+const FX_DATE = "2026-11-28";
+
+// Canonical 34 R5 ENTIU locales
+const CANONICAL_LOCALES_34 = [
+  "pl", "de", "en-gb", "en-us", "fr", "fr-ca", "es", "es-mx", "it", "pt", "pt-br", "nl",
+  "cs", "sk", "ro", "hu", "sv", "no", "da", "fi", "el", "tr", "uk", "ru", "ar", "he",
+  "hi", "zh-cn", "zh-tw", "ja", "ko", "id", "vi", "th",
+];
+const CANONICAL_LOCALES_SET = new Set(CANONICAL_LOCALES_34);
+
+const LOCALE_ALIASES = Object.assign(Object.create(null), {
+  "fr-fr": "fr",
+  "es-es": "es",
+  "pt-pt": "pt",
+  "nb": "no",
+  "nb-no": "no",
+  "nn": "no",
+  "nn-no": "no",
+  "en": "en-gb",
+  "en-au": "en-gb",
+  "en-nz": "en-gb",
+  "en-ie": "en-gb",
+  "en-sg": "en-gb",
+  "en-za": "en-gb",
+  "en-ca": "en-us",
+  "zh": "zh-cn",
+  "zh-hans": "zh-cn",
+  "zh-sg": "zh-cn",
+  "zh-hant": "zh-tw",
+  "zh-hk": "zh-tw",
+  "jp": "ja",
+  "ua": "uk",
+  "iw": "he",
+});
+
+const LOCALE_BCP47_MAP = Object.assign(Object.create(null), {
+  "pl": "pl-PL", "de": "de-DE", "en-gb": "en-GB", "en-us": "en-US",
+  "fr": "fr-FR", "fr-ca": "fr-CA", "es": "es-ES", "es-mx": "es-MX",
+  "it": "it-IT", "pt": "pt-PT", "pt-br": "pt-BR", "nl": "nl-NL",
+  "cs": "cs-CZ", "sk": "sk-SK", "ro": "ro-RO", "hu": "hu-HU",
+  "sv": "sv-SE", "no": "nb-NO", "da": "da-DK", "fi": "fi-FI",
+  "el": "el-GR", "tr": "tr-TR", "uk": "uk-UA", "ru": "ru-RU",
+  "ar": "ar-AE", "he": "he-IL", "hi": "hi-IN", "zh-cn": "zh-CN",
+  "zh-tw": "zh-TW", "ja": "ja-JP", "ko": "ko-KR", "id": "id-ID",
+  "vi": "vi-VN", "th": "th-TH",
+});
+
+// Official Stripe Checkout UI locale mapping covering all 34 canonical codes + aliases
+// Note: uk, ar, he, hi are unsupported by Stripe Checkout UI locale enum and map to "auto"
+const STRIPE_LOCALE_MAP = Object.assign(Object.create(null), {
+  "pl": "pl", "de": "de", "en-gb": "en-GB", "en-us": "en",
+  "fr": "fr", "fr-ca": "fr-CA", "es": "es", "es-mx": "es-419",
+  "it": "it", "pt": "pt", "pt-br": "pt-BR", "nl": "nl",
   "cs": "cs", "sk": "sk", "ro": "ro", "hu": "hu",
-  "sv": "sv", "nb": "nb", "da": "da", "fi": "fi",
-  "el": "el", "tr": "tr", "ru": "ru",
-  "zh-cn": "zh", "zh-tw": "zh-TW", "ja": "ja", "ko": "ko",
-  "id": "id", "vi": "vi", "th": "th",
+  "sv": "sv", "no": "nb", "da": "da", "fi": "fi",
+  "el": "el", "tr": "tr", "uk": "auto", "ru": "ru",
+  "ar": "auto", "he": "auto", "hi": "auto", "zh-cn": "zh",
+  "zh-tw": "zh-TW", "ja": "ja", "ko": "ko", "id": "id",
+  "vi": "vi", "th": "th",
+  // Aliases
+  "fr-fr": "fr", "es-es": "es", "pt-pt": "pt", "nb": "nb", "nb-no": "nb",
+  "en": "en-GB", "en-au": "en-GB", "en-ca": "en",
+  "zh": "zh", "zh-hans": "zh", "zh-hant": "zh-TW",
+  "jp": "ja", "ua": "auto", "iw": "auto",
+});
+
+function normalizeEntiuLocale(raw, fallback = "en-gb") {
+  if (typeof raw !== "string") return fallback;
+  const clean = raw.trim().toLowerCase().replace(/_/g, "-");
+  if (!clean) return fallback;
+  if (CANONICAL_LOCALES_SET.has(clean)) return clean;
+  if (Object.hasOwn(LOCALE_ALIASES, clean)) return LOCALE_ALIASES[clean];
+  const base = clean.split("-")[0];
+  if (CANONICAL_LOCALES_SET.has(base)) return base;
+  if (Object.hasOwn(LOCALE_ALIASES, base)) return LOCALE_ALIASES[base];
+  return fallback;
+}
+
+const SANCTIONED_COUNTRIES = new Set(["RU", "BY", "IR", "KP", "SY", "CU"]);
+const SANCTIONED_UA_REGIONS = new Set(["43", "40", "UA-43", "UA-40"]);
+const MIDDLE_EAST_COUNTRIES = new Set([
+  "AE", "SA", "IL", "TR", "QA", "KW", "BH", "OM", "JO", "LB", "IQ", "YE", "EG", "PS", "IR", "SY",
+]);
+const CONTINENT_TO_REGION = {
+  EU: "europe",
+  NA: "north_america",
+  SA: "south_america",
+  AS: "asia",
+  AF: "africa",
+  OC: "oceania",
 };
 
-function convertGbpMinorToCurrencyMinor(gbpMinor, currencyCode) {
+const COUNTRY_GEO_MAP = {
+  // Europe
+  PL: { region: "europe", continent: "EU", locale: "pl", currency: "PLN" },
+  DE: { region: "europe", continent: "EU", locale: "de", currency: "EUR" },
+  AT: { region: "europe", continent: "EU", locale: "de", currency: "EUR" },
+  CH: { region: "europe", continent: "EU", locale: "de", currency: "CHF" },
+  LI: { region: "europe", continent: "EU", locale: "de", currency: "CHF" },
+  GB: { region: "europe", continent: "EU", locale: "en-gb", currency: "GBP" },
+  IE: { region: "europe", continent: "EU", locale: "en-gb", currency: "EUR" },
+  FR: { region: "europe", continent: "EU", locale: "fr", currency: "EUR" },
+  BE: { region: "europe", continent: "EU", locale: "nl", currency: "EUR" },
+  LU: { region: "europe", continent: "EU", locale: "fr", currency: "EUR" },
+  MC: { region: "europe", continent: "EU", locale: "fr", currency: "EUR" },
+  ES: { region: "europe", continent: "EU", locale: "es", currency: "EUR" },
+  IT: { region: "europe", continent: "EU", locale: "it", currency: "EUR" },
+  SM: { region: "europe", continent: "EU", locale: "it", currency: "EUR" },
+  VA: { region: "europe", continent: "EU", locale: "it", currency: "EUR" },
+  PT: { region: "europe", continent: "EU", locale: "pt", currency: "EUR" },
+  NL: { region: "europe", continent: "EU", locale: "nl", currency: "EUR" },
+  CZ: { region: "europe", continent: "EU", locale: "cs", currency: "CZK" },
+  SK: { region: "europe", continent: "EU", locale: "sk", currency: "EUR" },
+  RO: { region: "europe", continent: "EU", locale: "ro", currency: "RON" },
+  MD: { region: "europe", continent: "EU", locale: "ro", currency: "USD" },
+  HU: { region: "europe", continent: "EU", locale: "hu", currency: "HUF" },
+  SE: { region: "europe", continent: "EU", locale: "sv", currency: "SEK" },
+  NO: { region: "europe", continent: "EU", locale: "no", currency: "NOK" },
+  DK: { region: "europe", continent: "EU", locale: "da", currency: "DKK" },
+  FI: { region: "europe", continent: "EU", locale: "fi", currency: "EUR" },
+  GR: { region: "europe", continent: "EU", locale: "el", currency: "EUR" },
+  CY: { region: "europe", continent: "EU", locale: "el", currency: "EUR" },
+  UA: { region: "europe", continent: "EU", locale: "uk", currency: "UAH" },
+  RU: { region: "europe", continent: "EU", locale: "ru", currency: "USD" },
+  BY: { region: "europe", continent: "EU", locale: "ru", currency: "USD" },
+  // North America
+  US: { region: "north_america", continent: "NA", locale: "en-us", currency: "USD" },
+  CA: { region: "north_america", continent: "NA", locale: "en-us", currency: "CAD" },
+  MX: { region: "north_america", continent: "NA", locale: "es-mx", currency: "MXN" },
+  CU: { region: "north_america", continent: "NA", locale: "es", currency: "USD" },
+  // South America
+  BR: { region: "south_america", continent: "SA", locale: "pt-br", currency: "BRL" },
+  AR: { region: "south_america", continent: "SA", locale: "es", currency: "USD" },
+  CL: { region: "south_america", continent: "SA", locale: "es", currency: "USD" },
+  CO: { region: "south_america", continent: "SA", locale: "es", currency: "USD" },
+  PE: { region: "south_america", continent: "SA", locale: "es", currency: "USD" },
+  UY: { region: "south_america", continent: "SA", locale: "es", currency: "USD" },
+  EC: { region: "south_america", continent: "SA", locale: "es", currency: "USD" },
+  VE: { region: "south_america", continent: "SA", locale: "es", currency: "USD" },
+  BO: { region: "south_america", continent: "SA", locale: "es", currency: "USD" },
+  PY: { region: "south_america", continent: "SA", locale: "es", currency: "USD" },
+  // Middle East (explicitly mapped before cf.continent fallback)
+  AE: { region: "middle_east", continent: "AS", locale: "ar", currency: "AED" },
+  SA: { region: "middle_east", continent: "AS", locale: "ar", currency: "SAR" },
+  IL: { region: "middle_east", continent: "AS", locale: "he", currency: "ILS" },
+  TR: { region: "middle_east", continent: "AS", locale: "tr", currency: "TRY" },
+  QA: { region: "middle_east", continent: "AS", locale: "ar", currency: "USD" },
+  KW: { region: "middle_east", continent: "AS", locale: "ar", currency: "USD" },
+  BH: { region: "middle_east", continent: "AS", locale: "ar", currency: "USD" },
+  OM: { region: "middle_east", continent: "AS", locale: "ar", currency: "USD" },
+  JO: { region: "middle_east", continent: "AS", locale: "ar", currency: "USD" },
+  LB: { region: "middle_east", continent: "AS", locale: "ar", currency: "USD" },
+  IQ: { region: "middle_east", continent: "AS", locale: "ar", currency: "USD" },
+  YE: { region: "middle_east", continent: "AS", locale: "ar", currency: "USD" },
+  EG: { region: "middle_east", continent: "AF", locale: "ar", currency: "USD" },
+  PS: { region: "middle_east", continent: "AS", locale: "ar", currency: "USD" },
+  IR: { region: "middle_east", continent: "AS", locale: "en-gb", currency: "USD" },
+  SY: { region: "middle_east", continent: "AS", locale: "ar", currency: "USD" },
+  // Asia
+  IN: { region: "asia", continent: "AS", locale: "hi", currency: "INR" },
+  CN: { region: "asia", continent: "AS", locale: "zh-cn", currency: "CNY" },
+  TW: { region: "asia", continent: "AS", locale: "zh-tw", currency: "HKD" },
+  HK: { region: "asia", continent: "AS", locale: "zh-tw", currency: "HKD" },
+  MO: { region: "asia", continent: "AS", locale: "zh-tw", currency: "HKD" },
+  JP: { region: "asia", continent: "AS", locale: "ja", currency: "JPY" },
+  KR: { region: "asia", continent: "AS", locale: "ko", currency: "KRW" },
+  KP: { region: "asia", continent: "AS", locale: "ko", currency: "USD" },
+  ID: { region: "asia", continent: "AS", locale: "id", currency: "IDR" },
+  VN: { region: "asia", continent: "AS", locale: "vi", currency: "VND" },
+  TH: { region: "asia", continent: "AS", locale: "th", currency: "THB" },
+  SG: { region: "asia", continent: "AS", locale: "en-gb", currency: "SGD" },
+  MY: { region: "asia", continent: "AS", locale: "en-gb", currency: "MYR" },
+  PH: { region: "asia", continent: "AS", locale: "en-gb", currency: "PHP" },
+  // Oceania
+  AU: { region: "oceania", continent: "OC", locale: "en-gb", currency: "AUD" },
+  NZ: { region: "oceania", continent: "OC", locale: "en-gb", currency: "NZD" },
+  // Africa
+  ZA: { region: "africa", continent: "AF", locale: "en-gb", currency: "ZAR" },
+  MA: { region: "africa", continent: "AF", locale: "ar", currency: "USD" },
+  DZ: { region: "africa", continent: "AF", locale: "ar", currency: "USD" },
+  TN: { region: "africa", continent: "AF", locale: "ar", currency: "USD" },
+  NG: { region: "africa", continent: "AF", locale: "en-gb", currency: "USD" },
+  KE: { region: "africa", continent: "AF", locale: "en-gb", currency: "USD" },
+};
+
+function isSanctionedJurisdiction(country, regionCode = "") {
+  if (SANCTIONED_COUNTRIES.has(country)) return true;
+  if (country === "UA" && regionCode && SANCTIONED_UA_REGIONS.has(regionCode)) return true;
+  return false;
+}
+
+function resolveRequestGeo(req) {
+  const cfCountryRaw = typeof req.cf?.country === "string" ? req.cf.country.trim().toUpperCase() : "";
+  const hdrCountryRaw = typeof req.headers?.get === "function"
+    ? (req.headers.get("CF-IPCountry") || "").trim().toUpperCase()
+    : "";
+  const cfContinentRaw = typeof req.cf?.continent === "string" ? req.cf.continent.trim().toUpperCase() : "";
+  const regionCodeRaw = typeof req.cf?.regionCode === "string" ? req.cf.regionCode.trim().toUpperCase() : "";
+
+  const isTor = cfCountryRaw === "T1" || (!cfCountryRaw && hdrCountryRaw === "T1");
+
+  let country = "GB";
+  let source = "fallback";
+  if (cfCountryRaw) {
+    if (/^[A-Z]{2}$/.test(cfCountryRaw) && cfCountryRaw !== "XX" && cfCountryRaw !== "T1") {
+      country = cfCountryRaw;
+      source = "cf";
+    }
+  } else if (/^[A-Z]{2}$/.test(hdrCountryRaw) && hdrCountryRaw !== "XX" && hdrCountryRaw !== "T1") {
+    country = hdrCountryRaw;
+    source = "header";
+  }
+
+  const mapped = COUNTRY_GEO_MAP[country];
+  let region;
+  if (MIDDLE_EAST_COUNTRIES.has(country)) {
+    region = "middle_east";
+  } else if (mapped) {
+    region = mapped.region;
+  } else {
+    region = CONTINENT_TO_REGION[cfContinentRaw] || "europe";
+  }
+
+  const continent = mapped?.continent || (CONTINENT_TO_REGION[cfContinentRaw] ? cfContinentRaw : "EU");
+  const suggestedLocale = mapped?.locale || "en-gb";
+  const suggestedCurrency = mapped?.currency || "GBP";
+  const sanctioned = isSanctionedJurisdiction(country, regionCodeRaw);
+  const stripeSupported = !sanctioned;
+
+  const out = {
+    ok: true,
+    country,
+    region,
+    continent,
+    suggestedLocale,
+    suggestedCurrency,
+    stripeSupported,
+    sanctioned,
+    source,
+  };
+  if (isTor) out.tor = true;
+  if (regionCodeRaw) out.regionCode = regionCodeRaw;
+  return out;
+}
+
+function convertGbpMinorToCurrencyMinor(gbpMinor, currencyCode, applyFloor = true) {
   const ccy = String(currencyCode || "GBP").trim().toUpperCase();
-  const rate = STRIPE_FX_RATES[ccy];
+  const rate = Object.hasOwn(STRIPE_FX_RATES, ccy) ? STRIPE_FX_RATES[ccy] : null;
   if (!rate || ccy === "GBP") return { currency: "GBP", minor: gbpMinor };
   const gbpWhole = gbpMinor / 100;
   const convertedMajor = Math.round(gbpWhole * rate);
   const minor = STRIPE_ZERO_DECIMAL.has(ccy) ? convertedMajor : convertedMajor * 100;
-  return { currency: ccy, minor: Math.max(50, minor) };
+  return { currency: ccy, minor: applyFloor ? Math.max(50, minor) : minor };
+}
+
+function buildCurrencyAlternatives(gbpTotalMinor) {
+  return FALLBACK_ALTERNATIVES.map(ccy => {
+    const conv = convertGbpMinorToCurrencyMinor(gbpTotalMinor, ccy);
+    return {
+      currency: ccy,
+      totalMinor: conv.minor,
+      rate: STRIPE_FX_RATES[ccy],
+      minorUnitMultiplier: STRIPE_ZERO_DECIMAL.has(ccy) ? 1 : 100,
+    };
+  });
+}
+
+function validateEntiuReturnUrl(rawUrl) {
+  if (typeof rawUrl !== "string" || !rawUrl || rawUrl.length > 2048) return null;
+  if (/[\s\u0000-\u001f\u007f\\]/.test(rawUrl) || rawUrl.includes("..")) return null;
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== "https:") return null;
+  if (parsed.origin !== "https://entiu.store" || parsed.hostname !== "entiu.store") return null;
+  if (parsed.port !== "" || parsed.username !== "" || parsed.password !== "") return null;
+  if (parsed.pathname.startsWith("//") || parsed.pathname.includes("..")) return null;
+  let decodedPath = parsed.pathname;
+  try {
+    decodedPath = decodeURIComponent(parsed.pathname);
+    if (parsed.search) {
+      const decodedSearch = decodeURIComponent(parsed.search);
+      if (/[\u0000-\u001f\u007f]/.test(decodedSearch)) return null;
+    }
+    if (parsed.hash) {
+      const decodedHash = decodeURIComponent(parsed.hash);
+      if (/[\u0000-\u001f\u007f]/.test(decodedHash)) return null;
+    }
+  } catch {
+    return null;
+  }
+  if (
+    decodedPath.startsWith("//") ||
+    decodedPath.includes("..") ||
+    /[\s\u0000-\u001f\u007f\\]/.test(decodedPath)
+  ) {
+    return null;
+  }
+  const segs = parsed.pathname.split("/").filter(Boolean);
+  if (segs.length === 0) return null;
+  const firstSeg = segs[0].toLowerCase();
+  if (!CANONICAL_LOCALES_SET.has(firstSeg) && !Object.hasOwn(LOCALE_ALIASES, firstSeg)) return null;
+  return parsed;
+}
+
+function buildEmailSpec(locale, templateLocale, currency) {
+  return {
+    locale,
+    dir: locale === "ar" || locale === "he" ? "rtl" : "ltr",
+    bcp47: LOCALE_BCP47_MAP[locale] || locale,
+    template_locale: templateLocale,
+    currency,
+    templates: ["order_confirmation", "payment_confirmed", "zip_delivery_link"],
+    sender_identity: "billing@entiu.store",
+    outbound_status: "deferred_smtp_pending_owner_approval",
+  };
 }
 
 const ADMIN_ROLES = new Set(["owner", "super_admin", "admin", "support", "finance"]);
@@ -224,6 +527,26 @@ async function writeAudit(env, actorId, action, targetType, targetId, meta = {})
   ).bind("AUD-" + randomHex(8), actorId || "system", action, targetType, targetId, JSON.stringify(meta)).run();
 }
 
+const COUPON_CLAIM_LOCKS = new Map();
+async function withCouponLocks(keys, fn) {
+  const uniq = Array.from(new Set(keys.filter(Boolean))).sort();
+  if (!uniq.length) return fn();
+  const prevs = uniq.map(k => COUPON_CLAIM_LOCKS.get(k) || Promise.resolve());
+  let release;
+  const mine = new Promise(r => { release = r; });
+  const chained = Promise.all(prevs).then(() => mine);
+  for (const k of uniq) COUPON_CLAIM_LOCKS.set(k, chained);
+  await Promise.all(prevs);
+  try {
+    return await fn();
+  } finally {
+    release();
+    for (const k of uniq) {
+      if (COUPON_CLAIM_LOCKS.get(k) === chained) COUPON_CLAIM_LOCKS.delete(k);
+    }
+  }
+}
+
 export default {
   async fetch(req, env) {
     const cors = corsHeaders(req, env);
@@ -236,6 +559,46 @@ export default {
       // 1. Health Check
       if (path === "/api/health" && req.method === "GET") {
         return json({ ok: true, service: "entiu-global-4.2-api", time: new Date().toISOString() }, 200, cors);
+      }
+
+      // 1b. Edge IP Geolocation (CF req.cf -> CF-IPCountry -> Safe GB Fallback)
+      if (path === "/api/geo" && req.method === "GET") {
+        const geo = resolveRequestGeo(req);
+        return json(geo, 200, { ...cors, "Vary": "CF-IPCountry" });
+      }
+
+      // 1c. Authoritative 33-Currency Parity & Stripe Capability Matrix
+      if (path === "/api/currencies" && req.method === "GET") {
+        const currencies = {};
+        for (const [ccy, rate] of Object.entries(STRIPE_FX_RATES)) {
+          const stripeZeroDecimal = STRIPE_ZERO_DECIMAL.has(ccy);
+          const displayZeroDecimal = DISPLAY_ZERO_DECIMAL.has(ccy);
+          const minorUnitMultiplier = stripeZeroDecimal ? 1 : 100;
+          const zipMinor = convertGbpMinorToCurrencyMinor(AUTHORITATIVE_GBP_PRICES_MINOR.zip, ccy).minor;
+          const turnkeyMinor = convertGbpMinorToCurrencyMinor(AUTHORITATIVE_GBP_PRICES_MINOR.turnkey, ccy).minor;
+          const expectedMajorZip = (AUTHORITATIVE_GBP_PRICES_MINOR.zip / 100) * rate;
+          const actualMajorZip = zipMinor / minorUnitMultiplier;
+          const driftPercent = Number((((actualMajorZip - expectedMajorZip) / expectedMajorZip) * 100).toFixed(2));
+          currencies[ccy] = {
+            rate,
+            displayZeroDecimal,
+            stripeZeroDecimal,
+            minorUnitMultiplier,
+            stripeSupported: true,
+            zipMinor,
+            turnkeyMinor,
+            driftPercent,
+          };
+        }
+        return json({
+          ok: true,
+          baseCurrency: "GBP",
+          fxDate: FX_DATE,
+          anchorPair: { from: "GBP", to: "PLN", rate: STRIPE_FX_RATES.PLN },
+          maxDriftPercent: 3.0,
+          fallbackAlternatives: FALLBACK_ALTERNATIVES,
+          currencies,
+        }, 200, cors);
       }
 
       // 2. Auth: Register
@@ -257,9 +620,16 @@ export default {
         const uid = "USR-" + randomHex(8);
         const salt = randomHex(16);
         const hash = await hashPassword(password, salt);
-        await env.DB.prepare(
-          "INSERT INTO users (id, email, password_hash, password_salt, full_name) VALUES (?, ?, ?, ?, ?)"
-        ).bind(uid, email, hash, salt, fullName).run();
+        try {
+          await env.DB.prepare(
+            "INSERT INTO users (id, email, password_hash, password_salt, full_name) VALUES (?, ?, ?, ?, ?)"
+          ).bind(uid, email, hash, salt, fullName).run();
+        } catch (dbErr) {
+          if (/UNIQUE/i.test(String(dbErr?.message || dbErr))) {
+            return json({ error: "Account already exists." }, 409, cors);
+          }
+          throw dbErr;
+        }
 
         const rawToken = randomHex(32);
         const tokenHash = await sha256Hex(rawToken);
@@ -430,12 +800,17 @@ export default {
         if (!rec) {
           return json({ error: "Invalid or expired reset token." }, 400, cors);
         }
+        const claim = await env.DB.prepare(
+          "UPDATE password_resets SET used = 1 WHERE token_hash = ? AND used = 0 AND expires_at > datetime('now')"
+        ).bind(tokenHash).run();
+        if (!claim?.meta?.changes) {
+          return json({ error: "Invalid or expired reset token." }, 400, cors);
+        }
         const newSalt = randomHex(16);
         const newHash = await hashPassword(newPassword, newSalt);
         await env.DB.prepare(
           "UPDATE users SET password_hash = ?, password_salt = ?, updated_at = datetime('now') WHERE id = ?"
         ).bind(newHash, newSalt, rec.user_id).run();
-        await env.DB.prepare("UPDATE password_resets SET used = 1 WHERE token_hash = ?").bind(tokenHash).run();
         await env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(rec.user_id).run();
         await writeAudit(env, rec.user_id, "auth.password_reset", "user", rec.user_id);
         return json({ ok: true }, 200, {
@@ -475,8 +850,13 @@ export default {
         if (!rec) {
           return json({ error: "Invalid or expired verification token." }, 400, cors);
         }
+        const verClaim = await env.DB.prepare(
+          "UPDATE email_verifications SET used = 1 WHERE token_hash = ? AND used = 0 AND expires_at > datetime('now')"
+        ).bind(tokenHash).run();
+        if (!verClaim?.meta?.changes) {
+          return json({ error: "Invalid or expired verification token." }, 400, cors);
+        }
         await env.DB.prepare("UPDATE users SET email_verified = 1, updated_at = datetime('now') WHERE id = ?").bind(rec.user_id).run();
-        await env.DB.prepare("UPDATE email_verifications SET used = 1 WHERE token_hash = ?").bind(tokenHash).run();
         await writeAudit(env, rec.user_id, "auth.email_verified", "user", rec.user_id);
         return json({ ok: true, email_verified: true }, 200, cors);
       }
@@ -528,8 +908,9 @@ export default {
           params.push(cc);
         }
         if (body.locale !== undefined && body.locale !== null) {
-          const loc = asStr(body.locale).trim().toLowerCase();
-          if (!LOCALE_CODE_RE.test(loc)) return json({ error: "Invalid locale format." }, 400, cors);
+          const rawLoc = asStr(body.locale).trim().toLowerCase();
+          const loc = normalizeEntiuLocale(rawLoc, null);
+          if (!loc) return json({ error: "Invalid locale format." }, 400, cors);
           updates.push("locale = ?");
           params.push(loc);
         }
@@ -560,11 +941,65 @@ export default {
         const body = await readJson(req);
         if (!body) return json({ error: "Invalid JSON body" }, 400, cors);
         if (isNonStringDefined(body.email)) return json({ error: "Items and customer email required." }, 400, cors);
-        if (isNonStringDefined(body.coupon)) return json({ error: "Invalid or inactive coupon code" }, 400, cors);
+        if (isNonStringDefined(body.coupon) || isNonStringDefined(body.couponCode)) {
+          return json({ error: "Invalid or inactive coupon code" }, 400, cors);
+        }
+        if (
+          isNonStringDefined(body.currency) ||
+          isNonStringDefined(body.fallbackCurrency) ||
+          isNonStringDefined(body.locale) ||
+          isNonStringDefined(body.template_locale) ||
+          isNonStringDefined(body.templateLocale) ||
+          isNonStringDefined(body.country) ||
+          isNonStringDefined(body.country_code) ||
+          isNonStringDefined(body.returnOrigin)
+        ) {
+          return json({ error: "Invalid checkout field type." }, 400, cors);
+        }
+
         const items = Array.isArray(body.items) ? body.items : [];
         const email = asStr(body.email).trim().toLowerCase();
-        const couponCode = asStr(body.coupon).trim().toUpperCase();
+        const rawCoupon = body.coupon !== undefined ? body.coupon : body.couponCode;
+        const couponCode = asStr(rawCoupon).trim().toUpperCase();
         if (!items.length || !EMAIL_RE.test(email)) return json({ error: "Items and customer email required." }, 400, cors);
+
+        if (body.returnOrigin !== undefined && body.returnOrigin !== null) {
+          const trimmedOrigin = body.returnOrigin.trim();
+          if (trimmedOrigin !== "" && trimmedOrigin !== "https://entiu.store") {
+            return json({ error: "Invalid returnOrigin" }, 400, cors);
+          }
+        }
+
+        let validatedSuccessUrl = null;
+        let validatedCancelUrl = null;
+        if (body.returnPaths !== undefined && body.returnPaths !== null) {
+          if (typeof body.returnPaths !== "object" || Array.isArray(body.returnPaths)) {
+            return json({ error: "Invalid returnPaths" }, 400, cors);
+          }
+          if (body.returnPaths.successUrl !== undefined && body.returnPaths.successUrl !== null) {
+            validatedSuccessUrl = validateEntiuReturnUrl(body.returnPaths.successUrl);
+            if (!validatedSuccessUrl) {
+              return json({ error: "Invalid returnPaths.successUrl" }, 400, cors);
+            }
+          }
+          if (body.returnPaths.cancelUrl !== undefined && body.returnPaths.cancelUrl !== null) {
+            validatedCancelUrl = validateEntiuReturnUrl(body.returnPaths.cancelUrl);
+            if (!validatedCancelUrl) {
+              return json({ error: "Invalid returnPaths.cancelUrl" }, 400, cors);
+            }
+          }
+        }
+
+        const safeLocale = normalizeEntiuLocale(
+          typeof body.locale === "string" && body.locale.trim() ? body.locale : "en-gb",
+          "en-gb"
+        );
+        const stripeLocale = STRIPE_LOCALE_MAP[safeLocale] || "auto";
+        const rawBodyTplLocale = body.templateLocale !== undefined ? body.templateLocale : body.template_locale;
+        const safeTplLocale = normalizeEntiuLocale(
+          typeof rawBodyTplLocale === "string" && rawBodyTplLocale.trim() ? rawBodyTplLocale : safeLocale,
+          safeLocale
+        );
 
         let subtotal = 0;
         const normalized = [];
@@ -572,12 +1007,15 @@ export default {
           if (!it || typeof it !== "object" || Array.isArray(it)) {
             return json({ error: "Invalid item" }, 400, cors);
           }
-          const rawPlan = it.plan;
+          const rawPlan = it.plan !== undefined ? it.plan : it.tier;
+          if (it.plan !== undefined && it.plan !== null && typeof it.plan !== "string") {
+            return json({ error: "Invalid plan" }, 400, cors);
+          }
+          if (it.tier !== undefined && it.tier !== null && typeof it.tier !== "string") {
+            return json({ error: "Invalid plan" }, 400, cors);
+          }
           let pkg = "turnkey";
           if (rawPlan !== undefined && rawPlan !== null) {
-            if (typeof rawPlan !== "string") {
-              return json({ error: "Invalid plan" }, 400, cors);
-            }
             const trimmedPlan = rawPlan.trim().toLowerCase();
             if (trimmedPlan !== "") pkg = trimmedPlan;
           }
@@ -585,12 +1023,16 @@ export default {
             return json({ error: "Invalid plan" }, 400, cors);
           }
 
+          const rawCode = it.code !== undefined ? it.code : it.templateId;
+          if (it.code !== undefined && it.code !== null && typeof it.code !== "string") {
+            return json({ error: "Invalid template code" }, 400, cors);
+          }
+          if (it.templateId !== undefined && it.templateId !== null && typeof it.templateId !== "string") {
+            return json({ error: "Invalid template code" }, 400, cors);
+          }
           let templateId = "ENTIU-AUTO-001";
-          if (it.code !== undefined && it.code !== null) {
-            if (typeof it.code !== "string") {
-              return json({ error: "Invalid template code" }, 400, cors);
-            }
-            const cleanCode = it.code.trim().toUpperCase();
+          if (rawCode !== undefined && rawCode !== null) {
+            const cleanCode = rawCode.trim().toUpperCase();
             if (cleanCode !== "") {
               if (!TEMPLATE_CODE_RE.test(cleanCode)) {
                 return json({ error: "Invalid template code" }, 400, cors);
@@ -599,115 +1041,326 @@ export default {
             }
           }
 
+          const rawQty = it.qty !== undefined ? it.qty : it.quantity;
           let qty = 1;
-          if (it.qty !== undefined && it.qty !== null) {
-            if (Array.isArray(it.qty) || typeof it.qty === "object") {
-              return json({ error: "Quantity must be a finite integer" }, 400, cors);
-            }
-            const rawQtyStr = typeof it.qty === "string" ? it.qty.trim() : "";
-            if (typeof it.qty !== "string" || rawQtyStr !== "") {
-              const n = Number(it.qty);
-              if (
-                (typeof it.qty === "number" && !Number.isFinite(it.qty)) ||
-                (rawQtyStr && !Number.isFinite(n) && (/^[+-]?infinity$/i.test(rawQtyStr) || /^[+-]?\d/.test(rawQtyStr) || /^[+-]?\./.test(rawQtyStr)))
-              ) {
-                return json({ error: "Quantity must be a finite integer" }, 400, cors);
-              }
-              if (Number.isFinite(n) && !Number.isInteger(n)) {
+          if (rawQty !== undefined) {
+            if (typeof rawQty === "string") {
+              const trimmed = rawQty.trim();
+              if (/^[+-]?\d+\.\d+$/.test(trimmed)) {
                 return json({ error: "Quantity must be an integer" }, 400, cors);
               }
-              qty = Math.max(1, Math.min(20, Math.floor(n || 1)));
+              return json({ error: "Quantity must be a finite integer" }, 400, cors);
             }
+            if (typeof rawQty !== "number" || !Number.isFinite(rawQty)) {
+              return json({ error: "Quantity must be a finite integer" }, 400, cors);
+            }
+            if (!Number.isInteger(rawQty)) {
+              return json({ error: "Quantity must be an integer" }, 400, cors);
+            }
+            if (rawQty < 1 || rawQty > 20) {
+              return json({ error: "Quantity must be between 1 and 20" }, 400, cors);
+            }
+            qty = rawQty;
           }
+
+          const rawItemTplLocale = it.templateLocale !== undefined ? it.templateLocale : it.template_locale;
+          if (isNonStringDefined(rawItemTplLocale)) {
+            return json({ error: "Invalid template locale" }, 400, cors);
+          }
+          const projectLocale = normalizeEntiuLocale(
+            typeof rawItemTplLocale === "string" && rawItemTplLocale.trim() ? rawItemTplLocale : safeTplLocale,
+            safeTplLocale
+          );
 
           const unit = AUTHORITATIVE_GBP_PRICES_MINOR[pkg];
           subtotal += unit * qty;
-          normalized.push({ template_id: templateId, pkg, qty, unit });
+          normalized.push({ template_id: templateId, pkg, qty, unit, project_locale: projectLocale });
+        }
+
+        // Resolve buyer country and enforce sanctions before Stripe / DB writes
+        const edgeGeo = resolveRequestGeo(req);
+        const explicitCountryRaw = (asStr(body.country).trim() || asStr(body.country_code).trim()).toUpperCase();
+        if (explicitCountryRaw !== "" && !COUNTRY_CODE_RE.test(explicitCountryRaw)) {
+          return json({ error: "Invalid country code (ISO-2 required)." }, 400, cors);
+        }
+        const buyerCountry = explicitCountryRaw || edgeGeo.country;
+        const buyerRegionCode = explicitCountryRaw ? "" : (edgeGeo.regionCode || "");
+        if (edgeGeo.sanctioned || isSanctionedJurisdiction(buyerCountry, buyerRegionCode)) {
+          return json({
+            ok: false,
+            error: "Service unavailable in sanctioned jurisdiction",
+            code: "SANCTIONED_JURISDICTION",
+            sanctioned: true,
+            country: edgeGeo.sanctioned ? edgeGeo.country : buyerCountry,
+          }, 403, cors);
         }
 
         const user = await getAuthUser(req, env);
+        const userEmail = user?.email ? asStr(user.email).trim().toLowerCase() : null;
         let discount = 0;
         let appliedCoupon = null;
+        let couponFirstOrderOnly = false;
         if (couponCode) {
           const cp = await env.DB.prepare("SELECT * FROM coupons WHERE code = ? AND active = 1").bind(couponCode).first();
           if (!cp) {
             return json({ error: "Invalid or inactive coupon code" }, 400, cors);
           }
-          if (cp.first_order_only) {
-            const userEmail = user?.email ? asStr(user.email).trim().toLowerCase() : null;
-            const priorOrder = await env.DB.prepare(
-              `SELECT id FROM orders
-               WHERE payment_status IN ('payment_confirmed', 'paid')
-                 AND (customer_email = ? OR (? IS NOT NULL AND (user_id = ? OR customer_email = ?)))
-               LIMIT 1`
-            ).bind(email, user?.id || null, user?.id || null, userEmail).first();
-            if (priorOrder) {
-              return json({ error: "Coupon is valid for first orders only" }, 400, cors);
-            }
-          }
+          couponFirstOrderOnly = Boolean(cp.first_order_only);
           discount = Math.round(subtotal * (cp.discount_percent / 100));
           appliedCoupon = cp.code;
         }
         const totalGbp = Math.max(50, subtotal - discount);
-        const rawReqCurrency = typeof body.currency === "string" ? body.currency.trim().toUpperCase() : "GBP";
-        const checkoutCurrency = STRIPE_FX_RATES[rawReqCurrency] ? rawReqCurrency : "GBP";
-        const convSubtotal = convertGbpMinorToCurrencyMinor(subtotal, checkoutCurrency).minor;
-        const convDiscount = discount > 0 ? convertGbpMinorToCurrencyMinor(discount, checkoutCurrency).minor : 0;
-        const convTotal = convertGbpMinorToCurrencyMinor(totalGbp, checkoutCurrency).minor;
 
-        const rawLocale = typeof body.locale === "string" ? body.locale.trim().toLowerCase() : "en-gb";
-        const safeLocale = LOCALE_CODE_RE.test(rawLocale) ? rawLocale : "en-gb";
-        const stripeLocale = STRIPE_LOCALE_MAP[safeLocale] || "auto";
-        const rawTplLocale = typeof body.template_locale === "string" ? body.template_locale.trim().toLowerCase() : safeLocale;
-        const safeTplLocale = LOCALE_CODE_RE.test(rawTplLocale) ? rawTplLocale : safeLocale;
-
-        const orderId = `ENT-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${randomHex(3).toUpperCase()}`;
-
-        const form = new URLSearchParams();
-        form.set("mode", "payment");
-        form.set("customer_email", email);
-        form.set("client_reference_id", orderId);
-        form.set("locale", stripeLocale);
-        form.set("billing_address_collection", "auto");
-        form.set("tax_id_collection[enabled]", "true");
-        form.set("invoice_creation[enabled]", "true");
-        form.set("invoice_creation[invoice_data][metadata][order_id]", orderId);
-        form.set("metadata[order_id]", orderId);
-        form.set("metadata[buyer_locale]", safeLocale);
-        form.set("metadata[template_locale]", safeTplLocale);
-        form.set("success_url", `https://entiu.store/portal.html?order=${orderId}&status=paid&lang=${encodeURIComponent(safeLocale)}`);
-        form.set("cancel_url", `https://entiu.store/marketplace.html?status=cancelled&lang=${encodeURIComponent(safeLocale)}`);
-        form.set("line_items[0][price_data][currency]", checkoutCurrency.toLowerCase());
-        form.set("line_items[0][price_data][product_data][name]", `ENTIU Order ${orderId} (${normalized.map(i => i.template_id).join(", ")})`);
-        form.set("line_items[0][price_data][unit_amount]", String(convTotal));
-        form.set("line_items[0][quantity]", "1");
-
-        const stRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-          method: "POST",
-          headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },
-          body: form.toString(),
-        });
-        const session = await stRes.json();
-        if (!stRes.ok || !session.url) return json({ error: session.error?.message || "Stripe session failed" }, 502, cors);
-
-        const enrichedBrief = Object.assign({}, body.brief || {}, {
-          buyer_locale: safeLocale,
-          template_locale: safeTplLocale,
-          checkout_currency: checkoutCurrency,
-        });
-
-        await env.DB.prepare(
-          `INSERT INTO orders (id, user_id, customer_email, currency, subtotal_minor, discount_minor, total_minor, coupon_code, stripe_session_id, business_brief_json)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        ).bind(orderId, user?.id || null, email, checkoutCurrency, convSubtotal, convDiscount, convTotal, appliedCoupon, session.id, JSON.stringify(enrichedBrief)).run();
-
-        for (const it of normalized) {
-          await env.DB.prepare(
-            `INSERT INTO order_items (id, order_id, template_id, package_type, unit_price_minor, quantity) VALUES (?, ?, ?, ?, ?, ?)`
-          ).bind("ITM-" + randomHex(6), orderId, it.template_id, it.pkg, it.unit, it.qty).run();
+        const rawCurrencyInput = typeof body.currency === "string" ? body.currency.trim().toUpperCase() : "";
+        const requestedCurrency = rawCurrencyInput === "" ? "GBP" : rawCurrencyInput;
+        if (rawCurrencyInput !== "" && !CURRENCY_CODE_RE.test(requestedCurrency)) {
+          return json({ ok: false, error: "Invalid currency format." }, 400, cors);
         }
 
-        return json({ ok: true, orderId, url: session.url, currency: checkoutCurrency, locale: stripeLocale }, 200, cors);
+        const rawFallbackInput = typeof body.fallbackCurrency === "string" ? body.fallbackCurrency.trim().toUpperCase() : "";
+        const fallbackCurrency = FALLBACK_ALTERNATIVES.includes(rawFallbackInput) ? rawFallbackInput : "GBP";
+        const allowFallback = body.allowCurrencyFallback === true;
+
+        const displayCurrency = requestedCurrency;
+        let settlementCurrency = requestedCurrency;
+        let currencyFallbackApplied = false;
+        let fallbackReason = null;
+
+        if (!STRIPE_SUPPORTED_CURRENCIES.has(requestedCurrency)) {
+          if (allowFallback) {
+            settlementCurrency = fallbackCurrency;
+            currencyFallbackApplied = true;
+            fallbackReason = "unsupported_currency";
+          } else {
+            return json({
+              ok: false,
+              error: `Currency ${requestedCurrency} is not supported for Stripe checkout.`,
+              code: "STRIPE_CURRENCY_UNSUPPORTED",
+              displayCurrency,
+              settlementCurrency: "GBP",
+              currencyFallbackApplied: false,
+              fallbackReason: "unsupported_currency",
+              suggestedAlternatives: buildCurrencyAlternatives(totalGbp),
+            }, 422, cors);
+          }
+        }
+
+        const lockKeys = (appliedCoupon && couponFirstOrderOnly)
+          ? [
+              `${appliedCoupon}:email:${email}`,
+              user?.id ? `${appliedCoupon}:uid:${user.id}` : "",
+              userEmail && userEmail !== email ? `${appliedCoupon}:email:${userEmail}` : "",
+            ]
+          : [];
+
+        return await withCouponLocks(lockKeys, async () => {
+          if (appliedCoupon && couponFirstOrderOnly) {
+            await env.DB.prepare(
+              `UPDATE orders
+               SET payment_status = 'cancelled', fulfillment_status = 'cancelled', updated_at = datetime('now')
+               WHERE payment_status = 'pending_payment'
+                 AND coupon_code = ?
+                 AND created_at <= datetime('now', '-24 hours')
+                 AND (customer_email = ? OR (? IS NOT NULL AND (user_id = ? OR customer_email = ?)))`
+            ).bind(appliedCoupon, email, user?.id || null, user?.id || null, userEmail).run();
+
+            const priorOrder = await env.DB.prepare(
+              `SELECT id FROM orders
+               WHERE (
+                 payment_status IN ('payment_confirmed', 'paid')
+                 OR (payment_status = 'pending_payment' AND coupon_code = ? AND created_at > datetime('now', '-24 hours'))
+               )
+               AND (customer_email = ? OR (? IS NOT NULL AND (user_id = ? OR customer_email = ?)))
+               LIMIT 1`
+            ).bind(appliedCoupon, email, user?.id || null, user?.id || null, userEmail).first();
+            if (priorOrder) {
+              return json({ error: "Coupon is valid for first orders only" }, 400, cors);
+            }
+          }
+
+          const orderId = `ENT-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${randomHex(3).toUpperCase()}`;
+
+          const buildReturnUrls = (targetCurrency) => {
+            let successUrl;
+            if (validatedSuccessUrl) {
+              const u = new URL(validatedSuccessUrl.toString());
+              u.searchParams.set("order", orderId);
+              if (!u.searchParams.has("status")) u.searchParams.set("status", "paid");
+              if (!u.searchParams.has("lang")) u.searchParams.set("lang", safeLocale);
+              u.searchParams.set("currency", targetCurrency);
+              successUrl = u.toString();
+            } else {
+              successUrl = `https://entiu.store/portal.html?order=${orderId}&status=paid&currency=${encodeURIComponent(targetCurrency)}&lang=${encodeURIComponent(safeLocale)}`;
+            }
+
+            let cancelUrl;
+            if (validatedCancelUrl) {
+              const u = new URL(validatedCancelUrl.toString());
+              if (!u.searchParams.has("status")) u.searchParams.set("status", "cancelled");
+              if (!u.searchParams.has("lang")) u.searchParams.set("lang", safeLocale);
+              u.searchParams.set("currency", targetCurrency);
+              cancelUrl = u.toString();
+            } else {
+              cancelUrl = `https://entiu.store/marketplace.html?status=cancelled&currency=${encodeURIComponent(targetCurrency)}&lang=${encodeURIComponent(safeLocale)}`;
+            }
+            return { successUrl, cancelUrl };
+          };
+
+          const callStripeForCurrency = async (targetCurrency, targetEmailSpec) => {
+            const convSub = convertGbpMinorToCurrencyMinor(subtotal, targetCurrency, true).minor;
+            const convTot = convertGbpMinorToCurrencyMinor(totalGbp, targetCurrency, true).minor;
+            const convDisc = targetCurrency === "GBP"
+              ? discount
+              : (discount > 0 ? Math.max(0, convSub - convTot) : 0);
+            const { successUrl, cancelUrl } = buildReturnUrls(targetCurrency);
+
+            const form = new URLSearchParams();
+            form.set("mode", "payment");
+            form.set("customer_email", email);
+            form.set("client_reference_id", orderId);
+            form.set("locale", stripeLocale);
+            form.set("billing_address_collection", "auto");
+            form.set("tax_id_collection[enabled]", "true");
+            form.set("invoice_creation[enabled]", "true");
+            form.set("invoice_creation[invoice_data][metadata][order_id]", orderId);
+            form.set("metadata[order_id]", orderId);
+            form.set("metadata[buyer_locale]", safeLocale);
+            form.set("metadata[template_locale]", safeTplLocale);
+            form.set("metadata[buyer_country]", buyerCountry);
+            form.set("metadata[display_currency]", displayCurrency);
+            form.set("metadata[settlement_currency]", targetCurrency);
+            form.set("metadata[email_locale]", targetEmailSpec.locale);
+            form.set("metadata[email_dir]", targetEmailSpec.dir);
+            form.set("metadata[email_bcp47]", targetEmailSpec.bcp47);
+            form.set("metadata[email_outbound_status]", targetEmailSpec.outbound_status);
+            form.set("success_url", successUrl);
+            form.set("cancel_url", cancelUrl);
+            form.set("line_items[0][price_data][currency]", targetCurrency.toLowerCase());
+            form.set("line_items[0][price_data][product_data][name]", `ENTIU Order ${orderId} (${normalized.map(i => i.template_id).join(", ")})`);
+            form.set("line_items[0][price_data][unit_amount]", String(convTot));
+            form.set("line_items[0][quantity]", "1");
+
+            const stRes = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+              method: "POST",
+              headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },
+              body: form.toString(),
+            });
+            const session = await stRes.json();
+            return { stRes, session, convSub, convDisc, convTot };
+          };
+
+          let emailSpec = buildEmailSpec(safeLocale, safeTplLocale, settlementCurrency);
+          let attempt = await callStripeForCurrency(settlementCurrency, emailSpec);
+
+          if (!attempt.stRes.ok || !attempt.session.url) {
+            const errObj = attempt.session?.error || {};
+            const isCurrencyRejection =
+              (attempt.stRes.status === 400 || attempt.stRes.status === 402) && (
+                errObj.code === "currency_not_supported" ||
+                (typeof errObj.param === "string" && /currency/i.test(errObj.param)) ||
+                (typeof errObj.message === "string" && /currency/i.test(errObj.message))
+              );
+
+            if (isCurrencyRejection) {
+              if (allowFallback && settlementCurrency !== fallbackCurrency && settlementCurrency !== "GBP") {
+                settlementCurrency = fallbackCurrency;
+                currencyFallbackApplied = true;
+                fallbackReason = "stripe_rejected_currency";
+                emailSpec = buildEmailSpec(safeLocale, safeTplLocale, settlementCurrency);
+                attempt = await callStripeForCurrency(settlementCurrency, emailSpec);
+                if (!attempt.stRes.ok || !attempt.session.url) {
+                  const retryErr = attempt.session?.error || {};
+                  const retryCurrencyErr =
+                    (attempt.stRes.status === 400 || attempt.stRes.status === 402) && (
+                      retryErr.code === "currency_not_supported" ||
+                      (typeof retryErr.param === "string" && /currency/i.test(retryErr.param)) ||
+                      (typeof retryErr.message === "string" && /currency/i.test(retryErr.message))
+                    );
+                  if (retryCurrencyErr) {
+                    return json({
+                      ok: false,
+                      error: retryErr.message || "Currency rejected by Stripe",
+                      code: "STRIPE_CURRENCY_REJECTED",
+                      displayCurrency,
+                      settlementCurrency,
+                      currencyFallbackApplied: false,
+                      fallbackReason: "stripe_rejected_currency",
+                      suggestedAlternatives: buildCurrencyAlternatives(totalGbp),
+                    }, 422, cors);
+                  }
+                  return json({ error: retryErr.message || "Stripe session failed" }, 502, cors);
+                }
+              } else {
+                return json({
+                  ok: false,
+                  error: errObj.message || "Currency rejected by Stripe",
+                  code: "STRIPE_CURRENCY_REJECTED",
+                  displayCurrency,
+                  settlementCurrency,
+                  currencyFallbackApplied: false,
+                  fallbackReason: "stripe_rejected_currency",
+                  suggestedAlternatives: buildCurrencyAlternatives(totalGbp),
+                }, 422, cors);
+              }
+            } else {
+              return json({ error: errObj.message || "Stripe session failed" }, 502, cors);
+            }
+          }
+
+          const { session, convSub: convSubtotal, convDisc: convDiscount, convTot: convTotal } = attempt;
+          const fxRate = STRIPE_FX_RATES[settlementCurrency] || 1.0;
+
+          const baseBrief = (body.brief && typeof body.brief === "object" && !Array.isArray(body.brief)) ? body.brief : {};
+          const enrichedBrief = Object.assign({}, baseBrief, {
+            buyer_locale: safeLocale,
+            template_locale: safeTplLocale,
+            buyer_country: buyerCountry,
+            checkout_currency: settlementCurrency,
+            display_currency: displayCurrency,
+            settlement_currency: settlementCurrency,
+            currency_fallback_applied: currencyFallbackApplied,
+            fallback_reason: fallbackReason,
+            email_spec: emailSpec,
+          });
+
+          try {
+            await env.DB.prepare(
+              `INSERT INTO orders (id, user_id, customer_email, currency, fx_rate, subtotal_minor, discount_minor, total_minor, coupon_code, stripe_session_id, business_brief_json)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            ).bind(orderId, user?.id || null, email, settlementCurrency, fxRate, convSubtotal, convDiscount, convTotal, appliedCoupon, session.id, JSON.stringify(enrichedBrief)).run();
+          } catch (dbErr) {
+            if (appliedCoupon && couponFirstOrderOnly && /UNIQUE/i.test(String(dbErr?.message || dbErr))) {
+              return json({ error: "Coupon is valid for first orders only" }, 400, cors);
+            }
+            throw dbErr;
+          }
+
+          for (const it of normalized) {
+            await env.DB.prepare(
+              `INSERT INTO order_items (id, order_id, template_id, package_type, project_locale, unit_price_minor, quantity) VALUES (?, ?, ?, ?, ?, ?, ?)`
+            ).bind("ITM-" + randomHex(6), orderId, it.template_id, it.pkg, it.project_locale, it.unit, it.qty).run();
+          }
+
+          const checkoutPayload = {
+            ok: true,
+            orderId,
+            url: session.url,
+            currency: settlementCurrency,
+            displayCurrency,
+            settlementCurrency,
+            currencyFallbackApplied,
+            fallbackReason,
+            locale: stripeLocale,
+            buyerLocale: safeLocale,
+            templateLocale: safeTplLocale,
+            buyerCountry,
+            emailSpec,
+          };
+          if (currencyFallbackApplied) {
+            checkoutPayload.suggestedAlternatives = buildCurrencyAlternatives(totalGbp);
+          }
+          return json(checkoutPayload, 200, cors);
+        });
       }
 
       // 6. Stripe Webhook (HMAC-SHA256 verified + Idempotent + Issues Private R2 Download Tokens)
@@ -729,9 +1382,10 @@ export default {
           return json({ error: "Invalid checkout.session.completed payload" }, 400);
         }
 
-        const dup = await env.DB.prepare("SELECT event_id FROM stripe_events WHERE event_id = ?").bind(ev.id).first();
-        if (dup) return json({ received: true, duplicate: true }, 200);
-        await env.DB.prepare("INSERT INTO stripe_events (event_id, event_type) VALUES (?, ?)").bind(ev.id, ev.type).run();
+        const claim = await env.DB.prepare(
+          "INSERT INTO stripe_events (event_id, event_type) VALUES (?, ?) ON CONFLICT(event_id) DO NOTHING"
+        ).bind(ev.id, ev.type).run();
+        if (!claim?.meta?.changes) return json({ received: true, duplicate: true }, 200);
 
         if (ev.type === "checkout.session.completed") {
           const sess = ev.data.object;
@@ -772,10 +1426,22 @@ export default {
           return json({ error: "Invalid template archive reference." }, 400, cors);
         }
         if (!env.ZIPS_BUCKET) return json({ error: "Private R2 storage not yet enabled." }, 503, cors);
-        const obj = await env.ZIPS_BUCKET.get(`zips/${safeTid}.zip`);
-        if (!obj) return json({ error: "Archive not found in private storage." }, 404, cors);
 
-        await env.DB.prepare("UPDATE download_tokens SET download_count = download_count + 1 WHERE token = ?").bind(tok).run();
+        const dlClaim = await env.DB.prepare(
+          "UPDATE download_tokens SET download_count = download_count + 1 WHERE token = ? AND download_count < max_downloads"
+        ).bind(tok).run();
+        if (!dlClaim?.meta?.changes) {
+          return json({ error: "Download limit reached." }, 410, cors);
+        }
+
+        const obj = await env.ZIPS_BUCKET.get(`zips/${safeTid}.zip`);
+        if (!obj) {
+          await env.DB.prepare(
+            "UPDATE download_tokens SET download_count = CASE WHEN download_count > 0 THEN download_count - 1 ELSE 0 END WHERE token = ?"
+          ).bind(tok).run();
+          return json({ error: "Archive not found in private storage." }, 404, cors);
+        }
+
         return new Response(obj.body, {
           headers: {
             "Content-Type": "application/zip",
@@ -920,8 +1586,9 @@ export default {
         if (!checkMfaSatisfied(req, user)) {
           return json({ error: "MFA verification required." }, 403, cors);
         }
-        const locale = path.slice("/api/admin/translations/".length).trim().toLowerCase();
-        if (!LOCALE_CODE_RE.test(locale)) {
+        const rawLocaleParam = path.slice("/api/admin/translations/".length).trim().toLowerCase();
+        const locale = normalizeEntiuLocale(rawLocaleParam, null);
+        if (!locale) {
           return json({ error: "Invalid locale parameter." }, 400, cors);
         }
 

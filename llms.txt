@@ -1,0 +1,27 @@
+# ENTIU (entiu.store)
+
+> Global multipage business website template platform offering 60 architecturally distinct 6-page HTML5 website editions (360 real pages, 480 unique verified images) across 20 industries, 34 languages, and 33 currencies, with instant ZIP download (£15) or 24-hour turnkey domain + hosting + HTTPS SSL launch (£60/yr).
+
+## Verified Core Facts
+- **Catalog:** 60 multipage HTML5 website templates (`ENTIU-<INDUSTRY>-001..003`), 6 real business pages per template (360 pages total), 20 business industries.
+- **Photography & Licensing:** 480 verified local images with commercial provenance (CC0, Public Domain, CC BY 4.0); zero duplicate images across templates.
+- **Pricing (Authoritative GBP Baseline):** £15 one-time for Template ZIP; £60/year all-inclusive for Turnkey Website Launch (eligible standard domain + edge hosting + HTTPS SSL + logo/content setup, £0/month retainer). First-order promo code `WELCOME10` applies -10% (£13.50 ZIP / £54 Turnkey).
+- **FX Parity & Currencies:** 33 display/settlement currencies anchored at `GBP -> PLN = 5.3497` (`80 zł` / `321 zł`), max ±3.0% drift.
+- **Languages & Regional Architecture:** 34 canonical localized storefront trees (including RTL support for `ar` and `he`), independent 4-axis Country / Store Language / Currency / Purchased Website Language (`templateLocale`) selection.
+- **Contact:** `hello@entiu.store`, `support@entiu.store`.
+
+## Canonical Entry Points
+- [Global Storefront (x-default)](https://entiu.store/): Root landing page with interactive 60-template showcase and RDAP domain checker.
+- [Template Catalogue](https://entiu.store/marketplace.html): Searchable 60-template catalogue across 20 industries.
+- [Product Specifications](https://entiu.store/products/ENTIU-AUTO-001.html): Individual template product pages (`ENTIU-<INDUSTRY>-<001..003>.html`).
+- [Engineering & SEO Guides](https://entiu.store/blog/index.html): 5 technical playbooks on 6-page architecture, DNS/TLS deployment, global i18n/RTL, WCAG 2.2 AA, and Schema.org compliance.
+- [About ENTIU](https://entiu.store/about.html) & [Help Centre](https://entiu.store/help.html).
+
+## 34 Canonical Localized Storefronts
+`/pl/`, `/de/`, `/en-gb/`, `/en-us/`, `/fr/`, `/fr-ca/`, `/es/`, `/es-mx/`, `/it/`, `/pt/`, `/pt-br/`, `/nl/`, `/cs/`, `/sk/`, `/ro/`, `/hu/`, `/sv/`, `/no/`, `/da/`, `/fi/`, `/el/`, `/tr/`, `/uk/`, `/ru/`, `/ar/`, `/he/`, `/hi/`, `/zh-cn/`, `/zh-tw/`, `/ja/`, `/ko/`, `/id/`, `/vi/`, `/th/`
+
+## Machine-Readable Discovery
+- [Sitemap Index](https://entiu.store/sitemap_index.xml) (`https://entiu.store/sitemap.xml`)
+- [Core Sitemap](https://entiu.store/sitemap-core.xml)
+- Regional sitemaps: `https://entiu.store/sitemap-<lang>.xml`
+- Currency matrix API: `https://entiu-global-api.agentaiuk90.workers.dev/api/currencies`

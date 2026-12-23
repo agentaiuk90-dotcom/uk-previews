@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="hi-IN" dir="ltr" data-locale="hi" data-entiu-route="portal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ग्राहक पोर्टल - ENTIU</title>
+  <meta name="description" content="अपने क्लाइंट पोर्टल, ऑर्डर, डाउनलोड और खाता सेटिंग्स तक पहुंचने के लिए साइन इन करें।" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ENTIU" />
+  <meta property="og:locale" content="hi_IN" />
+  <meta property="og:title" content="ग्राहक पोर्टल - ENTIU" />
+  <meta property="og:description" content="अपने क्लाइंट पोर्टल, ऑर्डर, डाउनलोड और खाता सेटिंग्स तक पहुंचने के लिए साइन इन करें।" />
+  <meta property="og:url" content="https://entiu.store/hi/portal/" />
+  <meta property="og:image" content="https://entiu.store/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ग्राहक पोर्टल - ENTIU" />
+  <meta name="twitter:description" content="अपने क्लाइंट पोर्टल, ऑर्डर, डाउनलोड और खाता सेटिंग्स तक पहुंचने के लिए साइन इन करें।" />
+  <meta name="twitter:image" content="https://entiu.store/og-cover.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../../css/entiu-tw.min.css?v=4.2" />
+  <style>body{background:#f6f6f7;color:#111113;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}.font-editorial{font-family:'Instrument Serif',serif;}.font-display{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+</head>
+<body class="bg-[#f6f6f7] text-zinc-900 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+  <header class="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/95 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-[1400px] flex-wrap xl:flex-nowrap items-center justify-between gap-2.5 px-4 sm:px-5 py-2.5 min-w-0">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="../" class="flex items-center gap-2 shrink-0">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 font-display text-xs font-extrabold text-white">ES</span>
+          <span class="font-display text-[15px] font-extrabold tracking-tight text-zinc-950">Entiu<span class="text-zinc-600 font-semibold">.store</span></span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-4 text-[13px] font-medium text-zinc-600 min-w-0">
+          <a href="../" data-t="nav_home" class="hover:text-zinc-950 transition whitespace-nowrap">होम</a>
+          <a href="../katalog/" data-t="nav_marketplace" class="inline-flex items-center gap-1.5 font-bold text-emerald-700 hover:text-zinc-950 transition whitespace-nowrap">टेम्पलेट कैटलॉग</a>
+          <a href="../blog/" data-t="nav_blog" class="hover:text-zinc-950 transition whitespace-nowrap">ब्लॉग और गाइड</a>
+          <a href="../portal/" data-t="nav_portal" class="text-zinc-950 font-bold whitespace-nowrap">क्लाइंट पोर्टल</a>
+          <a href="../hamare-bare-mein/" data-t="nav_about" class="hover:text-zinc-950 transition whitespace-nowrap hidden xl:inline">हमारे बारे में</a>
+          <a href="../sahayata/" data-t="nav_help" class="hover:text-zinc-950 transition whitespace-nowrap hidden xl:inline">सहायता केंद्र</a>
+        </nav>
+      </div>
+      <div class="flex flex-wrap xl:flex-nowrap items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
+        <div id="globalMatrixSlot" class="min-w-0 max-w-full"></div>
+        <div id="clientPortalSlot" class="min-w-0"></div>
+        <button id="headerSignOutBtn" type="button" onclick="handleLogout()" data-t="auth_sign_out" class="hidden rounded-full border border-zinc-900 px-3.5 py-1.5 font-bold text-zinc-950 hover:bg-zinc-950 hover:text-white cursor-pointer whitespace-nowrap">साइन आउट करें</button>
+        <button type="button" onclick="EntiuCart.open()" class="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold text-white hover:bg-zinc-800 transition cursor-pointer shrink-0 whitespace-nowrap">
+          <span data-t="nav_cart">कार्ट</span>
+          <span id="bagCount" class="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[10px] font-extrabold text-zinc-950">0</span>
+        </button>
+        <button id="mobileNavBtn" type="button" data-t-aria="nav_menu_open" aria-label="मेनू खोलें" onclick="document.getElementById('mobileNavDrawer').classList.toggle('hidden')" class="md:hidden rounded-full border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-bold text-zinc-800 cursor-pointer shrink-0">☰</button>
+      </div>
+    </div>
+    <div id="mobileNavDrawer" class="hidden md:hidden border-t border-zinc-200 bg-white px-4 py-3 space-y-2 text-xs font-semibold text-zinc-700">
+      <div class="flex flex-wrap gap-2">
+        <a href="../" data-t="nav_home" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">होम</a>
+        <a href="../katalog/" data-t="nav_marketplace" class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-emerald-800 font-bold">टेम्पलेट कैटलॉग</a>
+        <a href="../blog/" data-t="nav_blog" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">ब्लॉग और गाइड</a>
+        <a href="../portal/" data-t="nav_portal" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">क्लाइंट पोर्टल</a>
+        <a href="../hamare-bare-mein/" data-t="nav_about" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">हमारे बारे में</a>
+        <a href="../sahayata/" data-t="nav_help" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">सहायता केंद्र</a>
+      </div>
+    </div>
+  </header>
+
+<main class="mx-auto max-w-7xl px-4 sm:px-5 py-8 flex-1 w-full space-y-6">
+    <!-- Connection Status Notice -->
+    <div id="apiNotice" data-t="portal_api_notice" class="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-xs font-semibold text-emerald-950 break-words">सर्वर-साइड प्रमाणीकरण सक्रिय: वैश्विक खाता ENTIU API के साथ सिंक है।</div>
+
+    <!-- UNAUTHENTICATED VIEW: Sign In / Create Account / Forgot Password -->
+    <section id="authGateView" class="grid gap-6 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-6 rounded-2xl border border-zinc-200 bg-white p-6 space-y-5">
+        <div>
+          <h1 data-t="nav_portal" class="text-xl font-extrabold text-zinc-950">क्लाइंट पोर्टल</h1>
+          <p data-t="auth_login_required" class="mt-1 text-xs text-zinc-700 leading-relaxed">अपने क्लाइंट पोर्टल, ऑर्डर, डाउनलोड और खाता सेटिंग्स तक पहुंचने के लिए साइन इन करें।</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 border-b border-zinc-200 pb-3" role="tablist">
+          <button type="button" id="authTabLogin" onclick="setAuthMode('login')" data-t="auth_sign_in" class="rounded-full bg-zinc-950 px-4 py-1.5 text-xs font-bold text-white cursor-pointer">साइन इन करें</button>
+          <button type="button" id="authTabRegister" onclick="setAuthMode('register')" data-t="auth_register" class="rounded-full border border-zinc-300 bg-white px-4 py-1.5 text-xs font-bold text-zinc-800 hover:bg-zinc-100 cursor-pointer">खाता बनाएं</button>
+          <button type="button" id="authTabReset" onclick="setAuthMode('reset')" data-t="auth_forgot" class="rounded-full border border-zinc-300 bg-white px-4 py-1.5 text-xs font-bold text-zinc-800 hover:bg-zinc-100 cursor-pointer">पासवर्ड भूल गए?</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3.5">
+          <div>
+            <label for="loginEmail" data-t="auth_email" class="block text-xs font-bold text-zinc-800 mb-1">ईमेल पता</label>
+            <input id="loginEmail" type="email" required autocomplete="email" data-t-placeholder="auth_email" placeholder="ईमेल पता" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-xs text-zinc-950 ltr-keep" />
+          </div>
+          <div>
+            <label for="loginPassword" data-t="auth_password" class="block text-xs font-bold text-zinc-800 mb-1">पासवर्ड</label>
+            <input id="loginPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-xs text-zinc-950" />
+          </div>
+          <button type="submit" data-t="auth_sign_in" class="w-full rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white hover:bg-zinc-800 cursor-pointer">साइन इन करें</button>
+        </form>
+
+        <!-- Create Account Form -->
+        <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
+          <div>
+            <label for="regName" data-t="auth_full_name" class="block text-xs font-bold text-zinc-800 mb-1">पूरा नाम / व्यवसाय</label>
+            <input id="regName" type="text" required maxlength="120" autocomplete="name" data-t-placeholder="auth_full_name" placeholder="पूरा नाम / व्यवसाय" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-xs text-zinc-950" />
+          </div>
+          <div>
+            <label for="regEmail" data-t="auth_email" class="block text-xs font-bold text-zinc-800 mb-1">ईमेल पता</label>
+            <input id="regEmail" type="email" required autocomplete="email" data-t-placeholder="auth_email" placeholder="ईमेल पता" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-xs text-zinc-950 ltr-keep" />
+          </div>
+          <div>
+            <label for="regPassword" data-t="auth_password" class="block text-xs font-bold text-zinc-800 mb-1">पासवर्ड</label>
+            <input id="regPassword" type="password" required minlength="8" autocomplete="new-password" data-t-placeholder="portal_reset_new_pw_ph" placeholder="नया पासवर्ड (न्यूनतम 8 अक्षर)" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-xs text-zinc-950" />
+          </div>
+          <button type="submit" data-t="auth_register" class="w-full rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white hover:bg-zinc-800 cursor-pointer">खाता बनाएं</button>
+        </form>
+
+        <!-- Forgot / Reset Password Form -->
+        <div id="resetPanel" class="hidden space-y-4">
+          <form id="requestResetForm" onsubmit="handleRequestReset(event)" class="space-y-3">
+            <div>
+              <label for="resetEmail" data-t="auth_email" class="block text-xs font-bold text-zinc-800 mb-1">ईमेल पता</label>
+              <input id="resetEmail" type="email" required data-t-placeholder="auth_email" placeholder="ईमेल पता" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-xs text-zinc-950 ltr-keep" />
+            </div>
+            <button type="submit" data-t="auth_reset_btn" class="w-full rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white hover:bg-zinc-800 cursor-pointer">पासवर्ड रीसेट का अनुरोध करें</button>
+          </form>
+          <form id="completeResetForm" onsubmit="handleCompleteReset(event)" class="space-y-3 border-t border-zinc-200 pt-4">
+            <div data-t="portal_reset_token_heading" class="text-xs font-bold text-zinc-900">क्या आपके पास रीसेट टोकन है? नया पासवर्ड सेट करें:</div>
+            <input id="resetTokenInput" type="text" required data-t-placeholder="portal_reset_token_ph" placeholder="64-अक्षर का रीसेट टोकन" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-xs text-zinc-950 font-mono ltr-keep" />
+            <input id="resetNewPassword" type="password" required minlength="8" data-t-placeholder="portal_reset_new_pw_ph" placeholder="नया पासवर्ड (न्यूनतम 8 अक्षर)" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-xs text-zinc-950" />
+            <button type="submit" data-t="portal_reset_confirm_btn" class="w-full rounded-full border border-zinc-950 px-5 py-2 text-xs font-bold text-zinc-950 hover:bg-zinc-950 hover:text-white cursor-pointer">नया पासवर्ड पुष्ट करें</button>
+          </form>
+        </div>
+
+        <div id="authFeedback" role="status" aria-live="polite" class="text-xs font-semibold text-zinc-800"></div>
+
+        <div id="localFallbackBox" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950 space-y-2">
+          <div data-t="portal_offline_notice">इस स्थानीय स्रोत से लाइव API पहुँच योग्य नहीं है। ऑफ़लाइन पूर्वावलोकन मोड में पोर्टल देखें।</div>
+          <button type="button" onclick="enterOfflineDemo()" data-t="portal_offline_btn" class="rounded-full bg-amber-900 px-4 py-1.5 text-xs font-bold text-white hover:bg-amber-950 cursor-pointer">ऑफ़लाइन डेमो पूर्वावलोकन खोलें</button>
+        </div>
+      </div>
+
+      <!-- Public Account Utility & Independent 34x33 Currency Preview (Always accessible) -->
+      <div class="lg:col-span-6 space-y-4">
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-5">
+            <div class="text-[11px] font-bold uppercase text-zinc-700" data-t="btn_favorites">सहेजे गए</div>
+            <div id="statSaved" class="mt-1 text-2xl font-extrabold text-zinc-950">0</div>
+          </div>
+          <div class="rounded-2xl border border-zinc-200 bg-white p-5">
+            <div class="text-[11px] font-bold uppercase text-zinc-700" data-t="promo_pill">WELCOME10 (-10%)</div>
+            <div id="statPromo" class="mt-1 text-sm font-extrabold text-emerald-900 ltr-keep">WELCOME10 (-10%)</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-200 bg-white p-6">
+          <h2 class="text-base font-extrabold text-zinc-950" data-t="trust_global">34 भाषाएं × 33 मुद्राएं</h2>
+          <p data-t="portal_matrix_sub" class="mt-1 text-xs text-zinc-700">भाषा, देश और मुद्रा स्वतंत्र रूप से चुनें — कीमतें GBP आधार से निश्चित रूप से गणना होती हैं।</p>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <select id="ptLocale" data-t-aria="reg_axis_lang" aria-label="स्टोर भाषा" class="rounded-full border border-zinc-300 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-900 max-w-[180px] truncate"></select>
+            <select id="ptCurrency" data-t-aria="reg_axis_ccy" aria-label="प्रदर्शन मुद्रा" class="rounded-full border border-zinc-300 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-900 shrink-0"></select>
+          </div>
+          <div id="livePricePreview" class="mt-4 grid gap-3 sm:grid-cols-2 text-xs"></div>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-200 bg-white p-5 flex flex-wrap items-center justify-between gap-3">
+          <div data-t="portal_local_prefs_note" class="text-xs text-zinc-700">स्थानीय ब्राउज़र प्राथमिकताएँ और सहेजे गए टेम्पलेट आपके नियंत्रण में रहते हैं।</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportLocalGdpr()" data-t="portal_export_gdpr" class="rounded-full border border-zinc-950 px-3.5 py-1.5 text-xs font-bold text-zinc-950 hover:bg-zinc-950 hover:text-white cursor-pointer">मेरा डेटा निर्यात करें (JSON)</button>
+            <button type="button" onclick="if(window.EntiuConsent)window.EntiuConsent.open()" data-t="legal_cookie_settings" class="rounded-full border border-zinc-400 px-3.5 py-1.5 text-xs font-bold text-zinc-900 hover:bg-zinc-100 cursor-pointer">कुकी सेटिंग्स</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTHENTICATED PORTAL VIEW (7 Full Localized Tabs) -->
+    <section id="portalAppView" class="hidden grid gap-6 lg:grid-cols-12">
+      <aside class="lg:col-span-3 space-y-1.5">
+        <div class="rounded-2xl border border-zinc-200 bg-white p-4 mb-3">
+          <div id="authUserName" class="text-sm font-extrabold text-zinc-950 truncate">Client</div>
+          <div id="authUserEmail" class="text-xs text-zinc-700 truncate"></div>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <span id="authRoleBadge" class="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[10px] font-bold uppercase text-zinc-800">customer</span>
+            <span id="authVerifiedBadge" class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-950">Unverified Email</span>
+          </div>
+        </div>
+        <button type="button" onclick="showTab('overview')" data-tab="overview" data-t="portal_dashboard" class="pt-nav w-full text-left rounded-xl px-4 py-2.5 text-xs font-bold bg-zinc-950 text-white cursor-pointer">डैशबोर्ड</button>
+        <button type="button" onclick="showTab('websites')" data-tab="websites" data-t="portal_my_websites" class="pt-nav w-full text-left rounded-xl px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:bg-white cursor-pointer">मेरी वेबसाइटें</button>
+        <button type="button" onclick="showTab('orders')" data-tab="orders" data-t="portal_orders" class="pt-nav w-full text-left rounded-xl px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:bg-white cursor-pointer">ऑर्डर और डाउनलोड</button>
+        <button type="button" onclick="showTab('domains')" data-tab="domains" data-t="portal_domains" class="pt-nav w-full text-left rounded-xl px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:bg-white cursor-pointer">डोमेन और होस्टिंग</button>
+        <button type="button" onclick="showTab('billing')" data-tab="billing" data-t="portal_billing" class="pt-nav w-full text-left rounded-xl px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:bg-white cursor-pointer">बिलिंग</button>
+        <button type="button" onclick="showTab('support')" data-tab="support" data-t="portal_support" class="pt-nav w-full text-left rounded-xl px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:bg-white cursor-pointer">सहायता टिकट</button>
+        <button type="button" onclick="showTab('settings')" data-tab="settings" data-t="portal_settings" class="pt-nav w-full text-left rounded-xl px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:bg-white cursor-pointer">सेटिंग्स और डेटा गोपनीयता</button>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6 min-w-0">
+        <!-- Tab 1: Dashboard -->
+        <div id="tab-overview" class="pt-pane space-y-6">
+          <div class="grid gap-4 sm:grid-cols-4">
+            <div class="rounded-2xl border border-zinc-200 bg-white p-5"><div class="text-[11px] font-bold uppercase text-zinc-700" data-t="portal_my_websites">मेरी वेबसाइटें</div><div id="statWebsites" class="mt-2 text-2xl font-extrabold text-zinc-950">0</div></div>
+            <div class="rounded-2xl border border-zinc-200 bg-white p-5"><div class="text-[11px] font-bold uppercase text-zinc-700" data-t="portal_orders">ऑर्डर और डाउनलोड</div><div id="statOrders" class="mt-2 text-2xl font-extrabold text-zinc-950">0</div></div>
+            <div class="rounded-2xl border border-zinc-200 bg-white p-5"><div class="text-[11px] font-bold uppercase text-zinc-700" data-t="btn_favorites">सहेजे गए</div><div id="statSavedAuth" class="mt-2 text-2xl font-extrabold text-zinc-950">0</div></div>
+            <div class="rounded-2xl border border-zinc-200 bg-white p-5"><div class="text-[11px] font-bold uppercase text-zinc-700" data-t="portal_support">सहायता टिकट</div><div id="statTickets" class="mt-2 text-2xl font-extrabold text-zinc-950">0</div></div>
+          </div>
+          <div class="rounded-2xl border border-zinc-200 bg-white p-6">
+            <h2 class="text-base font-extrabold text-zinc-950" data-t="trust_global">34 भाषाएं × 33 मुद्राएं</h2>
+            <p data-t="portal_matrix_sub" class="mt-1 text-xs text-zinc-700">भाषा, देश और मुद्रा स्वतंत्र रूप से चुनें — कीमतें GBP आधार से निश्चित रूप से गणना होती हैं।</p>
+            <div id="livePricePreviewAuth" class="mt-4 grid gap-3 sm:grid-cols-2 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: My Websites -->
+        <div id="tab-websites" class="pt-pane hidden rounded-2xl border border-zinc-200 bg-white p-6 space-y-3">
+          <h2 class="text-lg font-extrabold text-zinc-950" data-t="portal_my_websites">मेरी वेबसाइटें</h2>
+          <div id="websitesList" class="text-xs text-zinc-700">
+            <span data-t="portal_no_websites">इस खाते पर अभी तक कोई सक्रिय वेबसाइट नहीं है।</span>
+            <a href="../katalog/" data-t="nav_marketplace" class="underline font-bold text-zinc-950 ml-1">टेम्पलेट कैटलॉग</a>
+          </div>
+        </div>
+
+        <!-- Tab 3: Orders & Downloads -->
+        <div id="tab-orders" class="pt-pane hidden rounded-2xl border border-zinc-200 bg-white p-6 space-y-3">
+          <h2 class="text-lg font-extrabold text-zinc-950" data-t="portal_orders">ऑर्डर और डाउनलोड</h2>
+          <p data-t="portal_downloads_note" class="text-xs text-zinc-700">Stripe वेबहुक पुष्टि के बाद भुगतान किए गए ZIP डाउनलोड समाप्ति वाले हस्ताक्षरित टोकन से मिलते हैं।</p>
+          <div id="ordersList" data-t="portal_no_orders" class="text-xs text-zinc-800">इस खाते पर अभी तक कोई ऑर्डर दर्ज नहीं है।</div>
+        </div>
+
+        <!-- Tab 4: Domains & Hosting -->
+        <div id="tab-domains" class="pt-pane hidden rounded-2xl border border-zinc-200 bg-white p-6 space-y-3">
+          <h2 class="text-lg font-extrabold text-zinc-950" data-t="portal_domains">डोमेन और होस्टिंग</h2>
+          <p data-t="portal_domains_note" class="text-xs text-zinc-700">पात्र मानक डोमेन: .com, .pl, .de, .fr, .es, .it, .co.uk, .eu.</p>
+          <div id="domainsList" data-t="portal_no_domains" class="text-xs text-zinc-800">अभी तक कोई डोमेन जुड़ा नहीं है।</div>
+        </div>
+
+        <!-- Tab 5: Billing -->
+        <div id="tab-billing" class="pt-pane hidden rounded-2xl border border-zinc-200 bg-white p-6 space-y-3">
+          <h2 class="text-lg font-extrabold text-zinc-950" data-t="portal_billing">बिलिंग</h2>
+          <p data-t="portal_billing_note" class="text-xs text-zinc-700">सभी भुगतान Stripe Checkout के माध्यम से होते हैं। पहले पुष्ट ऑर्डर के बाद चालान सक्रिय होते हैं।</p>
+        </div>
+
+        <!-- Tab 6: Support Tickets -->
+        <div id="tab-support" class="pt-pane hidden rounded-2xl border border-zinc-200 bg-white p-6 space-y-4">
+          <h2 class="text-lg font-extrabold text-zinc-950" data-t="portal_support">सहायता टिकट</h2>
+          <p class="text-xs text-zinc-700"><span data-t="portal_direct_email">सीधा ईमेल:</span> <a href="mailto:support@entiu.store" class="font-bold text-zinc-950 underline ltr-keep">support@entiu.store</a></p>
+          <form onsubmit="handleSubmitTicket(event)" class="space-y-3 max-w-lg">
+            <input id="tktSubject" required type="text" maxlength="160" data-t-placeholder="portal_tkt_subject_ph" placeholder="विषय" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-xs text-zinc-950" />
+            <textarea id="tktDesc" required rows="3" maxlength="4000" data-t-placeholder="portal_tkt_desc_ph" placeholder="अपना अनुरोध या ऑर्डर आईडी लिखें..." class="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-xs text-zinc-950"></textarea>
+            <button type="submit" data-t="portal_tkt_submit" class="rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white cursor-pointer">टिकट सबमिट करें</button>
+            <div id="tktOut" class="text-xs font-bold text-emerald-900"></div>
+          </form>
+          <div id="ticketsList" data-t="portal_no_tickets" class="pt-2 border-t border-zinc-200 text-xs text-zinc-800">अभी तक कोई सहायता टिकट सबमिट नहीं हुआ।</div>
+        </div>
+
+        <!-- Tab 7: Settings & GDPR (Profile PATCH, Email Verify, Active Sessions, GDPR Export & Deletion) -->
+        <div id="tab-settings" class="pt-pane hidden space-y-5">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-6 space-y-4">
+            <h2 class="text-lg font-extrabold text-zinc-950" data-t="portal_settings">सेटिंग्स और डेटा गोपनीयता</h2>
+            <form onsubmit="handleProfileSave(event)" class="grid gap-3 sm:grid-cols-2 max-w-2xl text-xs">
+              <div>
+                <label for="profName" data-t="auth_full_name" class="block font-bold text-zinc-800 mb-1">पूरा नाम / व्यवसाय</label>
+                <input id="profName" type="text" maxlength="120" class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-zinc-950" />
+              </div>
+              <div>
+                <label for="profCompany" data-t="portal_prof_company" class="block font-bold text-zinc-800 mb-1">कंपनी</label>
+                <input id="profCompany" type="text" maxlength="120" class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-zinc-950" />
+              </div>
+              <div>
+                <label for="profCity" data-t="portal_prof_city" class="block font-bold text-zinc-800 mb-1">शहर</label>
+                <input id="profCity" type="text" maxlength="80" class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-zinc-950" />
+              </div>
+              <div>
+                <label for="profCountry" data-t="portal_prof_country" class="block font-bold text-zinc-800 mb-1">देश</label>
+                <input id="profCountry" type="text" maxlength="2" placeholder="GB" class="w-full rounded-xl border border-zinc-300 px-3 py-2 uppercase text-zinc-950 ltr-keep" />
+              </div>
+              <div class="sm:col-span-2 flex flex-wrap items-center gap-3 pt-1">
+                <button type="submit" data-t="portal_prof_save" class="rounded-full bg-zinc-950 px-5 py-2 text-xs font-bold text-white cursor-pointer">प्रोफ़ाइल और प्राथमिकताएँ सहेजें</button>
+                <span id="profOut" class="text-xs font-bold text-emerald-900"></span>
+              </div>
+            </form>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-200 bg-white p-6 space-y-3">
+            <h3 class="text-sm font-extrabold text-zinc-950" data-t="auth_verify_btn">ईमेल सत्यापित करें</h3>
+            <form onsubmit="handleVerifyEmail(event)" class="flex flex-wrap gap-2 max-w-xl">
+              <input id="verifyTokenInput" type="text" data-t-placeholder="portal_verify_ph" placeholder="ईमेल सत्यापन टोकन पेस्ट करें..." class="flex-1 min-w-[200px] rounded-xl border border-zinc-300 px-3 py-2 text-xs font-mono text-zinc-950 ltr-keep" />
+              <button type="submit" data-t="auth_verify_btn" class="rounded-full border border-zinc-950 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-zinc-950 hover:text-white cursor-pointer">ईमेल सत्यापित करें</button>
+            </form>
+            <div id="verifyOut" class="text-xs font-semibold text-zinc-800"></div>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-200 bg-white p-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-zinc-950" data-t="portal_sessions">सक्रिय सत्र</h3>
+              <button type="button" onclick="loadSessions()" data-t="portal_sessions_refresh" class="rounded-full border border-zinc-300 px-3 py-1 text-xs font-bold text-zinc-900 hover:bg-zinc-100 cursor-pointer">रीफ़्रेश करें</button>
+            </div>
+            <div id="sessionsList" data-t="portal_sessions_empty" class="space-y-2 text-xs text-zinc-800">कोई सक्रिय सत्र नहीं मिला।</div>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-200 bg-white p-6 space-y-4">
+            <h3 data-t="portal_gdpr_title" class="text-sm font-extrabold text-zinc-950">GDPR डेटा अधिकार</h3>
+            <p data-t="portal_gdpr_desc" class="text-xs text-zinc-700">अपने खाते के डेटा का पूरा JSON संग्रह डाउनलोड करें या GDPR अनुच्छेद 17 के तहत हटाने का अनुरोध करें।</p>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="exportServerOrLocalGdpr()" data-t="portal_export_gdpr" class="rounded-full border border-zinc-950 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-zinc-950 hover:text-white cursor-pointer">मेरा डेटा निर्यात करें (JSON)</button>
+              <button type="button" onclick="requestAccountDeletion()" data-t="portal_delete_gdpr" class="rounded-full border border-red-800 px-4 py-2 text-xs font-bold text-red-900 hover:bg-red-800 hover:text-white cursor-pointer">खाता हटाने का अनुरोध करें</button>
+              <button type="button" onclick="if(window.EntiuConsent)window.EntiuConsent.open()" data-t="legal_cookie_settings" class="rounded-full border border-zinc-400 px-4 py-2 text-xs font-bold text-zinc-900 cursor-pointer">कुकी सेटिंग्स</button>
+            </div>
+            <div id="gdprOut" class="text-xs font-bold text-emerald-900"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white py-8 text-xs text-zinc-600">
+    <div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-3 px-4 sm:px-5 sm:flex-row">
+      <span data-t="footer_copy">© 2026 ENTIU · entiu.store</span>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium text-zinc-600">
+        <a href="../" data-t="nav_home" class="hover:text-zinc-950 hover:underline">होम</a>
+        <a href="../katalog/" data-t="nav_marketplace" class="hover:text-zinc-950 hover:underline">टेम्पलेट कैटलॉग</a>
+        <a href="../blog/" data-t="nav_blog" class="hover:text-zinc-950 hover:underline">ब्लॉग और गाइड</a>
+        <a href="../portal/" data-t="nav_portal" class="hover:text-zinc-950 hover:underline">क्लाइंट पोर्टल</a>
+        <a href="../hamare-bare-mein/" data-t="nav_about" class="hover:text-zinc-950 hover:underline">हमारे बारे में</a>
+        <a href="../sahayata/" data-t="nav_help" class="hover:text-zinc-950 hover:underline">सहायता केंद्र</a>
+        <a href="../../legal/terms.html" data-t="legal_terms" class="hover:text-zinc-950 hover:underline">नियम एवं शर्तें</a>
+        <a href="../../legal/privacy.html" data-t="legal_privacy" class="hover:text-zinc-950 hover:underline">गोपनीयता नीति</a>
+        <a href="../../legal/cookies.html" data-t="legal_cookies" class="hover:text-zinc-950 hover:underline">कुकी नीति</a>
+        <a href="../../legal/refunds.html" data-t="legal_refunds" class="hover:text-zinc-950 hover:underline">धनवापसी नीति</a>
+        <a href="../../legal/license.html" data-t="legal_license" class="hover:text-zinc-950 hover:underline">लाइसेंस</a>
+        <a href="../../legal/company.html" data-t="legal_company" class="hover:text-zinc-950 hover:underline">कंपनी की जानकारी</a>
+        <button type="button" onclick="if(window.EntiuConsent)window.EntiuConsent.open()" data-t="legal_cookie_settings" class="hover:text-zinc-950 hover:underline cursor-pointer">कुकी सेटिंग्स</button>
+      </div>
+      <span><span data-t="footer_contact">संपर्क:</span> <a href="mailto:hello@entiu.store" class="font-semibold text-zinc-900 hover:underline ltr-keep">hello@entiu.store</a></span>
+    </div>
+  </footer>
+
+  <script src="../../js/lang-engine.js?v=4.2"></script>
+  <script src="../../js/global-matrix.js?v=4.2"></script>
+  <script src="../../js/region-engine.js?v=4.2"></script>
+  <script src="../../js/cart.js?v=9"></script>
+  <script src="../../js/consent.js?v=4.2"></script>
+  <script>
+    const API_BASE = (window.EntiuGlobal && window.EntiuGlobal.API_BASE) || window.__ENTIU_API_BASE__ || "https://entiu-global-api.agentaiuk90.workers.dev";
+    const IS_LOCALHOST = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
+    const GM = window.EntiuGlobalMatrix;
+    const EG = window.EntiuGlobal;
+    const locSel = document.getElementById("ptLocale");
+    const ccySel = document.getElementById("ptCurrency");
+    const prefs = (EG && EG.getState) ? EG.getState() : GM.getPrefs();
+    let currentUser = null;
+    let lastPortalData = null;
+    let offlineDemoMode = false;
+
+    function tr(key, vars, fb) {
+      if (window.EntiuLang && window.EntiuLang.isReady && window.EntiuLang.isReady()) {
+        const v = window.EntiuLang.t(key, vars);
+        if (v && v !== "[" + key + "]") return v;
+      }
+      if (vars && typeof fb === "string") {
+        return fb.replace(/\{([a-zA-Z0-9_]+)\}/g, (m, k) => (vars[k] !== undefined && vars[k] !== null ? String(vars[k]) : m));
+      }
+      return fb;
+    }
+
+    locSel.innerHTML = GM.LOCALES.map(l => `<option value="${l.code}" ${l.code === prefs.locale ? "selected" : ""}>${l.name}</option>`).join("");
+    ccySel.innerHTML = Object.keys(GM.CURRENCIES).map(c => `<option value="${c}" ${c === prefs.currency ? "selected" : ""}>${c}</option>`).join("");
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderPricing() {
+      const st = (EG && EG.getState) ? EG.getState() : GM.getPrefs();
+      const ccy = st.currency || ccySel.value || "GBP";
+      if (locSel && st.locale && locSel.value !== st.locale) locSel.value = st.locale;
+      if (ccySel && ccySel.value !== ccy) ccySel.value = ccy;
+      const zFmt = (EG && EG.formatPrice) ? EG.formatPrice(15, ccy, st.locale) : GM.convertFromGbp(15, ccy).formatted;
+      const tFmt = (EG && EG.formatPrice) ? EG.formatPrice(60, ccy, st.locale) : GM.convertFromGbp(60, ccy).formatted;
+      const zipLbl = tr("portal_zip_base", { price: "£15" }, "ENTIU Template ZIP (£15 base)");
+      const tkLbl = tr("portal_turnkey_base", { price: "£60" }, "ENTIU Turnkey (£60/yr base)");
+      const html = `
+        <div class="rounded-xl border border-zinc-200 p-4"><div class="text-zinc-700">${esc(zipLbl)}</div><strong class="text-xl text-zinc-950 ltr-keep">${esc(zFmt)}</strong> <span class="text-[11px] text-zinc-700 ltr-keep">(${esc(ccy)})</span></div>
+        <div class="rounded-xl border border-zinc-200 p-4"><div class="text-zinc-700">${esc(tkLbl)}</div><strong class="text-xl text-zinc-950 ltr-keep">${esc(tFmt)}</strong> <span class="text-[11px] text-zinc-700 ltr-keep">(${esc(ccy)})</span></div>`;
+      document.getElementById("livePricePreview").innerHTML = html;
+      const authPrev = document.getElementById("livePricePreviewAuth");
+      if (authPrev) authPrev.innerHTML = html;
+    }
+
+    locSel.addEventListener("change", () => {
+      if (EG && EG.setLocale) EG.setLocale(locSel.value, { navigate: false });
+      else { GM.setPrefs({ locale: locSel.value }); GM.applyLocaleToDom(locSel.value); }
+    });
+    ccySel.addEventListener("change", () => {
+      if (EG && EG.setCurrency) EG.setCurrency(ccySel.value);
+      else { GM.setPrefs({ currency: ccySel.value, explicitCurrency: true }); renderPricing(); }
+    });
+
+    window.addEventListener("entiu:prefs", () => {
+      renderPricing();
+      if (currentUser && lastPortalData) showAuthenticatedUI(lastPortalData);
+    });
+    window.addEventListener("entiu:lang", () => {
+      renderPricing();
+      if (currentUser && lastPortalData) showAuthenticatedUI(lastPortalData);
+    });
+
+    function loadFavs() {
+      try {
+        const v = JSON.parse(localStorage.getItem("entiu_v4_favs") || "[]");
+        return Array.isArray(v) ? v : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function exportLocalGdpr() {
+      const data = { exportedAt: new Date().toISOString(), prefs: GM.getPrefs(), saved: loadFavs() };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "entiu-gdpr-export.json";
+      a.click();
+    }
+    window.exportLocalGdpr = exportLocalGdpr;
+
+    function setAuthMode(mode) {
+      document.getElementById("loginForm").classList.toggle("hidden", mode !== "login");
+      document.getElementById("registerForm").classList.toggle("hidden", mode !== "register");
+      document.getElementById("resetPanel").classList.toggle("hidden", mode !== "reset");
+      const activeCls = "rounded-full bg-zinc-950 px-4 py-1.5 text-xs font-bold text-white cursor-pointer";
+      const idleCls = "rounded-full border border-zinc-300 bg-white px-4 py-1.5 text-xs font-bold text-zinc-800 hover:bg-zinc-100 cursor-pointer";
+      document.getElementById("authTabLogin").className = mode === "login" ? activeCls : idleCls;
+      document.getElementById("authTabRegister").className = mode === "register" ? activeCls : idleCls;
+      document.getElementById("authTabReset").className = mode === "reset" ? activeCls : idleCls;
+      document.getElementById("authFeedback").textContent = "";
+    }
+
+    function showTab(name) {
+      document.querySelectorAll(".pt-pane").forEach(el => el.classList.toggle("hidden", el.id !== "tab-" + name));
+      document.querySelectorAll(".pt-nav").forEach(btn => {
+        const on = btn.dataset.tab === name;
+        btn.className = on
+          ? "pt-nav w-full text-left rounded-xl px-4 py-2.5 text-xs font-bold bg-zinc-950 text-white cursor-pointer"
+          : "pt-nav w-full text-left rounded-xl px-4 py-2.5 text-xs font-semibold text-zinc-800 hover:bg-white cursor-pointer";
+      });
+      if (name === "settings" && currentUser && !offlineDemoMode) loadSessions();
+    }
+
+    function showAuthenticatedUI(data) {
+      lastPortalData = data;
+      currentUser = data.user;
+      document.getElementById("authGateView").classList.add("hidden");
+      document.getElementById("portalAppView").classList.remove("hidden");
+      document.getElementById("headerSignOutBtn").classList.remove("hidden");
+      document.getElementById("authUserName").textContent = currentUser.full_name || currentUser.email;
+      document.getElementById("authUserEmail").textContent = currentUser.email;
+      document.getElementById("authRoleBadge").textContent = currentUser.role || "customer";
+      const ver = document.getElementById("authVerifiedBadge");
+      if (Number(currentUser.email_verified) === 1) {
+        ver.textContent = tr("portal_verified_badge", null, "Verified Email");
+        ver.className = "rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-950";
+      } else {
+        ver.textContent = tr("portal_unverified_badge", null, "Unverified Email");
+        ver.className = "rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-950";
+      }
+
+      document.getElementById("profName").value = currentUser.full_name || "";
+      document.getElementById("profCompany").value = currentUser.company_name || "";
+      document.getElementById("profCity").value = currentUser.city || "";
+      document.getElementById("profCountry").value = currentUser.country_code || "GB";
+
+      const orders = Array.isArray(data.orders) ? data.orders : [];
+      const tickets = Array.isArray(data.tickets) ? data.tickets : [];
+      const domains = Array.isArray(data.domains) ? data.domains : [];
+      document.getElementById("statOrders").textContent = String(orders.length);
+      document.getElementById("statTickets").textContent = String(tickets.length);
+      document.getElementById("statWebsites").textContent = String(orders.filter(o => o.payment_status === "payment_confirmed").length);
+      document.getElementById("statSavedAuth").textContent = String(loadFavs().length);
+
+      document.getElementById("ordersList").innerHTML = orders.length
+        ? orders.map(o => {
+            const amt = (EG && EG.formatMinorAmount)
+              ? EG.formatMinorAmount(o.total_minor, o.currency || "GBP")
+              : `${(Number(o.total_minor || 0) / 100).toFixed(2)} ${o.currency || "GBP"}`;
+            return `<div class="rounded-xl border border-zinc-200 p-3 mb-2 flex flex-wrap justify-between gap-2"><span class="font-mono font-bold text-zinc-950 ltr-keep">${esc(o.id)}</span><span>${esc(o.payment_status)} / ${esc(o.fulfillment_status)}</span><span class="font-bold ltr-keep">${esc(amt)}</span></div>`;
+          }).join("")
+        : esc(tr("portal_no_orders", null, "No orders recorded on this account yet."));
+
+      document.getElementById("domainsList").innerHTML = domains.length
+        ? domains.map(d => `<div class="rounded-xl border border-zinc-200 p-3 mb-2 flex flex-wrap justify-between gap-2"><span class="font-mono font-bold text-zinc-950 ltr-keep">${esc(d.domain_name)}</span><span>${esc(d.status)} · SSL: ${esc(d.ssl_status)}</span></div>`).join("")
+        : esc(tr("portal_no_domains", null, "No domains attached yet."));
+
+      document.getElementById("ticketsList").innerHTML = tickets.length
+        ? tickets.map(t => `<div class="rounded-xl border border-zinc-200 p-3 mb-2"><div class="font-bold text-zinc-950">${esc(t.id)} — ${esc(t.subject)}</div><div class="text-zinc-700 mt-0.5">${esc(t.status)} · ${esc(t.category)}</div></div>`).join("")
+        : esc(tr("portal_no_tickets", null, "No support tickets submitted yet."));
+    }
+
+    function showLoggedOutUI() {
+      lastPortalData = null;
+      currentUser = null;
+      offlineDemoMode = false;
+      document.getElementById("authGateView").classList.remove("hidden");
+      document.getElementById("portalAppView").classList.add("hidden");
+      document.getElementById("headerSignOutBtn").classList.add("hidden");
+    }
+
+    async function apiFetch(path, opts = {}) {
+      return fetch(API_BASE + path, {
+        credentials: "include",
+        headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+        ...opts,
+      });
+    }
+
+    async function fetchMeAndMount() {
+      try {
+        const res = await apiFetch("/api/me", { method: "GET" });
+        if (res.ok) {
+          const data = await res.json();
+          offlineDemoMode = false;
+          if (data && data.user && EG && typeof EG.syncFromAccount === "function") {
+            await EG.syncFromAccount(data.user);
+          }
+          showAuthenticatedUI(data);
+          return true;
+        }
+      } catch {
+        if (IS_LOCALHOST) {
+          document.getElementById("localFallbackBox").classList.remove("hidden");
+        }
+      }
+      showLoggedOutUI();
+      return false;
+    }
+
+    async function handleLogin(ev) {
+      ev.preventDefault();
+      const fb = document.getElementById("authFeedback");
+      fb.textContent = tr("portal_signing_in", null, "Signing in...");
+      try {
+        const res = await apiFetch("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            email: document.getElementById("loginEmail").value.trim(),
+            password: document.getElementById("loginPassword").value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          fb.textContent = data.error || tr("portal_err_auth", null, "Authentication failed. Check your credentials.");
+          return;
+        }
+        fb.textContent = "";
+        await fetchMeAndMount();
+      } catch {
+        fb.textContent = tr("portal_err_api", null, "Unable to reach live API.");
+        if (IS_LOCALHOST) document.getElementById("localFallbackBox").classList.remove("hidden");
+      }
+    }
+
+    async function handleRegister(ev) {
+      ev.preventDefault();
+      const fb = document.getElementById("authFeedback");
+      fb.textContent = tr("portal_creating_acct", null, "Creating account...");
+      try {
+        const res = await apiFetch("/api/auth/register", {
+          method: "POST",
+          body: JSON.stringify({
+            full_name: document.getElementById("regName").value.trim(),
+            email: document.getElementById("regEmail").value.trim(),
+            password: document.getElementById("regPassword").value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          fb.textContent = data.error || tr("portal_err_auth", null, "Authentication failed. Check your credentials.");
+          return;
+        }
+        if (EG && typeof EG.getState === "function") {
+          const gs = EG.getState();
+          try {
+            await apiFetch("/api/me", {
+              method: "PATCH",
+              body: JSON.stringify({ country_code: gs.country, locale: gs.locale, currency: gs.currency })
+            });
+          } catch {}
+        }
+        fb.textContent = tr("portal_reg_ok", null, "Account created! First-order code: WELCOME10.");
+        await fetchMeAndMount();
+      } catch {
+        fb.textContent = tr("portal_err_api", null, "Unable to reach live API.");
+        if (IS_LOCALHOST) document.getElementById("localFallbackBox").classList.remove("hidden");
+      }
+    }
+
+    async function handleRequestReset(ev) {
+      ev.preventDefault();
+      const fb = document.getElementById("authFeedback");
+      fb.textContent = tr("cart_sending_brief", null, "Sending...");
+      try {
+        const res = await apiFetch("/api/auth/request-reset", {
+          method: "POST",
+          body: JSON.stringify({ email: document.getElementById("resetEmail").value.trim() }),
+        });
+        const data = await res.json();
+        fb.textContent = data.message || data.error || "OK";
+      } catch {
+        fb.textContent = tr("portal_err_api", null, "Unable to reach live API.");
+        if (IS_LOCALHOST) document.getElementById("localFallbackBox").classList.remove("hidden");
+      }
+    }
+
+    async function handleCompleteReset(ev) {
+      ev.preventDefault();
+      const fb = document.getElementById("authFeedback");
+      try {
+        const res = await apiFetch("/api/auth/reset-password", {
+          method: "POST",
+          body: JSON.stringify({
+            token: document.getElementById("resetTokenInput").value.trim(),
+            new_password: document.getElementById("resetNewPassword").value,
+          }),
+        });
+        const data = await res.json();
+        fb.textContent = res.ok ? tr("portal_pw_updated", null, "Password updated. You can now sign in.") : (data.error || tr("portal_err_auth", null, "Authentication failed."));
+        if (res.ok) setAuthMode("login");
+      } catch {
+        fb.textContent = tr("portal_err_api", null, "Unable to reach live API.");
+      }
+    }
+
+    async function handleLogout() {
+      if (!offlineDemoMode) {
+        try { await apiFetch("/api/auth/logout", { method: "POST" }); } catch {}
+      }
+      showLoggedOutUI();
+    }
+
+    async function handleProfileSave(ev) {
+      ev.preventDefault();
+      const out = document.getElementById("profOut");
+      const st = (EG && EG.getState) ? EG.getState() : GM.getPrefs();
+      const payload = {
+        full_name: document.getElementById("profName").value.trim(),
+        company_name: document.getElementById("profCompany").value.trim(),
+        city: document.getElementById("profCity").value.trim(),
+        country_code: (document.getElementById("profCountry").value.trim() || st.country || "GB").toUpperCase(),
+        locale: st.locale || locSel.value,
+        currency: st.currency || ccySel.value,
+      };
+      if (EG && typeof EG.setCountry === "function" && /^[A-Z]{2}$/.test(payload.country_code)) {
+        await EG.setCountry(payload.country_code, { applySuggestions: false });
+      }
+      if (offlineDemoMode) {
+        out.textContent = tr("portal_prof_saved", null, "Profile & preferences updated.");
+        return;
+      }
+      try {
+        const res = await apiFetch("/api/me", { method: "PATCH", body: JSON.stringify(payload) });
+        const data = await res.json();
+        out.textContent = res.ok ? tr("portal_prof_saved", null, "Profile & preferences updated.") : (data.error || tr("portal_err_api", null, "Unable to reach live API."));
+        if (res.ok && data.user) currentUser = data.user;
+      } catch {
+        out.textContent = tr("portal_err_api", null, "Unable to reach live API.");
+      }
+    }
+
+    async function handleVerifyEmail(ev) {
+      ev.preventDefault();
+      const out = document.getElementById("verifyOut");
+      const tok = document.getElementById("verifyTokenInput").value.trim();
+      if (!tok) return;
+      if (offlineDemoMode) {
+        out.textContent = tr("portal_offline_notice", null, "Live API is unreachable from this local origin.");
+        return;
+      }
+      try {
+        const res = await apiFetch("/api/auth/verify-email", { method: "POST", body: JSON.stringify({ token: tok }) });
+        const data = await res.json();
+        out.textContent = res.ok ? tr("portal_email_verified", null, "Email verified.") : (data.error || tr("portal_err_auth", null, "Verification failed."));
+        if (res.ok) await fetchMeAndMount();
+      } catch {
+        out.textContent = tr("portal_err_api", null, "Unable to reach live API.");
+      }
+    }
+
+    async function loadSessions() {
+      const box = document.getElementById("sessionsList");
+      if (offlineDemoMode) {
+        box.textContent = tr("portal_sessions_empty", null, "No active sessions found.");
+        return;
+      }
+      try {
+        const res = await apiFetch("/api/auth/sessions", { method: "GET" });
+        if (!res.ok) { box.textContent = tr("portal_err_api", null, "Unable to reach live API."); return; }
+        const data = await res.json();
+        const list = data.sessions || [];
+        const curLbl = tr("portal_sessions_current", null, "Current");
+        const expLbl = tr("portal_sessions_expires", null, "Expires:");
+        const revLbl = tr("portal_sessions_revoke", null, "Revoke");
+        box.innerHTML = list.length
+          ? list.map(s => `
+            <div class="rounded-xl border border-zinc-200 p-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono font-bold text-zinc-950 ltr-keep">${esc(s.prefix)}…</span>
+                ${s.is_current ? `<span class="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-950">${esc(curLbl)}</span>` : ""}
+                <div class="text-[11px] text-zinc-700 mt-0.5">${esc(expLbl)} <span class="ltr-keep">${esc(s.expires_at)}</span></div>
+              </div>
+              <button type="button" onclick="revokeSession('${esc(s.prefix)}')" class="rounded-full border border-red-800 px-3 py-1 text-[11px] font-bold text-red-900 hover:bg-red-800 hover:text-white cursor-pointer">${esc(revLbl)}</button>
+            </div>`).join("")
+          : esc(tr("portal_sessions_empty", null, "No active sessions found."));
+      } catch {
+        box.textContent = tr("portal_err_api", null, "Unable to reach live API.");
+      }
+    }
+
+    async function revokeSession(prefix) {
+      try {
+        const res = await apiFetch("/api/auth/sessions/" + encodeURIComponent(prefix), { method: "DELETE" });
+        if (res.ok) {
+          const ok = await fetchMeAndMount();
+          if (ok) await loadSessions();
+        }
+      } catch {}
+    }
+
+    async function handleSubmitTicket(ev) {
+      ev.preventDefault();
+      const out = document.getElementById("tktOut");
+      const subject = document.getElementById("tktSubject").value.trim();
+      const description = document.getElementById("tktDesc").value.trim();
+      if (offlineDemoMode) {
+        out.textContent = tr("portal_offline_notice", null, "Live API is unreachable from this local origin.");
+        return;
+      }
+      try {
+        const res = await apiFetch("/api/tickets", { method: "POST", body: JSON.stringify({ subject, description }) });
+        const data = await res.json();
+        out.textContent = res.ok ? tr("portal_tkt_sent", { id: data.ticket_id }, `Ticket ${data.ticket_id} submitted.`) : (data.error || tr("portal_err_api", null, "Unable to reach live API."));
+        if (res.ok) {
+          document.getElementById("tktSubject").value = "";
+          document.getElementById("tktDesc").value = "";
+          await fetchMeAndMount();
+        }
+      } catch {
+        out.textContent = tr("portal_err_api", null, "Unable to reach live API.");
+      }
+    }
+
+    async function exportServerOrLocalGdpr() {
+      if (offlineDemoMode || !currentUser) {
+        exportLocalGdpr();
+        return;
+      }
+      try {
+        const res = await apiFetch("/api/gdpr/export", { method: "GET" });
+        if (res.ok) {
+          const data = await res.json();
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "entiu-gdpr-account-export.json";
+          a.click();
+          document.getElementById("gdprOut").textContent = tr("portal_gdpr_exported", null, "GDPR data export downloaded.");
+          return;
+        }
+      } catch {}
+      exportLocalGdpr();
+    }
+
+    async function requestAccountDeletion() {
+      const out = document.getElementById("gdprOut");
+      if (offlineDemoMode) {
+        out.textContent = tr("portal_offline_notice", null, "Live API is unreachable from this local origin.");
+        return;
+      }
+      try {
+        const res = await apiFetch("/api/gdpr/delete-request", {
+          method: "POST",
+          body: JSON.stringify({ reason: "Requested via Client Portal GDPR Settings" }),
+        });
+        const data = await res.json();
+        out.textContent = res.ok
+          ? tr("portal_gdpr_deleted", { id: data.request_id, status: data.status }, `GDPR deletion request ${data.request_id} logged (${data.status}).`)
+          : (data.error || tr("portal_err_api", null, "Unable to reach live API."));
+      } catch {
+        out.textContent = tr("portal_err_api", null, "Unable to reach live API.");
+      }
+    }
+
+    function enterOfflineDemo() {
+      if (!IS_LOCALHOST) return;
+      offlineDemoMode = true;
+      showAuthenticatedUI({
+        user: {
+          id: "OFFLINE-DEMO",
+          email: "offline-preview@entiu.local",
+          full_name: "Offline Preview User (Localhost Only)",
+          role: "customer",
+          email_verified: 0,
+          country_code: "GB",
+        },
+        orders: [],
+        tickets: [],
+        domains: [],
+      });
+    }
+
+    document.getElementById("statSaved").textContent = String(loadFavs().length);
+    renderPricing();
+
+    // Auto-check server session on production HTTPS origins without triggering offline CORS/401 console errors on 127.0.0.1 E2E
+    if (!IS_LOCALHOST) {
+      fetchMeAndMount();
+    }
+  </script>
+</body>
+</html>

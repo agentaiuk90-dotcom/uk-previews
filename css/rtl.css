@@ -31,13 +31,37 @@ html[dir="rtl"] .text-left {
   text-align: right !important;
 }
 
-/* Mirror fixed cookie banner & floating cart positions safely */
+/* Mirror fixed cookie banner, cart drawer & floating buttons safely without collisions */
 html[dir="rtl"] #entiuConsentBar {
   left: auto !important;
   right: 16px !important;
 }
 
-html[dir="rtl"] #entiuCartDrawerPanel {
+html[dir="rtl"] #entiuFloatingCartBtn,
+html[dir="rtl"] #entiuChatBtn,
+html[dir="rtl"] #entiuChatBox {
+  right: auto !important;
+  left: 22px !important;
+}
+
+html[dir="rtl"] #orderDrawer {
+  right: auto !important;
+  left: 0 !important;
+  z-index: 98 !important;
+  border-left: 0 !important;
+  border-right: 1px solid #e4e4e7 !important;
   margin-left: 0;
   margin-right: auto;
+}
+
+html[dir="rtl"] .er-modal,
+html[dir="rtl"] .er-geo-banner {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .er-flag-iso,
+html[dir="rtl"] .er-flag-ccy {
+  direction: ltr;
+  unicode-bidi: isolate;
 }

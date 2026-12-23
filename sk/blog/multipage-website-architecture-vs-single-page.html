@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="sk-SK" dir="ltr" data-locale="sk" data-entiu-route="blog-post">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prečo architektúra 6-stránkového webu prevyšuje výkon jednostránkových webov pre firmy poskytujúce služby — ENTIU</title>
+  <meta name="description" content="Ako rozdelenie služieb, diagnostiky, cien, poverení a rezervácie na 6 vyhradených HTML5 stránok zlepšuje zámer vyhľadávania, priame odkazy na reklamu a prehľadnosť kupujúcich." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://entiu.store/sk/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="x-default" href="https://entiu.store/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="pl-PL" href="https://entiu.store/pl/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="de-DE" href="https://entiu.store/de/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="en-GB" href="https://entiu.store/en-gb/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="en-US" href="https://entiu.store/en-us/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="fr-FR" href="https://entiu.store/fr/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="fr-CA" href="https://entiu.store/fr-ca/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="es-ES" href="https://entiu.store/es/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="es-MX" href="https://entiu.store/es-mx/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="it-IT" href="https://entiu.store/it/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="pt-PT" href="https://entiu.store/pt/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://entiu.store/pt-br/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="nl-NL" href="https://entiu.store/nl/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="cs-CZ" href="https://entiu.store/cs/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="sk-SK" href="https://entiu.store/sk/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="ro-RO" href="https://entiu.store/ro/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="hu-HU" href="https://entiu.store/hu/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="sv-SE" href="https://entiu.store/sv/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="nb-NO" href="https://entiu.store/no/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="da-DK" href="https://entiu.store/da/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="fi-FI" href="https://entiu.store/fi/blogi/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="el-GR" href="https://entiu.store/el/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="tr-TR" href="https://entiu.store/tr/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="uk-UA" href="https://entiu.store/uk/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="ru-RU" href="https://entiu.store/ru/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="ar-AE" href="https://entiu.store/ar/mudawwana/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="he-IL" href="https://entiu.store/he/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="hi-IN" href="https://entiu.store/hi/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://entiu.store/zh-cn/boke/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="zh-TW" href="https://entiu.store/zh-tw/buluoge/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="ja-JP" href="https://entiu.store/ja/burogu/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="ko-KR" href="https://entiu.store/ko/beullogeu/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="id-ID" href="https://entiu.store/id/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="vi-VN" href="https://entiu.store/vi/blog/multipage-website-architecture-vs-single-page.html" />
+  <link rel="alternate" hreflang="th-TH" href="https://entiu.store/th/blok/multipage-website-architecture-vs-single-page.html" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ENTIU" />
+  <meta property="og:locale" content="sk_SK" />
+  <meta property="og:title" content="Prečo architektúra 6-stránkového webu prevyšuje výkon jednostránkových webov pre firmy poskytujúce služby — ENTIU" />
+  <meta property="og:description" content="Ako rozdelenie služieb, diagnostiky, cien, poverení a rezervácie na 6 vyhradených HTML5 stránok zlepšuje zámer vyhľadávania, priame odkazy na reklamu a prehľadnosť kupujúcich." />
+  <meta property="og:url" content="https://entiu.store/sk/blog/multipage-website-architecture-vs-single-page.html" />
+  <meta property="og:image" content="https://entiu.store/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prečo architektúra 6-stránkového webu prevyšuje výkon jednostránkových webov pre firmy poskytujúce služby — ENTIU" />
+  <meta name="twitter:description" content="Ako rozdelenie služieb, diagnostiky, cien, poverení a rezervácie na 6 vyhradených HTML5 stránok zlepšuje zámer vyhľadávania, priame odkazy na reklamu a prehľadnosť kupujúcich." />
+  <meta name="twitter:image" content="https://entiu.store/og-cover.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Prečo architektúra 6-stránkového webu prevyšuje výkon jednostránkových webov pre firmy poskytujúce služby",
+  "description": "Ako rozdelenie služieb, diagnostiky, cien, poverení a rezervácie na 6 vyhradených HTML5 stránok zlepšuje zámer vyhľadávania, priame odkazy na reklamu a prehľadnosť kupujúcich.",
+  "inLanguage": "sk-SK",
+  "image": "https://entiu.store/og-cover.png",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "ENTIU",
+    "url": "https://entiu.store/sk/o-nas/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ENTIU",
+    "url": "https://entiu.store/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://entiu.store/favicon.svg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://entiu.store/sk/blog/multipage-website-architecture-vs-single-page.html"
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/entiu-tw.min.css?v=4.2" />
+  <style>body{background:#f6f6f7;color:#111113;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}.font-editorial{font-family:'Instrument Serif',serif;}.font-display{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+</head>
+<body class="min-h-screen overflow-x-hidden flex flex-col bg-[#f6f6f7] text-[#111113]">
+  <header class="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/95 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-[1400px] flex-wrap xl:flex-nowrap items-center justify-between gap-2.5 px-4 sm:px-5 py-2.5 min-w-0">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="../" class="flex items-center gap-2 shrink-0">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 font-display text-xs font-extrabold text-white">ES</span>
+          <span class="font-display text-[15px] font-extrabold tracking-tight text-zinc-950">Entiu<span class="text-zinc-600 font-semibold">.store</span></span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-4 text-[13px] font-medium text-zinc-600 min-w-0">
+          <a href="../" data-t="nav_home" class="hover:text-zinc-950 transition whitespace-nowrap">Domov</a>
+          <a href="../katalog/" data-t="nav_marketplace" class="inline-flex items-center gap-1.5 font-bold text-emerald-700 hover:text-zinc-950 transition whitespace-nowrap">Katalóg šablón</a>
+          <a href="../blog/" data-t="nav_blog" class="text-zinc-950 font-bold whitespace-nowrap">Blog a návody</a>
+          <a href="../portal/" data-t="nav_portal" class="hover:text-zinc-950 transition whitespace-nowrap">Klientsky portál</a>
+          <a href="../o-nas/" data-t="nav_about" class="hover:text-zinc-950 transition whitespace-nowrap hidden xl:inline">O nás</a>
+          <a href="../pomoc/" data-t="nav_help" class="hover:text-zinc-950 transition whitespace-nowrap hidden xl:inline">Centrum pomoci</a>
+        </nav>
+      </div>
+      <div class="flex flex-wrap xl:flex-nowrap items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
+        <div id="globalMatrixSlot" class="min-w-0 max-w-full"></div>
+        <div id="clientPortalSlot" class="min-w-0"></div>
+        
+        <button type="button" onclick="EntiuCart.open()" class="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold text-white hover:bg-zinc-800 transition cursor-pointer shrink-0 whitespace-nowrap">
+          <span data-t="nav_cart">Košík</span>
+          <span id="bagCount" class="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[10px] font-extrabold text-zinc-950">0</span>
+        </button>
+        <button id="mobileNavBtn" type="button" data-t-aria="nav_menu_open" aria-label="Otvoriť menu" onclick="document.getElementById('mobileNavDrawer').classList.toggle('hidden')" class="md:hidden rounded-full border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-bold text-zinc-800 cursor-pointer shrink-0">☰</button>
+      </div>
+    </div>
+    <div id="mobileNavDrawer" class="hidden md:hidden border-t border-zinc-200 bg-white px-4 py-3 space-y-2 text-xs font-semibold text-zinc-700">
+      <div class="flex flex-wrap gap-2">
+        <a href="../" data-t="nav_home" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Domov</a>
+        <a href="../katalog/" data-t="nav_marketplace" class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-emerald-800 font-bold">Katalóg šablón</a>
+        <a href="../blog/" data-t="nav_blog" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Blog a návody</a>
+        <a href="../portal/" data-t="nav_portal" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Klientsky portál</a>
+        <a href="../o-nas/" data-t="nav_about" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">O nás</a>
+        <a href="../pomoc/" data-t="nav_help" class="rounded-full bg-zinc-100 px-3 py-1.5 text-zinc-900">Centrum pomoci</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="border-b border-zinc-800 bg-[#090b10] text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-5 py-10 sm:py-14">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
+        <a href="./" data-t="nav_blog" class="font-semibold text-emerald-300 hover:underline">Blog a návody</a>
+        <span aria-hidden="true">/</span>
+        <span>Informačná architektúra</span>
+        <span aria-hidden="true">·</span>
+        <span>6 min prečítané</span>
+        <span aria-hidden="true">·</span>
+        <time datetime="2026-11-27" class="ltr-keep">2026-11-27</time>
+      </div>
+      <h1 class="mt-4 max-w-4xl font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white break-words">Prečo architektúra 6-stránkového webu prevyšuje výkon jednostránkových webov pre firmy poskytujúce služby</h1>
+      <p class="mt-4 max-w-3xl text-sm sm:text-base text-zinc-300 leading-relaxed">Jednostránkové vstupné šablóny sa rýchlo zverejňujú, no podniky poskytujúce služby rýchlo prerastú jeden rolujúci dokument. Rozdelenie základných zákazníckych pracovných postupov na šesť zameraných HTML5 stránok zlepšuje prehľadnosť tém, priame prepojenie kampaní a dôveru kupujúcich bez zvýšenia zložitosti servera.</p>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-5 py-10 flex-1 w-full">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <article class="lg:col-span-8 space-y-8 min-w-0">
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:p-6">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Kľúčové zhrnutie</div>
+          <p class="mt-2 text-sm text-zinc-800 leading-relaxed">Každá odlišná otázka kupujúceho si zaslúži svoju vlastnú vyhradenú webovú adresu, názov, nadpis H1 a štruktúrované rozloženie. Šesťstránková statická architektúra zachováva rýchlosť a jednoduchosť statického HTML s nulovou údržbou a zároveň poskytuje vyhľadávacím nástrojom a potenciálnym klientom jasné vstupné body pre služby, poverenia, ceny a rezervácie.</p>
+        </div>
+        <section id="sec-1" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">1. Separácia zámerov vyhľadávania a sémantické zameranie</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">Keď automobilová dielňa, zubná ordinácia alebo právnická firma zbalí svoj firemný príbeh, katalóg služieb, diagnostické možnosti, cenové úrovne a rezervačný formulár do jednej dlhej indexovej stránky, každá téma súťaží o relevantnosť v rámci jedného dokumentu.</p>
+          <p class="text-sm text-zinc-700 leading-relaxed">Vyhľadávacie indexové prehľadávače sa spoliehajú na signály na úrovni dokumentu – URL slug, názov stránky, meta popis, kanonická značka a primárne H1 – aby pochopili, čo stránka odpovedá. Šesťstránková stránka priraďuje jeden konkrétny zámer každému HTML dokumentu, takže potenciálni klienti sa dostanú priamo k službám, cenám alebo rezerváciám bez toho, aby prechádzali cez nesúvisiace sekcie.</p>
+        </section>
+        <section id="sec-2" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">2. Navigácia, váha majetku a izolácia úprav</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">Rozdelenie obsahu na vyhradené stránky udržuje mobilnú vertikálnu výšku predvídateľnú a zaisťuje, že návštevníci načítajú iba obrázky a značky potrebné pre aktuálne zobrazenie.</p>
+          <p class="text-sm text-zinc-700 leading-relaxed">Aktualizáciou cien alebo poverení tímu sa upraví jeden izolovaný súbor HTML bez rizika posunu rozloženia medzi nesúvisiacimi pásmami domovskej stránky.</p>
+        </section>
+        <section id="sec-3" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">3. Skutočné 6-stranové plány v 20 odvetviach</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">Šesťstranové rozloženie by malo odrážať, ako skutoční kupujúci hodnotia jednotlivé profesie: automobilové dielne zdôrazňujú diagnostiku a rezervácie, zubné kliniky ponúkajú ošetrenia a lekárov a právnické firmy predstavujú praktické oblasti a stránky s konzultáciami.</p>
+        </section>
+        <section id="sec-4" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-4">
+          <h2 class="font-display text-2xl font-extrabold text-zinc-950">4. Výber vašej spúšťacej cesty</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">Statické HTML5 viacstranové balíky nevyžadujú databázu CMS ani mesačnú agentúru. Vyberte si samostatnú šablónu ZIP na okamžité vlastné hosťovanie na Cloudflare Pages alebo Netlify alebo vyberte Spustenie na kľúč pre registráciu spravovanej domény HTTPS SSL a prispôsobenie do 24 hodín.</p>
+        </section>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="../katalog/" data-t="nav_marketplace" class="rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white hover:bg-zinc-800">Katalóg šablón →</a>
+          <a href="static-html-deployment-dns-tls-checklist.html" class="rounded-full border border-zinc-300 bg-white px-5 py-2.5 text-xs font-bold text-zinc-900 hover:border-zinc-950">Ďalší sprievodca →</a>
+        </div>
+      </article>
+
+      <aside class="lg:col-span-4 space-y-6 min-w-0">
+        <div class="lg:sticky lg:top-24 space-y-6">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-5 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-zinc-950">Na tejto stránke</div>
+            <ul class="space-y-2 text-xs font-semibold text-zinc-700">
+              <li><a href="#sec-1" class="hover:text-zinc-950 hover:underline">1. Separácia zámerov vyhľadávania a sémantické zameranie</a></li>
+              <li><a href="#sec-2" class="hover:text-zinc-950 hover:underline">2. Navigácia, váha majetku a izolácia úprav</a></li>
+              <li><a href="#sec-3" class="hover:text-zinc-950 hover:underline">3. Skutočné 6-stranové plány v 20 odvetviach</a></li>
+              <li><a href="#sec-4" class="hover:text-zinc-950 hover:underline">4. Výber vašej spúšťacej cesty</a></li>
+            </ul>
+            <div class="pt-2 border-t border-zinc-100">
+              <a href="./" class="text-xs font-bold text-emerald-800 hover:underline">← Všetci sprievodcovia</a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-800 bg-[#090b10] p-5 text-white space-y-3">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">ENTIU 4.2</div>
+            <div class="flex items-baseline justify-between border-b border-white/15 pb-2 text-xs">
+              <span data-t="pkg_zip_name" class="text-zinc-300">Šablóna ZIP</span>
+              <strong class="text-base font-extrabold text-white ltr-keep" data-price-gbp="15">€18</strong>
+            </div>
+            <div class="flex items-baseline justify-between border-b border-white/15 pb-2 text-xs">
+              <span data-t="pkg_turnkey_name" class="text-zinc-300">Web na kľúč s hostingom</span>
+              <strong class="text-base font-extrabold text-white ltr-keep" data-price-gbp="60">€72</strong>
+            </div>
+            <div class="text-xs text-emerald-300 font-semibold ltr-keep">S WELCOME10 (-10 %): WELCOME10 (-10%)</div>
+            <a href="../katalog/" data-t="cta_explore_marketplace" class="block w-full rounded-full bg-emerald-400 py-2.5 text-center text-xs font-extrabold text-zinc-950 hover:bg-emerald-300">Preskúmať katalóg šablón →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white py-8 text-xs text-zinc-600">
+    <div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-3 px-4 sm:px-5 sm:flex-row">
+      <span data-t="footer_copy">© 2026 ENTIU · entiu.store</span>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium text-zinc-600">
+        <a href="../" data-t="nav_home" class="hover:text-zinc-950 hover:underline">Domov</a>
+        <a href="../katalog/" data-t="nav_marketplace" class="hover:text-zinc-950 hover:underline">Katalóg šablón</a>
+        <a href="../blog/" data-t="nav_blog" class="hover:text-zinc-950 hover:underline">Blog a návody</a>
+        <a href="../portal/" data-t="nav_portal" class="hover:text-zinc-950 hover:underline">Klientsky portál</a>
+        <a href="../o-nas/" data-t="nav_about" class="hover:text-zinc-950 hover:underline">O nás</a>
+        <a href="../pomoc/" data-t="nav_help" class="hover:text-zinc-950 hover:underline">Centrum pomoci</a>
+        <a href="../../legal/terms.html" data-t="legal_terms" class="hover:text-zinc-950 hover:underline">Obchodné podmienky</a>
+        <a href="../../legal/privacy.html" data-t="legal_privacy" class="hover:text-zinc-950 hover:underline">Ochrana súkromia</a>
+        <a href="../../legal/cookies.html" data-t="legal_cookies" class="hover:text-zinc-950 hover:underline">Cookies</a>
+        <a href="../../legal/refunds.html" data-t="legal_refunds" class="hover:text-zinc-950 hover:underline">Reklamácie a vrátenie</a>
+        <a href="../../legal/license.html" data-t="legal_license" class="hover:text-zinc-950 hover:underline">Licencia</a>
+        <a href="../../legal/company.html" data-t="legal_company" class="hover:text-zinc-950 hover:underline">Údaje o firme</a>
+        <button type="button" onclick="if(window.EntiuConsent)window.EntiuConsent.open()" data-t="legal_cookie_settings" class="hover:text-zinc-950 hover:underline cursor-pointer">Nastavenia cookies</button>
+      </div>
+      <span><span data-t="footer_contact">Kontakt:</span> <a href="mailto:hello@entiu.store" class="font-semibold text-zinc-900 hover:underline ltr-keep">hello@entiu.store</a></span>
+    </div>
+  </footer>
+
+  <script src="../../js/lang-engine.js?v=4.2"></script>
+  <script src="../../js/global-matrix.js?v=4.2"></script>
+  <script src="../../js/region-engine.js?v=4.2"></script>
+  <script src="../../js/cart.js?v=9"></script>
+  <script src="../../js/portal.js?v=3"></script>
+  <script src="../../js/consent.js?v=4.2"></script>
+</body>
+</html>

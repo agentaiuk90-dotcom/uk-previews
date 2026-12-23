@@ -5,12 +5,14 @@ ENTIU GLOBAL 4.2 — Extract all unique visible translatable strings from:
   2. All 360 HTML pages across templates/v4/ENTIU-*/*.html
 
 Outputs:
-  locales/templates/_source.json  -> ordered JSON array of unique normalized English strings
-                                     (index 0..N: catalog styles first, then 60 index.html pages,
-                                     then 300 subpages).
+  locales/templates/source.json -> ordered JSON array of unique normalized English strings
+                                   (index 0..N: catalog styles first, then 60 index.html pages,
+                                   then 300 subpages).
+  locales/templates/meta.json   -> extraction metadata (preserving pack counts).
 """
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
 import re
@@ -70,7 +72,42 @@ class VisibleTextExtractor(HTMLParser):
             self.texts.append(ns)
 
 
+def audit_coverage(tdirs: list[pathlib.Path]) -> dict:
+    desc_count = 0
+    alt_vals: set[str] = set()
+    success_msgs: set[str] = set()
+    for tdir in tdirs:
+        for htmlf in sorted(tdir.glob("*.html")):
+            txt = htmlf.read_text(encoding="utf-8", errors="ignore")
+            if re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']+)["\']', txt, re.I):
+                desc_count += 1
+            for m in re.finditer(r'<img\b[^>]*\balt\s*=\s*"([^"]+)"', txt, re.I):
+                nv = norm(m.group(1))
+                if nv:
+                    alt_vals.add(nv)
+            for m in re.finditer(r'data-success-msg\s*=\s*"([^"]+)"', txt, re.I):
+                nv = norm(m.group(1))
+                if nv:
+                    success_msgs.add(nv)
+    return {
+        "meta_descriptions_pages": desc_count,
+        "unique_img_alt": len(alt_vals),
+        "unique_data_success_msg": len(success_msgs),
+    }
+
+
+def _atomic_write_text(path: pathlib.Path, content: str) -> None:
+    import os
+    tmp = path.with_name(f".{path.name}.tmp.{os.getpid()}")
+    tmp.write_text(content, encoding="utf-8", newline="\n")
+    os.replace(tmp, path)
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Extract visible template strings into locales/templates/source.json")
+    parser.add_argument("--audit-coverage", action="store_true", help="Also report meta description, img alt, and data-success-msg counts")
+    args = parser.parse_args()
+
     seen: set[str] = set()
     ordered: list[str] = []
 
@@ -114,15 +151,26 @@ def main() -> None:
                 add(t)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    OUT_FILE.write_text(json.dumps(ordered, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    meta = {
+    _atomic_write_text(OUT_FILE, json.dumps(ordered, ensure_ascii=False, separators=(",", ":")))
+
+    meta_path = OUT_DIR / "meta.json"
+    existing_meta = {}
+    if meta_path.is_file():
+        try:
+            existing_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing_meta = {}
+    meta = dict(existing_meta)
+    meta.update({
         "version": "4.2.0",
         "templates": len(tdirs),
         "styles_count": styles_end,
         "index_cumulative": index_end,
         "total_strings": len(ordered),
-    }
-    (OUT_DIR / "_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    })
+    _atomic_write_text(meta_path, json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
+    if args.audit_coverage:
+        meta["coverage_audit"] = audit_coverage(tdirs)
     print(json.dumps(meta))
 
 

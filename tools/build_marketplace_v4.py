@@ -345,13 +345,19 @@ def build_product_pages(items):
     function initTplLang() {{
       const sel = document.getElementById('tplLangSelect');
       if (!sel || !window.EntiuGlobalMatrix) return;
+      const urlTplRaw = new URLSearchParams(window.location.search || '').get('tpl_lang');
+      const urlTpl = (urlTplRaw && window.EntiuGlobal && window.EntiuGlobal.normalizeLocale)
+        ? window.EntiuGlobal.normalizeLocale(urlTplRaw)
+        : (urlTplRaw && window.EntiuLang && window.EntiuLang.normalizeLocale ? window.EntiuLang.normalizeLocale(urlTplRaw) : '');
+      const gs = (window.EntiuGlobal && window.EntiuGlobal.getState) ? window.EntiuGlobal.getState() : null;
       const prefs = window.EntiuGlobalMatrix.getPrefs();
       const storeLoc = (window.EntiuLang && window.EntiuLang.getLocale && window.EntiuLang.getLocale()) || prefs.locale || 'en-gb';
-      const initial = prefs.templateLocale || storeLoc;
+      const initial = urlTpl || ((gs && gs.explicitTemplateLocale && gs.templateLocale) ? gs.templateLocale : (prefs.templateLocale || storeLoc));
       sel.innerHTML = window.EntiuGlobalMatrix.LOCALES.map(l => `<option value="${{l.code}}" ${{l.code===initial?'selected':''}}>${{l.name}}</option>`).join('');
       sel.addEventListener('change', () => {{
         userPickedTplLang = true;
-        window.EntiuGlobalMatrix.setPrefs({{ templateLocale: sel.value }});
+        if (window.EntiuGlobal && window.EntiuGlobal.setTemplateLocale) window.EntiuGlobal.setTemplateLocale(sel.value);
+        else window.EntiuGlobalMatrix.setPrefs({{ templateLocale: sel.value }});
         syncPreviewLang(sel.value);
       }});
       const desk = document.getElementById('liveDeskFrame');
@@ -382,12 +388,21 @@ def build_product_pages(items):
     function addToCompare(id){{ let l=getList('entiu_v4_compare'); l=l.includes(id)?l.filter(x=>x!==id):[...l,id].slice(-4); setList('entiu_v4_compare',l); syncBtns(); }}
     window.addEventListener('entiu:lang', (ev) => {{
       syncBtns();
+      const gs = (window.EntiuGlobal && window.EntiuGlobal.getState) ? window.EntiuGlobal.getState() : null;
       const loc = ev && ev.detail && ev.detail.locale;
-      if (loc && !userPickedTplLang) {{
+      if (loc && !userPickedTplLang && !(gs && gs.explicitTemplateLocale)) {{
         const sel = document.getElementById('tplLangSelect');
         if (sel) sel.value = loc;
         if (window.EntiuGlobalMatrix) window.EntiuGlobalMatrix.setPrefs({{ templateLocale: loc }});
         syncPreviewLang(loc);
+      }}
+    }});
+    window.addEventListener('entiu:template-locale', (ev) => {{
+      const tl = ev && ev.detail && ev.detail.templateLocale;
+      if (tl) {{
+        const sel = document.getElementById('tplLangSelect');
+        if (sel) sel.value = tl;
+        syncPreviewLang(tl);
       }}
     }});
     window.addEventListener('resize', scaleDesktopFrame);

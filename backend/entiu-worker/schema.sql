@@ -193,3 +193,6 @@ CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_logs(created_at);
 CREATE INDEX IF NOT EXISTS idx_pw_resets_user ON password_resets(user_id);
 CREATE INDEX IF NOT EXISTS idx_email_verif_user ON email_verifications(user_id);
 CREATE INDEX IF NOT EXISTS idx_gdpr_requests_user ON gdpr_requests(user_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_first_coupon_email
+  ON orders(coupon_code, customer_email)
+  WHERE coupon_code IS NOT NULL AND payment_status IN ('pending_payment','payment_confirmed','paid');

@@ -989,16 +989,17 @@
       }
 
       .er-geo-banner { position:fixed; top:66px; left:50%; transform:translateX(-50%); z-index:88; box-sizing:border-box; width:calc(100% - 24px); max-width:720px; max-height:calc(100vh - 82px); overflow-y:auto; background:#090b10; color:#ffffff; border:1px solid rgba(52,211,153,0.42); border-radius:18px; padding:14px 16px; box-shadow:0 22px 54px rgba(0,0,0,0.38); font-family:'Inter',system-ui,sans-serif; font-size:12px; }
-      .er-geo-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+      .er-geo-row { display:flex; flex-direction:column; align-items:stretch; gap:10px; }
+      .er-geo-text { width:100%; min-width:0; overflow-wrap:anywhere; }
       .er-geo-kicker { font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#34d399; }
       .er-geo-title { font-size:13px; font-weight:800; color:#ffffff; margin-top:2px; }
       .er-geo-desc { font-size:11px; color:#d4d4d8; margin-top:2px; line-height:1.45; }
-      .er-geo-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-      .er-geo-btn-primary { background:#34d399; color:#090b10; border:none; border-radius:9999px; padding:7px 14px; font-size:11px; font-weight:800; cursor:pointer; }
+      .er-geo-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; width:100%; }
+      .er-geo-btn-primary { background:#34d399; color:#090b10; border:none; border-radius:9999px; padding:7px 14px; font-size:11px; font-weight:800; cursor:pointer; max-width:100%; text-align:center; line-height:1.25; }
       .er-geo-btn-primary:hover { background:#6ee7b7; }
-      .er-geo-btn-ghost { background:rgba(255,255,255,0.08); color:#ffffff; border:1px solid rgba(255,255,255,0.2); border-radius:9999px; padding:7px 12px; font-size:11px; font-weight:700; cursor:pointer; }
+      .er-geo-btn-ghost { background:rgba(255,255,255,0.08); color:#ffffff; border:1px solid rgba(255,255,255,0.2); border-radius:9999px; padding:7px 12px; font-size:11px; font-weight:700; cursor:pointer; max-width:100%; text-align:center; line-height:1.25; }
       .er-geo-btn-ghost:hover { background:rgba(255,255,255,0.16); }
-      .er-geo-close { background:transparent; color:#a1a1aa; border:none; font-size:14px; cursor:pointer; padding:4px 6px; }
+      .er-geo-close { background:transparent; color:#a1a1aa; border:none; font-size:14px; cursor:pointer; padding:4px 8px; margin-inline-start:auto; flex-shrink:0; }
 
       .er-modal-backdrop { position:fixed; inset:0; z-index:92; background:rgba(9,11,16,0.62); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; padding:12px; }
       .er-modal-backdrop.open { display:flex; }
@@ -1045,7 +1046,7 @@
       .er-chip:hover { border-color:#090b10; background:#090b10; color:#fff; }
       .er-meta-box { margin-top:14px; border:1px solid #e4e4e7; border-radius:14px; padding:12px; background:#fafafa; font-size:11px; color:#3f3f46; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
       @media (max-width:639px) { .er-meta-box { grid-template-columns:1fr; } }
-      html[dir="rtl"] .er-card, html[dir="rtl"] .er-modal-head, html[dir="rtl"] .er-modal-body { text-align:right; }
+      html[dir="rtl"] .er-card, html[dir="rtl"] .er-modal-head, html[dir="rtl"] .er-modal-body, html[dir="rtl"] .er-geo-banner { direction:rtl; text-align:right; }
       html[dir="rtl"] .er-flag-iso, html[dir="rtl"] .er-flag-ccy { direction:ltr; unicode-bidi:isolate; }
     `;
     document.head.appendChild(st);
@@ -1438,7 +1439,7 @@
     if (isSanctioned) {
       el.innerHTML = `
         <div class="er-geo-row">
-          <div style="min-width:0;flex:1;">
+          <div class="er-geo-text">
             <div class="er-geo-kicker">${escHtml(tr("geo_banner_kicker", null, "Regional Notice"))}</div>
             <div class="er-geo-title">${cm.flag} ${escHtml(tr("geo_banner_sanctioned", { country: cm.nativeName }, `Detected location (${cm.name}) is subject to sanctions restrictions; checkout is disabled for that jurisdiction.`))}</div>
           </div>
@@ -1454,7 +1455,7 @@
       const primaryCls = isVpnMismatch ? "er-geo-btn-ghost" : "er-geo-btn-primary";
       el.innerHTML = `
         <div class="er-geo-row">
-          <div style="min-width:0;flex:1;">
+          <div class="er-geo-text">
             <div class="er-geo-kicker">${escHtml(tr("geo_banner_kicker", null, "Suggested Regional Experience"))}</div>
             <div class="er-geo-title">${cm.flag} ${escHtml(tr("geo_banner_title", { country: cm.nativeName }, `Welcome! Looks like you are visiting from ${cm.nativeName}.`))}</div>
             <div class="er-geo-desc">${escHtml(tr("geo_banner_desc", { language: locMeta.name, currency: suggestedCcy }, `Suggested settings: ${locMeta.name} · ${suggestedCcy}. Switch to the local storefront or choose another region.`))}</div>

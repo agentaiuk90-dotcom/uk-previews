@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "generated_at": "2026-12-23T09:51:26.060161+00:00",
-  "base_url": "http://127.0.0.1:61300",
-  "api_url": "http://127.0.0.1:61301",
+  "generated_at": "2026-12-23T11:09:26.668908+00:00",
+  "base_url": "http://127.0.0.1:53514",
+  "api_url": "http://127.0.0.1:53515",
   "viewports": [
     {
       "name": "desktop",
@@ -23,6 +23,9 @@
   "total_targets": 18,
   "captured_count": 18,
   "incomplete_count": 0,
+  "duplicate_header_geo_pairs": [],
+  "hash_check_ok": true,
+  "strict": true,
   "entries": [
     {
       "id": "geo_banner_desktop",
@@ -30,7 +33,7 @@
       "viewport": "desktop",
       "width": 1440,
       "height": 900,
-      "url": "http://127.0.0.1:61300/",
+      "url": "http://127.0.0.1:53514/",
       "status_code": 200,
       "captured": true,
       "file": "geo_banner_desktop.png",
@@ -39,7 +42,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "3ce0f698e8bcefbfe8a3354a878cef12447a21cb7e856ae5dfdfbb300c529513"
     },
     {
       "id": "geo_banner_tablet",
@@ -47,7 +51,7 @@
       "viewport": "tablet",
       "width": 768,
       "height": 1024,
-      "url": "http://127.0.0.1:61300/",
+      "url": "http://127.0.0.1:53514/",
       "status_code": 200,
       "captured": true,
       "file": "geo_banner_tablet.png",
@@ -56,7 +60,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "1ef230dba0bc67fd808e30968c43774c970fce9156371d685399ad9c7c414d82"
     },
     {
       "id": "geo_banner_mobile",
@@ -64,7 +69,7 @@
       "viewport": "mobile",
       "width": 375,
       "height": 812,
-      "url": "http://127.0.0.1:61300/",
+      "url": "http://127.0.0.1:53514/",
       "status_code": 200,
       "captured": true,
       "file": "geo_banner_mobile.png",
@@ -73,7 +78,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "7b473334006ca79b19e4d3ca32593834a6aa80a10a144f05b97abbe2bc09816d"
     },
     {
       "id": "header_flag_desktop",
@@ -81,7 +87,7 @@
       "viewport": "desktop",
       "width": 1440,
       "height": 900,
-      "url": "http://127.0.0.1:61300/",
+      "url": "http://127.0.0.1:53514/",
       "status_code": 200,
       "captured": true,
       "file": "header_flag_desktop.png",
@@ -90,7 +96,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "3e28a9749dc233c5d64ee8616ab962562d3f09267b6cb1ddafb4ac66e416f462"
     },
     {
       "id": "header_flag_tablet",
@@ -98,7 +105,7 @@
       "viewport": "tablet",
       "width": 768,
       "height": 1024,
-      "url": "http://127.0.0.1:61300/",
+      "url": "http://127.0.0.1:53514/",
       "status_code": 200,
       "captured": true,
       "file": "header_flag_tablet.png",
@@ -107,7 +114,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "ab7dd4bdc17bcc55ec21058010447eb8057ae1a2bef1eb897a60be2745b1f739"
     },
     {
       "id": "header_flag_mobile",
@@ -115,7 +123,7 @@
       "viewport": "mobile",
       "width": 375,
       "height": 812,
-      "url": "http://127.0.0.1:61300/",
+      "url": "http://127.0.0.1:53514/",
       "status_code": 200,
       "captured": true,
       "file": "header_flag_mobile.png",
@@ -124,7 +132,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "3e006bb0590e7e6690f8cf00b78463297a7628c036adeaaeecef8cfb941124d8"
     },
     {
       "id": "region_modal_open_desktop",
@@ -132,7 +141,7 @@
       "viewport": "desktop",
       "width": 1440,
       "height": 900,
-      "url": "http://127.0.0.1:61300/",
+      "url": "http://127.0.0.1:53514/",
       "status_code": 200,
       "captured": true,
       "file": "region_modal_open_desktop.png",
@@ -141,7 +150,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "21ae5897f17c7ec2e2efa49c7272c23ea13a22ab9608d57334fe2bf232a6e0a1"
     },
     {
       "id": "region_modal_open_tablet",
@@ -149,7 +159,7 @@
       "viewport": "tablet",
       "width": 768,
       "height": 1024,
-      "url": "http://127.0.0.1:61300/",
+      "url": "http://127.0.0.1:53514/",
       "status_code": 200,
       "captured": true,
       "file": "region_modal_open_tablet.png",
@@ -158,7 +168,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "1d677c360d28684502517b5724bc4fc10b271bc14237324ace6517053c753085"
     },
     {
       "id": "region_modal_open_mobile",
@@ -166,7 +177,7 @@
       "viewport": "mobile",
       "width": 375,
       "height": 812,
-      "url": "http://127.0.0.1:61300/",
+      "url": "http://127.0.0.1:53514/",
       "status_code": 200,
       "captured": true,
       "file": "region_modal_open_mobile.png",
@@ -175,7 +186,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "4668c8d2414b3e65ad7c78b02aa77344f4a7561d8d2e8c89b1b5cc09bf777f53"
     },
     {
       "id": "region_modal_search_desktop",
@@ -183,7 +195,7 @@
       "viewport": "desktop",
       "width": 1440,
       "height": 900,
-      "url": "http://127.0.0.1:61300/",
+      "url": "http://127.0.0.1:53514/",
       "status_code": 200,
       "captured": true,
       "file": "region_modal_search_desktop.png",
@@ -192,7 +204,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "46ecfe9daddd1d108fc60de73940026f481c225724d5eaef8672d402f73f065c"
     },
     {
       "id": "region_modal_search_tablet",
@@ -200,7 +213,7 @@
       "viewport": "tablet",
       "width": 768,
       "height": 1024,
-      "url": "http://127.0.0.1:61300/",
+      "url": "http://127.0.0.1:53514/",
       "status_code": 200,
       "captured": true,
       "file": "region_modal_search_tablet.png",
@@ -209,7 +222,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "86f33d764599976d6be4708e77ae5ed2243a66a958f6a78d991970736106e7c7"
     },
     {
       "id": "region_modal_search_mobile",
@@ -217,7 +231,7 @@
       "viewport": "mobile",
       "width": 375,
       "height": 812,
-      "url": "http://127.0.0.1:61300/",
+      "url": "http://127.0.0.1:53514/",
       "status_code": 200,
       "captured": true,
       "file": "region_modal_search_mobile.png",
@@ -226,7 +240,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "4ee4326d225eb070c3a19c776823fe7f801df14db5c052e6de581d8988fd8c14"
     },
     {
       "id": "localized_pl_cart_desktop",
@@ -234,7 +249,7 @@
       "viewport": "desktop",
       "width": 1440,
       "height": 900,
-      "url": "http://127.0.0.1:61300/pl/",
+      "url": "http://127.0.0.1:53514/pl/",
       "status_code": 200,
       "captured": true,
       "file": "localized_pl_cart_desktop.png",
@@ -243,7 +258,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "4d54eaf7088bddd42d9133db9f129afb3b774b97e4cbb6bd817b890591cac287"
     },
     {
       "id": "localized_pl_cart_tablet",
@@ -251,7 +267,7 @@
       "viewport": "tablet",
       "width": 768,
       "height": 1024,
-      "url": "http://127.0.0.1:61300/pl/",
+      "url": "http://127.0.0.1:53514/pl/",
       "status_code": 200,
       "captured": true,
       "file": "localized_pl_cart_tablet.png",
@@ -260,7 +276,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "25fe825734eb3ab250953fa27d9db04ec4b52913f11de97932729361fd02470a"
     },
     {
       "id": "localized_pl_cart_mobile",
@@ -268,7 +285,7 @@
       "viewport": "mobile",
       "width": 375,
       "height": 812,
-      "url": "http://127.0.0.1:61300/pl/",
+      "url": "http://127.0.0.1:53514/pl/",
       "status_code": 200,
       "captured": true,
       "file": "localized_pl_cart_mobile.png",
@@ -277,7 +294,8 @@
       "selector_present": true,
       "dir": "ltr",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "1205e6e565ebbe4455db94977b46c3e0f7668e66e53dacfefb050003c40e7f9c"
     },
     {
       "id": "localized_ar_rtl_cart_desktop",
@@ -285,7 +303,7 @@
       "viewport": "desktop",
       "width": 1440,
       "height": 900,
-      "url": "http://127.0.0.1:61300/ar/",
+      "url": "http://127.0.0.1:53514/ar/",
       "status_code": 200,
       "captured": true,
       "file": "localized_ar_rtl_cart_desktop.png",
@@ -294,7 +312,8 @@
       "selector_present": true,
       "dir": "rtl",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "ecd667c955d6ef80b7cec35e186cce078f27f3e591cda6f2f0d15c03dbd604d4"
     },
     {
       "id": "localized_ar_rtl_cart_tablet",
@@ -302,7 +321,7 @@
       "viewport": "tablet",
       "width": 768,
       "height": 1024,
-      "url": "http://127.0.0.1:61300/ar/",
+      "url": "http://127.0.0.1:53514/ar/",
       "status_code": 200,
       "captured": true,
       "file": "localized_ar_rtl_cart_tablet.png",
@@ -311,7 +330,8 @@
       "selector_present": true,
       "dir": "rtl",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "0b87cc536dffde08f96907da5fe648254e62df2d127076f71a237b932d9a041d"
     },
     {
       "id": "localized_ar_rtl_cart_mobile",
@@ -319,7 +339,7 @@
       "viewport": "mobile",
       "width": 375,
       "height": 812,
-      "url": "http://127.0.0.1:61300/ar/",
+      "url": "http://127.0.0.1:53514/ar/",
       "status_code": 200,
       "captured": true,
       "file": "localized_ar_rtl_cart_mobile.png",
@@ -328,7 +348,8 @@
       "selector_present": true,
       "dir": "rtl",
       "overflow_px": 0,
-      "reason": "OK"
+      "reason": "OK",
+      "sha256": "62c9bbc770260af21310669353bbad48e9c548a714264a931ccb3ad83855b1f1"
     }
   ]
 }

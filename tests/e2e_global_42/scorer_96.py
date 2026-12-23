@@ -250,7 +250,7 @@ TEST_TO_AREAS: Dict[str, Tuple[str, ...]] = {
     "T4-M01": ("A03", "A09", "A10"),
     "T4-M02": ("A02", "A05", "A08", "A09"),
 
-    # Tier 5: Adversarial Coverage Hardening (19)
+    # Tier 5: Adversarial Coverage Hardening (20)
     "T5-ADV-01": ("A05", "A09", "A10"),
     "T5-ADV-02": ("A05", "A08", "A09"),
     "T5-ADV-03": ("A05", "A07", "A09"),
@@ -270,6 +270,7 @@ TEST_TO_AREAS: Dict[str, Tuple[str, ...]] = {
     "T5-ADV-17": ("A06", "A10"),
     "T5-ADV-18": ("A03", "A10"),
     "T5-ADV-19": ("A02", "A06", "A09"),
+    "T5-ADV-20": ("A04", "A07"),
 }
 
 FEATURE_TO_AREAS: Dict[str, Tuple[str, ...]] = {

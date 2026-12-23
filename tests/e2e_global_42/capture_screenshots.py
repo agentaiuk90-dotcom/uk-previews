@@ -23,6 +23,7 @@ are not yet present (never crashes and never fakes `captured: true`).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from contextlib import ExitStack
@@ -163,6 +164,26 @@ def _capture_scene_for_viewport(
                 return entry
 
         elif scene == "header_flag":
+            # Ensure first-entry geo banner is dismissed so header_flag captures a clean header state
+            # (both locally and against live /api/geo where Cloudflare ignores X-Mock-CF-Country).
+            try:
+                page.locator("#entiuGeoBanner").first.wait_for(state="visible", timeout=500)
+            except PlaywrightError:
+                pass
+            dismiss_btn = page.locator("#erGeoDismissBtn").first
+            if dismiss_btn.count() > 0 and dismiss_btn.is_visible():
+                dismiss_btn.click()
+            page.evaluate("() => window.EntiuGlobal?.dismissGeoBanner?.()")
+            try:
+                page.wait_for_function("() => !document.getElementById('entiuGeoBanner')", timeout=3000)
+            except PlaywrightError:
+                entry["reason"] = "#entiuGeoBanner remained in DOM after dismissal in header_flag scene"
+                return entry
+            page.wait_for_timeout(150)
+            if page.locator("#entiuGeoBanner").count() != 0:
+                entry["reason"] = "#entiuGeoBanner count != 0 after dismissal in header_flag scene"
+                return entry
+
             present = _wait_vis(page, "#entiuFlagBtn", timeout_ms=2500)
             if present and vp_name == "mobile":
                 outside_drawer = page.evaluate(
@@ -259,7 +280,9 @@ def _capture_scene_for_viewport(
         entry["overflow_px"] = ov
 
         filename = f"{entry_id}.png"
-        page.screenshot(path=str(out_dir / filename), full_page=False)
+        out_file = out_dir / filename
+        page.screenshot(path=str(out_file), full_page=False)
+        entry["sha256"] = hashlib.sha256(out_file.read_bytes()).hexdigest()
         entry["captured"] = True
         entry["file"] = filename
         entry["reason"] = "OK"
@@ -275,6 +298,7 @@ def capture_all_screenshots(
     browser: Optional[BrowserHarness] = None,
     timeout_ms: int = 12000,
     mock_country: str = "PL",
+    strict: bool = False,
 ) -> Dict[str, Any]:
     """Capture all 6 scenes x 3 viewports and write screenshots_manifest.json."""
     out_path = Path(out_dir)
@@ -310,10 +334,26 @@ def capture_all_screenshots(
                 )
                 entries.append(entry)
 
+    by_id = {e["id"]: e for e in entries}
+    duplicate_header_geo_pairs: List[str] = []
+    for vp_name, _, _ in VIEWPORTS:
+        geo_entry = by_id.get(f"geo_banner_{vp_name}")
+        hdr_entry = by_id.get(f"header_flag_{vp_name}")
+        if (
+            geo_entry
+            and hdr_entry
+            and geo_entry.get("captured")
+            and hdr_entry.get("captured")
+            and geo_entry.get("sha256")
+            and geo_entry.get("sha256") == hdr_entry.get("sha256")
+        ):
+            duplicate_header_geo_pairs.append(vp_name)
+
+    hash_check_ok = len(duplicate_header_geo_pairs) == 0
     captured_count = sum(1 for e in entries if e["captured"])
     incomplete_count = len(entries) - captured_count
     manifest: Dict[str, Any] = {
-        "ok": incomplete_count == 0 and len(entries) > 0,
+        "ok": incomplete_count == 0 and len(entries) > 0 and hash_check_ok,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "base_url": resolved_base,
         "api_url": resolved_api,
@@ -321,6 +361,9 @@ def capture_all_screenshots(
         "total_targets": len(entries),
         "captured_count": captured_count,
         "incomplete_count": incomplete_count,
+        "duplicate_header_geo_pairs": duplicate_header_geo_pairs,
+        "hash_check_ok": hash_check_ok,
+        "strict": bool(strict),
         "entries": entries,
     }
     (out_path / "screenshots_manifest.json").write_text(
@@ -362,7 +405,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--out-dir", default="docs/screenshots", help="Output directory for PNGs and manifest")
     parser.add_argument("--timeout-ms", type=int, default=12000, help="Playwright timeout in ms")
     parser.add_argument("--mock-country", default="PL", help="Default mock CF-IPCountry for geo_banner scene")
-    parser.add_argument("--strict", action="store_true", help="Exit 1 if any scene/viewport is incomplete")
+    parser.add_argument("--strict", action="store_true", help="Exit 1 if any scene/viewport is incomplete or header_flag collides with geo_banner SHA-256")
     args = parser.parse_args(argv)
 
     manifest = capture_all_screenshots(
@@ -371,12 +414,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         out_dir=args.out_dir,
         timeout_ms=args.timeout_ms,
         mock_country=args.mock_country,
+        strict=args.strict,
     )
     print(
         f"Screenshots complete: {manifest['captured_count']}/{manifest['total_targets']} captured, "
-        f"{manifest['incomplete_count']} incomplete -> {Path(args.out_dir) / 'screenshots_manifest.json'}"
+        f"{manifest['incomplete_count']} incomplete, hash_check_ok={manifest['hash_check_ok']} "
+        f"-> {Path(args.out_dir) / 'screenshots_manifest.json'}"
     )
     if args.strict and not manifest["ok"]:
+        print(
+            f"[STRICT FAIL] incomplete={manifest['incomplete_count']}, "
+            f"duplicate_header_geo_pairs={manifest['duplicate_header_geo_pairs']}",
+            file=sys.stderr,
+        )
         return 1
     return 0
 

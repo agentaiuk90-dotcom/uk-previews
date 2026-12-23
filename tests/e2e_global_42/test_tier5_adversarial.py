@@ -1,5 +1,5 @@
 """
-Tier 5 White-Box Adversarial & Concurrency Hardening Suite (19 tests: T5-ADV-01..19)
+Tier 5 White-Box Adversarial & Concurrency Hardening Suite (20 tests: T5-ADV-01..20)
 for ENTIU GLOBAL 4.2.
 
 Targets every gap closed in M5 Phase 2 (GAP-01 through GAP-24):
@@ -1172,8 +1172,158 @@ def test_t5_adv_19_product_tpl_lang_deeplink_initial_sync(ctx: TestContext) -> R
     return ("PASS", "Direct ?tpl_lang=fr navigation syncs #tplLangSelect, #liveDeskFrame, and #openDemoBtn on both localized and root product pages", {})
 
 
+def test_t5_adv_20_geo_banner_geometry_and_overlap_guard(ctx: TestContext) -> ResultTuple:
+    cases = (
+        ("LTR-VPN-1440", 1440, 900, "PL", ["en-GB", "en"], "ltr"),
+        ("LTR-VPN-768", 768, 1024, "PL", ["en-GB", "en"], "ltr"),
+        ("LTR-VPN-375", 375, 812, "PL", ["en-GB", "en"], "ltr"),
+        ("RTL-AR-1440", 1440, 900, "PL", ["ar-AE", "ar"], "rtl"),
+        ("RTL-HE-375", 375, 812, "PL", ["he-IL", "he"], "rtl"),
+    )
+    failures: List[str] = []
+
+    for label, vp_w, vp_h, mock_cc, nav_langs, expected_dir in cases:
+        with ctx.browser.new_context(
+            ctx.base_url,
+            ctx.api_url,
+            viewport={"width": vp_w, "height": vp_h},
+            mock_cf_country=mock_cc,
+            navigator_languages=nav_langs,
+        ) as bctx:
+            page = bctx.new_page()
+            st, err = _safe_goto(page, f"{ctx.base_url}/")
+            if err or st != 200 or not _wait_for_global_engine(page):
+                failures.append(f"{label}: load failed (status={st}, err={err})")
+                continue
+            try:
+                page.locator("#entiuGeoBanner").first.wait_for(state="visible", timeout=3500)
+            except PlaywrightError:
+                failures.append(f"{label}: #entiuGeoBanner did not appear")
+                continue
+
+            geom = page.evaluate(
+                """async () => {
+                  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+                  const banner = document.getElementById('entiuGeoBanner');
+                  const hdr = document.querySelector('header');
+                  const flag = document.getElementById('entiuFlagBtn');
+                  const textBox = banner ? banner.querySelector('.er-geo-row > div:first-child') : null;
+                  const actionsBox = banner ? banner.querySelector('.er-geo-actions') : null;
+                  if (!banner || !hdr || !flag || !textBox || !actionsBox) {
+                    return { ok: false, reason: 'missing required DOM node' };
+                  }
+                  const rectOverlap = (a, b) => {
+                    const x = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
+                    const y = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+                    return Math.round(x * y * 100) / 100;
+                  };
+                  const bRect = banner.getBoundingClientRect();
+                  const hRect = hdr.getBoundingClientRect();
+                  const fRect = flag.getBoundingClientRect();
+                  const tRect = textBox.getBoundingClientRect();
+                  const aRect = actionsBox.getBoundingClientRect();
+
+                  const textChildren = Array.from(textBox.querySelectorAll('.er-geo-kicker, .er-geo-title, .er-geo-desc'))
+                    .map(el => el.getBoundingClientRect())
+                    .filter(r => r.width > 0 && r.height > 0);
+                  const btns = Array.from(actionsBox.querySelectorAll('button'))
+                    .map(el => ({ id: el.id || el.textContent.trim(), rect: el.getBoundingClientRect() }))
+                    .filter(b => b.rect.width > 0 && b.rect.height > 0);
+
+                  let maxTextBtnOverlap = 0;
+                  for (const tr of textChildren) {
+                    for (const b of btns) {
+                      maxTextBtnOverlap = Math.max(maxTextBtnOverlap, rectOverlap(tr, b.rect));
+                    }
+                  }
+                  let maxBtnBtnOverlap = 0;
+                  for (let i = 0; i < btns.length; i++) {
+                    for (let j = i + 1; j < btns.length; j++) {
+                      maxBtnBtnOverlap = Math.max(maxBtnBtnOverlap, rectOverlap(btns[i].rect, btns[j].rect));
+                    }
+                  }
+                  const allBtnsInsideBanner = btns.every(b =>
+                    b.rect.left >= bRect.left - 1 &&
+                    b.rect.right <= bRect.right + 1 &&
+                    b.rect.top >= bRect.top - 1 &&
+                    b.rect.bottom <= bRect.bottom + 1
+                  );
+                  return {
+                    ok: true,
+                    dir: (document.documentElement.dir || 'ltr').toLowerCase(),
+                    bannerW: Math.round(bRect.width * 100) / 100,
+                    bannerH: Math.round(bRect.height * 100) / 100,
+                    bannerTop: Math.round(bRect.top * 100) / 100,
+                    headerBottom: Math.round(hRect.bottom * 100) / 100,
+                    textW: Math.round(tRect.width * 100) / 100,
+                    textH: Math.round(tRect.height * 100) / 100,
+                    bannerOverflowPx: Math.max(0, banner.scrollWidth - banner.clientWidth),
+                    textOverflowPx: Math.max(0, textBox.scrollWidth - textBox.clientWidth),
+                    textActionsOverlap: rectOverlap(tRect, aRect),
+                    maxTextBtnOverlap,
+                    maxBtnBtnOverlap,
+                    allBtnsInsideBanner,
+                    headerOverlap: rectOverlap(bRect, hRect),
+                    flagOverlap: rectOverlap(bRect, fRect),
+                    pageOverflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+                    btnCount: btns.length,
+                  };
+                }"""
+            )
+            max_h = 220 if vp_w >= 768 else 340
+            if not geom.get("ok"):
+                failures.append(f"{label}: {geom}")
+                continue
+            if (
+                geom["dir"] != expected_dir
+                or geom["bannerW"] <= 0
+                or geom["bannerH"] <= 0
+                or geom["textW"] < 240
+                or geom["bannerH"] > max_h
+                or geom["bannerOverflowPx"] > 1
+                or geom["textOverflowPx"] > 1
+                or geom["textActionsOverlap"] > 0
+                or geom["maxTextBtnOverlap"] > 0
+                or geom["maxBtnBtnOverlap"] > 0
+                or not geom["allBtnsInsideBanner"]
+                or geom["headerOverlap"] > 0
+                or geom["flagOverlap"] > 0
+                or geom["bannerTop"] < geom["headerBottom"]
+                or geom["pageOverflowPx"] > 0
+            ):
+                failures.append(f"{label}: invalid geometry {geom}")
+
+    for rtl_path in ("/ar/", "/he/"):
+        for vp_w, vp_h in ((1440, 900), (375, 812)):
+            with ctx.browser.new_context(
+                ctx.base_url,
+                ctx.api_url,
+                viewport={"width": vp_w, "height": vp_h},
+                mock_cf_country="PL",
+            ) as bctx:
+                page = bctx.new_page()
+                st, err = _safe_goto(page, f"{ctx.base_url}{rtl_path}")
+                if err or st != 200 or not _wait_for_global_engine(page):
+                    failures.append(f"{rtl_path}@{vp_w}: load failed (status={st}, err={err})")
+                    continue
+                page.wait_for_timeout(200)
+                rtl_probe = page.evaluate(
+                    """() => ({
+                      dir: (document.documentElement.dir || 'ltr').toLowerCase(),
+                      overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+                      bannerCount: document.querySelectorAll('#entiuGeoBanner').length,
+                    })"""
+                )
+                if rtl_probe["dir"] != "rtl" or rtl_probe["overflowPx"] > 0 or rtl_probe["bannerCount"] != 0:
+                    failures.append(f"{rtl_path}@{vp_w}: RTL/overflow/banner regression {rtl_probe}")
+
+    if failures:
+        return ("FAIL", f"Geo banner geometry / RTL guard failed: {failures}", {"failures": failures})
+    return ("PASS", "Geo banner geometry (text>=240px, compact height, 0px overlap) verified across 1440/768/375 & RTL (/ar/, /he/)", {})
+
+
 # ---------------------------------------------------------------------------
-# Registry (19 Adversarial Tests)
+# Registry (20 Adversarial Tests)
 # ---------------------------------------------------------------------------
 
 TIER5_SPECS: List[TestSpec] = [
@@ -1196,6 +1346,7 @@ TIER5_SPECS: List[TestSpec] = [
     TestSpec("T5-ADV-17", 5, "Adversarial", "Portal saveProfile() surfaces PATCH /api/me 500 error & preserves local session", test_t5_adv_17_portal_save_profile_error_handling),
     TestSpec("T5-ADV-18", 5, "Adversarial", "Client cart item qty capped at 20 matching Worker /api/checkout 1..20 bounds", test_t5_adv_18_cart_qty_cap_aligned_with_worker_20),
     TestSpec("T5-ADV-19", 5, "Adversarial", "Direct ?tpl_lang=fr deep-link syncs #tplLangSelect, #liveDeskFrame & #openDemoBtn on load", test_t5_adv_19_product_tpl_lang_deeplink_initial_sync),
+    TestSpec("T5-ADV-20", 5, "Adversarial", "Geo banner DOM geometry, text width & zero overlap across 1440/768/375 and RTL", test_t5_adv_20_geo_banner_geometry_and_overlap_guard),
 ]
 
 

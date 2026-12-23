@@ -1,7 +1,7 @@
 # ENTIU GLOBAL 4.2 — Raport Testów Niezależności Walutowej i Logiki Płatności (`33` Waluty)
 
 - **Zakres:** Niezależność wyboru waluty od języka/kraju/URL, zachowanie koszyka przy zmianie waluty, zgodność cen sklep <-> Stripe (`<= 3.0%` dryfu), obsługa `HUF`/`IDR` vs `JPY`/`KRW`/`VND`, walidacja kuponu `WELCOME10`, kontrola ilości `1..20` oraz blokada wyścigów w D1
-- **Źródła testów:** `backend/entiu-worker/tests/*.test.js` (`71/71 PASS`), `tests/e2e_global_42/` (`198/198 PASS`)
+- **Źródła testów:** `backend/entiu-worker/tests/*.test.js` (`71/71 PASS`), `tests/e2e_global_42/` (`199/199 PASS`)
 - **Data dokumentacji:** `2026-12-23`
 
 ---
@@ -41,4 +41,4 @@ Wykonane w `backend/entiu-worker` (`npm.cmd test`, czas `1 436 ms`):
    - Utworzono i zweryfikowano w `sqlite_master` unikalny indeks częściowy **`idx_orders_first_coupon_email`** na `orders(coupon_code, customer_email) WHERE coupon_code IS NOT NULL AND payment_status IN ('pending_payment','payment_confirmed','paid')`.
 2. **Produkcyjny Worker `entiu-global-api` (`1e7c29a1-e5d1-4d37-bf4c-570f516c7978`):**
    - `GET /api/currencies` -> **`200 OK`**, `33` waluty, `GBP->PLN = 5.3497`, max drift **`1.84%`** (`<= 3.0%`), poprawne `minorUnitMultiplier: 100` dla `HUF`/`IDR` i `1` dla `JPY`/`KRW`/`VND`.
-3. **Produkcja `https://entiu.store/` (`2026-12-23`, commit `e8c3d186`):** zweryfikowano w pełnym przebiegu `run_e2e.py --tier all --score --base-url https://entiu.store` (**`198 / 198 PASS`**, `A03 = 100.00/100`, `A10 = 100.00/100`) oraz w zrzutach `global_42_live/localized_{pl,ar_rtl}_cart_*.png` (`80 zł` / `321 zł`, `70 AED` / `279 AED`).
+3. **Produkcja `https://entiu.store/` (`2026-12-23`, commit `548c25c`):** zweryfikowano w przebiegu `run_e2e.py --tier all --score --base-url https://entiu.store` (z domyślnym lokalnym `MockWorkerApiServer`, bez mutacji produkcyjnego D1/Stripe: **`199 / 199 PASS`**, `A03 = 100.00/100`, `A10 = 100.00/100`), w przebiegu Tier 1 `--api-url https://entiu-global-api.agentaiuk90.workers.dev` (`62 PASS / 8 SKIP / 2 oczekiwane FAIL`) oraz w zrzutach `global_42_live/localized_{pl,ar_rtl}_cart_*.png` (`80 zł` / `321 zł`, `70 AED` / `279 AED`).

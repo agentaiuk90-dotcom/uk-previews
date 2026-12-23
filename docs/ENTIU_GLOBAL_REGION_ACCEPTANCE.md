@@ -4,8 +4,8 @@
 - **Live Edge API:** `https://entiu-global-api.agentaiuk90.workers.dev` (Cloudflare Worker `entiu-global-api`, **Version ID: `1e7c29a1-e5d1-4d37-bf4c-570f516c7978`**, wdrożony `2026-12-23T09:52:41.727Z`)
 - **Zdalna baza danych:** Cloudflare D1 `entiu-db` (`17` tabel, `8` indeksów + nowy unikalny indeks `idx_orders_first_coupon_email`)
 - **Data raportu:** `2026-12-23`
-- **Status techniczny i lokalizacyjny (lokalnie + produkcja `https://entiu.store/` + `entiu-global-api`):** **PASS (`100.00 / 100` we wszystkich 10 obszarach Sekcji 22; `198 / 198` E2E lokalnie i na `--base-url https://entiu.store`; `71 / 71` Worker)**
-- **Status wdrożenia `https://entiu.store/`:** **LIVE (`status: built` na zweryfikowanym commicie kodu `e8c3d186e964757d4f04b3086c74c071926fd8f4`, zsynchronizowane `main` i `entiu-global-4.2`)**
+- **Status techniczny i lokalizacyjny (lokalnie + produkcja `https://entiu.store/` + `entiu-global-api`):** **PASS (`100.00 / 100` we wszystkich 10 obszarach Sekcji 22; `199 / 199` E2E lokalnie i `--base-url https://entiu.store` + lokalny `MockWorkerApiServer`; Tier 1 `--api-url` live: `62 PASS / 8 SKIP / 2 oczekiwane FAIL`; `71 / 71` Worker)**
+- **Status wdrożenia `https://entiu.store/`:** **LIVE (`status: built` na zweryfikowanym commicie kodu `548c25c399552567a3f4c625c9c09be33410e7ea`, zsynchronizowane `main` i `entiu-global-4.2`)**
 - **Status gotowości komercyjnej (R7):** **`YELLOW — OWNER ACTIONS REQUIRED`**
 
 > **Zasada R7 (Brak kampanii przed zamknięciem blokad właściciela):** Zgodnie z R7 oraz `ORIGINAL_REQUEST.md`, płatne usługi (R2 z kartą, płatny dostawca SMTP/DKIM) oraz kampanie reklamowe pozostają wyłączone do czasu uzupełnienia przez Właściciela danych podmiotu prawnego na 18 szkicach `legal/*.html`, aktywacji R2 z uploadem paczek ZIP i zatwierdzenia dostawcy SMTP/DKIM.
@@ -21,10 +21,10 @@ Z rzeczywistego uruchomienia `python.exe tests/e2e_global_42/run_e2e.py --tier a
 | `A01` | Wybór kraju | `40 / 40` | **`100.00 / 100`** | **PASS** |
 | `A02` | Wybór języka | `39 / 39` | **`100.00 / 100`** | **PASS** |
 | `A03` | Wybór waluty | `43 / 43` | **`100.00 / 100`** | **PASS** |
-| `A04` | Automatyczne rozpoznawanie regionu | `36 / 36` | **`100.00 / 100`** | **PASS** |
+| `A04` | Automatyczne rozpoznawanie regionu | `37 / 37` | **`100.00 / 100`** | **PASS** |
 | `A05` | Regionalne adresy URL | `53 / 53` | **`100.00 / 100`** | **PASS** |
 | `A06` | Zapamiętywanie preferencji | `44 / 44` | **`100.00 / 100`** | **PASS** |
-| `A07` | Responsywność selektora | `28 / 28` | **`100.00 / 100`** | **PASS** |
+| `A07` | Responsywność selektora | `29 / 29` | **`100.00 / 100`** | **PASS** |
 | `A08` | Międzynarodowe SEO | `21 / 21` | **`100.00 / 100`** | **PASS** |
 | `A09` | Każda wersja językowa | `84 / 84` | **`100.00 / 100`** | **PASS** |
 | `A10` | Lokalizacja procesu zakupowego | `88 / 88` | **`100.00 / 100`** | **PASS** |
@@ -54,13 +54,14 @@ Wszystkie 22 scenariusze Sekcji 21 zostały realnie wykonane w ramach przebiegu 
 |---|---|
 | **Worker Unit Tests (`backend/entiu-worker`)** | **`71 / 71 PASS`** (`15` zestawów, `0` fail, `0` skip) |
 | **Składnia JS (`node --check js/*.js`)** | **`12 / 12` OK** |
-| **E2E Lokalnie (`Tiers 1–5`)** | **`198 / 198 PASS`** (`T1: 72`, `T2: 67`, `T3: 32`, `T4: 8`, `T5: 19`) |
+| **E2E Lokalnie (`Tiers 1–5`)** | **`199 / 199 PASS`** (`T1: 72`, `T2: 67`, `T3: 32`, `T4: 8`, `T5: 20`; `203 057,11 ms`) |
 | **Zdalna baza D1 `entiu-db`** | `0` duplikatów `(coupon_code, customer_email)`, utworzony indeks `idx_orders_first_coupon_email` |
 | **Cloudflare Worker `entiu-global-api`** | Wdrożony Version ID **`1e7c29a1-e5d1-4d37-bf4c-570f516c7978`** (`ZIPS_BUCKET` wykomentowany); `/api/health`, `/api/geo`, `/api/currencies` **200 OK** |
 | **Tagi rollbacku i `.gitignore`** | `backup-pre-v4-main` (`9b5d938`) & `backup-v4-0-main` (`a52d6cd`) nienaruszone; `dist/`, `dist/zips/`, `.wrangler/` w `.gitignore` |
 | **Szkice prawne & archiwum SEO** | `18` plików `legal/*.html` (`DRAFT`, `noindex`) oraz `200` plików `seo/*.html` nietknięte |
-| **Git `main` & `entiu-global-4.2` + `https://entiu.store/`** | **LIVE (`Pages: built`)** — zweryfikowany kod: `e8c3d186e964757d4f04b3086c74c071926fd8f4` (po wdrożeniu bazowym `617dca07` i naprawie anonimowych zapytań `GET /api/me -> 401` w `js/portal.js`/`portal.html`); kopia historyczna `cfb9772a` zachowana w `backup-origin-main-20261201`; po tym commicie następuje wyłącznie finalny commit dokumentacji i zrzutów `docs/screenshots/global_42_live/` |
-| **Live E2E (`--base-url https://entiu.store`) & Sonda Live** | **`198 / 198 PASS`** (`overall_passed=True`, `min=100.00/100`, `mean=100.00/100`, `310 227 ms`); sonda HTTP/SEO: `/` + `34/34` katalogi `200`, `37` map/`2 450` URL, `robots.txt`, `llms.txt`, `6/6` stubów legacy, `404.html` root-relative, **`18/18` live PNG** (`incomplete_count: 0`, `overflow_px: 0`) |
+| **Git `main` & `entiu-global-4.2` + `https://entiu.store/`** | **LIVE (`Pages: built`)** — zweryfikowany kod: `548c25c399552567a3f4c625c9c09be33410e7ea` (po `617dca07`, `e8c3d186` i naprawie `#entiuGeoBanner` + `T5-ADV-20` + `capture_screenshots.py`); kopia historyczna `cfb9772a` zachowana w `backup-origin-main-20261201`; po tym commicie następuje wyłącznie finalny commit dokumentacji i zrzutów `docs/screenshots/global_42_live/` |
+| **Live Storefront + Local `MockWorkerApiServer`** | `run_e2e.py --tier all --score --base-url https://entiu.store` (z domyślnym lokalnym `MockWorkerApiServer` na `127.0.0.1` dla deterministycznych testów bez mutacji prod D1/Stripe): **`199 / 199 PASS`** (`overall_passed=True`, `min=100.00/100`, `mean=100.00/100`, `303 702,15 ms`) |
+| **Live Storefront + Live Worker (`entiu-global-api`)** | `run_e2e.py --tier 1 --base-url https://entiu.store --api-url https://entiu-global-api.agentaiuk90.workers.dev`: **`62 PASS / 8 SKIP` (`is_live_api`) `/ 2 oczekiwane FAIL`** (`T1-F01-02`, `T1-F01-04`: Cloudflare Edge nadpisuje `CF-IPCountry` i `corsHeaders()` odrzuca `X-Mock-CF-Country`); `/api/{health,geo,currencies}` `200 OK`; sonda DOM Playwright (`1440×900`, `768×1024`, `375×812`): `textW=686/686/317px`, `bannerH=124.19/124.19/233.13px`, `0px` kolizji/overflow, `0` błędów; **`18/18` live PNG** (`incomplete_count: 0`, `hash_check_ok: true`, `overflow_px: 0`) |
 
 ---
 

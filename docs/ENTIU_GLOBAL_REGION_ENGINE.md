@@ -1,11 +1,11 @@
 # ENTIU GLOBAL 4.2 — Architektura Centralnego Silnika ENTIU GLOBAL REGION ENGINE
 
 - **Platforma:** ENTIU (`https://entiu.store/`)
-- **Wersja silnika:** `window.EntiuGlobal` `v4.2.0` (`js/region-engine.js`, 1 698 linii)
+- **Wersja silnika:** `window.EntiuGlobal` `v4.2.0` (`js/region-engine.js`, 1 699 linii)
 - **Integracja z silnikami:** `window.EntiuLang` `v4.2.0` (`js/lang-engine.js`) oraz `window.EntiuGlobalMatrix` (`js/global-matrix.js`)
 - **Backend Edge API:** `https://entiu-global-api.agentaiuk90.workers.dev` (Cloudflare Worker `entiu-global-api`, Version ID `1e7c29a1-e5d1-4d37-bf4c-570f516c7978`, wdrożony `2026-12-23T09:52:41.727Z`)
 - **Data dokumentacji:** `2026-12-23`
-- **Status wdrożenia GitHub Pages:** **LIVE (`status: built`)** na zweryfikowanym commicie kodu `e8c3d186e964757d4f04b3086c74c071926fd8f4` (`main` i `entiu-global-4.2`, z zachowaniem kopii historycznej `cfb9772a` w `backup-origin-main-20261201`)
+- **Status wdrożenia GitHub Pages:** **LIVE (`status: built`)** na zweryfikowanym commicie kodu `548c25c399552567a3f4c625c9c09be33410e7ea` (`main` i `entiu-global-4.2`, z zachowaniem kopii historycznej `cfb9772a` w `backup-origin-main-20261201`)
 
 ---
 
@@ -49,7 +49,7 @@ Silnik utrzymuje w pamięci oraz w `localStorage` pod kluczem `entiu_global_pref
 }
 ```
 
-### Hierarchia pierwszeństwa przy inicjalizacji (`boot()`, `js/region-engine.js:1556-1654`)
+### Hierarchia pierwszeństwa przy inicjalizacji (`boot()`, `js/region-engine.js:1557-1655`)
 1. **Jawny prefiks ścieżki URL** (`/<locale>/...`, wykrywany przez `detectPathLocale()`).
 2. **Jawny parametr zapytania URL** (`?lang=`, `?currency=`, `?country=`, `?tpl_lang=`).
 3. **Zapisane preferencje użytkownika** (`localStorage['entiu_global_prefs_v4']` / synchronizacja konta D1 `GET /api/me`).
@@ -106,7 +106,7 @@ Podczas testów E2E i utwardzania Tier 5 (`GAP-01..24`) zweryfikowano i wdrożon
 |---|---|---|
 | `node --check js/*.js` | 12 plików JS (`region-engine.js`, `lang-engine.js`, `global-matrix.js`, `cart.js`, `portal.js`, `template-i18n.js`, itd.) | **12/12 PASS** (exit `0`) |
 | `cd backend/entiu-worker; npm.cmd test` | 15 zestawów testów Workera (auth, RBAC, geo, waluty, checkout, webhooki, wyścigi D1) | **71/71 PASS** (`0` fail, `0` skip) |
-| `run_e2e.py --tier all --score` (lokalnie) | Tiery 1–5 (`198` testów, w tym 22 scenariusze Sekcji 21 i 19 testów Tier 5) | **198/198 PASS**, `overall_passed=True`, `min=100.00/100`, `mean=100.00/100` |
-| `capture_screenshots.py --strict` (lokalnie) | 6 scen × 3 rozdzielczości (`1440×900`, `768×1024`, `375×812`) | **18/18 PNG**, `incomplete_count: 0`, `overflow_px: 0` |
+| `run_e2e.py --tier all --score` (lokalnie) | Tiery 1–5 (`199` testów, w tym 22 scenariusze Sekcji 21 i 20 testów Tier 5) | **199/199 PASS**, `overall_passed=True`, `min=100.00/100`, `mean=100.00/100` |
+| `capture_screenshots.py --strict` (lokalnie) | 6 scen × 3 rozdzielczości (`1440×900`, `768×1024`, `375×812`) | **18/18 PNG**, `incomplete_count: 0`, `hash_check_ok: true`, `overflow_px: 0` |
 | Cloudflare Worker `entiu-global-api` (LIVE) | `npx.cmd wrangler deploy` (`ZIPS_BUCKET` wykomentowany) + `/api/{health,geo,currencies}` | **DEPLOYED** Version ID `1e7c29a1-e5d1-4d37-bf4c-570f516c7978`, **200 OK** |
-| GitHub Pages `https://entiu.store/` (LIVE) | Publikacja `main` i `entiu-global-4.2` (`e8c3d186`), zrzuty live `global_42_live/` + E2E `198/198` na `--base-url https://entiu.store` | **LIVE PASS**: `Pages: built`, **`18/18` PNG** (`overflow_px: 0`), **`198/198` PASS (`min=100.00/100`)** |
+| GitHub Pages `https://entiu.store/` (LIVE) | Publikacja `main` i `entiu-global-4.2` (`548c25c`), zrzuty live `global_42_live/`, E2E `--base-url https://entiu.store` (+ lokalny `MockWorkerApiServer`) oraz Tier 1 live `--api-url` | **LIVE PASS**: `Pages: built`, **`18/18` PNG** (`hash_check_ok: true`, `overflow_px: 0`), **`199/199 PASS` (`min=100.00/100`, `MockWorkerApiServer`)**, Tier 1 live `--api-url`: `62 PASS / 8 SKIP / 2 oczekiwane FAIL` |

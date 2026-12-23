@@ -6,19 +6,19 @@
 
 ---
 
-## 1. Wyniki przedwdrożeniowe (pełny lokalny przebieg `198/198 PASS`)
+## 1. Wyniki przedwdrożeniowe (pełny lokalny przebieg `199/199 PASS`)
 
 Wykonane polecenie:
 ```powershell
 python.exe tests/e2e_global_42/run_e2e.py --tier all --score
 ```
-- **Łączny wynik:** **`198 / 198 PASS` (`0` FAIL, `0` SKIP, `0` ERROR, `0` NOT_RUN)** w czasie `241 477,56 ms`.
+- **Łączny wynik:** **`199 / 199 PASS` (`0` FAIL, `0` SKIP, `0` ERROR, `0` NOT_RUN)** w czasie `203 057,11 ms`.
 - **Podział wg poziomów (Tiers):**
   - Tier 1 (testy jednostkowe funkcji i API): **`72 / 72 PASS`**
   - Tier 2 (warunki brzegowe, aliasy, RTL, walidacje): **`67 / 67 PASS`**
   - Tier 3 (10 testów pairwise + 22 scenariusze Sekcji 21): **`32 / 32 PASS`**
   - Tier 4 (6 podróży E2E + macierz 34×33 + 34 witryny statyczne): **`8 / 8 PASS`**
-  - Tier 5 (testy adwersarialne i regresyjne `GAP-01..24`): **`19 / 19 PASS`**
+  - Tier 5 (testy adwersarialne i regresyjne `GAP-01..24` + strażnik geometrii banera `#entiuGeoBanner`): **`20 / 20 PASS`**
 - **Wyniki obszarów Sekcji 22 powiązanych z językiem i trwałością:**
   - `A01 Wybór kraju`: **`100.00 / 100`** (`40/40`)
   - `A02 Wybór języka`: **`100.00 / 100`** (`39/39`)
@@ -48,7 +48,8 @@ python.exe tests/e2e_global_42/run_e2e.py --tier all --score
 ## 3. Weryfikacja na produkcji (`https://entiu.store/`)
 
 - **Stan po wdrożeniu Workera (`1e7c29a1`):** endpointy `/api/me` i `/api/checkout` obsługują pełny kontrakt 34 języków i `project_locale` w D1 `entiu-db`.
-- **Stan witryny statycznej `https://entiu.store/` (`2026-12-23`, commit `e8c3d186`):**
-  - Wykonano pełny nieinwazyjny przebieg `python.exe tests/e2e_global_42/run_e2e.py --tier all --score --base-url https://entiu.store` (z lokalnym mockiem API dla scenariuszy wymagających deterministycznego spoofingu kraju/konta bez zapisu w produkcyjnym D1/Stripe): **`198 / 198 PASS` (`0` FAIL, `0` SKIP, `0` ERROR, `310 227 ms`)**, **`overall_passed=True`, `min=100.00/100`, `mean=100.00/100`** we wszystkich 10 obszarach `A01..A10`.
+- **Stan witryny statycznej `https://entiu.store/` (`2026-12-23`, commit `548c25c`):**
+  - Wykonano pełny nieinwazyjny przebieg `python.exe tests/e2e_global_42/run_e2e.py --tier all --score --base-url https://entiu.store` (z domyślnym lokalnym `MockWorkerApiServer` dla scenariuszy wymagających deterministycznego spoofingu kraju/konta bez zapisu w produkcyjnym D1/Stripe): **`199 / 199 PASS` (`0` FAIL, `0` SKIP, `0` ERROR, `303 702,15 ms`)**, **`overall_passed=True`, `min=100.00/100`, `mean=100.00/100`** we wszystkich 10 obszarach `A01..A10`.
+  - Przebieg przeciwko produkcyjnemu Workerowi (`run_e2e.py --tier 1 --base-url https://entiu.store --api-url https://entiu-global-api.agentaiuk90.workers.dev`): **`62 PASS / 8 SKIP` (strażnik `is_live_api`) `/ 2 oczekiwane FAIL`** (`T1-F01-02`, `T1-F01-04` z uwagi na ochronę Edge `CF-IPCountry` i `corsHeaders()`).
   - Bezpośrednia sonda HTTP na żywo potwierdziła `200 OK` na `/` oraz wszystkich `34/34` drzewach `/pl/` .. `/th/`.
-- **Zasada uczciwości (R7 / Sekcja 21):** 25 testów mutujących bazę/Stripe posiada strażnik `is_live_api` i w trybie produkcyjnego API raportowanych jest jako `SKIP` (nigdy `PASS`), natomiast testy spoofujące `CF-IPCountry` nie przechodzą przeciwko prawdziwemu Cloudflare Edge ze względów bezpieczeństwa (Edge nadpisuje nagłówek realnym IP klienta).
+- **Zasada uczciwości (R7 / Sekcja 21):** **26** testów mutujących bazę/Stripe/nagłówki mockowe posiada strażnik `if ctx.is_live_api:` (`8` w Tier 1, `8` w Tier 2, `3` w Tier 3, `0` w Tier 4, `7` w Tier 5) i w trybie produkcyjnego API raportowanych jest jako `SKIP` (nigdy `PASS`), natomiast testy spoofujące `CF-IPCountry` nie przechodzą przeciwko prawdziwemu Cloudflare Edge ze względów bezpieczeństwa (Edge nadpisuje nagłówek realnym IP klienta).

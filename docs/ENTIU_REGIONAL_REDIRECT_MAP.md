@@ -3,7 +3,7 @@
 - **Źródła w kodzie:** `_redirects` (61 linii), `marketplace.html:49-63`, `portal.html:10-24`, `fr-fr/index.html`, `es-es/index.html`, `pt-pt/index.html`, `nb/index.html`, `catalogue.html`, `preview.html`, `404.html`, `500.html`
 - **Zasada R6:** Migracja starych adresów bez pętli przekierowań, bez utraty parametrów produktów/koszyka, bez przymusowych przekierowań IP oraz **z pełną ochroną prywatnych endpointów API, tokenów bezpieczeństwa i callbacków Stripe**.
 - **Data dokumentacji:** `2026-12-23`
-- **Status wdrożenia `https://entiu.store/`:** **LIVE (`status: built`, `e8c3d186`)** — zweryfikowano na żywo (`2026-12-23`)
+- **Status wdrożenia `https://entiu.store/`:** **LIVE (`status: built`, `548c25c`)** — zweryfikowano na żywo (`2026-12-23`)
 
 ---
 
@@ -52,4 +52,4 @@ Następujące adresy są jawnie chronione i **NIGDY** nie podlegają przekierowa
 - **Weryfikacja produkcyjna `https://entiu.store/` (`2026-12-23`):**
   - Wszystkie **`6 / 6`** historycznych stubów (`/fr-fr/ -> /fr/`, `/es-es/ -> /es/`, `/pt-pt/ -> /pt/`, `/nb/ -> /no/`, `/catalogue.html -> /marketplace.html`, `/preview.html -> /marketplace.html`) zwróciły `200 OK` z docelowymi linkami kanonicznymi i migracją JS.
   - Żądanie zagnieżdżonego nieistniejącego adresu `https://entiu.store/pl/nonexistent-live-probe-check-42` zwróciło `404` z poprawnymi root-relative zasobami `/css/entiu-tw.min.css`, `/js/region-engine.js`, `href="/"` i `href="/marketplace.html"`.
-  - Testy E2E migracji na żywo (`--base-url https://entiu.store`): **`100% PASS`** (bez pętli przekierowań i z pełną ochroną `/api/*` oraz parametrów Stripe/auth na `portal.html`).
+  - Testy E2E migracji na żywo (`run_e2e.py --tier all --score --base-url https://entiu.store` z lokalnym `MockWorkerApiServer` bez `--api-url`, plus bezpośrednie testy HTTP/HTML przeciwko produkcji): **`100% PASS` (`199/199`)** — bez pętli przekierowań i z pełną ochroną `/api/*` oraz parametrów Stripe/auth na `portal.html`.

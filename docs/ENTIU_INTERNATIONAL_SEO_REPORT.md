@@ -3,7 +3,7 @@
 - **Zakres:** Osobne indeksowalne adresy URL dla **34** języków, wzajemne 35-kierunkowe `hreflang` + `x-default`, self-referencing `canonical`, **37** map witryny XML (**2 450** kanonicznych URL), zlokalizowane metadane i Schema.org JSON-LD, pełna dostępność dla Googlebot oraz robotów wyszukiwania AI (`robots.txt` + `llms.txt`), brak osobnych URL dla walut i brak cloakingu
 - **Źródła w kodzie:** `sitemap.xml`, `sitemap_index.xml`, `sitemap-core.xml`, `sitemap-<lang>.xml` (34 pliki), `robots.txt`, `llms.txt`, `tools/build_localized_storefront.py`, `tests/e2e_global_42/` (`T1-F11-*`, `T2-F11-*`, `T3-S20`, `T4-M02`)
 - **Data dokumentacji:** `2026-12-23`
-- **Status wdrożenia na `https://entiu.store/`:** **LIVE (`status: built`, `e8c3d186`)** — zweryfikowano na żywo (`2026-12-23`); ponowne zgłoszenie/odświeżenie w Google Search Console po stronie Właściciela (nie sfabrykowano metryk GSC)
+- **Status wdrożenia na `https://entiu.store/`:** **LIVE (`status: built`, `548c25c`)** — zweryfikowano na żywo (`2026-12-23`); ponowne zgłoszenie/odświeżenie w Google Search Console po stronie Właściciela (nie sfabrykowano metryk GSC)
 
 ---
 
@@ -53,8 +53,8 @@
 ## 4. Wyniki testów SEO/GEO/AEO i status produkcyjny
 
 - **E2E `A08 Międzynarodowe SEO` (`21/21`, `100.00/100`) & `T3-S20` (symulacja Googlebot):** `PASS` dla wszystkich 34 drzew regionalnych, map XML, `robots.txt`, `llms.txt`, `hreflang` i `canonical`.
-- **Stan na produkcji `https://entiu.store/` (`2026-12-23`, commit `e8c3d186`):**
+- **Stan na produkcji `https://entiu.store/` (`2026-12-23`, commit `548c25c`):**
   - Bezpośrednia sonda HTTP na żywo potwierdziła `200 OK` dla `sitemap.xml` (35 map), `sitemap_index.xml` (35 map), `sitemap-core.xml` (70 URL), próbek `sitemap-{pl,de,ar,ja}.xml` (po 70 URL), `robots.txt` (`Googlebot`, `GPTBot`, `ClaudeBot`, `Disallow: /api/`) oraz `llms.txt`.
   - Root `/` oraz wszystkie `34 / 34` regionalne strony główne zwróciły `200 OK` z poprawnym self-canonicalem i 35 tagami `hreflang` + `x-default`.
-  - Pełny przebieg `run_e2e.py --tier all --score --base-url https://entiu.store`: `A08 Międzynarodowe SEO = 100.00/100` (`21/21 PASS`).
+  - Pełny przebieg `run_e2e.py --tier all --score --base-url https://entiu.store` (z domyślnym lokalnym `MockWorkerApiServer` dla API): `A08 Międzynarodowe SEO = 100.00/100` (`21/21 PASS`, `199/199 PASS` łącznie); ponadto wszystkie testy SEO `T1-F11-*` w Tier 1 przeciwko `--api-url https://entiu-global-api.agentaiuk90.workers.dev` przeszły (`PASS`).
   - Po publikacji zalecane jest odświeżenie `https://entiu.store/sitemap_index.xml` w Google Search Console (nie należy zmyślać telemetrycznych danych GSC przed faktycznym przeindeksowaniem).

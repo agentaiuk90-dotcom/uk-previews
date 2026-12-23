@@ -3,7 +3,7 @@
 - **Endpoint Edge:** `GET https://entiu-global-api.agentaiuk90.workers.dev/api/geo`
 - **Wdrożona wersja Workera:** `1e7c29a1-e5d1-4d37-bf4c-570f516c7978` (`2026-12-23T09:52:41.727Z`)
 - **Implementacja backendu:** `backend/entiu-worker/src/index.js:112-277, 565-568` (`resolveRequestGeo`, `COUNTRY_GEO_MAP`, `MIDDLE_EAST_COUNTRIES`, `isSanctionedJurisdiction`)
-- **Implementacja frontendu:** `js/region-engine.js:1412-1553` (`detectAndShowGeoBanner`, `renderGeoBanner`, `dismissGeoBanner`)
+- **Implementacja frontendu:** `js/region-engine.js:1406-1554` (`dismissGeoBanner`, `renderGeoBanner`, `detectAndShowGeoBanner`; dwuwierszowy układ `.er-geo-row` + `.er-geo-text` w `992-994` i `1442, 1458`)
 - **Data dokumentacji:** `2026-12-23`
 
 ---
@@ -51,7 +51,7 @@ Zgodnie z wymaganiami **R2** i **R7**:
 
 - **Wyświetlany wyłącznie na globalnej stronie głównej `/`** i tylko wtedy, gdy `bannerDismissed === false`, brak jawnie wybranego kraju/języka (`!explicitLocale && !explicitCountry`) oraz brak parametrów `?lang=`/`?currency=`.
 - **Brak przymusowych przekierowań IP:** wejście na `/de/` lub `/fr/` bezpośrednio z Polski (lub przez VPN) **nigdy** nie przekierowuje użytkownika na `/pl/`.
-- **Scenariusz VPN (`isVpnMismatch`, `js/region-engine.js:1451-1492`):** jeśli wykryty kraj IP (np. `DE`) sugeruje inny język niż `navigator.languages` (np. `pl`), baner prezentuje jednocześnie przycisk języka przeglądarki (`#erGeoBrowserLangBtn`) oraz przycisk języka kraju IP (`#erGeoGoBtn`), pozwalając użytkownikowi zdecydować jednym kliknięciem.
+- **Scenariusz VPN (`isVpnMismatch`, `js/region-engine.js:1452-1493`):** jeśli wykryty kraj IP (np. `DE`) sugeruje inny język niż `navigator.languages` (np. `pl`), baner prezentuje jednocześnie przycisk języka przeglądarki (`#erGeoBrowserLangBtn`) oraz przycisk języka kraju IP (`#erGeoGoBtn`), pozwalając użytkownikowi zdecydować jednym kliknięciem.
 - **Trwałość odrzucenia:** kliknięcie `#erGeoStayBtn` („Zostań tutaj”) lub `#erGeoDismissBtn` („✕”) zapisuje `bannerDismissed: true` w `entiu_global_prefs_v4`, dzięki czemu baner nie pojawia się ponownie po odświeżeniu.
 - **Kraj objęty sankcjami:** zamiast przycisku zakupu wyświetla się wyraźny komunikat o niedostępności rozliczeń w danym regionie (`#erGeoSanctionedBanner`).
 
@@ -62,7 +62,7 @@ Zgodnie z wymaganiami **R2** i **R7**:
 | Test / Kontrola | Opis | Wynik |
 |---|---|---|
 | Worker `global-geo-currency.test.js` | `req.cf.country`, fallback `CF-IPCountry`, `XX`/`T1`, 16 państw ME, sankcje + `UA-43/40` | **PASS** (w ramach `71/71`) |
-| E2E `T1-F01-01..06`, `T1-F04-01..06`, `T2-F01-01..05` | API `/api/geo`, brak GPS, 7 regionów, baner, VPN, zapamiętanie odrzucenia | **PASS** (lokalnie w `198/198`) |
-| E2E `T3-S01..S05`, `T3-S15..S16` | Pierwsze wejścia PL/DE/ES/UK/US, bezpośredni `/de/`, użytkownik za VPN | **PASS** (lokalnie w `198/198`) |
+| E2E `T1-F01-01..06`, `T1-F04-01..06`, `T2-F01-01..05` | API `/api/geo`, brak GPS, 7 regionów, baner, VPN, zapamiętanie odrzucenia | **PASS** (lokalnie w `199/199`; live `--api-url` Tier 1: `T1-F01-01/03/05/06 PASS`, `T1-F01-02/04` oczekiwane `X-Mock-CF-Country FAIL`) |
+| E2E `T3-S01..S05`, `T3-S15..S16`, `T5-ADV-20` | Pierwsze wejścia PL/DE/ES/UK/US, bezpośredni `/de/`, użytkownik za VPN, geometria `#entiuGeoBanner` (`1440/768/375` + RTL) | **PASS** (lokalnie w `199/199`) |
 | Live Worker `GET /api/geo` | `https://entiu-global-api.agentaiuk90.workers.dev/api/geo` | **200 OK**, `no-store`, `Vary: CF-IPCountry`, pełny JSON M1 |
-| Live Storefront `https://entiu.store/` baner geo | Zrzuty `docs/screenshots/global_42_live/geo_banner_*.png` + Playwright E2E na `--base-url https://entiu.store` | **PASS (`200 OK`, `3/3` viewporty, `overflow_px: 0`)** |
+| Live Storefront `https://entiu.store/` baner geo | Zrzuty `docs/screenshots/global_42_live/geo_banner_*.png`, sonda DOM Playwright (`1440×900`: `textW=686px, bannerH=124.19px`; `768×1024`: `textW=686px, bannerH=124.19px`; `375×812`: `textW=317px, bannerH=233.13px`, `0px` kolizji) + E2E `--base-url https://entiu.store` (`MockWorkerApiServer`) | **PASS (`200 OK`, `3/3` viewporty, `0px` kolizji/overflow, `199/199`)** |

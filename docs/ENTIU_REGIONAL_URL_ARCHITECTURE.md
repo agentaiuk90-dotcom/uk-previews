@@ -5,7 +5,7 @@
 - **Zasób szablonów:** 60 szablonów V4 × 6 stron = 360 stron (`locales/templates/*.json` × `10 688` stringów; `counts_as_new_layout: false`) + **347** lokalnych paczek ZIP (`dist/zips/`: 60 domyślnych + 287 zlokalizowanych w 33 katalogach językowych)
 - **Skumulowana liczba zlokalizowanych stron sklepu:** **2 414** plików HTML (`34` języki × `71` stron w każdym drzewie)
 - **Data dokumentacji:** `2026-12-23`
-- **Status wdrożenia `https://entiu.store/`:** **LIVE (`status: built`, `e8c3d186`)** — wszystkie 34 drzewa regionalne i sitemapy zweryfikowane na żywo (`2026-12-23`)
+- **Status wdrożenia `https://entiu.store/`:** **LIVE (`status: built`, `548c25c`)** — wszystkie 34 drzewa regionalne i sitemapy zweryfikowane na żywo (`2026-12-23`)
 
 ---
 
@@ -79,4 +79,4 @@ Ponadto:
 - **Lokalne testy E2E (`T4-M02`, `T1-F05-*`, `T2-F05-*`):** wszystkie `34` główne wejścia oraz podstrony przeszły bez błędów HTTP 404/500, z poprawnym wykrywaniem lokalnych ścieżek (`getLocalizedPageUrl`) i brakiem wycieków angielskiej nawigacji (`0` niepowodzeń w `A05: 53/53`, `A09: 84/84`).
 - **Weryfikacja produkcyjna `https://entiu.store/` (`2026-12-23`):**
   - Bezpośrednia sonda HTTP: `/` oraz **`34 / 34`** katalogi regionalne (`/pl/` .. `/th/`) zwróciły **`HTTP 200 OK`**, obecny `js/region-engine.js`, poprawny `canonical`, `35` tagów `hreflang` z `x-default`, oraz `dir="rtl"` dla `ar` i `he`.
-  - Pełny przebieg Playwright E2E `run_e2e.py --tier all --score --base-url https://entiu.store`: **`198 / 198 PASS`** (`A05: 53/53 = 100.00/100`, `A09: 84/84 = 100.00/100`, `0` błędów konsoli/HTTP na wszystkich 34 sklepach).
+  - Pełny przebieg Playwright E2E `run_e2e.py --tier all --score --base-url https://entiu.store` (z domyślnym lokalnym `MockWorkerApiServer`, bez `--api-url` produkcyjnego): **`199 / 199 PASS`** (`A05: 53/53 = 100.00/100`, `A09: 84/84 = 100.00/100`, `0` błędów konsoli/HTTP na wszystkich 34 sklepach); dodatkowo Tier 1 live `--api-url https://entiu-global-api.agentaiuk90.workers.dev` przeszedł wszystkie testy read-only (`62 PASS / 8 SKIP / 2 oczekiwane X-Mock-CF-Country FAIL`).

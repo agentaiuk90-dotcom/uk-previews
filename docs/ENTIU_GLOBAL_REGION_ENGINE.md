@@ -5,7 +5,7 @@
 - **Integracja z silnikami:** `window.EntiuLang` `v4.2.0` (`js/lang-engine.js`) oraz `window.EntiuGlobalMatrix` (`js/global-matrix.js`)
 - **Backend Edge API:** `https://entiu-global-api.agentaiuk90.workers.dev` (Cloudflare Worker `entiu-global-api`, Version ID `1e7c29a1-e5d1-4d37-bf4c-570f516c7978`, wdrożony `2026-12-23T09:52:41.727Z`)
 - **Data dokumentacji:** `2026-12-23`
-- **Status wdrożenia GitHub Pages:** `[PENDING LIVE DEPLOY]` (zostanie uzupełniony po publikacji `main` / `entiu-global-4.2` w Kroku H)
+- **Status wdrożenia GitHub Pages:** **LIVE (`status: built`)** na zweryfikowanym commicie kodu `e8c3d186e964757d4f04b3086c74c071926fd8f4` (`main` i `entiu-global-4.2`, z zachowaniem kopii historycznej `cfb9772a` w `backup-origin-main-20261201`)
 
 ---
 
@@ -95,6 +95,7 @@ Podczas testów E2E i utwardzania Tier 5 (`GAP-01..24`) zweryfikowano i wdrożon
 - **Ochrona przed DOM XSS (`GAP-01`):** zastąpiono `innerHTML` przy prezentacji wpisu `#heroDomainInput` bezpiecznym `createElement("span")` + `textContent` + `replaceChildren` na stronie głównej i wszystkich 34 stronach `/<lang>/index.html`.
 - **Ochrona przed Prototype Pollution (`hasKey`):** wszystkie odczyty słowników w `region-engine.js`, `lang-engine.js`, `global-matrix.js` oraz `backend/entiu-worker/src/index.js` używają `Object.prototype.hasOwnProperty` / `Object.hasOwn`.
 - **Spójność walidacji koszyka i konta (`GAP-07..13, 20..24`):** ujednolicono obsługę kodu `WELCOME10`, limitu ilości `1..20`, blokad podwójnego wysłania formularza (`_checkoutInFlight`, `_authInFlight`), zamykania modali klawiszem `Escape`, propagacji błędów `PATCH /api/me`, głębokich linków `?tpl_lang=`, czyszczenia przeterminowanych (`>24h`) nieopłaconych zamówień `pending_payment` do `cancelled` oraz obsługi współbieżnych żądań w Workerze.
+- **Poprawka produkcyjna wykryta w weryfikacji live (`e8c3d186`):** `js/portal.js:603` oraz `portal.html` (+ 34 zlokalizowane strony portalu) uruchamiają automatyczne `GET /api/me` na starcie wyłącznie przy obecności śladu aktywnej sesji (`hasRealApiSession()` / `hasPortalAuthHint`), eliminując nadmiarowe błędy `401 Unauthorized` w konsoli u niezalogowanych gości.
 - **Poprawka `isProtectedLocale` (M5 Phase 1):** bezpośrednie wejście na `/pl/`, `/de/`, itd. chroni wybrany prefiks URL przed cichym nadpisaniem po kliknięciu karty innego kraju w modalu.
 
 ---
@@ -108,4 +109,4 @@ Podczas testów E2E i utwardzania Tier 5 (`GAP-01..24`) zweryfikowano i wdrożon
 | `run_e2e.py --tier all --score` (lokalnie) | Tiery 1–5 (`198` testów, w tym 22 scenariusze Sekcji 21 i 19 testów Tier 5) | **198/198 PASS**, `overall_passed=True`, `min=100.00/100`, `mean=100.00/100` |
 | `capture_screenshots.py --strict` (lokalnie) | 6 scen × 3 rozdzielczości (`1440×900`, `768×1024`, `375×812`) | **18/18 PNG**, `incomplete_count: 0`, `overflow_px: 0` |
 | Cloudflare Worker `entiu-global-api` (LIVE) | `npx.cmd wrangler deploy` (`ZIPS_BUCKET` wykomentowany) + `/api/{health,geo,currencies}` | **DEPLOYED** Version ID `1e7c29a1-e5d1-4d37-bf4c-570f516c7978`, **200 OK** |
-| GitHub Pages `https://entiu.store/` (LIVE) | Publikacja `main` i `entiu-global-4.2`, zrzuty live `global_42_live/` | `[PENDING LIVE DEPLOY]` |
+| GitHub Pages `https://entiu.store/` (LIVE) | Publikacja `main` i `entiu-global-4.2` (`e8c3d186`), zrzuty live `global_42_live/` + E2E `198/198` na `--base-url https://entiu.store` | **LIVE PASS**: `Pages: built`, **`18/18` PNG** (`overflow_px: 0`), **`198/198` PASS (`min=100.00/100`)** |

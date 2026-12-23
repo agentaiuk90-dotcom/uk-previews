@@ -65,4 +65,4 @@ Zgodnie z wymaganiami **R2** i **R7**:
 | E2E `T1-F01-01..06`, `T1-F04-01..06`, `T2-F01-01..05` | API `/api/geo`, brak GPS, 7 regionów, baner, VPN, zapamiętanie odrzucenia | **PASS** (lokalnie w `198/198`) |
 | E2E `T3-S01..S05`, `T3-S15..S16` | Pierwsze wejścia PL/DE/ES/UK/US, bezpośredni `/de/`, użytkownik za VPN | **PASS** (lokalnie w `198/198`) |
 | Live Worker `GET /api/geo` | `https://entiu-global-api.agentaiuk90.workers.dev/api/geo` | **200 OK**, `no-store`, `Vary: CF-IPCountry`, pełny JSON M1 |
-| Live Storefront `https://entiu.store/` baner geo | Zrzuty `global_42_live/geo_banner_*.png` | `[PENDING LIVE DEPLOY]` |
+| Live Storefront `https://entiu.store/` baner geo | Zrzuty `docs/screenshots/global_42_live/geo_banner_*.png` + Playwright E2E na `--base-url https://entiu.store` | **PASS (`200 OK`, `3/3` viewporty, `overflow_px: 0`)** |

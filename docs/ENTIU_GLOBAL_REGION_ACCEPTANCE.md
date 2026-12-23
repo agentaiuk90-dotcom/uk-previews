@@ -4,8 +4,8 @@
 - **Live Edge API:** `https://entiu-global-api.agentaiuk90.workers.dev` (Cloudflare Worker `entiu-global-api`, **Version ID: `1e7c29a1-e5d1-4d37-bf4c-570f516c7978`**, wdrożony `2026-12-23T09:52:41.727Z`)
 - **Zdalna baza danych:** Cloudflare D1 `entiu-db` (`17` tabel, `8` indeksów + nowy unikalny indeks `idx_orders_first_coupon_email`)
 - **Data raportu:** `2026-12-23`
-- **Status techniczny i lokalizacyjny (lokalna weryfikacja przed publikacją GitHub Pages):** **PASS (`100.00 / 100` we wszystkich 10 obszarach Sekcji 22; `198 / 198` E2E; `71 / 71` Worker)**
-- **Status wdrożenia `https://entiu.store/`:** `[PENDING LIVE DEPLOY]` (Krok F/G/H w toku)
+- **Status techniczny i lokalizacyjny (lokalnie + produkcja `https://entiu.store/` + `entiu-global-api`):** **PASS (`100.00 / 100` we wszystkich 10 obszarach Sekcji 22; `198 / 198` E2E lokalnie i na `--base-url https://entiu.store`; `71 / 71` Worker)**
+- **Status wdrożenia `https://entiu.store/`:** **LIVE (`status: built` na zweryfikowanym commicie kodu `e8c3d186e964757d4f04b3086c74c071926fd8f4`, zsynchronizowane `main` i `entiu-global-4.2`)**
 - **Status gotowości komercyjnej (R7):** **`YELLOW — OWNER ACTIONS REQUIRED`**
 
 > **Zasada R7 (Brak kampanii przed zamknięciem blokad właściciela):** Zgodnie z R7 oraz `ORIGINAL_REQUEST.md`, płatne usługi (R2 z kartą, płatny dostawca SMTP/DKIM) oraz kampanie reklamowe pozostają wyłączone do czasu uzupełnienia przez Właściciela danych podmiotu prawnego na 18 szkicach `legal/*.html`, aktywacji R2 z uploadem paczek ZIP i zatwierdzenia dostawcy SMTP/DKIM.
@@ -59,7 +59,8 @@ Wszystkie 22 scenariusze Sekcji 21 zostały realnie wykonane w ramach przebiegu 
 | **Cloudflare Worker `entiu-global-api`** | Wdrożony Version ID **`1e7c29a1-e5d1-4d37-bf4c-570f516c7978`** (`ZIPS_BUCKET` wykomentowany); `/api/health`, `/api/geo`, `/api/currencies` **200 OK** |
 | **Tagi rollbacku i `.gitignore`** | `backup-pre-v4-main` (`9b5d938`) & `backup-v4-0-main` (`a52d6cd`) nienaruszone; `dist/`, `dist/zips/`, `.wrangler/` w `.gitignore` |
 | **Szkice prawne & archiwum SEO** | `18` plików `legal/*.html` (`DRAFT`, `noindex`) oraz `200` plików `seo/*.html` nietknięte |
-| **Git `main` & `entiu-global-4.2` + `https://entiu.store/`** | `[PENDING LIVE DEPLOY]` (zostanie uzupełnione finalnymi SHA i wynikami live w Kroku H) |
+| **Git `main` & `entiu-global-4.2` + `https://entiu.store/`** | **LIVE (`Pages: built`)** — zweryfikowany kod: `e8c3d186e964757d4f04b3086c74c071926fd8f4` (po wdrożeniu bazowym `617dca07` i naprawie anonimowych zapytań `GET /api/me -> 401` w `js/portal.js`/`portal.html`); kopia historyczna `cfb9772a` zachowana w `backup-origin-main-20261201`; po tym commicie następuje wyłącznie finalny commit dokumentacji i zrzutów `docs/screenshots/global_42_live/` |
+| **Live E2E (`--base-url https://entiu.store`) & Sonda Live** | **`198 / 198 PASS`** (`overall_passed=True`, `min=100.00/100`, `mean=100.00/100`, `310 227 ms`); sonda HTTP/SEO: `/` + `34/34` katalogi `200`, `37` map/`2 450` URL, `robots.txt`, `llms.txt`, `6/6` stubów legacy, `404.html` root-relative, **`18/18` live PNG** (`incomplete_count: 0`, `overflow_px: 0`) |
 
 ---
 

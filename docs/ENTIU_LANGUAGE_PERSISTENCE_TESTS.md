@@ -48,5 +48,7 @@ python.exe tests/e2e_global_42/run_e2e.py --tier all --score
 ## 3. Weryfikacja na produkcji (`https://entiu.store/`)
 
 - **Stan po wdrożeniu Workera (`1e7c29a1`):** endpointy `/api/me` i `/api/checkout` obsługują pełny kontrakt 34 języków i `project_locale` w D1 `entiu-db`.
-- **Stan witryny statycznej `https://entiu.store/`:** `[PENDING LIVE DEPLOY]` — w Kroku G zostaną uruchomione nieinwazyjne testy frontendowe `run_e2e.py --tier all --score --base-url https://entiu.store` (z lokalnym mockiem API dla scenariuszy wymagających deterministycznego spoofingu kraju/konta bez zapisu w produkcyjnym D1/Stripe) oraz bezpośrednie odpytanie HTTP wszystkich 34 drzew regionalnych.
+- **Stan witryny statycznej `https://entiu.store/` (`2026-12-23`, commit `e8c3d186`):**
+  - Wykonano pełny nieinwazyjny przebieg `python.exe tests/e2e_global_42/run_e2e.py --tier all --score --base-url https://entiu.store` (z lokalnym mockiem API dla scenariuszy wymagających deterministycznego spoofingu kraju/konta bez zapisu w produkcyjnym D1/Stripe): **`198 / 198 PASS` (`0` FAIL, `0` SKIP, `0` ERROR, `310 227 ms`)**, **`overall_passed=True`, `min=100.00/100`, `mean=100.00/100`** we wszystkich 10 obszarach `A01..A10`.
+  - Bezpośrednia sonda HTTP na żywo potwierdziła `200 OK` na `/` oraz wszystkich `34/34` drzewach `/pl/` .. `/th/`.
 - **Zasada uczciwości (R7 / Sekcja 21):** 25 testów mutujących bazę/Stripe posiada strażnik `is_live_api` i w trybie produkcyjnego API raportowanych jest jako `SKIP` (nigdy `PASS`), natomiast testy spoofujące `CF-IPCountry` nie przechodzą przeciwko prawdziwemu Cloudflare Edge ze względów bezpieczeństwa (Edge nadpisuje nagłówek realnym IP klienta).

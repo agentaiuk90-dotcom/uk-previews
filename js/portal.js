@@ -600,7 +600,7 @@
     renderHeaderBtn();
     applyNewsletterStrings();
     syncCartProfile(getSession());
-    if (shouldUseApi()) {
+    if (shouldUseApi() && hasRealApiSession()) {
       refreshFromApi();
     }
     const refresh = () => {

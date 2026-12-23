@@ -805,8 +805,15 @@
     document.getElementById("statSaved").textContent = String(loadFavs().length);
     renderPricing();
 
-    // Auto-check server session on production HTTPS origins without triggering offline CORS/401 console errors on 127.0.0.1 E2E
-    if (!IS_LOCALHOST) {
+    // Auto-check server session on production HTTPS origins only when an auth session hint exists (avoids 401 console noise for anonymous visitors)
+    const hasPortalAuthHint = (() => {
+      try {
+        if (localStorage.getItem("entiu_auth_active") === "1") return true;
+        const raw = JSON.parse(localStorage.getItem("entiu_session_v1") || "null");
+        return Boolean(raw && typeof raw === "object" && raw.id && raw.id !== "LOCAL-PREVIEW");
+      } catch { return false; }
+    })();
+    if (!IS_LOCALHOST && hasPortalAuthHint) {
       fetchMeAndMount();
     }
   </script>
